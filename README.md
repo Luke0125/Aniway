@@ -106,7 +106,7 @@ docs/                  파트별 설명 문서
 | 디자인 도구 | Figma, 클립 스튜디오 | UI 112장(Figma), 캐릭터 움직임 일부(클립 스튜디오) |
 | 외부 에셋 | Craftpix 무료 타일 ([Craftpix 라이선스](https://craftpix.net/file-licenses/)) | 늪 맵 바닥·물 타일 |
 | 사운드 | 자체 제작(이전 시험판의 합성 코드로 만든 음원 파일) | 인게임 효과음 58개, 배경음 6곡 |
-| 폰트 | [Pretendard](https://github.com/orioncactus/pretendard) v1.3.9 (SIL OFL 1.1), [Inter](https://github.com/rsms/inter) (SIL OFL 1.1), [빛의계승자체](https://www.sandollcloud.com/free-font/274/Sandoll-HeirofLight) (펀플로·산돌, 무료 폰트) | UI·자막(Pretendard), 작별창·결과창(Inter), 작별창 제목(빛의계승자체) |
+| 폰트 | [Pretendard](https://github.com/orioncactus/pretendard) v1.3.9 (SIL OFL 1.1), [Inter](https://github.com/rsms/inter) (SIL OFL 1.1) | UI·자막·작별창 제목(Pretendard), 작별창·결과창(Inter) |
 | 직접 구현 | 교대, 거리 지도(BFS), 잡몹·보스 상태 흐름, 규칙과 연출 분리 | 게임 전체 |
 
 ## 팀

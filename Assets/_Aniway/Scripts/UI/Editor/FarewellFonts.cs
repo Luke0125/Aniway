@@ -20,7 +20,7 @@ namespace AniWay
             // typeface supplies Hangul in the corresponding available weights.
             var koreanMedium = Load("Pretendard/Pretendard-Medium", ".otf");
             var koreanBold = Load("Pretendard/Pretendard-Bold", ".otf");
-            MethodHeading = Load("HeirOfLight/HeirofLightBold", ".ttf");
+            MethodHeading = koreanBold;
             Medium = Load("Inter/Inter-Medium", ".ttf", koreanMedium);
             SemiBold = Load("Inter/Inter-SemiBold", ".ttf", koreanBold);
             Bold = Load("Inter/Inter-Bold", ".ttf", koreanBold);
