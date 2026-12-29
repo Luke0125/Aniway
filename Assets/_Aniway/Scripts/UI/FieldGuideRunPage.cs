@@ -52,7 +52,7 @@ namespace AniWay
                 tint: corrupted ? new Color32(187, 163, 191, 255) : Color.white);
             Sprite portrait = corrupted ? Portrait(animal, true) : _art.RunPortrait(animal);
             if (portrait != null)
-                Art(card, "Portrait", RunPortraitBounds(portrait, animal.Animal.AnimalId, corrupted), portrait,
+                Art(card, "Portrait", RunPortraitBounds(portrait, corrupted), portrait,
                     tint: status == PlayerAnimalStatus.Defeated ? new Color32(154, 138, 135, 255) : Color.white);
             else Label(card, "?", new Rect(11, 11, 217, 230), 102, Soft, TextAlignmentOptions.Center);
             if (status == PlayerAnimalStatus.Defeated)
@@ -75,28 +75,11 @@ namespace AniWay
                 36, color, TextAlignmentOptions.Center);
         }
 
-        private static Rect RunPortraitBounds(Sprite portrait, string animalId, bool corrupted)
+        private static Rect RunPortraitBounds(Sprite portrait, bool corrupted)
         {
-            Vector2 size = portrait.rect.size;
-            float floor = RunPortraitFloor;
-            if (corrupted)
-            {
-                // Fit the tight guide portraits inside the dimensions of the original idle art.
-                Vector2 idleSize = animalId switch
-                {
-                    "Fox" => new(45, 47),
-                    "Roadrunner" => new(43, 47),
-                    "Cobra" => new(38, 48),
-                    "Turtle" => new(47, 36),
-                    "Rhino" => new(48, 40),
-                    "Platypus" => new(48, 26),
-                    _ => new(48, 48)
-                };
-                size *= Mathf.Min(idleSize.x / size.x, idleSize.y / size.y);
-            }
-            else floor += 2f * RunPortraitScale; // The party frames have two transparent pixels under their feet.
-
-            size *= RunPortraitScale;
+            Vector2 size = portrait.rect.size * RunPortraitScale;
+            // The party frames have two transparent pixels under their feet; the corrupted portraits stand on the last row.
+            float floor = RunPortraitFloor + (corrupted ? 0f : 2f * RunPortraitScale);
             return new Rect(RunPortraitCenter - size.x * .5f, floor - size.y, size.x, size.y);
         }
 

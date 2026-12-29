@@ -16,11 +16,11 @@ namespace AniWay
         };
         private static readonly Vector2[] EnemyPortraitCrops =
         {
-            new(65, 121), new(58, 127), new(57, 128), new(24, 162), new(87, 99), new(5, 188)
+            new(36, 153), new(36, 153), new(24, 165), new(65, 124), new(60, 129), new(65, 124)
         };
         private static readonly Vector2[] ElitePortraitCrops =
         {
-            new(65, 127), new(54, 138), new(52, 140), new(20, 172), new(8, 186), new(5, 188)
+            new(36, 163), new(30, 169), new(4, 188), new(51, 148), new(51, 148), new(67, 132)
         };
         private static readonly Vector2[] BossPortraitCrops = { new(41, 94), new(4, 143), new(42, 100) };
 

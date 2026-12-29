@@ -93,7 +93,7 @@ namespace AniWay
             Sprite portrait = hasCorruptedPortrait ? data.CorruptedPortrait : GetSelectionPortrait(data);
             SetPortrait(portrait, portrait != null ? _portraitTint : data.Animal.BodyColor,
                 corrupted && !hasCorruptedPortrait ? palette.CorruptedTint : Color.white,
-                hasCorruptedPortrait || data.SelectionPortrait != null);
+                !hasCorruptedPortrait && data.SelectionPortrait != null);
 
             if (corrupted) ShowEnemySelectionDetails(data, palette, fieldGuide);
             else ShowPlayerDetails(data, palette);
@@ -233,7 +233,7 @@ namespace AniWay
             float scale = cropped ? Mathf.Min(140f / source.x, 120f / source.y) : _portraitScale;
             Vector2 size = source * scale;
             _portrait.rectTransform.sizeDelta = size;
-            // 여백을 잘라낸 초상도 48px 기본 초상의 발밑에 맞춥니다.
+            // 여백을 잘라낸 초상도 48px 기본 초상의 발밑에 맞춥니다. 오염된 초상은 게임 속 적 그림 그대로 높이가 48px입니다.
             Vector2 position = _portraitAt;
             if (cropped) position.y += size.y * .5f - 24f * _portraitScale;
             _portrait.rectTransform.anchoredPosition = position;
