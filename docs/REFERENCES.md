@@ -369,3 +369,8 @@
 
 - 도감의 그림 12장(`UI/Resources/FieldGuide`)을 Anthropic Claude Code가 이 저장소의 맵·동물·적·이펙트 그림을 직접 쓴 Python 코드(NumPy·Pillow)로 한 장면에 놓아 다시 만들었다. '규칙' 탭의 책 그림만 새로 그렸다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
 - Unity 실기 확인은 아직 하지 않았다.
+
+## 바닥의 음식 그림 (2026-12-30)
+
+- 고기와 푸른 열매 그림 2장(`Art/Fx/Food`)을 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 새로 그렸다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 음식의 효과와 줍는 규칙은 그대로다. Unity 실기 확인은 아직 하지 않았다.
