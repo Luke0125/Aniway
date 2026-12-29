@@ -2,46 +2,51 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>적이 나올 자리의 바닥 고리. 정한 시간 동안 줄어들다가 스스로 사라진다.
-    /// 원을 선(LineRenderer)으로 한 번 그려 두고, 크기는 오브젝트 Scale로 바꾼다 → 선 굵기는 그대로다.</summary>
-    [RequireComponent(typeof(LineRenderer))]
+    /// <summary>적이 나올 자리의 바닥 표시. 앞쪽 그림을 예고 시간에 고르게 나눠 보이므로, 고리가 다 조여드는 순간에 적이 나온다.
+    /// 잡몹 = 오염 웅덩이가 열린다 / 엘리트 = 더 크고 자홍빛이며 둘레에 결정이 돋는다 / 드론 = 청록 고리가 차오르는 전송 표시.
+    /// 적이 나온 뒤에는 짧게 닫히고 스스로 지워진다. 그림만 보이고 판정은 없다. 솟아나오는 몸은 EnemyRise가 맡는다.</summary>
+    [RequireComponent(typeof(SpriteRenderer))]
     public class SpawnRing : MonoBehaviour
     {
-        [Tooltip("처음 반지름(m)")]
-        [SerializeField] float _startRadius = 1.4f;
-        [Tooltip("적이 나오는 순간의 반지름(m)")]
-        [SerializeField] float _endRadius = 0.5f;
-        [Tooltip("원을 몇 조각의 선으로 그리나")]
-        [SerializeField] int _segments = 40;
+        /// <summary>무엇이 나올 자리인가.</summary>
+        public enum Look { Enemy, Elite, Drone }
 
+        [Header("그림 (앞쪽 = 예고, 나머지 = 나온 뒤 닫힘)")]
+        [SerializeField] Sprite[] _enemy = new Sprite[0];
+        [SerializeField] Sprite[] _elite = new Sprite[0];
+        [SerializeField] Sprite[] _drone = new Sprite[0];
+        [Tooltip("앞에서부터 몇 장이 예고 그림인가. 예고 시간이 바뀌어도 이만큼이 그 시간에 꼭 맞게 늘어난다")]
+        [SerializeField, Min(1)] int _warnFrames = 16;
+        [Tooltip("적이 나온 뒤 닫히는 그림을 넘기는 빠르기(초당 장수)")]
+        [SerializeField, Min(1f)] float _closeFps = 20f;
+
+        SpriteRenderer _view;
+        Sprite[] _frames;
         float _startedAt, _seconds;
 
-        void Awake()
+        /// <summary>seconds 동안 예고하고, 이어서 닫히는 그림을 보인 뒤 스스로 지운다.</summary>
+        public void Play(float seconds, Look look = Look.Enemy)
         {
-            var line = GetComponent<LineRenderer>();
-            line.useWorldSpace = false;
-            line.loop = true;
-            line.positionCount = _segments;
-            for (int i = 0; i < _segments; i++)
-            {
-                float angle = 2f * Mathf.PI * i / _segments;
-                line.SetPosition(i, new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f));   // 반지름 1인 원
-            }
-            transform.localScale = Vector3.one * _startRadius;
-        }
-
-        /// <summary>seconds 동안 보여 준 뒤 스스로 지운다.</summary>
-        public void Play(float seconds)
-        {
+            _view = GetComponent<SpriteRenderer>();
+            _frames = look == Look.Elite ? _elite : look == Look.Drone ? _drone : _enemy;
             _startedAt = Time.time;
             _seconds = Mathf.Max(0.01f, seconds);
-            Destroy(gameObject, _seconds);
+            Destroy(gameObject, _seconds + Mathf.Max(0, _frames.Length - _warnFrames) / _closeFps);
+            Show(0f);
         }
 
         void Update()
         {
-            float t = Mathf.Clamp01((Time.time - _startedAt) / _seconds);
-            transform.localScale = Vector3.one * Mathf.Lerp(_startRadius, _endRadius, t);
+            if (_frames != null) Show(Time.time - _startedAt);
+        }
+
+        void Show(float age)
+        {
+            if (_frames.Length == 0) return;
+            int frame = age < _seconds
+                ? Mathf.Min((int)(age / _seconds * _warnFrames), _warnFrames - 1)
+                : _warnFrames + (int)((age - _seconds) * _closeFps);
+            _view.sprite = _frames[Mathf.Min(frame, _frames.Length - 1)];
         }
     }
 }

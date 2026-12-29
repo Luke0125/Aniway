@@ -25,7 +25,7 @@ namespace AniWay
             var occupied = new List<Vector2> { boss.Position };
             cast.Spots.AddRange(SpawnSpotPicker.Pick(boss.Room.DroneSpots, cast.Aim, Count, occupied, boss.Settings.SpotRules, boss.Rng));
             if (RingPrefab != null)
-                foreach (Vector2 spot in cast.Spots) Instantiate(RingPrefab, spot, Quaternion.identity).Play(Telegraph);
+                foreach (Vector2 spot in cast.Spots) Instantiate(RingPrefab, spot, Quaternion.identity).Play(Telegraph, SpawnRing.Look.Drone);
             return cast;
         }
 

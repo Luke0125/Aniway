@@ -195,8 +195,7 @@ namespace AniWay
             for (int i = 0; i < spots.Count; i++)
             {
                 SpawnRing ring = Instantiate(_ringPrefab, spots[i], Quaternion.identity);
-                if (elites.Contains(i)) EliteEnemy.TintRing(ring);   // 엘리트 자리는 자홍 고리
-                ring.Play(wait);
+                ring.Play(wait, elites.Contains(i) ? SpawnRing.Look.Elite : SpawnRing.Look.Enemy);
             }
             _pending = spots.Count;
             Log($"고리 {spots.Count}개");
@@ -209,6 +208,7 @@ namespace AniWay
                 enemy.SetTarget(_player);
                 enemy.ApplySpawnDifficulty(_stageDifficulty);
                 if (elites.Contains(i)) EliteEnemy.Make(enemy);
+                EnemyRise.Play(enemy);   // 웅덩이에서 솟아나오는 그림
                 var health = enemy.GetComponent<EnemyHealth>();
                 health.WaveRoom = this;
                 _alive.Add(health);

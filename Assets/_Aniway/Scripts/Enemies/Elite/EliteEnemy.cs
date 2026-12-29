@@ -46,14 +46,6 @@ namespace AniWay
             return spots;
         }
 
-        /// <summary>엘리트가 나올 자리의 고리를 자홍으로(고리 색만 — 프리팹은 그대로).</summary>
-        internal static SpawnRing TintRing(SpawnRing ring)
-        {
-            if (ring != null && ring.TryGetComponent(out LineRenderer line))
-                line.startColor = line.endColor = EliteRules.Load().MarkColor;
-            return ring;
-        }
-
         // ── HP·표시 ──
 
         internal static float HpMultiplierOf(Component enemy) => Is(enemy, out EliteEnemy e) ? e._rules.HpMultiplier : 1f;

@@ -19,7 +19,7 @@ namespace AniWay
         [Min(1f)]
         [Tooltip("발 위치를 기준으로 한 스프라이트 배율")]
         public float ArtScale = 1.3f;
-        [Tooltip("외곽선과 나올 자리 고리, HP 바 옆 글자 색")]
+        [Tooltip("외곽선과 HP 바 옆 글자 색. 나올 자리의 자홍 웅덩이는 그림이라 이 값을 따르지 않는다")]
         public Color MarkColor = new Color(1f, 0.22f, 0.82f);
         public Material OutlineMaterial;
         public Visual[] Visuals = System.Array.Empty<Visual>();

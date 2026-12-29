@@ -5,9 +5,9 @@ using UnityEngine.Rendering.Universal;
 
 namespace AniWay
 {
-    /// <summary>메뉴 AniWay → 웨이브 시험 씬 만들기. 웨이브 규칙 데이터·고리 프리팹과 시험 씬 Test_EnemyWaves를 만든다. 에디터 전용.
+    /// <summary>메뉴 AniWay → 웨이브 시험 씬 만들기. 웨이브 규칙 데이터와 시험 씬 Test_EnemyWaves를 만든다. 에디터 전용.
     /// 방: 바깥 26 × 16m를 칸막이로 나눠 왼쪽은 대기 공간, 오른쪽이 전투 방이다. 칸막이 가운데 2m 틈으로 들어가면 웨이브가 시작한다.
-    /// 다시 눌러도 같은 결과: 씬·프리팹은 같은 경로에 덮어쓰고(.meta의 GUID 유지), 규칙 데이터는 없을 때만 만든다(인스펙터에서 바꾼 값 유지).</summary>
+    /// 다시 눌러도 같은 결과: 씬은 같은 경로에 덮어쓰고(.meta의 GUID 유지), 규칙 데이터는 없을 때만 만든다(인스펙터에서 바꾼 값 유지). 나올 자리 프리팹은 있는 것을 쓴다.</summary>
     static class EnemyWaveSceneBuilder
     {
         const string Title = "웨이브 시험 씬 만들기";
@@ -59,7 +59,7 @@ namespace AniWay
                 // 새 씬을 열면 Unity가 쓰지 않는 에셋을 메모리에서 내려, 그 전에 읽은 프리팹의 참조가 끊길 수 있다 → 씬에 넣을 프리팹은 여기서 다시 읽는다
                 var foes = LoadFoes();
                 var rules = LoadOrCreateRules();
-                var ring = BuildRingPrefab();
+                var ring = LoadRingPrefab();
 
                 BuildCamera();
                 new GameObject("Global Light 2D").AddComponent<Light2D>().lightType = Light2D.LightType.Global;
@@ -118,24 +118,11 @@ namespace AniWay
             return rules;
         }
 
-        // 고리 프리팹: 선(LineRenderer)의 재질은 스프라이트 기본 재질을 쓴다 — 빛은 Global Light 2D가 고르게 준다
-        static SpawnRing BuildRingPrefab()
+        // 나올 자리 표시: 그림이 프리팹에 들어 있으므로 새로 만들지 않고 있는 것을 쓴다
+        static SpawnRing LoadRingPrefab()
         {
-            var go = new GameObject("SpawnRing");
-            var sprite = go.AddComponent<SpriteRenderer>();
-            Material material = sprite.sharedMaterial;
-            Object.DestroyImmediate(sprite);
-
-            var line = go.AddComponent<LineRenderer>();
-            line.sharedMaterial = material;
-            line.startWidth = line.endWidth = 0.08f;
-            line.startColor = line.endColor = new Color(0.62f, 0.3f, 0.85f);
-            line.sortingOrder = -1;                                     // 벽(−3)·거리 지도(−2)보다 위, 적 몸(0)보다 아래
-            go.AddComponent<SpawnRing>();
-
-            var prefab = PrefabUtility.SaveAsPrefabAsset(go, RingPath, out bool ok);
-            Object.DestroyImmediate(go);
-            if (!ok || prefab == null) throw new System.InvalidOperationException("프리팹을 저장하지 못했다: " + RingPath);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(RingPath);
+            if (prefab == null) throw new System.InvalidOperationException("나올 자리 프리팹이 없다: " + RingPath);
             return prefab.GetComponent<SpawnRing>();
         }
 

@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7f4e7e950d5bb1eb76e407599153e32, type: 3}
+  m_Name: EnemySpawnData
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.EnemySpawnData
+  Fps: 20
+  Splash:
+  - {fileID: 232530552, guid: acb6e8cdbb4fee784303528aedbe0317, type: 3}
+  - {fileID: 1081730548, guid: acb6e8cdbb4fee784303528aedbe0317, type: 3}
+  - {fileID: 986149532, guid: acb6e8cdbb4fee784303528aedbe0317, type: 3}
+  - {fileID: 389633517, guid: acb6e8cdbb4fee784303528aedbe0317, type: 3}
+  - {fileID: 501021475, guid: acb6e8cdbb4fee784303528aedbe0317, type: 3}
+  - {fileID: 1662151215, guid: acb6e8cdbb4fee784303528aedbe0317, type: 3}
+  - {fileID: 1397838901, guid: acb6e8cdbb4fee784303528aedbe0317, type: 3}
+  - {fileID: 1325063604, guid: acb6e8cdbb4fee784303528aedbe0317, type: 3}
+  EliteSplash:
+  - {fileID: 421775760, guid: 84964eb045e26f896e76d4e03a00fce1, type: 3}
+  - {fileID: 266257862, guid: 84964eb045e26f896e76d4e03a00fce1, type: 3}
+  - {fileID: 1676974426, guid: 84964eb045e26f896e76d4e03a00fce1, type: 3}
+  - {fileID: 1150398575, guid: 84964eb045e26f896e76d4e03a00fce1, type: 3}
+  - {fileID: 1363116508, guid: 84964eb045e26f896e76d4e03a00fce1, type: 3}
+  - {fileID: 1849722723, guid: 84964eb045e26f896e76d4e03a00fce1, type: 3}
+  - {fileID: 62171836, guid: 84964eb045e26f896e76d4e03a00fce1, type: 3}
+  - {fileID: 1165424901, guid: 84964eb045e26f896e76d4e03a00fce1, type: 3}
+  Animals:
+  - Enemy: {fileID: 11400000, guid: 496f43618a3f542c1b35b8e5d85f85c3, type: 2}
+    Rise:
+    - {fileID: 93985685, guid: 5df1c157de3fb30d797f5e5251a7d887, type: 3}
+    - {fileID: 326692373, guid: 5df1c157de3fb30d797f5e5251a7d887, type: 3}
+    - {fileID: 329145943, guid: 5df1c157de3fb30d797f5e5251a7d887, type: 3}
+    - {fileID: 1003533836, guid: 5df1c157de3fb30d797f5e5251a7d887, type: 3}
+    - {fileID: 1332208605, guid: 5df1c157de3fb30d797f5e5251a7d887, type: 3}
+    - {fileID: 235853062, guid: 5df1c157de3fb30d797f5e5251a7d887, type: 3}
+    - {fileID: 2055517927, guid: 5df1c157de3fb30d797f5e5251a7d887, type: 3}
+    EliteRise:
+    - {fileID: 492273551, guid: d9e42117c71f8e449ca7c90be8cfb72a, type: 3}
+    - {fileID: 666370051, guid: d9e42117c71f8e449ca7c90be8cfb72a, type: 3}
+    - {fileID: 2025905726, guid: d9e42117c71f8e449ca7c90be8cfb72a, type: 3}
+    - {fileID: 1467626680, guid: d9e42117c71f8e449ca7c90be8cfb72a, type: 3}
+    - {fileID: 616622147, guid: d9e42117c71f8e449ca7c90be8cfb72a, type: 3}
+    - {fileID: 1015488811, guid: d9e42117c71f8e449ca7c90be8cfb72a, type: 3}
+    - {fileID: 2117875092, guid: d9e42117c71f8e449ca7c90be8cfb72a, type: 3}
+  - Enemy: {fileID: 11400000, guid: 586c3238ed07341e58e809d41bd07969, type: 2}
+    Rise:
+    - {fileID: 477152457, guid: 7dcfe1711390fb7434b4ada89745d03a, type: 3}
+    - {fileID: 1318478719, guid: 7dcfe1711390fb7434b4ada89745d03a, type: 3}
+    - {fileID: 1233408449, guid: 7dcfe1711390fb7434b4ada89745d03a, type: 3}
+    - {fileID: 1767638346, guid: 7dcfe1711390fb7434b4ada89745d03a, type: 3}
+    - {fileID: 1868534501, guid: 7dcfe1711390fb7434b4ada89745d03a, type: 3}
+    - {fileID: 2112587588, guid: 7dcfe1711390fb7434b4ada89745d03a, type: 3}
+    - {fileID: 1445962052, guid: 7dcfe1711390fb7434b4ada89745d03a, type: 3}
+    EliteRise:
+    - {fileID: 950526556, guid: 8355d1e260e4db162fcb1a57aa633da4, type: 3}
+    - {fileID: 634643790, guid: 8355d1e260e4db162fcb1a57aa633da4, type: 3}
+    - {fileID: 1639372164, guid: 8355d1e260e4db162fcb1a57aa633da4, type: 3}
+    - {fileID: 1351397583, guid: 8355d1e260e4db162fcb1a57aa633da4, type: 3}
+    - {fileID: 1845781230, guid: 8355d1e260e4db162fcb1a57aa633da4, type: 3}
+    - {fileID: 746626042, guid: 8355d1e260e4db162fcb1a57aa633da4, type: 3}
+    - {fileID: 741979567, guid: 8355d1e260e4db162fcb1a57aa633da4, type: 3}
+  - Enemy: {fileID: 11400000, guid: b4db6daa9585442708d2b6819a4bda53, type: 2}
+    Rise:
+    - {fileID: 365656382, guid: acf978266c9a32791ed4a7abb42a97f0, type: 3}
+    - {fileID: 599622210, guid: acf978266c9a32791ed4a7abb42a97f0, type: 3}
+    - {fileID: 1752327809, guid: acf978266c9a32791ed4a7abb42a97f0, type: 3}
+    - {fileID: 401212627, guid: acf978266c9a32791ed4a7abb42a97f0, type: 3}
+    - {fileID: 432470417, guid: acf978266c9a32791ed4a7abb42a97f0, type: 3}
+    - {fileID: 1236898147, guid: acf978266c9a32791ed4a7abb42a97f0, type: 3}
+    - {fileID: 1545720717, guid: acf978266c9a32791ed4a7abb42a97f0, type: 3}
+    EliteRise:
+    - {fileID: 2065004151, guid: 2fe0cc4c683da152c50501fb1901b033, type: 3}
+    - {fileID: 368034771, guid: 2fe0cc4c683da152c50501fb1901b033, type: 3}
+    - {fileID: 1401880324, guid: 2fe0cc4c683da152c50501fb1901b033, type: 3}
+    - {fileID: 188445228, guid: 2fe0cc4c683da152c50501fb1901b033, type: 3}
+    - {fileID: 67769735, guid: 2fe0cc4c683da152c50501fb1901b033, type: 3}
+    - {fileID: 2028702179, guid: 2fe0cc4c683da152c50501fb1901b033, type: 3}
+    - {fileID: 496641520, guid: 2fe0cc4c683da152c50501fb1901b033, type: 3}
+  - Enemy: {fileID: 11400000, guid: 4e0b301defde2433682ad7521efe3bfa, type: 2}
+    Rise:
+    - {fileID: 1069435961, guid: cb31f2bdf42d335857b80de1b9ac5c72, type: 3}
+    - {fileID: 1894352924, guid: cb31f2bdf42d335857b80de1b9ac5c72, type: 3}
+    - {fileID: 276541853, guid: cb31f2bdf42d335857b80de1b9ac5c72, type: 3}
+    - {fileID: 148881367, guid: cb31f2bdf42d335857b80de1b9ac5c72, type: 3}
+    - {fileID: 263874673, guid: cb31f2bdf42d335857b80de1b9ac5c72, type: 3}
+    - {fileID: 1430198830, guid: cb31f2bdf42d335857b80de1b9ac5c72, type: 3}
+    - {fileID: 934574346, guid: cb31f2bdf42d335857b80de1b9ac5c72, type: 3}
+    EliteRise:
+    - {fileID: 1651980467, guid: 31afe96233c1460b42b744b6f688c6b7, type: 3}
+    - {fileID: 2105666374, guid: 31afe96233c1460b42b744b6f688c6b7, type: 3}
+    - {fileID: 1156634650, guid: 31afe96233c1460b42b744b6f688c6b7, type: 3}
+    - {fileID: 888021217, guid: 31afe96233c1460b42b744b6f688c6b7, type: 3}
+    - {fileID: 2078273470, guid: 31afe96233c1460b42b744b6f688c6b7, type: 3}
+    - {fileID: 144208073, guid: 31afe96233c1460b42b744b6f688c6b7, type: 3}
+    - {fileID: 713188105, guid: 31afe96233c1460b42b744b6f688c6b7, type: 3}
+  - Enemy: {fileID: 11400000, guid: b9ac8b3f7b6fa406da6154e96e854004, type: 2}
+    Rise:
+    - {fileID: 1180083356, guid: add02b1d205dbcf7ac7f3d97385748f3, type: 3}
+    - {fileID: 877115299, guid: add02b1d205dbcf7ac7f3d97385748f3, type: 3}
+    - {fileID: 509495935, guid: add02b1d205dbcf7ac7f3d97385748f3, type: 3}
+    - {fileID: 268604424, guid: add02b1d205dbcf7ac7f3d97385748f3, type: 3}
+    - {fileID: 234393057, guid: add02b1d205dbcf7ac7f3d97385748f3, type: 3}
+    - {fileID: 815323716, guid: add02b1d205dbcf7ac7f3d97385748f3, type: 3}
+    - {fileID: 376976905, guid: add02b1d205dbcf7ac7f3d97385748f3, type: 3}
+    EliteRise:
+    - {fileID: 924093089, guid: f03b7aa86d2bb3746fe4af2999c62a51, type: 3}
+    - {fileID: 1709688103, guid: f03b7aa86d2bb3746fe4af2999c62a51, type: 3}
+    - {fileID: 1287318694, guid: f03b7aa86d2bb3746fe4af2999c62a51, type: 3}
+    - {fileID: 1081605902, guid: f03b7aa86d2bb3746fe4af2999c62a51, type: 3}
+    - {fileID: 2018897924, guid: f03b7aa86d2bb3746fe4af2999c62a51, type: 3}
+    - {fileID: 2004285120, guid: f03b7aa86d2bb3746fe4af2999c62a51, type: 3}
+    - {fileID: 28865773, guid: f03b7aa86d2bb3746fe4af2999c62a51, type: 3}
+  - Enemy: {fileID: 11400000, guid: 071fbee047dc64ed98d54a7e63e04d0b, type: 2}
+    Rise:
+    - {fileID: 1025353652, guid: e94fb94b58a511f34e7891ec12fee861, type: 3}
+    - {fileID: 1302325549, guid: e94fb94b58a511f34e7891ec12fee861, type: 3}
+    - {fileID: 1413721798, guid: e94fb94b58a511f34e7891ec12fee861, type: 3}
+    - {fileID: 1348882041, guid: e94fb94b58a511f34e7891ec12fee861, type: 3}
+    - {fileID: 1122748385, guid: e94fb94b58a511f34e7891ec12fee861, type: 3}
+    - {fileID: 890519879, guid: e94fb94b58a511f34e7891ec12fee861, type: 3}
+    - {fileID: 1671308627, guid: e94fb94b58a511f34e7891ec12fee861, type: 3}
+    EliteRise:
+    - {fileID: 1656113334, guid: 6aec4f4bfba5d7ef965d46cbfd1203ae, type: 3}
+    - {fileID: 1619317097, guid: 6aec4f4bfba5d7ef965d46cbfd1203ae, type: 3}
+    - {fileID: 1901323182, guid: 6aec4f4bfba5d7ef965d46cbfd1203ae, type: 3}
+    - {fileID: 1064222258, guid: 6aec4f4bfba5d7ef965d46cbfd1203ae, type: 3}
+    - {fileID: 867140930, guid: 6aec4f4bfba5d7ef965d46cbfd1203ae, type: 3}
+    - {fileID: 1479841009, guid: 6aec4f4bfba5d7ef965d46cbfd1203ae, type: 3}
+    - {fileID: 1928130095, guid: 6aec4f4bfba5d7ef965d46cbfd1203ae, type: 3}

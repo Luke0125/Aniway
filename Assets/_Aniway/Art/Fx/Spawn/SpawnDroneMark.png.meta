@@ -1,0 +1,623 @@
+fileFormatVersion: 2
+guid: dd05e8ba4301403c656021654da29835
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpawnDroneMark_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1caf7112fa35eb740128b0ec34977d2
+      internalID: 1103107532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_01
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad667d5cd1b611b82eb6c89e620e4a9b
+      internalID: 1987483315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_02
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78aaec6a79ca44d8be95337ce1ddca93
+      internalID: 306495882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_03
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53050e23d0a12aedd3834891150f3ec3
+      internalID: 520033283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_04
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6427e62a04e6d5c6478ef6182008ee54
+      internalID: 2020884262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_05
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6f1e41c2d21a02b8b3ec1391e0ac53c
+      internalID: 1824110960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05728977fd9ef12a5ead0d02b08471f3
+      internalID: 1748135164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_07
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3970cf4c759df5325f038f8b6d0da069
+      internalID: 1548302886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_08
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 534c27a7008c3d5053c095941b2ef5ac
+      internalID: 272730775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_09
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f65b0acc20b9877b312da53eba5b0a1b
+      internalID: 462678015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21d278da01af1db96c868ac681088950
+      internalID: 566575162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_11
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a42cb60aea03d2fb2e4a3423f2d2977
+      internalID: 1878204410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e654a6a13e3f924401da3e6ae0053e62
+      internalID: 159926598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_13
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cae32c6da46b0933b65717adac7cdb15
+      internalID: 1893831913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_14
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e41a5c83d47aa2d0f793684cd7d6a9aa
+      internalID: 1928509990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_15
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30c9956df45484d3e2d319716c850b47
+      internalID: 773918834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_16
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 856ae91dd6c4be67d203bf74104e57d7
+      internalID: 856213583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_17
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 414359de42f9b5cdf4e549ca0ec63bf2
+      internalID: 2041509497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddfce99445e033e7a5573badceab3c13
+      internalID: 1920959962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_19
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 595c9d4c2bae3e6602d1ea126b391ad3
+      internalID: 131797365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_20
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ae0304031d973b607dc653119e55abf
+      internalID: 881504268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnDroneMark_21
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43dc439619d57f599f351ffe5ffa8710
+      internalID: 725070792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 534e96f443ce8daaec0f7c731c14fb04
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SpawnDroneMark_00: 1103107532
+      SpawnDroneMark_01: 1987483315
+      SpawnDroneMark_02: 306495882
+      SpawnDroneMark_03: 520033283
+      SpawnDroneMark_04: 2020884262
+      SpawnDroneMark_05: 1824110960
+      SpawnDroneMark_06: 1748135164
+      SpawnDroneMark_07: 1548302886
+      SpawnDroneMark_08: 272730775
+      SpawnDroneMark_09: 462678015
+      SpawnDroneMark_10: 566575162
+      SpawnDroneMark_11: 1878204410
+      SpawnDroneMark_12: 159926598
+      SpawnDroneMark_13: 1893831913
+      SpawnDroneMark_14: 1928509990
+      SpawnDroneMark_15: 773918834
+      SpawnDroneMark_16: 856213583
+      SpawnDroneMark_17: 2041509497
+      SpawnDroneMark_18: 1920959962
+      SpawnDroneMark_19: 131797365
+      SpawnDroneMark_20: 881504268
+      SpawnDroneMark_21: 725070792
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

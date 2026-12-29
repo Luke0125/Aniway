@@ -1,0 +1,669 @@
+fileFormatVersion: 2
+guid: efb38f9e9e423994bcc68ec1a437bde4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpawnPool_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdc530cd3d4b1dbb12100e5d77459292
+      internalID: 250284903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_01
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d69910a33803072683df9a4ab21caead
+      internalID: 998151198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_02
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d496889820a94ccb12d38aa171b3f05
+      internalID: 1639366296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_03
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2013b745c8a3f43ccb52f7c59292fde7
+      internalID: 326551155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_04
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd2db3101341cf0bac55ba302323395d
+      internalID: 1756603234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_05
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 324
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fe08a44e4f9b879118f683d9a4b2062
+      internalID: 1869780782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 645efec991829b1763424eb59e4222f2
+      internalID: 2043526919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_07
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af26b520326f2c5007cdc0dbe2d32776
+      internalID: 1541622601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_08
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e258e801e8748701a59d4bfd2d81eca
+      internalID: 1140913580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_09
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7b7b477b76e44b570bae1a04586a4f0
+      internalID: 1925596252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ae9e730fb229aaa5a610583844c86f7
+      internalID: 1892522561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_11
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 216
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed8fd3a15c6febc1fce058eb03f60c01
+      internalID: 1582416102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ec399648e70390d48301218e622344b
+      internalID: 364937804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_13
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35d7f13a3caa0a76e1e4e3b40d3eafd5
+      internalID: 1356228151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_14
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af5400d6be1d4994ab6c73e5ae671dce
+      internalID: 1349130888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_15
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0f0f7fe6efaba743b0f0f97b166865c
+      internalID: 961622346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_16
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df8152b5e26c0a292aa92ecdd45aa1ff
+      internalID: 1971158948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_17
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 108
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2cbac6467194140d41225f6a6976552
+      internalID: 73916883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef892e57b32221882428b1b6d0b9f40d
+      internalID: 1763904277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_19
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b594cdb0075a399e85b4df9bf9e3ce5
+      internalID: 241987308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_20
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08ee5c90b8ec78719ccaa92654aee94a
+      internalID: 347593176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_21
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df05ae10ecbb7394301a82c595ee809c
+      internalID: 1324619343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_22
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e516a111a4ab929a55a0599cb37226b
+      internalID: 799307545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpawnPool_23
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 160
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01a409ba2c3a7db77c55f5ee38c9242a
+      internalID: 2007920886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 62ea0c07d218eb224b6bf9baf3c2e787
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SpawnPool_00: 250284903
+      SpawnPool_01: 998151198
+      SpawnPool_02: 1639366296
+      SpawnPool_03: 326551155
+      SpawnPool_04: 1756603234
+      SpawnPool_05: 1869780782
+      SpawnPool_06: 2043526919
+      SpawnPool_07: 1541622601
+      SpawnPool_08: 1140913580
+      SpawnPool_09: 1925596252
+      SpawnPool_10: 1892522561
+      SpawnPool_11: 1582416102
+      SpawnPool_12: 364937804
+      SpawnPool_13: 1356228151
+      SpawnPool_14: 1349130888
+      SpawnPool_15: 961622346
+      SpawnPool_16: 1971158948
+      SpawnPool_17: 73916883
+      SpawnPool_18: 1763904277
+      SpawnPool_19: 241987308
+      SpawnPool_20: 347593176
+      SpawnPool_21: 1324619343
+      SpawnPool_22: 799307545
+      SpawnPool_23: 2007920886
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
