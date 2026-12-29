@@ -1,31 +1,7 @@
 fileFormatVersion: 2
 guid: f854208c4e33420f9062517858193100
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -7442915053277858766
-    second: Crocodile_IdleRight_0
-  - first:
-      213: 654561961380377404
-    second: Crocodile_IdleRight_1
-  - first:
-      213: 5346806174202313527
-    second: Crocodile_IdleRight_2
-  - first:
-      213: 5480504046814727136
-    second: Crocodile_IdleRight_3
-  - first:
-      213: -3941739596183211233
-    second: Crocodile_IdleRight_4
-  - first:
-      213: -7150761992606987815
-    second: Crocodile_IdleRight_5
-  - first:
-      213: 1545508607076604633
-    second: Crocodile_IdleRight_6
-  - first:
-      213: -5015051664257458395
-    second: Crocodile_IdleRight_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -109,7 +85,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -129,7 +105,7 @@ TextureImporter:
         width: 96
         height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.27083334}
+      pivot: {x: 0.5, y: 0.27083333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -151,7 +127,7 @@ TextureImporter:
         width: 96
         height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.27083334}
+      pivot: {x: 0.5, y: 0.27083333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -173,7 +149,7 @@ TextureImporter:
         width: 96
         height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.27083334}
+      pivot: {x: 0.5, y: 0.27083333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -195,7 +171,7 @@ TextureImporter:
         width: 96
         height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.27083334}
+      pivot: {x: 0.5, y: 0.27083333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -217,7 +193,7 @@ TextureImporter:
         width: 96
         height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.27083334}
+      pivot: {x: 0.5, y: 0.27083333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -239,7 +215,7 @@ TextureImporter:
         width: 96
         height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.27083334}
+      pivot: {x: 0.5, y: 0.27083333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -261,7 +237,7 @@ TextureImporter:
         width: 96
         height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.27083334}
+      pivot: {x: 0.5, y: 0.27083333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -283,7 +259,7 @@ TextureImporter:
         width: 96
         height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.27083334}
+      pivot: {x: 0.5, y: 0.27083333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -300,7 +276,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 7a5a304fc437453c98cfa5ab12881a9b
+    spriteID: 2778fa4e6b0dde71b1fac69ab8168631
     internalID: 0
     vertices: []
     indices: 

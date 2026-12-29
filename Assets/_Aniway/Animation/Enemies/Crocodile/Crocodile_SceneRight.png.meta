@@ -1,0 +1,899 @@
+fileFormatVersion: 2
+guid: dab4890d49bb6ccf7ad5b609a0dfcc60
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64dca5e5f7b4240ac890e805ffddad0c
+      internalID: 1935506720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_01
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c632c8609acf00d51d8d51d7ee8e97bd
+      internalID: 857356205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_02
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c4ca629b35ea447b4600094d74c7f93
+      internalID: 191083879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_03
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b67e094a67c741e2af2b01071e6dbf3
+      internalID: 418567406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_04
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 399d8c0b6446636580cfc5b7ed5465a5
+      internalID: 881180259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_05
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26be66c7864e6c9e44d65ea0596c7875
+      internalID: 987450876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_06
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c13097be7cb8196369839fc13480f0cb
+      internalID: 1854896933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_07
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a48857297969e90c5227ceeb8cde8df
+      internalID: 1928184091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_08
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32219e67e570743663616665837b5cf3
+      internalID: 1927065038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_09
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da79dcff2dc5820e9453464c31d7b44d
+      internalID: 1586716292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_10
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59a3e0202e8070259424f7cc7d3e2707
+      internalID: 1487113691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_11
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f8316b05cf041b384bf2c0f38957ce7
+      internalID: 1369552482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_12
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1c33f40bd467a716616ea33c0fa4222
+      internalID: 223960967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_13
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dca8e859311abc6f384565244a139d05
+      internalID: 280219342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_14
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b1c31de78244c1ecce5444ae9c032b4
+      internalID: 402313166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_15
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c79694e13a38b7f68555eb4a27ce7648
+      internalID: 602289330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_16
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 96
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 450f42b1a7d1a3d8ba8ed565d7808ec9
+      internalID: 1505590346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 790540e64938fd84f649262dfd95bfa9
+      internalID: 1750635740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_18
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b63cd7ebaa13b1e5a5f573de435ba84
+      internalID: 2134412741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_19
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13681d13f0b6dfddd637a0ea04fe2576
+      internalID: 227373531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_20
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0a9eb8e7c57fe0e541d36d142dd296e
+      internalID: 642213054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_21
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce74e73c547d26e5d365450652b3f3e7
+      internalID: 1871913083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_22
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f69cc4cc8615a2fda4ea40574a0cd8a4
+      internalID: 476356134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_23
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 790d61bd345712c6cc058ce767eb037e
+      internalID: 184524081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_24
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af4cfc6d9bac373b70d31f7a6227faf0
+      internalID: 1386488710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_25
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 423f21caa26d1c5c37b37fd5a3d90eb7
+      internalID: 543865370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_26
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74c00ea21104b913a8c37de2794d8ae9
+      internalID: 1252515105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_27
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ebd772b9d6bba853d823e0c64ec0135
+      internalID: 1776822800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_28
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0837aff527c194cad10209faeed1a288
+      internalID: 1244611573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_29
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f08f76cef3d52cee6dbd9a0caca5438
+      internalID: 602331358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_30
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2e0a6134f3f7265de86964abfde7cca
+      internalID: 918832936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_31
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc63abc596f5fb4cb55335d9f11be3b9
+      internalID: 152165623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_32
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9935775654c5037a494a7a7556df41d9
+      internalID: 451304953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crocodile_SceneRight_33
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 0
+        width: 118
+        height: 96
+      alignment: 9
+      pivot: {x: 0.59322034, y: 0.27083333}
+      border: {x: 22, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce0b5db39e88075f48a7a556ffdd8683
+      internalID: 1545291810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ece016297ce7c8b6a5d34510a1b78750
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Crocodile_SceneRight_00: 1935506720
+      Crocodile_SceneRight_01: 857356205
+      Crocodile_SceneRight_02: 191083879
+      Crocodile_SceneRight_03: 418567406
+      Crocodile_SceneRight_04: 881180259
+      Crocodile_SceneRight_05: 987450876
+      Crocodile_SceneRight_06: 1854896933
+      Crocodile_SceneRight_07: 1928184091
+      Crocodile_SceneRight_08: 1927065038
+      Crocodile_SceneRight_09: 1586716292
+      Crocodile_SceneRight_10: 1487113691
+      Crocodile_SceneRight_11: 1369552482
+      Crocodile_SceneRight_12: 223960967
+      Crocodile_SceneRight_13: 280219342
+      Crocodile_SceneRight_14: 402313166
+      Crocodile_SceneRight_15: 602289330
+      Crocodile_SceneRight_16: 1505590346
+      Crocodile_SceneRight_17: 1750635740
+      Crocodile_SceneRight_18: 2134412741
+      Crocodile_SceneRight_19: 227373531
+      Crocodile_SceneRight_20: 642213054
+      Crocodile_SceneRight_21: 1871913083
+      Crocodile_SceneRight_22: 476356134
+      Crocodile_SceneRight_23: 184524081
+      Crocodile_SceneRight_24: 1386488710
+      Crocodile_SceneRight_25: 543865370
+      Crocodile_SceneRight_26: 1252515105
+      Crocodile_SceneRight_27: 1776822800
+      Crocodile_SceneRight_28: 1244611573
+      Crocodile_SceneRight_29: 602331358
+      Crocodile_SceneRight_30: 918832936
+      Crocodile_SceneRight_31: 152165623
+      Crocodile_SceneRight_32: 451304953
+      Crocodile_SceneRight_33: 1545291810
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
