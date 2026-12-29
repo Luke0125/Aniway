@@ -115,6 +115,9 @@ namespace AniWay
             "MoveAttack" => "이동 공격",
             "AttackFinisher" => "마무리 공격",
             "MoveFinisherAttack" => "이동 마무리 공격",
+            "Hurt" => "맞음",
+            "Stagger" => "비틀거림",
+            "Down" => "쓰러짐",
             _ => name.Replace("Idle", "대기 ").Replace("Walk", "걷기 ")
                 .Replace("Front", "정면").Replace("Back", "후면").Replace("Left", "왼쪽").Replace("Right", "오른쪽"),
         };
