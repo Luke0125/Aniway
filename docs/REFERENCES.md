@@ -391,3 +391,9 @@
 
 - 문이 열리는 사이 그림 6장(`Art/Map/Stage01Lab/Doors`·`Art/Map/Desert/Doors`의 `door-opening.png`, `Art/Map/Swamp/Gates`의 `*-gate-opening.png`)은 이 저장소의 닫힌 문과 열린 문 그림을 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 이어 만든 것이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
 - 문이 열리는 조건과 막는 벽은 그대로다. Unity 실기 확인은 아직 하지 않았다.
+
+## 공격 범위 그림과 정화하는 빛 (2026-12-30)
+
+- 범위까지 퍼지는 그림 5장(`Art/Fx/Fox/LandingRing.png`, `Art/Fx/Rhino`의 `HornSweep.png`·`SlamRing.png`·`SlamRingWall.png`, `Art/Fx/Turtle/SplashRing.png`)은 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그린 것이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- `Resources/PurificationLink.shader`는 기존 파일의 그리는 식만 새로 썼다. 외부 셰이더 코드는 가져오지 않았다.
+- Unity 실기 확인은 아직 하지 않았다.

@@ -41,6 +41,7 @@ namespace AniWay
         private void Show()
         {
             if (!_attack.isActiveAndEnabled || _attack.Data == null) return;
+            if (!RangeLines.Needed(fx => fx.WindThrust)) return;
             Vector3 origin = _outline.transform.InverseTransformPoint(_movement.VisualAttackOrigin);
             Vector3 offset = (Vector3)(_attack.LastAttackDirection * _attack.LastAttackRange);
             _outline.positionCount = 2;

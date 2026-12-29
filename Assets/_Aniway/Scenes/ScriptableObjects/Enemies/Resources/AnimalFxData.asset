@@ -142,6 +142,26 @@ MonoBehaviour:
     Prefab: {fileID: 2110273933363252553, guid: 11452e7f540ba1bb4df6cf46fabaa700, type: 3}
     Scale: 1
     ArtWidth: 4
+  FoxLandingRing:
+    Prefab: {fileID: 1805596470607080375, guid: 24b7be880d52b228a3b9727d840ec8fb, type: 3}
+    Scale: 1
+    ArtWidth: 4
+  RhinoSweep:
+    Prefab: {fileID: 1525189956318366288, guid: aa4a8871c9544f8c52520997546b4136, type: 3}
+    Scale: 1
+    ArtWidth: 4
+  RhinoSlamRing:
+    Prefab: {fileID: 2057334149304274477, guid: b04b36f104d18e97b7c132508b29f6f3, type: 3}
+    Scale: 1
+    ArtWidth: 5
+  RhinoSlamWallRing:
+    Prefab: {fileID: 1522301782629217601, guid: 600d0177324677faf5d4d735aabdbe0d, type: 3}
+    Scale: 1
+    ArtWidth: 7
+  TurtleSplashRing:
+    Prefab: {fileID: 2000320689094634595, guid: 06c0ef2901a634327c2b1f8b67f1f17b, type: 3}
+    Scale: 1
+    ArtWidth: 3
   EnemyVenomSpray:
     Prefab: {fileID: 1546987924148174488, guid: 47b4de9478f5668016176ed306f2c629, type: 3}
     Scale: 1
@@ -177,3 +197,4 @@ MonoBehaviour:
   TrailSpacing: 0.6
   SwapFxSpeed: 0.9
   GatherPullSeconds: 0.3
+  ShowRangeLines: 0

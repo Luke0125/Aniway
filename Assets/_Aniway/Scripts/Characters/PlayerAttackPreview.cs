@@ -60,6 +60,14 @@ namespace AniWay
             {
                 return;
             }
+            // 베기 그림이 있으면 부채꼴 선은 그리지 않는다
+            bool needed = attack.Data.Element == Element.Earth
+                ? RangeLines.Needed(fx => fx.RhinoSlash)
+                : RangeLines.Needed(fx => fx.FoxSlash);
+            if (!needed)
+            {
+                return;
+            }
 
             Vector3 origin = _outline.transform.InverseTransformPoint(_movement.VisualAttackOrigin);
             Vector2 direction = attack.LastAttackDirection;

@@ -46,6 +46,7 @@ namespace AniWay
         {
             Vector2 direction = _attack.LastAttackDirection;
             Vector2 at = _attack.LastAttackPosition + direction * (_attack.Data.Range * Fx.SlashReach);
+            SpawnReach(Element.None, Fx.RhinoSweep, _attack.LastAttackPosition, _attack.Data.Range, AngleOf(direction));
             FrameFx.Spawn(Fx.RhinoSlash, at, AngleOf(direction));
         }
 
@@ -78,6 +79,12 @@ namespace AniWay
             _lastTrail = here;
         }
 
-        void OnSlam() => SpawnSkillFx(_charge.CastElement, Fx.RhinoSlam, _charge.LastSlamPosition);
+        void OnSlam()
+        {
+            // 벽에 부딪히면 판정이 넓어진다. 그림도 그 크기로 그려 둔 것을 쓴다
+            FxSlot reach = _charge.LastSlamHitWall && Fx.RhinoSlamWallRing.Prefab != null ? Fx.RhinoSlamWallRing : Fx.RhinoSlamRing;
+            SpawnReach(_charge.CastElement, reach, _charge.LastSlamPosition, _charge.LastSlamRadius);
+            SpawnSkillFx(_charge.CastElement, Fx.RhinoSlam, _charge.LastSlamPosition);
+        }
     }
 }

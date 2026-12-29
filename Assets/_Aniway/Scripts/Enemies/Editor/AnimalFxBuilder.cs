@@ -19,7 +19,7 @@ namespace AniWay
         internal const string PrefabRoot = "Assets/_Aniway/Prefabs/Fx";
         internal const string DataFolder = "Assets/_Aniway/ScriptableObjects/Enemies/Resources";
         const int PixelsPerUnit = 48;
-        const int Ground = 9, Above = 16, Flight = 21;   // 정렬: 몸(10) 뒤 바닥 효과 / 범위 선(15) 위 / 투사체 점(20) 위
+        const int Floor = 8, Ground = 9, Above = 16, Flight = 21;   // 정렬: 바닥에 깔리는 고리 / 몸(10) 뒤 바닥 효과 / 범위 선(15) 위 / 투사체 점(20) 위
 
         // 동물, 효과(파일 이름), 프레임 수, 빠르기(fps), 반복, 정렬, 데이터 칸. 빠르기는 받은 묶음에 적힌 값이다
         static readonly (string animal, string effect, int frames, float fps, bool loop, int order, string slot)[] Effects =
@@ -68,6 +68,11 @@ namespace AniWay
             ("Turtle", "EnemyWaterBurst", 8, 20f, false, Ground, "EnemyWaterBurst"),
             ("Platypus", "EnemyDischarge", 9, 20f, false, Ground, "EnemyDischarge"),
             ("Roadrunner", "EnemyGust", 8, 36f, false, Above, "EnemyGust"),
+            ("Fox", "LandingRing", 7, 20f, false, Floor, "FoxLandingRing"),
+            ("Rhino", "HornSweep", 6, 22f, false, Floor, "RhinoSweep"),
+            ("Rhino", "SlamRing", 8, 16f, false, Floor, "RhinoSlamRing"),
+            ("Rhino", "SlamRingWall", 8, 16f, false, Floor, "RhinoSlamWallRing"),
+            ("Turtle", "SplashRing", 7, 20f, false, Floor, "TurtleSplashRing"),
             ("Drone", "DroneSpawn", 8, 12f, false, 0, "DroneSpawn"),
             ("Drone", "DroneMove", 8, 10f, true, 0, "DroneMove"),
             ("Drone", "DroneDestroy", 10, 14f, false, 4, "DroneDestroy"),

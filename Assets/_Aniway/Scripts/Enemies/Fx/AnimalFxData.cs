@@ -83,6 +83,18 @@ namespace AniWay
         public FxSlot SwapPlatypus = new FxSlot();
         public FxSlot SwapCobra = new FxSlot();
 
+        [Header("공격이 닿는 끝 — 판정 반경까지 퍼지는 그림(ArtWidth = 판정 지름)")]
+        [Tooltip("여우 도약 착지: 판정 반경까지 번지는 불꽃 고리")]
+        public FxSlot FoxLandingRing = new FxSlot();
+        [Tooltip("코뿔소 기본 공격: 부채꼴 판정의 끝을 따라 밀려 나가는 흙먼지(오른쪽을 보는 그림)")]
+        public FxSlot RhinoSweep = new FxSlot();
+        [Tooltip("대지 돌진 내려찍기: 판정 반경까지 구르는 흙먼지")]
+        public FxSlot RhinoSlamRing = new FxSlot();
+        [Tooltip("대지 돌진이 벽에 부딪혔을 때의 더 넓은 내려찍기")]
+        public FxSlot RhinoSlamWallRing = new FxSlot();
+        [Tooltip("거북이 물방울이 터진 자리: 판정 반경까지 퍼지는 물결")]
+        public FxSlot TurtleSplashRing = new FxSlot();
+
         [Header("적 공격 전용 그림(색은 오염 재질이 바꾼다)")]
         [Tooltip("코브라 독 뿜기: 직선 줄기")]
         public FxSlot EnemyVenomSpray = new FxSlot();
@@ -143,6 +155,9 @@ namespace AniWay
         [Range(0f, 1f)] public float SlashReach = 0.5f;
         [Tooltip("도약·돌진 중 자취를 남기는 간격(m). 이만큼 움직일 때마다 하나 — 제자리에서는 쌓이지 않는다")]
         [Min(0.1f)] public float TrailSpacing = 0.6f;
+
+        [Tooltip("시험용: 플레이어 공격·스킬의 판정 범위를 가는 선으로 겹쳐 그린다. 그림과 판정이 맞는지 볼 때만 켠다")]
+        public bool ShowRangeLines;
 
         [Header("빠르기")]
         [Tooltip("교대 공격 이펙트를 넘기는 빠르기 배수(1보다 작으면 느리게 — 들어오는 동물이 포털에서 올라오는 동안 이어지게)")]

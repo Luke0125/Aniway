@@ -18,7 +18,7 @@ namespace AniWay
         private void LateUpdate()
         {
             if (_outline == null) return;
-            _outline.enabled = _skill.isActiveAndEnabled && _skill.IsBusy;
+            _outline.enabled = _skill.isActiveAndEnabled && _skill.IsBusy && RangeLines.Needed(fx => fx.CobraFangCharge);
             if (!_outline.enabled) return;
             _outline.useWorldSpace = false; _outline.loop = false; _outline.positionCount = 2;
             Vector3 origin = _outline.transform.InverseTransformPoint(_movement.VisualAttackOrigin);

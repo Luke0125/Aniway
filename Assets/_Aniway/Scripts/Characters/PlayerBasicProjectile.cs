@@ -24,9 +24,11 @@ namespace AniWay
         internal Element VisualElement => _shot.VisualElement;
         internal static event System.Action<PlayerBasicProjectile> Launched, FlightEnded;
         internal static event System.Action<Element, Vector2, Vector2, bool> Impacted;
+        /// <summary>맞은 자리에서 터져 둘레까지 피해를 준 순간(속성, 가운데, 반경). 그림이 듣는다.</summary>
+        internal static event System.Action<Element, Vector2, float> Splashed;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetVisualEvents() { Launched = null; FlightEnded = null; Impacted = null; }
+        private static void ResetVisualEvents() { Launched = null; FlightEnded = null; Impacted = null; Splashed = null; }
 
         internal void HideBaseVisual() { if (_visual != null) _visual.enabled = false; }
 
@@ -113,6 +115,7 @@ namespace AniWay
 
         private void ShowSplash(Vector2 center)
         {
+            Splashed?.Invoke(VisualElement, center, _shot.SplashRadius);
             if (_splashOutline == null) { Finish(); return; }
             _body.position = center; transform.position = center;
             if (_visual != null) _visual.enabled = false;
@@ -123,7 +126,7 @@ namespace AniWay
                 float angle = i * Mathf.PI * 2f / 48f;
                 _splashOutline.SetPosition(i, center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * _shot.SplashRadius);
             }
-            _splashOutline.enabled = true; _showingSplash = true;
+            _splashOutline.enabled = RangeLines.Needed(fx => fx.TurtleSplashRing); _showingSplash = true;
             _hideAt = Time.time + Mathf.Max(0.01f, _shot.SplashPreviewDuration);
         }
 

@@ -716,3 +716,21 @@ Unity에서 씬을 열고 Play한 뒤 Game 창을 클릭한다. WASD 이동, 좌
 - PlayerSwap_Test의 Attack Preview Duration은 기존 여우 착지 표시와 같은 0.2초다. 표시 시간일 뿐 공격 지속시간이 아니다. 해당 값을 변경하면 코드 수정 없이 표시 시간을 바꿀 수 있다.
 - PlayerBase의 새 PlayerSwapAttackPreview와 자식 SwapAttackPreview LineRenderer는 연결돼 있다. 기존 씬은 프리팹을 통해 반영되므로 다시 씬을 만들 필요가 없다.
 - 직접 시험: Test_PlayerSwap을 Play하고 적이 몸체 반경 2m 안에 있을 때 2·3·1로 교대한다(교대 간격 2초). 들어온 동물 색의 원과 적 HP 감소를 확인한다. 자동 교대에도 같은 원이 표시되고, 같은 슬롯·불가능한 슬롯 요청에는 새 원이 생기지 않아야 한다.
+
+## 공격 범위 선과 그림 (2026-12-30)
+
+공격과 스킬의 판정 범위를 가는 선(`LineRenderer`)으로 보여 주던 표시는 시험용이었다. 이제 그 공격에 그림이 있으면 선을 그리지 않는다. 판정 코드와 수치는 그대로다.
+
+| 공격 | 예전 선 | 지금 범위를 보여 주는 그림 | 데이터 칸(`AnimalFxData`) |
+|---|---|---|---|
+| 여우 기본 공격 | 부채꼴 90도, 1.5m | 불꽃 베기 | `FoxSlash` |
+| 코뿔소 기본 공격 | 부채꼴 120도, 2m | 흙 베기와, 부채꼴 끝을 따라 밀려 나가는 흙먼지 | `RhinoSlash`, `RhinoSweep` |
+| 여우 도약 착지 | 원 2m | 2m까지 번지는 불꽃 고리 | `FoxLandingRing` |
+| 대지 돌진 내려찍기 | 원 2.5m, 벽에 부딪히면 3.5m | 그 반경까지 구르는 흙먼지와 갈라진 바닥 | `RhinoSlamRing`, `RhinoSlamWallRing` |
+| 거북이 물방울 폭발 | 원 1.5m | 1.5m까지 퍼지는 물결 | `TurtleSplashRing` |
+| 큰길달리기새 찌르기, 돌풍 모으기, 감지 파동, 독니 준비 | 직선 또는 원 | 이미 범위에 맞춰 그려 둔 그림 | `WindThrust`, `WindGather`, `PlatypusPulse`, `CobraFangCharge` |
+
+- **`RangeLines.cs`:** 선을 그려야 하는지 답한다. 그림 칸이 비어 있으면 예전처럼 선이 나온다.
+- **판정과 그림을 맞춰 볼 때:** `AnimalFxData` 에셋의 **Show Range Lines**를 켠다. 플레이 중에 켜도 바로 선이 겹쳐 보인다.
+- **반경을 바꾸면:** 그림의 `ArtWidth`(판정 지름)와 실제 지름을 비교해 15%보다 많이 다를 때만 그림을 늘리거나 줄인다. 크게 바꿨다면 그 크기로 새로 그리는 편이 낫다.
+- **물려받은 스킬:** 다른 동물이 포식한 스킬로 쓰면 고리도 그 동물의 속성 색으로 바뀐다(`SpawnReach` → `SpawnSkillFx`).

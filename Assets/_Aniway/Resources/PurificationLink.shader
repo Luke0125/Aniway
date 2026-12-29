@@ -44,52 +44,60 @@ Shader "AniWay/PurificationLink"
                 return output;
             }
 
-            float Stroke(float distanceToCenter, float radius, float smoothing)
-            {
-                return 1.0 - smoothstep(radius - smoothing, radius + smoothing, distanceToCenter);
-            }
-
             float4 Over(float4 under, float3 color, float opacity)
             {
                 return float4(color * opacity, opacity) + under * (1.0 - opacity);
             }
 
+            // 정화하는 손길: 서로 꼬이는 두 가닥의 빛과, 그 사이로 대상을 향해 흘러가는 빛 알갱이.
+            // 게임 그림과 같은 굵기의 칸(1m = 48칸)으로 끊어 그린다. 한 칸 안은 모두 같은 색이다
             float4 Frag(Varyings input) : SV_Target
             {
                 const float Tau = 6.2831853;
-                const float3 Gold = float3(1.0, 0.75, 0.40);
-                const float3 Ivory = float3(1.0, 0.97, 0.88);
+                const float PxSize = 1.0 / 48.0;
+                const float PxHalf = 0.0106;
+                const float3 Gold = float3(1.0, 0.70, 0.30);
+                const float3 Ivory = float3(1.0, 0.95, 0.80);
 
-                float along = saturate(input.uv.x);
                 float linkLength = max(_LinkLength, 0.001);
-                float x = along * linkLength;
-                float y = (input.uv.y - 0.5) * _LinkWidth;
-                float aa = clamp(fwidth(y) * 0.55, 0.001, 0.008);
-                float taper = sqrt(saturate(sin(along * 3.14159265)));
-                float angle = (x * 1.20 - _Time.y * 1.38) * Tau;
-                float depth = cos(angle);
-                float filamentY = sin(angle) * 0.087 * taper;
-                float filament = Stroke(abs(y - filamentY), 0.009, aa);
+                float x = (floor(saturate(input.uv.x) * linkLength / PxSize) + 0.5) * PxSize;
+                float y = floor((input.uv.y - 0.5) * _LinkWidth / PxSize + 0.5) * PxSize;
+                float taper = saturate(min(x, linkLength - x) / 0.22);
 
-                const float ParticleSpacing = 0.132;
-                float cell = floor(x / ParticleSpacing);
+                // 두 가닥: 뒤로 돌아간 쪽은 어둡고, 양 끝에서 한 점으로 모인다
+                float angle = (x * 1.45 - _Time.y * 1.5) * Tau;
+                float strandY = sin(angle) * 0.098 * taper;
+                float turned = step(0.0, cos(angle));
+                float strandA = step(abs(y - strandY), PxHalf);
+                float strandB = step(abs(y + strandY), PxHalf);
+                float behind = max(strandA * (1.0 - turned), strandB * turned);
+                float ahead = max(strandA * turned, strandB * (1.0 - turned));
+
+                // 가운데를 따라 흐르는 알갱이: 길이 4칸, 0.25m마다 하나
+                float lane = floor(abs(y) / PxSize + 0.5);
+                float core = step(lane, 0.5);
+                float bead = frac((x - _Time.y * 1.25) / 0.25) * 12.0;
+                float beadShape = max(step(bead, 4.0) * core, step(1.0, bead) * step(bead, 3.0) * step(lane, 1.5));
+                float beadHeart = step(1.0, bead) * step(bead, 4.0) * core;
+
+                // 둘레로 흩어지는 점: 한 칸짜리, 멀어지며 옅어진다
+                const float SparkSpacing = 1.0 / 6.0;
+                float cell = floor(x / SparkSpacing);
                 float seed = frac(cell * 0.618034 + 0.27);
-                float centerX = (cell + lerp(0.34, 0.66, seed)) * ParticleSpacing;
-                float spin = (_Time.y * lerp(0.94, 1.33, seed) + seed) * Tau;
-                float sparkDepth = cos(spin);
-                float sparkY = sin(spin) * lerp(0.063, 0.132, seed);
-                float twinkle = pow(0.5 + 0.5 * cos((_Time.y * 2.7 + seed * 3.3) * Tau), 3.0);
-                float sparkDistance = length(float2(x - centerX, y - sparkY));
-                float spark = Stroke(sparkDistance, 0.011, aa) * step(centerX + 0.014, linkLength);
+                float sparkX = (floor((cell + 0.2 + 0.6 * seed) * SparkSpacing / PxSize) + 0.5) * PxSize;
+                float life = frac(_Time.y * (0.9 + 0.5 * seed) + seed * 3.7);
+                float side = frac(cell * 0.5) < 0.25 ? 1.0 : -1.0;
+                float sparkY = floor((0.045 + 0.115 * life) * side / PxSize + 0.5) * PxSize;
+                float spark = step(abs(x - sparkX), PxHalf) * step(abs(y - sparkY), PxHalf);
 
-                float ends = smoothstep(0.0, 0.018, min(x, linkLength - x));
                 float4 color = float4(0.0, 0.0, 0.0, 0.0);
-                color = Over(color, Gold, filament * step(depth, 0.0) * 0.36);
-                color = Over(color, Gold, spark * step(sparkDepth, 0.0) * (0.12 + 0.31 * twinkle));
-                color = Over(color, Ivory, 0.93 * Stroke(abs(y), 0.022, aa));
-                color = Over(color, lerp(Gold, Ivory, 0.52), filament * step(0.0, depth) * 0.76);
-                color = Over(color, Ivory, spark * step(0.0, sparkDepth) * (0.30 + 0.68 * twinkle));
-                return color * ends;
+                color = Over(color, Gold, behind * 0.55);
+                color = Over(color, Gold, core * 0.42);
+                color = Over(color, Gold, beadShape * 0.90);
+                color = Over(color, Ivory, beadHeart);
+                color = Over(color, Ivory, ahead * 0.92);
+                color = Over(color, Ivory, spark * (1.0 - life) * 0.90);
+                return color;
             }
             ENDCG
         }

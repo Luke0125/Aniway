@@ -56,6 +56,13 @@ namespace AniWay
             if (fx != null && fx.IsFollowing(target)) fx.Stop();
         }
 
+        /// <summary>판정 끝까지 퍼지는 그림을 실제 반경에 맞춰 보인다. 칸이 비어 있으면 아무것도 하지 않는다.</summary>
+        protected void SpawnReach(Element castElement, FxSlot slot, Vector2 center, float radius, float angle = 0f)
+        {
+            if (slot == null || slot.Prefab == null || radius <= 0f) return;
+            SpawnSkillFx(castElement, slot, center, angle, scaleMultiplier: slot.ScaleTo(radius * 2f));
+        }
+
         protected FrameFx SpawnSkillFx(Element castElement, FxSlot slot, Vector2 position,
             float angle = 0f, Transform follow = null, bool flipX = false,
             float scaleMultiplier = 1f, float duration = 0f, Vector2 followOffset = default,

@@ -66,6 +66,7 @@ namespace AniWay
         private void ShowLanding()
         {
             ResetVisual();
+            if (!RangeLines.Needed(fx => fx.FoxLandingRing)) return;
             Vector3 center = _skill.LastLandingPosition;
             _landingOutline.positionCount = CircleSegments;
             _landingOutline.loop = true;

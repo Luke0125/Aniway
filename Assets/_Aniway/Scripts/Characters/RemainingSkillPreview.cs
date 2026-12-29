@@ -60,8 +60,14 @@ namespace AniWay
             Color color = _palette != null ? _palette.DashColor(element) : new Color(0.4f, 0.7f, 1f);
             Show(_burst.LastCenter, _burst.LastRadius, color, _burst.LastPreviewDuration);
         }
-        private void ShowSlam() => Show(_rhino.LastSlamPosition, _rhino.LastSlamRadius, _rhino.AreaColor(Element.Earth, new Color(0.85f, 0.65f, 0.35f)), _rhino.Data.PreviewDuration);
-        private void ShowPulse() => Show(_pulse.LastCenter, _pulse.LastRadius, _pulse.AreaColor(Element.Electric, new Color(1f, 0.9f, 0.2f)), _pulse.Data.PreviewDuration);
+        private void ShowSlam()
+        {
+            if (RangeLines.Needed(fx => fx.RhinoSlamRing)) Show(_rhino.LastSlamPosition, _rhino.LastSlamRadius, _rhino.AreaColor(Element.Earth, new Color(0.85f, 0.65f, 0.35f)), _rhino.Data.PreviewDuration);
+        }
+        private void ShowPulse()
+        {
+            if (RangeLines.Needed(fx => fx.PlatypusPulse)) Show(_pulse.LastCenter, _pulse.LastRadius, _pulse.AreaColor(Element.Electric, new Color(1f, 0.9f, 0.2f)), _pulse.Data.PreviewDuration);
+        }
         private void Show(Vector2 center, float radius, Color color, float duration)
         {
             if (_area == null) return;

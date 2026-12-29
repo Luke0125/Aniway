@@ -5,7 +5,7 @@ namespace AniWay
 {
     /// <summary>여우 이펙트: 기본 공격 → 공격 방향의 불꽃 베기 / 도약 중 → 지나간 자리의 불꽃 자취, 착지 → 바닥 불꽃 폭발 /
     /// 처치·정화 여우불 비행 → 날아가는 불꽃 구슬(반복), 부딪힘 → 불꽃 소용돌이.
-    /// 도약·여우불은 다른 동물이 물려받아 써도 같은 부품의 알림이 오므로 같이 보인다. 범위 선 같은 기존 표시는 그대로 두고 위에 얹는다.</summary>
+    /// 도약·여우불은 다른 동물이 물려받아 써도 같은 부품의 알림이 오므로 같이 보인다. 착지의 불꽃 고리는 판정 반경까지 퍼져서 범위 선을 대신한다(RangeLines).</summary>
     public sealed class FoxFx : AnimalFxPart
     {
         readonly Dictionary<FoxFireProjectile, FrameFx> _flights = new Dictionary<FoxFireProjectile, FrameFx>();
@@ -67,6 +67,7 @@ namespace AniWay
         void OnLanded()
         {
             DrawLeapTrail(_leap.LastLandingPosition);
+            SpawnReach(_leap.CastElement, Fx.FoxLandingRing, _leap.LastLandingPosition, _leap.LastLandingRadius);
             SpawnSkillFx(_leap.CastElement, Fx.FoxLanding, _leap.LastLandingPosition);
         }
 
