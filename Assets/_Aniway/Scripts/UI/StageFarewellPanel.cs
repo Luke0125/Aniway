@@ -128,8 +128,25 @@ namespace AniWay
             ShowMethod(_consume, PlayerAnimalStatus.Consumed, hasAnimal, card);
             ShowMethod(_homecoming, PlayerAnimalStatus.Returned, hasAnimal, card);
             _confirm.interactable = hasAnimal && _method.HasValue;
-            _message.text = "";
-            _message.transform.parent.gameObject.SetActive(false);
+            ShowMessage(_confirm.interactable ? "떠난 동물은 이번 여정에 돌아오지 않습니다" : "");
+        }
+
+        // 최종 확인 위의 한 줄. 글 길이에 맞춰 앞의 아이콘과 한 덩어리로 가운데에 놓는다. 빈 글이면 끈다
+        private void ShowMessage(string line)
+        {
+            const float gap = 12f;
+            Transform row = _message.transform.parent;
+            row.gameObject.SetActive(line.Length > 0);
+            _message.text = line;
+            if (line.Length == 0) return;
+            Image icon = row.GetComponentInChildren<Image>(true);
+            float mark = icon != null ? icon.rectTransform.sizeDelta.x + gap : 0f;
+            float width = _message.GetPreferredValues(line).x + 4f;
+            RectTransform text = _message.rectTransform;
+            text.sizeDelta = new Vector2(width, text.sizeDelta.y);
+            text.anchoredPosition = new Vector2(mark * .5f, text.anchoredPosition.y);
+            if (icon != null) icon.rectTransform.anchoredPosition =
+                new Vector2((mark - gap - width - mark) * .5f, icon.rectTransform.anchoredPosition.y);
         }
 
         private void ShowMethod(Button button, PlayerAnimalStatus method, bool hasAnimal, AnimalCardData card)
@@ -156,10 +173,7 @@ namespace AniWay
                 ? _farewell.TryConfirmConsumption(_slot)
                 : _farewell.TryConfirmHomecoming(_slot);
             if (!confirmed)
-            {
-                _message.text = "작별을 완료할 수 없습니다. 동물과 방식을 다시 확인하세요.";
-                _message.transform.parent.gameObject.SetActive(true);
-            }
+                ShowMessage("작별을 완료할 수 없습니다. 동물과 방식을 다시 확인하세요.");
         }
     }
 }
