@@ -191,23 +191,30 @@ namespace AniWay
             bool controlled = now < _paralyzeUntil || (boss != null && boss.Current == BossBrain.State.Stagger);
             if (!burning && !wet && !controlled && !_burnVisual.IsVisible && !_wetVisual.IsVisible && !_stunVisual.IsVisible)
                 return;
-            Vector2 foot = transform.position;
-            Bounds body = _body != null ? BodyBounds.Of(_body) : new Bounds(foot + Vector2.up * 0.35f, new Vector3(0.7f, 0.7f, 0f));
-            float size = Mathf.Clamp(body.size.x, 0.75f, 1.5f);
-            Vector2 lowBody = new Vector2(body.center.x, Mathf.Lerp(body.min.y, body.max.y, 0.38f));
-            _burnVisual.Refresh(StatusFxKind.Burn, burning, transform, lowBody, size, 0.82f);
-            _wetVisual.Refresh(StatusFxKind.Wet, wet, transform, foot + Vector2.up * 0.04f, size, 0.78f);
-            // 잡몹의 체력바보다 위에 기절 고리를 띄웁니다.
-            float stunSize = Mathf.Clamp(body.size.x * 1.25f, 1.35f, 1.80f);
-            Vector2 head = new Vector2(body.center.x, body.max.y + 0.74f);
-            if (boss != null)
+            Vector2 feet = transform.position, floor = feet, head = feet + Vector2.up * 1.2f;
+            if (_body != null && _body.sprite != null)
             {
-                // 악어와 전갈이 옆을 볼 때 꼬리 쪽이 아니라 머리 쪽에 표시합니다.
-                head.x += boss.RenderedFacing.x * body.size.x * 0.20f;
-                head.y = body.max.y + 0.44f;
-                stunSize = Mathf.Clamp(body.size.x * 0.65f, 1.25f, 1.60f);
+                Bounds body = BodyBounds.Of(_body);
+                feet = GroundShadow.FeetOf(_body);
+                floor = GroundShadow.FloorUnder(_body, transform.position);
+                // 잡몹의 체력바보다 위에 기절 고리를 띄웁니다.
+                head = new Vector2(body.center.x, body.max.y + 0.64f);
+                if (boss != null)
+                {
+                    // 보스는 몸 상자가 커서 머리 자리를 따로 적어 두었습니다. 옆을 볼 때 꼬리 쪽이 아니라 머리 쪽에 표시합니다.
+                    Vector2 mark = boss.Settings.StaggerMark;
+                    head = (Vector2)_body.transform.position + new Vector2(_body.flipX ? -mark.x : mark.x, mark.y);
+                }
+                // 땅이나 물속에 숨은 동안에는 불과 물이 자리를 알려 주지 않게 함께 감춥니다.
+                burning &= _body.enabled;
+                wet &= _body.enabled;
             }
-            _stunVisual.Refresh(StatusFxKind.Stun, controlled, transform, head, stunSize, 1f, 0.08f);
+            bool big = boss != null;
+            float scale = big ? 1f : StatusFx.ScaleOf(_body);
+            // 불은 발밑에서 몸 앞을 감싸 오르고, 고인 물은 몸이 떠올라도 바닥에 남습니다.
+            _burnVisual.Refresh(StatusFxKind.Burn, burning, transform, feet, scale, 0.95f, sortRelativeTo: _body, big: big);
+            _wetVisual.Refresh(StatusFxKind.Wet, wet, transform, floor, scale, 1f, big: big);
+            _stunVisual.Refresh(StatusFxKind.Stun, controlled, transform, head, scale, 1f, 0.08f, big: big);
         }
 
         void StopStatusVisuals()

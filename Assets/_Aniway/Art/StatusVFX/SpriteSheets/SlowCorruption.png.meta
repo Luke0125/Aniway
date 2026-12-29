@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 444
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,201 +101,201 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 444
-        width: 444
-        height: 444
+        y: 0
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e710d312ecf85f00badb1e97209b536c
-      internalID: 194995473
+      spriteID: 075574917688e012f4833ecad8b97053
+      internalID: 1608636783
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowCorruption_01
       rect:
         serializedVersion: 2
-        x: 444
-        y: 444
-        width: 444
-        height: 444
+        x: 68
+        y: 0
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2146ce9231015bcbb669313190851c1b
-      internalID: 198170250
+      spriteID: d9adfb6719b9387656c3f7bae182a1fd
+      internalID: 1261441539
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowCorruption_02
       rect:
         serializedVersion: 2
-        x: 888
-        y: 444
-        width: 444
-        height: 444
+        x: 136
+        y: 0
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ac84829298b5a37a84dc276f25e1c1f
-      internalID: 213034153
+      spriteID: a79918d9dc9c9ddf34f9cb1e4df42c72
+      internalID: 1164429873
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowCorruption_03
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 444
-        width: 444
-        height: 444
+        x: 204
+        y: 0
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b08d3b6e7ffd5e188d6521056b171f90
-      internalID: 221838584
+      spriteID: 4f70de7e61b2de5676d1b617e9014724
+      internalID: 125909212
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowCorruption_04
       rect:
         serializedVersion: 2
-        x: 0
+        x: 272
         y: 0
-        width: 444
-        height: 444
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a36fc322b565533b1af33d99d4b1a42
-      internalID: 10186543
+      spriteID: eaf1559cd4d5a572b32a3514f4026719
+      internalID: 632146784
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowCorruption_05
       rect:
         serializedVersion: 2
-        x: 444
+        x: 340
         y: 0
-        width: 444
-        height: 444
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd04b5c61dd855ad8d29899046d82c83
-      internalID: 152180114
+      spriteID: 9606202e91f6da5cf875e203da59002c
+      internalID: 38018913
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowCorruption_06
       rect:
         serializedVersion: 2
-        x: 888
+        x: 408
         y: 0
-        width: 444
-        height: 444
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 896081e80da751c1b18a5a1d0c70eae5
-      internalID: 123681749
+      spriteID: 87bf8fa6a4a7f1ba2ed04a8312165c0c
+      internalID: 2010679161
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowCorruption_07
       rect:
         serializedVersion: 2
-        x: 1332
+        x: 476
         y: 0
-        width: 444
-        height: 444
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c7a8a353442c53ec81ff1075f0c2ebee
-      internalID: 256299751
+      spriteID: e41678c36de2b30810c1461440f68c8a
+      internalID: 1207940026
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: 750ee7a855641b64ca5b3a24d98405d4
+    spriteID: bd286fa16744b59ece4deceb7d50b795
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SlowCorruption_00: 194995473
-      SlowCorruption_01: 198170250
-      SlowCorruption_02: 213034153
-      SlowCorruption_03: 221838584
-      SlowCorruption_04: 10186543
-      SlowCorruption_05: 152180114
-      SlowCorruption_06: 123681749
-      SlowCorruption_07: 256299751
-  mipmapLimitGroupName:
+      SlowCorruption_00: 1608636783
+      SlowCorruption_01: 1261441539
+      SlowCorruption_02: 1164429873
+      SlowCorruption_03: 125909212
+      SlowCorruption_04: 632146784
+      SlowCorruption_05: 38018913
+      SlowCorruption_06: 2010679161
+      SlowCorruption_07: 1207940026
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

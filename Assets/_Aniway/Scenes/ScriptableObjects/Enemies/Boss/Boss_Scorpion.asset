@@ -41,6 +41,7 @@ MonoBehaviour:
   EnragedDamageReduction: 0.5
   StaggerCancelsPattern: 1
   StaggerClearsHazards: 1
+  StaggerMark: {x: 0.42, y: 0.8}
   PillarPrefab: {fileID: 4742948066912967216, guid: 7deb90549ba944a0a4e714a1db1f9e96, type: 3}
   PillarPurifySeconds: 5
   PillarDecayPerSecond: 0.07

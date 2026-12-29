@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 12
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 130492363, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  m_Sprite: {fileID: 1365818550, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -105,17 +105,18 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.FrameFx
   _frames:
-  - {fileID: 130492363, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
-  - {fileID: 183540187, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
-  - {fileID: 87248797, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
-  - {fileID: 31090312, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
-  - {fileID: 31090312, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
-  - {fileID: 190592055, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
-  - {fileID: 190592055, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
-  - {fileID: 190592055, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
-  - {fileID: 65525416, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
-  - {fileID: 22584070, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
-  - {fileID: 27501636, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 1365818550, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 1929347624, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 774606752, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 1185619508, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 1089472835, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 1051738756, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 1786971936, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 1033831959, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 1923384820, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 860113926, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 1970053782, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
+  - {fileID: 275932585, guid: d9bbe30a2f3b4a6d92e7130914067ac9, type: 3}
   _fps: 12
   _loop: 1
-  _loopStartFrame: 1
+  _loopStartFrame: 4

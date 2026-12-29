@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 444
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,201 +101,178 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 444
-        width: 444
-        height: 444
+        y: 0
+        width: 72
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.50900901}
+      pivot: {x: 0.30555556, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: edecb5f1b379530ea62dcfea2e29e958
-      internalID: 18328277
+      spriteID: 41dda8a0b87ef5284a9e9b6a893c24bb
+      internalID: 1278735859
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Knockback_01
       rect:
         serializedVersion: 2
-        x: 444
-        y: 444
-        width: 444
-        height: 444
+        x: 72
+        y: 0
+        width: 72
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.50900901}
+      pivot: {x: 0.30555556, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75a5e8edb46a575190bd3d9a45283590
-      internalID: 64829127
+      spriteID: 8761284aa0dbf3fb4cc610221dba49a1
+      internalID: 1595362418
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Knockback_02
       rect:
         serializedVersion: 2
-        x: 888
-        y: 444
-        width: 444
-        height: 444
+        x: 144
+        y: 0
+        width: 72
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.50900901}
+      pivot: {x: 0.30555556, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ff01ce079c056b3aef22f507a19cd94
-      internalID: 182623488
+      spriteID: 1501115a56ad037d151424ca90df2e5e
+      internalID: 1849007143
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Knockback_03
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 444
-        width: 444
-        height: 444
+        x: 216
+        y: 0
+        width: 72
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.50900901}
+      pivot: {x: 0.30555556, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d0320a9fa51f56b3a3d67795ba4862d4
-      internalID: 156365941
+      spriteID: 15a3e526e12a1a7f979d64fbb27d7231
+      internalID: 529003922
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Knockback_04
       rect:
         serializedVersion: 2
-        x: 0
+        x: 288
         y: 0
-        width: 444
-        height: 444
+        width: 72
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.50900901}
+      pivot: {x: 0.30555556, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 792663f203fa50ffabbbdc0cf63f4cbb
-      internalID: 261584317
+      spriteID: eed37555f2a7a2be3dda20316cec575d
+      internalID: 664814862
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Knockback_05
       rect:
         serializedVersion: 2
-        x: 444
+        x: 360
         y: 0
-        width: 444
-        height: 444
+        width: 72
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.50900901}
+      pivot: {x: 0.30555556, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ba589d02d3885e2185dd3869460a601e
-      internalID: 200484094
+      spriteID: 993d920403a466203c2f982d1e96a05f
+      internalID: 1169255877
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Knockback_06
       rect:
         serializedVersion: 2
-        x: 888
+        x: 432
         y: 0
-        width: 444
-        height: 444
+        width: 72
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.50900901}
+      pivot: {x: 0.30555556, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 437fe5a8bc175363bec29530244a4f1d
-      internalID: 204666327
+      spriteID: 87b003b08df545656e4dc21d04cf1f97
+      internalID: 1623935728
       vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Knockback_07
-      rect:
-        serializedVersion: 2
-        x: 1332
-        y: 0
-        width: 444
-        height: 444
-      alignment: 9
-      pivot: {x: 0.5, y: 0.50900901}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 55ba3ae9472950608b897b994a2e751d
-      internalID: 218233109
-      vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: 750ee7a855641b64ca5b3a24d98405d4
+    spriteID: dbc1db17b55c1804ff9d10273dc5a380
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Knockback_00: 18328277
-      Knockback_01: 64829127
-      Knockback_02: 182623488
-      Knockback_03: 156365941
-      Knockback_04: 261584317
-      Knockback_05: 200484094
-      Knockback_06: 204666327
-      Knockback_07: 218233109
-  mipmapLimitGroupName:
+      Knockback_00: 1278735859
+      Knockback_01: 1595362418
+      Knockback_02: 1849007143
+      Knockback_03: 529003922
+      Knockback_04: 664814862
+      Knockback_05: 1169255877
+      Knockback_06: 1623935728
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 444
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,201 +101,201 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 444
-        width: 444
-        height: 444
+        y: 0
+        width: 64
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.19369369}
+      pivot: {x: 0.5, y: 0.15517241}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe124a6806845ce695cbc558b17e579a
-      internalID: 255303986
+      spriteID: 37f49673f8b7d0a5f338ef1bfb47df71
+      internalID: 1920482569
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Wet_01
       rect:
         serializedVersion: 2
-        x: 444
-        y: 444
-        width: 444
-        height: 444
+        x: 64
+        y: 0
+        width: 64
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.19369369}
+      pivot: {x: 0.5, y: 0.15517241}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 856b5f8f433d5bc9896d18c9e09b30e1
-      internalID: 92981925
+      spriteID: 7fd6c9331579143a455da9b05a26ceeb
+      internalID: 1937283070
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Wet_02
       rect:
         serializedVersion: 2
-        x: 888
-        y: 444
-        width: 444
-        height: 444
+        x: 128
+        y: 0
+        width: 64
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.19369369}
+      pivot: {x: 0.5, y: 0.15517241}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ea1db696d4b5d4e95e41df3dbbd88ee
-      internalID: 267864300
+      spriteID: 8d529850719048ff51c2e7b43142b5de
+      internalID: 281736847
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Wet_03
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 444
-        width: 444
-        height: 444
+        x: 192
+        y: 0
+        width: 64
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.19369369}
+      pivot: {x: 0.5, y: 0.15517241}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97d6c7b8e273548d916924ffa9ab958f
-      internalID: 173990994
+      spriteID: 88491a14ed7065bdebdbc81f143d8afa
+      internalID: 1621349658
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Wet_04
       rect:
         serializedVersion: 2
-        x: 0
+        x: 256
         y: 0
-        width: 444
-        height: 444
+        width: 64
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.19369369}
+      pivot: {x: 0.5, y: 0.15517241}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b4fe71df4f85c8fbee70537dd8b4ef2
-      internalID: 257295282
+      spriteID: 0374d617b853a9efe482d8a1bfee9e92
+      internalID: 852937199
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Wet_05
       rect:
         serializedVersion: 2
-        x: 444
+        x: 320
         y: 0
-        width: 444
-        height: 444
+        width: 64
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.19369369}
+      pivot: {x: 0.5, y: 0.15517241}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e8411357294b5296a867ab26a7086e07
-      internalID: 258964526
+      spriteID: 1e36fcd0d8118107b60d4cac65708a4a
+      internalID: 632099379
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Wet_06
       rect:
         serializedVersion: 2
-        x: 888
+        x: 384
         y: 0
-        width: 444
-        height: 444
+        width: 64
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.19369369}
+      pivot: {x: 0.5, y: 0.15517241}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a4145f3ecad153e5ac8252d545ce971e
-      internalID: 67226659
+      spriteID: 3780181cd8b61b9f4f6eccae1f81c714
+      internalID: 391468072
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Wet_07
       rect:
         serializedVersion: 2
-        x: 1332
+        x: 448
         y: 0
-        width: 444
-        height: 444
+        width: 64
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.19369369}
+      pivot: {x: 0.5, y: 0.15517241}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa4d4b1cc1b05a58b6993ea814c61e33
-      internalID: 115644102
+      spriteID: 9cb81a831d2243c2668873daefbf9b9f
+      internalID: 1327015737
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: 750ee7a855641b64ca5b3a24d98405d4
+    spriteID: b7499e4c39f897c6fbe56ae6d36aca70
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Wet_00: 255303986
-      Wet_01: 92981925
-      Wet_02: 267864300
-      Wet_03: 173990994
-      Wet_04: 257295282
-      Wet_05: 258964526
-      Wet_06: 67226659
-      Wet_07: 115644102
-  mipmapLimitGroupName:
+      Wet_00: 1920482569
+      Wet_01: 1937283070
+      Wet_02: 281736847
+      Wet_03: 1621349658
+      Wet_04: 852937199
+      Wet_05: 632099379
+      Wet_06: 391468072
+      Wet_07: 1327015737
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

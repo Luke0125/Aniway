@@ -65,6 +65,8 @@ namespace AniWay
         public bool StaggerCancelsPattern = true;
         [Tooltip("경직하면 돌고 있는 탄막 장치와 드론·장판도 없앤다")]
         public bool StaggerClearsHazards = false;
+        [Tooltip("경직하면 별이 도는 머리 자리. 몸 그림의 기준점에서 잰 값(m)으로, 오른쪽을 볼 때 기준이다. 왼쪽을 보면 뒤집힌다")]
+        public Vector2 StaggerMark = new Vector2(0f, 1.1f);
 
         [Header("탄")]
         [Tooltip("곧게 날아가는 탄(주사기·탄막·독침)의 속도에 곱한다. 던지는 것(가스통·진흙)은 날아가는 시간으로 움직여서 바뀌지 않는다")]

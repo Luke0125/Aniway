@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 60
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,288 +101,293 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 288
-        width: 144
-        height: 144
+        y: 128
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24464eace5e14921992f188513888ac9
-      internalID: 931510201
+      spriteID: 77dbdcad53a6b2f0d2c950d36fa5c9d0
+      internalID: 1531339720
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_01
       rect:
         serializedVersion: 2
-        x: 144
-        y: 288
-        width: 144
-        height: 144
+        x: 128
+        y: 128
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ed8c084c3154d1aa3119a13d11a7b88
-      internalID: 931510202
+      spriteID: 1e3eb3eb8731d38e23f5933423c96c3a
+      internalID: 1808627540
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_02
       rect:
         serializedVersion: 2
-        x: 288
-        y: 288
-        width: 144
-        height: 144
+        x: 256
+        y: 128
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef0db339b6c54a85a2e21a3e2c9271ee
-      internalID: 931510203
+      spriteID: 50c8fdcf0e8a2177784edf568e728ef4
+      internalID: 1216128769
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_03
       rect:
         serializedVersion: 2
-        x: 432
-        y: 288
-        width: 144
-        height: 144
+        x: 384
+        y: 128
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6489b97b754246ad811401de819fefba
-      internalID: 931510204
+      spriteID: ff36876f0e6b817e04c4fcae2bf4b55f
+      internalID: 2066020987
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_04
       rect:
         serializedVersion: 2
-        x: 0
-        y: 144
-        width: 144
-        height: 144
+        x: 512
+        y: 128
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d7164ca56d9246648c43be37943c98a3
-      internalID: 931510205
+      spriteID: 90902b59a0c4a324ccb405253a603b92
+      internalID: 1730399241
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_05
       rect:
         serializedVersion: 2
-        x: 144
-        y: 144
-        width: 144
-        height: 144
+        x: 640
+        y: 128
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd4da155abf6414c9c5f11f03e9f2cb1
-      internalID: 931510206
+      spriteID: 262f5503601ff179091ceab0a0a2ae0f
+      internalID: 1958504726
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_06
       rect:
         serializedVersion: 2
-        x: 288
-        y: 144
-        width: 144
-        height: 144
+        x: 0
+        y: 0
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca9e877aad0c4e08a9d4fcef0523f250
-      internalID: 931510207
+      spriteID: d5260dedec857ed4dc180bb614b8d0ee
+      internalID: 1817134528
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_07
       rect:
         serializedVersion: 2
-        x: 432
-        y: 144
-        width: 144
-        height: 144
+        x: 128
+        y: 0
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e81530eab2654112ba697e013c3556f4
-      internalID: 931510208
+      spriteID: d009f43c998f8b449c191dc51279a4ee
+      internalID: 1640385600
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_08
       rect:
         serializedVersion: 2
-        x: 0
+        x: 256
         y: 0
-        width: 144
-        height: 144
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6c40aef3a0c4467be24eca09a846cf8
-      internalID: 931510209
+      spriteID: ec2a2d4598592b8985430e8cbeda554f
+      internalID: 1570388542
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_09
       rect:
         serializedVersion: 2
-        x: 144
+        x: 384
         y: 0
-        width: 144
-        height: 144
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 51019ebac2d044d2b467cdf827d61b78
-      internalID: 931510210
+      spriteID: d1b26fb4015374d27e348e9044c48bde
+      internalID: 1670362212
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_10
       rect:
         serializedVersion: 2
-        x: 288
+        x: 512
         y: 0
-        width: 144
-        height: 144
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4f9b39bdf934ac2824a6aeacf0ff45c
-      internalID: 931510211
+      spriteID: 439e23744f7dee3d3c2ed525170dd9f0
+      internalID: 1368843608
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Blessing_11
       rect:
         serializedVersion: 2
-        x: 432
+        x: 640
         y: 0
-        width: 144
-        height: 144
+        width: 128
+        height: 128
       alignment: 9
-      pivot: {x: 0.5, y: 0.2777778}
+      pivot: {x: 0.5, y: 0.28125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9081e83a039c4e2392c860a7fa23eeee
-      internalID: 931510212
+      spriteID: 06ab10f7b7ab10c2c6fc3ef59e1161d3
+      internalID: 1270476286
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: 750ee7a855641b64ca5b3a24d98405d4
+    spriteID: 5647a40d3644fedbb9aad2d198b42b70
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Blessing_00: 931510201
-      Blessing_01: 931510202
-      Blessing_02: 931510203
-      Blessing_03: 931510204
-      Blessing_04: 931510205
-      Blessing_05: 931510206
-      Blessing_06: 931510207
-      Blessing_07: 931510208
-      Blessing_08: 931510209
-      Blessing_09: 931510210
-      Blessing_10: 931510211
-      Blessing_11: 931510212
+      Blessing_00: 1531339720
+      Blessing_01: 1808627540
+      Blessing_02: 1216128769
+      Blessing_03: 2066020987
+      Blessing_04: 1730399241
+      Blessing_05: 1958504726
+      Blessing_06: 1817134528
+      Blessing_07: 1640385600
+      Blessing_08: 1570388542
+      Blessing_09: 1670362212
+      Blessing_10: 1368843608
+      Blessing_11: 1270476286
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

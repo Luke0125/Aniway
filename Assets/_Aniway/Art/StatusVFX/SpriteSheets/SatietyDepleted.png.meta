@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 225
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,201 +101,293 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 443
-        width: 444
-        height: 444
+        y: 0
+        width: 76
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.57692308}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e68664a15de41cdb85f581ade2a5abb
-      internalID: 130492363
+      spriteID: 2c7b3974f539f0a25d4d033edcbc3a22
+      internalID: 1365818550
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SatietyDepleted_01
       rect:
         serializedVersion: 2
-        x: 444
-        y: 443
-        width: 443
-        height: 444
+        x: 76
+        y: 0
+        width: 76
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.57692308}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f39cd092a8974f67af3d5076c5ffef2d
-      internalID: 183540187
+      spriteID: 9faf35367fb56eae093c49dacc0ecf62
+      internalID: 1929347624
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SatietyDepleted_02
       rect:
         serializedVersion: 2
-        x: 887
-        y: 443
-        width: 444
-        height: 444
+        x: 152
+        y: 0
+        width: 76
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.57692308}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d6bd6195673478caf25d5610e197336
-      internalID: 87248797
+      spriteID: 9c856ad89278d0f8652857d2840ce4a4
+      internalID: 774606752
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SatietyDepleted_03
       rect:
         serializedVersion: 2
-        x: 1331
-        y: 443
-        width: 443
-        height: 444
+        x: 228
+        y: 0
+        width: 76
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.57692308}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5348ecddc08d4d22a59c2801056d2cfb
-      internalID: 31090312
+      spriteID: 4adcfe5e759e8062818ac47d1a64470e
+      internalID: 1185619508
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SatietyDepleted_04
       rect:
         serializedVersion: 2
-        x: 0
+        x: 304
         y: 0
-        width: 444
-        height: 443
+        width: 76
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.57692308}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec32ecb2d81046a5a61b52142cbede5e
-      internalID: 190592055
+      spriteID: 4a947812da2ad41fdd0db24bf6efb72d
+      internalID: 1089472835
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SatietyDepleted_05
       rect:
         serializedVersion: 2
-        x: 444
+        x: 380
         y: 0
-        width: 443
-        height: 443
+        width: 76
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.57692308}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6ecb43a9e4348788fbbaf8093d9c6b2
-      internalID: 65525416
+      spriteID: de442e9e7cccef9f4c32da5466245900
+      internalID: 1051738756
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SatietyDepleted_06
       rect:
         serializedVersion: 2
-        x: 887
+        x: 456
         y: 0
-        width: 444
-        height: 443
+        width: 76
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.57692308}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76b02eeb6cee42c08858180eed0bf39d
-      internalID: 22584070
+      spriteID: ac38056521ad8ec1d078419946158c42
+      internalID: 1786971936
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SatietyDepleted_07
       rect:
         serializedVersion: 2
-        x: 1331
+        x: 532
         y: 0
-        width: 443
-        height: 443
+        width: 76
+        height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.57692308}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 35e666e0b73d4d4a86ebf23ae6dd61ed
-      internalID: 27501636
+      spriteID: 81f43b6de0bbd0aa2374ed5a617c11be
+      internalID: 1033831959
       vertices: []
-      indices:
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SatietyDepleted_08
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 76
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 727b9814e1b778114abe24d90ed4045f
+      internalID: 1923384820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SatietyDepleted_09
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 0
+        width: 76
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0477980c83759c3352ddab2385fcc78
+      internalID: 860113926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SatietyDepleted_10
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 76
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39b66df094ee6937993b9088468bd5e8
+      internalID: 1970053782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SatietyDepleted_11
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 0
+        width: 76
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90773574f579ee1a6eecd5efcf1e8372
+      internalID: 275932585
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: 750ee7a855641b64ca5b3a24d98405d4
+    spriteID: e52c25b76d130f785bf6f4b3a850a03e
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SatietyDepleted_00: 130492363
-      SatietyDepleted_01: 183540187
-      SatietyDepleted_02: 87248797
-      SatietyDepleted_03: 31090312
-      SatietyDepleted_04: 190592055
-      SatietyDepleted_05: 65525416
-      SatietyDepleted_06: 22584070
-      SatietyDepleted_07: 27501636
-  mipmapLimitGroupName:
+      SatietyDepleted_00: 1365818550
+      SatietyDepleted_01: 1929347624
+      SatietyDepleted_02: 774606752
+      SatietyDepleted_03: 1185619508
+      SatietyDepleted_04: 1089472835
+      SatietyDepleted_05: 1051738756
+      SatietyDepleted_06: 1786971936
+      SatietyDepleted_07: 1033831959
+      SatietyDepleted_08: 1923384820
+      SatietyDepleted_09: 860113926
+      SatietyDepleted_10: 1970053782
+      SatietyDepleted_11: 275932585
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

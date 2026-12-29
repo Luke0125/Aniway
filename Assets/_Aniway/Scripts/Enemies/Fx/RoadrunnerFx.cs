@@ -72,7 +72,7 @@ namespace AniWay
             Color tint = Fx.RoadrunnerDashColor;
             tint.a = 0.9f;
             FrameFx.Spawn(StatusFx.Get(StatusFxKind.Knockback), center, AngleOf(-_dash.LastDashDirection),
-                scaleMultiplier: 1.28f, materialOverride: _trailMaterial, colorOverride: tint);
+                materialOverride: _trailMaterial, colorOverride: tint);
         }
 
         void ShowGatherHit(Vector2 center) => SpawnSkillFx(_gather.CastElement, Fx.WindImpact, center);

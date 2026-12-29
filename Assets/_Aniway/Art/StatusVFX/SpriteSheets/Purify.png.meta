@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 128
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -97,389 +97,435 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Purify_01
+      name: Purify_00
       rect:
         serializedVersion: 2
         x: 0
-        y: 1023
-        width: 256
-        height: 341
+        y: 192
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3377c03733b25077bb6692adb8663eff
-      internalID: 55477654
+      spriteID: 5c75d2f95438cdb68abddd4935c89edd
+      internalID: 2122610378
       vertices: []
-      indices:
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Purify_01
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 192
+        width: 76
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88e78d02b6ddd7491965d3c74b8aebff
+      internalID: 1627279669
+      vertices: []
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_02
       rect:
         serializedVersion: 2
-        x: 256
-        y: 1023
-        width: 256
-        height: 341
+        x: 152
+        y: 192
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48e67501a4f95733a943afb9c048d694
-      internalID: 255777492
+      spriteID: 66f88d95f9ca324d52b70665d9ba32e0
+      internalID: 745443528
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_03
       rect:
         serializedVersion: 2
-        x: 512
-        y: 1023
-        width: 256
-        height: 341
+        x: 228
+        y: 192
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 58446f33e80850f98cfffc314ff73b78
-      internalID: 15058055
+      spriteID: 124e7faeadd5c03d6133f53bd318784f
+      internalID: 388223656
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_04
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1023
-        width: 256
-        height: 341
+        x: 304
+        y: 192
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 615dac8b1ebc56c691ecdc512ac57b8c
-      internalID: 253700899
+      spriteID: e22c5e90f53f81e40c4cf98853fdaa43
+      internalID: 845649351
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_05
       rect:
         serializedVersion: 2
-        x: 0
-        y: 682
-        width: 256
-        height: 341
+        x: 380
+        y: 192
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5969fa004fae5830affef2abe2389f59
-      internalID: 40399939
+      spriteID: 049ee38b486dfd1d9ccdf1515dc5b318
+      internalID: 1454643409
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_06
       rect:
         serializedVersion: 2
-        x: 256
-        y: 682
-        width: 256
-        height: 341
+        x: 0
+        y: 96
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b8ed5255e8a56a58fa76bacbf0322ce
-      internalID: 89240876
+      spriteID: 92e26f61261a3f88cc506f10381ae58c
+      internalID: 1242775070
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_07
       rect:
         serializedVersion: 2
-        x: 512
-        y: 682
-        width: 256
-        height: 341
+        x: 76
+        y: 96
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 94c8aaec37b55443b0fd5e314c01f6a3
-      internalID: 193751568
+      spriteID: 4fa3e57a3af3ee008dc9128b260eae45
+      internalID: 578707081
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_08
       rect:
         serializedVersion: 2
-        x: 768
-        y: 682
-        width: 256
-        height: 341
+        x: 152
+        y: 96
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 03d744c21981541ab97168eaca758594
-      internalID: 193627260
+      spriteID: d203316ae8765992e6e6c2879f6f6905
+      internalID: 1318071708
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_09
       rect:
         serializedVersion: 2
-        x: 0
-        y: 341
-        width: 256
-        height: 341
+        x: 228
+        y: 96
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 653b4f7b9c1f53029c8bd8dd247a9f16
-      internalID: 187336416
+      spriteID: 8044e4fb79eb11091c982aa0dc604687
+      internalID: 964868640
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_10
       rect:
         serializedVersion: 2
-        x: 256
-        y: 341
-        width: 256
-        height: 341
+        x: 304
+        y: 96
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b538abe97235492ba47d84feaba2cba
-      internalID: 213848275
+      spriteID: 0029a9e5eeb1bdda95e6ef270da54ec1
+      internalID: 1950295384
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_11
       rect:
         serializedVersion: 2
-        x: 512
-        y: 341
-        width: 256
-        height: 341
+        x: 380
+        y: 96
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 54a7cc9701bc566da296cb030edb2d10
-      internalID: 21760922
+      spriteID: be1f6cfd92833ac2b534a0cd0f157e73
+      internalID: 966321062
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_12
       rect:
         serializedVersion: 2
-        x: 768
-        y: 341
-        width: 256
-        height: 341
+        x: 0
+        y: 0
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 347473f3c521591c803a8e3c64b8704f
-      internalID: 127714638
+      spriteID: f8a4a5b923a35996d423f9942d76445a
+      internalID: 1541448006
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_13
       rect:
         serializedVersion: 2
-        x: 0
+        x: 76
         y: 0
-        width: 256
-        height: 341
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ac833aab8695962bef8e84fb12aa0ea
-      internalID: 76252281
+      spriteID: ca91fefd9848fcf57bf8a158bc2ee434
+      internalID: 187450613
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_14
       rect:
         serializedVersion: 2
-        x: 256
+        x: 152
         y: 0
-        width: 256
-        height: 341
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ad0da46acd3c5aecaafa5d3fdda59f67
-      internalID: 95756979
+      spriteID: 6a08e9e67725c5768120e43e29ca4f15
+      internalID: 976147622
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_15
       rect:
         serializedVersion: 2
-        x: 512
+        x: 228
         y: 0
-        width: 256
-        height: 341
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 750d7f4a3ec75cbe89a111cd7f206b0c
-      internalID: 149581158
+      spriteID: bad7a4512a38310f76fb00a2d7e2f37a
+      internalID: 866427926
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Purify_16
       rect:
         serializedVersion: 2
-        x: 768
+        x: 304
         y: 0
-        width: 256
-        height: 341
+        width: 76
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.24926686}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3cc454447191550da95c282708db3191
-      internalID: 224415491
+      spriteID: b86972b82f3697c51bff3bd184d7cedf
+      internalID: 956533326
       vertices: []
-      indices:
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Purify_17
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 0
+        width: 76
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbc2ddda765819cb6ee39f2889861759
+      internalID: 989285602
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: 750ee7a855641b64ca5b3a24d98405d4
+    spriteID: 9f3dde3b4c8aed2b57aaf8d5db5b60d6
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Purify_01: 55477654
-      Purify_02: 255777492
-      Purify_03: 15058055
-      Purify_04: 253700899
-      Purify_05: 40399939
-      Purify_06: 89240876
-      Purify_07: 193751568
-      Purify_08: 193627260
-      Purify_09: 187336416
-      Purify_10: 213848275
-      Purify_11: 21760922
-      Purify_12: 127714638
-      Purify_13: 76252281
-      Purify_14: 95756979
-      Purify_15: 149581158
-      Purify_16: 224415491
-  mipmapLimitGroupName:
+      Purify_00: 2122610378
+      Purify_01: 1627279669
+      Purify_02: 745443528
+      Purify_03: 388223656
+      Purify_04: 845649351
+      Purify_05: 1454643409
+      Purify_06: 1242775070
+      Purify_07: 578707081
+      Purify_08: 1318071708
+      Purify_09: 964868640
+      Purify_10: 1950295384
+      Purify_11: 966321062
+      Purify_12: 1541448006
+      Purify_13: 187450613
+      Purify_14: 976147622
+      Purify_15: 866427926
+      Purify_16: 956533326
+      Purify_17: 989285602
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

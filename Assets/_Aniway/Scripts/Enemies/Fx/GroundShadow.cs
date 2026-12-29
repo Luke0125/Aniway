@@ -23,10 +23,10 @@ namespace AniWay
         {
             ("Fox", 38, 3), ("Turtle", 44, -1), ("Rhino", 44, -1), ("Platypus", 38, 1), ("Cobra", 42, 0), ("Roadrunner", 30, 2)
         };
-        // 보스는 옆모습과 앞뒤 모습의 너비가 다르다. foot은 몸 기준점에서 발끝까지의 높이(픽셀)
-        private static readonly (string name, int width, int sideWidth, int foot, int sideFoot)[] Bosses =
+        // 보스는 옆모습과 앞뒤 모습의 너비가 다르다. foot은 몸 기준점에서 발끝까지의 높이, reach는 앞다리가 그보다 더 앞(아래)으로 나온 길이(픽셀)
+        private static readonly (string name, int width, int sideWidth, int foot, int sideFoot, int reach)[] Bosses =
         {
-            ("Researcher", 50, 42, -21, -21), ("Crocodile", 60, 88, -12, -12), ("Scorpion", 76, 80, -5, -1)
+            ("Researcher", 50, 42, -21, -21, 0), ("Crocodile", 60, 88, -12, -12, 0), ("Scorpion", 76, 80, -5, -1, 8)
         };
         // 드론은 떠 있으므로 몸보다 낮은 바닥에 작게
         private const int DroneWidth = 22, DroneFoot = -26;
@@ -34,7 +34,8 @@ namespace AniWay
         private struct Shape
         {
             public Sprite Art;
-            public float Width, Forward, Foot;
+            public float Width, Forward, Foot, Reach;
+            public bool Floats;   // 바닥에서 떠 있는 몸(드론)
         }
 
         private static readonly Dictionary<Sprite, Shape> ByFrame = new Dictionary<Sprite, Shape>();
@@ -66,6 +67,30 @@ namespace AniWay
             shadow._view.sortingLayerID = body.sortingLayerID;
             shadow._view.sortingOrder = SortingOrder;
             shadow._view.enabled = false;
+        }
+
+        /// <summary>몸 그림의 발끝 자리: 그림자 가운데와 같은 세로줄에서 발이 닿는 높이. 도약하면 몸과 함께 떠오른다.
+        /// 화상·둔화·정화처럼 발밑에 두르는 그림이 쓴다. 떠 있는 드론과 모르는 그림은 몸 상자의 아래 가운데.</summary>
+        internal static Vector2 FeetOf(SpriteRenderer body)
+        {
+            Shape shape = ShapeOf(body.sprite);
+            if (shape.Art == null || shape.Floats)
+            {
+                Bounds bounds = BodyBounds.Of(body);
+                return new Vector2(bounds.center.x, bounds.min.y);
+            }
+            Vector3 art = body.transform.position, size = body.transform.lossyScale;
+            float forward = body.flipX ? -shape.Forward : shape.Forward;
+            return new Vector2(art.x + forward / PixelsPerUnit * Mathf.Abs(size.x), art.y + (shape.Foot - shape.Reach) / PixelsPerUnit * Mathf.Abs(size.y));
+        }
+
+        /// <summary>그 발이 딛는 바닥 자리. 도약해도 바닥에 남는다. ground는 몸을 움직이는 물체의 자리.</summary>
+        internal static Vector2 FloorUnder(SpriteRenderer body, Vector2 ground)
+        {
+            Vector2 feet = FeetOf(body);
+            Shape shape = ShapeOf(body.sprite);
+            if (shape.Art != null) feet.y = ground.y + (shape.Foot - shape.Reach) / PixelsPerUnit;
+            return feet;
         }
 
         private void LateUpdate()
@@ -121,12 +146,12 @@ namespace AniWay
 
         private static Shape Read(string name)
         {
-            if (name.StartsWith("Drone")) return new Shape { Width = DroneWidth, Foot = DroneFoot };
+            if (name.StartsWith("Drone")) return new Shape { Width = DroneWidth, Foot = DroneFoot, Floats = true };
             foreach (var boss in Bosses)
             {
                 if (!name.StartsWith(boss.name)) continue;
                 bool side = name.Contains("Left") || name.Contains("Right");
-                return new Shape { Width = side ? boss.sideWidth : boss.width, Foot = side ? boss.sideFoot : boss.foot };
+                return new Shape { Width = side ? boss.sideWidth : boss.width, Foot = side ? boss.sideFoot : boss.foot, Reach = boss.reach };
             }
             bool enemy = name.StartsWith("Enemy_") || name.StartsWith("Elite_");
             foreach (var animal in Animals)

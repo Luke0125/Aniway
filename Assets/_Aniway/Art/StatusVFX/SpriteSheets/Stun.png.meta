@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 444
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,201 +101,201 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 444
-        width: 444
-        height: 444
+        y: 0
+        width: 56
+        height: 28
       alignment: 9
-      pivot: {x: 0.5, y: 0.48198198}
+      pivot: {x: 0.5, y: 0.46428571}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15530de4e6b552de94e5847d7cb694c5
-      internalID: 128675078
+      spriteID: eae75e81d9e50a8a74d600f353644e82
+      internalID: 1865858639
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Stun_01
       rect:
         serializedVersion: 2
-        x: 444
-        y: 444
-        width: 444
-        height: 444
+        x: 56
+        y: 0
+        width: 56
+        height: 28
       alignment: 9
-      pivot: {x: 0.5, y: 0.48198198}
+      pivot: {x: 0.5, y: 0.46428571}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a829926bfd6c55bbb7f4a7935ef315bb
-      internalID: 61101417
+      spriteID: a0ab60d5914560093c3f929d0da05e3b
+      internalID: 1391754777
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Stun_02
       rect:
         serializedVersion: 2
-        x: 888
-        y: 444
-        width: 444
-        height: 444
+        x: 112
+        y: 0
+        width: 56
+        height: 28
       alignment: 9
-      pivot: {x: 0.5, y: 0.48198198}
+      pivot: {x: 0.5, y: 0.46428571}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 51c0ba0332b859669763aa5bd83426d7
-      internalID: 261071318
+      spriteID: 1b144292dd641ff2cbb37700b4b8b462
+      internalID: 1933141798
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Stun_03
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 444
-        width: 444
-        height: 444
+        x: 168
+        y: 0
+        width: 56
+        height: 28
       alignment: 9
-      pivot: {x: 0.5, y: 0.48198198}
+      pivot: {x: 0.5, y: 0.46428571}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 961397d248715b0fb60875d8cb9be628
-      internalID: 102301627
+      spriteID: 94130e3f29cd0366301468cde13e8409
+      internalID: 1905083781
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Stun_04
       rect:
         serializedVersion: 2
-        x: 0
+        x: 224
         y: 0
-        width: 444
-        height: 444
+        width: 56
+        height: 28
       alignment: 9
-      pivot: {x: 0.5, y: 0.48198198}
+      pivot: {x: 0.5, y: 0.46428571}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9988f0fd9b65265a8fd1c97368fe75b
-      internalID: 30482746
+      spriteID: 3a59d61433b1d0b4e3265615b5f452da
+      internalID: 536796514
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Stun_05
       rect:
         serializedVersion: 2
-        x: 444
+        x: 280
         y: 0
-        width: 444
-        height: 444
+        width: 56
+        height: 28
       alignment: 9
-      pivot: {x: 0.5, y: 0.48198198}
+      pivot: {x: 0.5, y: 0.46428571}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c78bd3f5c05c5c0ba686733946536dd3
-      internalID: 125477652
+      spriteID: 168a6b6a3ce722162af5435d50485470
+      internalID: 817918692
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Stun_06
       rect:
         serializedVersion: 2
-        x: 888
+        x: 336
         y: 0
-        width: 444
-        height: 444
+        width: 56
+        height: 28
       alignment: 9
-      pivot: {x: 0.5, y: 0.48198198}
+      pivot: {x: 0.5, y: 0.46428571}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1edb117119005280986c4ef5f067be02
-      internalID: 187798049
+      spriteID: cd9121bdfe9cd4159782f2a606287cef
+      internalID: 1480599245
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Stun_07
       rect:
         serializedVersion: 2
-        x: 1332
+        x: 392
         y: 0
-        width: 444
-        height: 444
+        width: 56
+        height: 28
       alignment: 9
-      pivot: {x: 0.5, y: 0.48198198}
+      pivot: {x: 0.5, y: 0.46428571}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f468f45136a5c3cac569fda946ba7b8
-      internalID: 177269936
+      spriteID: 5228cea8223a2d2e87d6e95b410294d1
+      internalID: 2010689051
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: 750ee7a855641b64ca5b3a24d98405d4
+    spriteID: c9d7110bd858610d193487402e6c8f85
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Stun_00: 128675078
-      Stun_01: 61101417
-      Stun_02: 261071318
-      Stun_03: 102301627
-      Stun_04: 30482746
-      Stun_05: 125477652
-      Stun_06: 187798049
-      Stun_07: 177269936
-  mipmapLimitGroupName:
+      Stun_00: 1865858639
+      Stun_01: 1391754777
+      Stun_02: 1933141798
+      Stun_03: 1905083781
+      Stun_04: 536796514
+      Stun_05: 817918692
+      Stun_06: 1480599245
+      Stun_07: 2010689051
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

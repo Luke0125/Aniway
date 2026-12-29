@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 444
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,201 +101,247 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 444
-        width: 444
-        height: 444
+        y: 0
+        width: 72
+        height: 78
       alignment: 9
-      pivot: {x: 0.5, y: 0.21171171}
+      pivot: {x: 0.5, y: 0.14102564}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3fd4c7e8b6375056a0703a5934771288
-      internalID: 82073494
+      spriteID: c3e33790c0eff2f6a1869d9f27f770bd
+      internalID: 1896390516
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Heal_01
       rect:
         serializedVersion: 2
-        x: 444
-        y: 444
-        width: 444
-        height: 444
+        x: 72
+        y: 0
+        width: 72
+        height: 78
       alignment: 9
-      pivot: {x: 0.5, y: 0.21171171}
+      pivot: {x: 0.5, y: 0.14102564}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 023e15c52b1551dbaca97b82ddea071d
-      internalID: 61922754
+      spriteID: 538720d34ea7549d6291cccdd76c80cb
+      internalID: 1828278087
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Heal_02
       rect:
         serializedVersion: 2
-        x: 888
-        y: 444
-        width: 444
-        height: 444
+        x: 144
+        y: 0
+        width: 72
+        height: 78
       alignment: 9
-      pivot: {x: 0.5, y: 0.21171171}
+      pivot: {x: 0.5, y: 0.14102564}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0564e5d9c83851599b602ef2ecad4f46
-      internalID: 110002195
+      spriteID: 46e869fb03e8a87a72e57e374d8770cd
+      internalID: 1688471474
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Heal_03
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 444
-        width: 444
-        height: 444
+        x: 216
+        y: 0
+        width: 72
+        height: 78
       alignment: 9
-      pivot: {x: 0.5, y: 0.21171171}
+      pivot: {x: 0.5, y: 0.14102564}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dcb38e5b6ced557d8dd46ff05eb949f2
-      internalID: 183205386
+      spriteID: 5a5d6088261a36db6a1a64372f3a8131
+      internalID: 242884241
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Heal_04
       rect:
         serializedVersion: 2
-        x: 0
+        x: 288
         y: 0
-        width: 444
-        height: 444
+        width: 72
+        height: 78
       alignment: 9
-      pivot: {x: 0.5, y: 0.21171171}
+      pivot: {x: 0.5, y: 0.14102564}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d751a94f916d5cc0bf831caa89636e83
-      internalID: 178062396
+      spriteID: 5ab512f6f1b70c472566709eadc3e2fc
+      internalID: 1797634643
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Heal_05
       rect:
         serializedVersion: 2
-        x: 444
+        x: 360
         y: 0
-        width: 444
-        height: 444
+        width: 72
+        height: 78
       alignment: 9
-      pivot: {x: 0.5, y: 0.21171171}
+      pivot: {x: 0.5, y: 0.14102564}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5eb37ed29ada5ac7b448f5de31ade5c9
-      internalID: 243302012
+      spriteID: 1e77727d16ec66584dd4552be592a4a4
+      internalID: 347314574
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Heal_06
       rect:
         serializedVersion: 2
-        x: 888
+        x: 432
         y: 0
-        width: 444
-        height: 444
+        width: 72
+        height: 78
       alignment: 9
-      pivot: {x: 0.5, y: 0.21171171}
+      pivot: {x: 0.5, y: 0.14102564}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41fda46aecd4579687541d7f458eb67c
-      internalID: 264595326
+      spriteID: 1b1322ea4bae2607075ceeb3845344d5
+      internalID: 416083508
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Heal_07
       rect:
         serializedVersion: 2
-        x: 1332
+        x: 504
         y: 0
-        width: 444
-        height: 444
+        width: 72
+        height: 78
       alignment: 9
-      pivot: {x: 0.5, y: 0.21171171}
+      pivot: {x: 0.5, y: 0.14102564}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 093d6de835575e79bf7e7281b4c95a51
-      internalID: 29305991
+      spriteID: c44d76700642f26bf36e299b9af1d72a
+      internalID: 504123511
       vertices: []
-      indices:
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heal_08
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 72
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14102564}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c3b233bfffef0aaa9f23577ab2976a9
+      internalID: 914241519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heal_09
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 0
+        width: 72
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14102564}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbd72af3c4e48600290a5c6e7675d775
+      internalID: 1299639184
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: 750ee7a855641b64ca5b3a24d98405d4
+    spriteID: bee0acc556dad3667e71c7a74cbe9753
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Heal_00: 82073494
-      Heal_01: 61922754
-      Heal_02: 110002195
-      Heal_03: 183205386
-      Heal_04: 178062396
-      Heal_05: 243302012
-      Heal_06: 264595326
-      Heal_07: 29305991
-  mipmapLimitGroupName:
+      Heal_00: 1896390516
+      Heal_01: 1828278087
+      Heal_02: 1688471474
+      Heal_03: 242884241
+      Heal_04: 1797634643
+      Heal_05: 347314574
+      Heal_06: 416083508
+      Heal_07: 504123511
+      Heal_08: 914241519
+      Heal_09: 1299639184
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

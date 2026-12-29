@@ -43,23 +43,14 @@ namespace AniWay
             StopLoops();
         }
 
-        private void OnPurifiedFoodCollected() => PlayHeal(1.12f, 0.72f, false);
+        private void OnPurifiedFoodCollected() => PlayHeal(0.72f, false);
         private void OnHpRestored(int slot, int previousHp) => _healPending = true;
 
         private void OnBlessingTriggered()
         {
             StopBlessing();
             SpriteRenderer body = _party != null ? _party.BodyRenderer : null;
-            Vector2 foot = Player.position;
-            float scale = 1f;
-            if (body != null && body.sprite != null)
-            {
-                Bounds bounds = BodyBounds.Of(body);
-                foot = new Vector2(bounds.center.x, bounds.min.y);
-                scale = Mathf.Clamp(Mathf.Max(bounds.size.x, bounds.size.y) / 0.88f, 0.9f, 1.65f);
-            }
-
-            _blessingFx = StatusFx.Play(StatusFxKind.Blessing, foot, scale, follow: Player, unscaledTime: true);
+            _blessingFx = StatusFx.Play(StatusFxKind.Blessing, FeetOf(body), 1f, follow: Player, unscaledTime: true);
             if (_blessingFx != null && body != null) _blessingFx.SortRelativeTo(body, 2);
             if (_blessingScreen == null) _blessingScreen = BlessingScreenFx.Create(transform);
             _blessingScreen.Play(_blessingFx != null ? _blessingFx.Duration : 0.75f);
@@ -72,14 +63,16 @@ namespace AniWay
             if (_blessingScreen != null) _blessingScreen.Stop();
         }
 
-        private void PlayHeal(float scale, float opacity, bool unscaledTime)
+        private void PlayHeal(float opacity, bool unscaledTime)
         {
             StopIfFollowing(_healFx, Player);
-            _healFx = StatusFx.Play(StatusFxKind.Heal, (Vector2)Player.position + Vector2.up * 0.05f,
-                scale, opacity, Player, unscaledTime);
             SpriteRenderer body = _party != null ? _party.BodyRenderer : null;
+            _healFx = StatusFx.Play(StatusFxKind.Heal, FeetOf(body), 1f, opacity, Player, unscaledTime);
             if (_healFx != null && body != null) _healFx.SortRelativeTo(body, 1);
         }
+
+        private Vector2 FeetOf(SpriteRenderer body) =>
+            body != null && body.sprite != null ? GroundShadow.FeetOf(body) : (Vector2)Player.position;
 
         private void LateUpdate()
         {
@@ -99,7 +92,7 @@ namespace AniWay
             if (_healPending)
             {
                 _healPending = false;
-                PlayHeal(1.28f, 0.92f, true);
+                PlayHeal(0.92f, true);
             }
             bool mud = _bossEffects != null && _bossEffects.isActiveAndEnabled &&
                 !_bossEffects.BlocksMovement && _bossEffects.MoveMultiplier < 1f;
@@ -110,24 +103,23 @@ namespace AniWay
             if (!mud && !contamination && !hungry && !_mud.IsVisible && !_corruption.IsVisible &&
                 !_attackDown.IsVisible && !_hunger.IsVisible) return;
 
-            Vector2 foot = Player.position;
+            Vector2 foot = FeetOf(body);
             Bounds bounds = body != null && body.sprite != null ? BodyBounds.Of(body) :
                 new Bounds(foot + Vector2.up * 0.35f, new Vector3(0.7f, 0.7f, 0f));
-            foot.y = bounds.min.y;
             if (body != null && body.enabled && body.sprite != null)
             {
                 Vector2 head = new Vector2(bounds.center.x, bounds.max.y - 0.12f);
-                _hunger.Refresh(StatusFxKind.SatietyDepleted, hungry, Player, head, 1.2f, 1f,
+                _hunger.Refresh(StatusFxKind.SatietyDepleted, hungry, Player, head, 1f, 1f,
                     sortRelativeTo: body, behind: true);
             }
             else _hunger.Stop(Player);
 
             // 장판 그림의 물결은 발에 걸치고, 튀는 입자는 얼굴 아래에 놓습니다.
-            _mud.Refresh(StatusFxKind.SlowMud, mud, Player, foot, 1.28f, 0.91f, sortRelativeTo: body);
-            _corruption.Refresh(StatusFxKind.SlowCorruption, contamination && !mud, Player, foot, 1.28f, 0.91f, sortRelativeTo: body);
+            _mud.Refresh(StatusFxKind.SlowMud, mud, Player, foot, 1f, 0.95f, sortRelativeTo: body);
+            _corruption.Refresh(StatusFxKind.SlowCorruption, contamination && !mud, Player, foot, 1f, 0.95f, sortRelativeTo: body);
 
-            Vector2 icon = new Vector2(bounds.max.x + 0.29f, bounds.max.y + 0.13f);
-            _attackDown.Refresh(StatusFxKind.AttackDown, contamination, Player, icon, 0.82f, 0.96f, sortRelativeTo: body);
+            Vector2 icon = new Vector2(bounds.max.x + 0.08f, bounds.max.y + 0.08f);
+            _attackDown.Refresh(StatusFxKind.AttackDown, contamination, Player, icon, 1f, 1f, sortRelativeTo: body);
         }
 
         private void StopLoops()

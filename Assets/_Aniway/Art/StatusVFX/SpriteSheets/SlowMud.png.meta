@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 444
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,201 +101,201 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 444
-        width: 444
-        height: 444
+        y: 0
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f5ca8420ef155d88cbe08540dbf6c6d
-      internalID: 68378419
+      spriteID: b8e681e789f733986009900c711911d1
+      internalID: 653587394
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowMud_01
       rect:
         serializedVersion: 2
-        x: 444
-        y: 444
-        width: 444
-        height: 444
+        x: 68
+        y: 0
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 56aafa306bdb58c5b2ceef19b77808e5
-      internalID: 152809584
+      spriteID: d9c172b9c7eac05d6127db5d28681274
+      internalID: 442055728
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowMud_02
       rect:
         serializedVersion: 2
-        x: 888
-        y: 444
-        width: 444
-        height: 444
+        x: 136
+        y: 0
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4cf436c5e60056f68e86ccdba7e07d04
-      internalID: 189035780
+      spriteID: 9108d7eb38cb2a233d1fd284edf25d4a
+      internalID: 438926614
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowMud_03
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 444
-        width: 444
-        height: 444
+        x: 204
+        y: 0
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84ef45b5ed105ecfa83da321718ce064
-      internalID: 211369836
+      spriteID: fdbd7d3f4c8400c05c032a0bf41cdfd5
+      internalID: 1197556027
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowMud_04
       rect:
         serializedVersion: 2
-        x: 0
+        x: 272
         y: 0
-        width: 444
-        height: 444
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 380440358aaf5c26a07bb50b7bd521c6
-      internalID: 207716270
+      spriteID: 51850c5901dbfd35e59da3ecd52d4d24
+      internalID: 2039857708
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowMud_05
       rect:
         serializedVersion: 2
-        x: 444
+        x: 340
         y: 0
-        width: 444
-        height: 444
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a54dc5425a25a00bad54fe4a390eb40
-      internalID: 82326442
+      spriteID: 95671e74cf156b7d5ec9bdab16923350
+      internalID: 243486959
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowMud_06
       rect:
         serializedVersion: 2
-        x: 888
+        x: 408
         y: 0
-        width: 444
-        height: 444
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dda0ae6c754854ccb9eaf46509cc9764
-      internalID: 8846014
+      spriteID: 9c2e1b67dae53772d142b96f9b8e560e
+      internalID: 1683641737
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SlowMud_07
       rect:
         serializedVersion: 2
-        x: 1332
+        x: 476
         y: 0
-        width: 444
-        height: 444
+        width: 68
+        height: 46
       alignment: 9
-      pivot: {x: 0.5, y: 0.34}
+      pivot: {x: 0.5, y: 0.2173913}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15326e9b1e705f7ba03ffce3f799c270
-      internalID: 258794980
+      spriteID: 63b457e8c91405b4611dbe55c52deb1a
+      internalID: 1393139203
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: 750ee7a855641b64ca5b3a24d98405d4
+    spriteID: fb130775b5437365b031ae0415fbc5b2
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SlowMud_00: 68378419
-      SlowMud_01: 152809584
-      SlowMud_02: 189035780
-      SlowMud_03: 211369836
-      SlowMud_04: 207716270
-      SlowMud_05: 82326442
-      SlowMud_06: 8846014
-      SlowMud_07: 258794980
-  mipmapLimitGroupName:
+      SlowMud_00: 653587394
+      SlowMud_01: 442055728
+      SlowMud_02: 438926614
+      SlowMud_03: 1197556027
+      SlowMud_04: 2039857708
+      SlowMud_05: 243486959
+      SlowMud_06: 1683641737
+      SlowMud_07: 1393139203
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

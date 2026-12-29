@@ -5,7 +5,6 @@ namespace AniWay
     // 진행 중에는 대상을 따라가고, 성공한 자리에만 소멸 프레임이 남습니다.
     internal struct PurificationFx
     {
-        private static FxSlot _channelArt, _fadeArt;
         private FrameFx _active;
         private Transform _target;
         private SpriteRenderer _body;
@@ -16,9 +15,9 @@ namespace AniWay
             _target = target.transform;
             _body = body;
             Vector2 at = Position(_target, body);
-            _active = FrameFx.Spawn(
-                _channelArt ??= new FxSlot { Prefab = Resources.Load<FrameFx>("StatusEffects/PurifyChannel") },
-                at, follow: _target, followOffset: at - (Vector2)_target.position, scaleMultiplier: Scale(body));
+            bool big = IsBoss(target);
+            _active = FrameFx.Spawn(StatusFx.Get(StatusFxKind.PurifyChannel, big), at, follow: _target,
+                followOffset: at - (Vector2)_target.position, scaleMultiplier: big ? 1f : StatusFx.ScaleOf(body));
         }
 
         internal void AlignToFeet()
@@ -35,25 +34,19 @@ namespace AniWay
             _body = null;
         }
 
-        internal static void Finish(EnemyHealth target, SpriteRenderer body) =>
-            FrameFx.Spawn(_fadeArt ??= new FxSlot { Prefab = Resources.Load<FrameFx>("StatusEffects/PurifyFade") },
-                Position(target.transform, body), scaleMultiplier: Scale(body));
+        internal static void Finish(EnemyHealth target, SpriteRenderer body)
+        {
+            bool big = IsBoss(target);
+            FrameFx.Spawn(StatusFx.Get(StatusFxKind.PurifyFade, big), Position(target.transform, body),
+                scaleMultiplier: big ? 1f : StatusFx.ScaleOf(body));
+        }
 
         internal static SpriteRenderer BodyOf(EnemyHealth target) =>
             target.TryGetComponent(out EnemyBrain enemy) ? enemy.BodySprite : null;
 
-        private static Vector2 Position(Transform target, SpriteRenderer body)
-        {
-            if (body == null || body.sprite == null) return target.position;
-            Bounds bounds = BodyBounds.Of(body);
-            return new Vector2(bounds.center.x, bounds.min.y + 0.02f);
-        }
+        private static bool IsBoss(EnemyHealth target) => target.TryGetComponent(out BossBrain _);
 
-        private static float Scale(SpriteRenderer body)
-        {
-            const float ringDiameter = 1.45f;
-            float width = body != null && body.sprite != null ? BodyBounds.Of(body).size.x : 0.9f;
-            return Mathf.Clamp(width * 1.13f, 0.85f, 2.75f) / ringDiameter;
-        }
+        private static Vector2 Position(Transform target, SpriteRenderer body) =>
+            body != null && body.sprite != null ? GroundShadow.FeetOf(body) : (Vector2)target.position;
     }
 }

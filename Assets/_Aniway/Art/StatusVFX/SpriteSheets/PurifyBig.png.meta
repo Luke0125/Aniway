@@ -1,0 +1,531 @@
+fileFormatVersion: 2
+guid: 2094c1d68bcb09341f8832a9b1a2d148
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PurifyBig_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 352
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a225bbcac152da6f4c78b44c8d7caee1
+      internalID: 1115710990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_01
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 352
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0d038c55fe6848f9ebeea956eb7030f
+      internalID: 1031400168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_02
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 352
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a360e1d7b4ee4d4e5a18610e1ea1cf81
+      internalID: 92843503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_03
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 352
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0197ecad8a9f35a0c89e098d6a3c0b36
+      internalID: 209923140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_04
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 352
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 663f87888ffb0c55ceaab666d7a6abb1
+      internalID: 1523674487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_05
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 352
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d69a76a782af49f5d1c7ac7968a257d6
+      internalID: 2137769313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 176
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f124e03ff976eded0e7c8e60ab78478
+      internalID: 375321485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_07
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 176
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4989b2883d4f7f6b642bf87b979c094
+      internalID: 2001008454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_08
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 176
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28509636ed3b7f7852280141d9404dc7
+      internalID: 15156488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_09
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 176
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a89da86f368d52625d05e096cc9ef01
+      internalID: 1614563338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_10
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 176
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63352636b472906d5264c279ac4fb6b7
+      internalID: 34444049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_11
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 176
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3bc8df70feee0a63935d1e80f8353e7
+      internalID: 978197129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e1475b55b1ff3f14d50e62cacbdcfb4
+      internalID: 529235479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_13
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 0
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1843119f6015c10da2830699313de95b
+      internalID: 1150934116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_14
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 0
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ee20556a36b28851f8c14d3cabf046
+      internalID: 1101917450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_15
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 0
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b70f14b4f194970db11faba1dc23a63
+      internalID: 454765390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_16
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 0
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8d0c0949924f6af91a9d80fc3d6e8ba
+      internalID: 2040950546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PurifyBig_17
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 0
+        width: 136
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfd6324e58d4186cf444deb7f2d6c084
+      internalID: 1427621534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3e6bea093ded4dd649e5b13dda0ad586
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PurifyBig_00: 1115710990
+      PurifyBig_01: 1031400168
+      PurifyBig_02: 92843503
+      PurifyBig_03: 209923140
+      PurifyBig_04: 1523674487
+      PurifyBig_05: 2137769313
+      PurifyBig_06: 375321485
+      PurifyBig_07: 2001008454
+      PurifyBig_08: 15156488
+      PurifyBig_09: 1614563338
+      PurifyBig_10: 34444049
+      PurifyBig_11: 978197129
+      PurifyBig_12: 529235479
+      PurifyBig_13: 1150934116
+      PurifyBig_14: 1101917450
+      PurifyBig_15: 454765390
+      PurifyBig_16: 2040950546
+      PurifyBig_17: 1427621534
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
