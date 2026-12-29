@@ -130,7 +130,7 @@ namespace AniWay
             bool guarded = IsGuarding;
             float multiplier = PlayerSatiety.DamageMultiplierFrom(info.Source) * (guarded ? _guardMultiplier : 1f);
             int amount = multiplier == 1f ? info.Amount : Mathf.RoundToInt(info.Amount * multiplier);
-            ApplyDirectDamage(ApplyBossDefense(amount), info.AttackName, guarded);
+            ApplyDirectDamage(ApplyBossDefense(amount), info.AttackName, guarded, info.Element, info.Source);
             if (info.IsBasicAttack && amount > 0 && IsAlive && _brain is BossBrain boss)
                 boss.Status.ApplyBasicAttackStagger();
             return true;
@@ -143,7 +143,8 @@ namespace AniWay
         }
 #endif
 
-        private void ApplyDirectDamage(int amount, string attackName, bool guarded)
+        private void ApplyDirectDamage(int amount, string attackName, bool guarded,
+            Element element = Element.None, GameObject source = null)
         {
             int before = Hp;
             Hp = Mathf.Max(HpFloor, Hp - amount);
@@ -153,6 +154,8 @@ namespace AniWay
                 Amount = Mathf.Max(0, before - Hp),
                 AttackName = attackName,
                 Type = guarded ? EnemyDamageReport.Kind.Guarded : EnemyDamageReport.Kind.Direct,
+                Element = element,
+                Source = source,
             });
         }
 
@@ -208,6 +211,7 @@ namespace AniWay
             report.Hp = Hp;
             report.MaxHp = MaxHp;
             report.Weakened = IsWeakened;
+            report.JustWeakened = report.Weakened && !_weakenedOnce;
             if (_brain is EnemyBrain enemy && !CanGuard)
             {
                 _guardUntil = 0f;

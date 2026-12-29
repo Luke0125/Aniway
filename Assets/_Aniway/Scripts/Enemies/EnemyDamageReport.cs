@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace AniWay
 {
     /// <summary>적이 HP를 잃을 때 EnemyHealth가 보내는 알림의 내용(DamageReported).
@@ -15,5 +17,8 @@ namespace AniWay
         public int Hp;              // 깎인 뒤 HP
         public int MaxHp;
         public bool Weakened;       // 깎인 뒤 약해짐(최대의 35% 미만 — 정화할 수 있다)인가
+        internal bool JustWeakened; // 이번 피해로 처음 약해졌나(정화할 수 있게 된 순간)
+        internal Element Element;   // 때린 공격의 속성(맞은 자리의 불꽃 색)
+        internal GameObject Source; // 때린 쪽. 맞은 방향을 잴 때 쓴다. 상태 효과·개발자 모드 피해는 null
     }
 }

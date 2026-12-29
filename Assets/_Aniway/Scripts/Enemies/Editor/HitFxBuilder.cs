@@ -63,8 +63,13 @@ namespace AniWay
         // 데이터가 없으면 만들고, 있으면 빈 재질 칸만 채운다(Inspector에서 바꾼 값은 그대로)
         static HitFxData LoadOrCreateData(Material material)
         {
-            if (!AssetDatabase.IsValidFolder(DataFolder)) AssetDatabase.CreateFolder(DataParent, "Resources");
-            var data = LoadOrCreate<HitFxData>(DataFolder, HitFxData.ResourceName, d => d.FlashMaterial = material);
+            // 이미 어느 Resources 폴더에 있으면 그것을 쓴다(같은 이름이 둘이면 게임이 어느 쪽을 읽을지 알 수 없다)
+            HitFxData data = HitFxData.Load();
+            if (data == null)
+            {
+                if (!AssetDatabase.IsValidFolder(DataFolder)) AssetDatabase.CreateFolder(DataParent, "Resources");
+                data = LoadOrCreate<HitFxData>(DataFolder, HitFxData.ResourceName, d => d.FlashMaterial = material);
+            }
             if (data.FlashMaterial == null) Fill(data, () => data.FlashMaterial = material);
             return data;
         }

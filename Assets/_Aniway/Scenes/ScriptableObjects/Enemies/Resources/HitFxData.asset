@@ -17,3 +17,65 @@ MonoBehaviour:
   FlashSeconds: 0.08
   Squash: {x: 1.15, y: 0.85}
   SquashSeconds: 0.12
+  Light:
+    Stop: 0.03
+    Gap: 0.3
+    Kick: 0.02
+    Recoil: 0.05
+  Heavy:
+    Stop: 0.06
+    Gap: 0.1
+    Kick: 0.05
+    Recoil: 0.09
+  Weaken:
+    Stop: 0.09
+    Gap: 0
+    Kick: 0.05
+    Recoil: 0.09
+  Kill:
+    Stop: 0.08
+    Gap: 0
+    Kick: 0.06
+    Recoil: 0.12
+  HeavyDamage: 20
+  Reach: 3.2
+  KickSeconds: 0.14
+  RecoilSeconds: 0.13
+  BossRecoil: 0.4
+  HurtStop: 0.07
+  HurtShakeSeconds: 0.2
+  HurtShake: 0.06
+  DownStop: 0.14
+  DownShake: 0.11
+  Sparks:
+  - Prefab: {fileID: 2086690795917296279, guid: 516740d8d84e7f4d4781d7ed968631d9, type: 3}
+    Scale: 1
+  - Prefab: {fileID: 1721280518213584761, guid: 9165be6397f0093fd855e02517926a82, type: 3}
+    Scale: 1
+  - Prefab: {fileID: 0}
+    Scale: 1
+  - Prefab: {fileID: 1846018636854573435, guid: 0e25da21b685c9a43912e6abd09aa522, type: 3}
+    Scale: 1
+  - Prefab: {fileID: 0}
+    Scale: 1
+  - Prefab: {fileID: 0}
+    Scale: 1
+  - Prefab: {fileID: 0}
+    Scale: 1
+  HeavySparks:
+  - Prefab: {fileID: 1925274708363611527, guid: 3199100566860dbee8e623abb2f088bd, type: 3}
+    Scale: 1
+  - Prefab: {fileID: 1323265719226232092, guid: 1b598a83280a42297fba408858eb29e0, type: 3}
+    Scale: 1
+  - Prefab: {fileID: 1217747625164697735, guid: fd61fc0b60b3b556562feea3c096d34e, type: 3}
+    Scale: 1
+  - Prefab: {fileID: 1812723407643655118, guid: 7afa8f8b1b383d5f6debb9d15b46ceb7, type: 3}
+    Scale: 1
+  - Prefab: {fileID: 1416337932716699127, guid: e6fe4d4e7f37c760171d905d65955248, type: 3}
+    Scale: 1
+  - Prefab: {fileID: 1691691625795338590, guid: 3fd445a7aa55516c9ce49c427abe5a62, type: 3}
+    Scale: 1
+  - Prefab: {fileID: 2040290905851639356, guid: 10c4f3f700245fba48f59c681ad6c70b, type: 3}
+    Scale: 1
+  LightBits: 4
+  HeavyBits: 9
