@@ -156,6 +156,7 @@ namespace AniWay
                 // 몸 충돌은 유지하고, 플레이어가 주는 밀림만 받지 않습니다.
                 _body.forceReceiveLayers = _body.forceReceiveLayers.value & ~_targetLayers.value;
             }
+            GroundShadow.Follow(_sprite);
             Rng = new System.Random(_settings.Seed);
             _mover = new BossMover(_settings, _data, GroundObstacleLayers, Rng);
             _chooser = new BossPatternChooser(Rng);

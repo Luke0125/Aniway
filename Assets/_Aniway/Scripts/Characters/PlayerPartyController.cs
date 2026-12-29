@@ -96,6 +96,7 @@ namespace AniWay
             _defaultBodyScale = _bodyRenderer.transform.localScale;
             _defaultBodyPosition = _bodyRenderer.transform.localPosition;
             _defaultBodyFlip = _bodyRenderer.flipX;
+            GroundShadow.Follow(_bodyRenderer);
             var ids = new HashSet<string>();
             for (int i = 0; i < _slots.Length; i++)
             {
@@ -395,6 +396,7 @@ namespace AniWay
                 animator.runtimeAnimatorController = animal.BodyAnimation;
                 animator.Update(0f);
             }
+            GroundShadow.Follow(renderer);
             return renderer;
         }
 

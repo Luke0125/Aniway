@@ -121,6 +121,7 @@ namespace AniWay
             _chase = new EnemyChase(_body, GroundObstacleLayers, _data);
             _attacks = new EnemyAttackChooser(this, _data);
             if (!_data.IsBoss && _animator != null) _attackMotion = new EnemyAttackMotion(_animator);
+            GroundShadow.Follow(_sprite);
             Current = State.Spawn;
             _stateUntil = Time.time + _data.SpawnGrace;
             _moveStartAt = Time.time + Random.Range(_data.MoveStartDelayMin, _data.MoveStartDelayMax);
