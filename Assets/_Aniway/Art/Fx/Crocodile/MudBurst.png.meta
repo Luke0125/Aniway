@@ -141,10 +141,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 128
-        height: 128
+        width: 224
+        height: 224
       alignment: 9
-      pivot: {x: 0.5, y: 0.19}
+      pivot: {x: 0.5, y: 0.348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -161,12 +161,12 @@ TextureImporter:
       name: MudBurst_01
       rect:
         serializedVersion: 2
-        x: 128
+        x: 224
         y: 0
-        width: 128
-        height: 128
+        width: 224
+        height: 224
       alignment: 9
-      pivot: {x: 0.5, y: 0.19}
+      pivot: {x: 0.5, y: 0.348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -183,12 +183,12 @@ TextureImporter:
       name: MudBurst_02
       rect:
         serializedVersion: 2
-        x: 256
+        x: 448
         y: 0
-        width: 128
-        height: 128
+        width: 224
+        height: 224
       alignment: 9
-      pivot: {x: 0.5, y: 0.19}
+      pivot: {x: 0.5, y: 0.348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: MudBurst_03
       rect:
         serializedVersion: 2
-        x: 384
+        x: 672
         y: 0
-        width: 128
-        height: 128
+        width: 224
+        height: 224
       alignment: 9
-      pivot: {x: 0.5, y: 0.19}
+      pivot: {x: 0.5, y: 0.348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -227,12 +227,12 @@ TextureImporter:
       name: MudBurst_04
       rect:
         serializedVersion: 2
-        x: 512
+        x: 896
         y: 0
-        width: 128
-        height: 128
+        width: 224
+        height: 224
       alignment: 9
-      pivot: {x: 0.5, y: 0.19}
+      pivot: {x: 0.5, y: 0.348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -249,12 +249,12 @@ TextureImporter:
       name: MudBurst_05
       rect:
         serializedVersion: 2
-        x: 640
+        x: 1120
         y: 0
-        width: 128
-        height: 128
+        width: 224
+        height: 224
       alignment: 9
-      pivot: {x: 0.5, y: 0.19}
+      pivot: {x: 0.5, y: 0.348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -271,12 +271,12 @@ TextureImporter:
       name: MudBurst_06
       rect:
         serializedVersion: 2
-        x: 768
+        x: 1344
         y: 0
-        width: 128
-        height: 128
+        width: 224
+        height: 224
       alignment: 9
-      pivot: {x: 0.5, y: 0.19}
+      pivot: {x: 0.5, y: 0.348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
