@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1243999652, guid: f0331276d9046c544943a7cc675ab403, type: 3}
+  m_Sprite: {fileID: 2003375547, guid: f0331276d9046c544943a7cc675ab403, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -105,13 +105,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.FrameFx
   _frames:
-  - {fileID: 1243999652, guid: f0331276d9046c544943a7cc675ab403, type: 3}
-  - {fileID: -132301222, guid: f0331276d9046c544943a7cc675ab403, type: 3}
-  - {fileID: -996108961, guid: f0331276d9046c544943a7cc675ab403, type: 3}
-  - {fileID: -1222106792, guid: f0331276d9046c544943a7cc675ab403, type: 3}
-  - {fileID: 1236745399, guid: f0331276d9046c544943a7cc675ab403, type: 3}
-  - {fileID: 1279888822, guid: f0331276d9046c544943a7cc675ab403, type: 3}
-  - {fileID: 808148715, guid: f0331276d9046c544943a7cc675ab403, type: 3}
-  - {fileID: 955823581, guid: f0331276d9046c544943a7cc675ab403, type: 3}
+  - {fileID: 2003375547, guid: f0331276d9046c544943a7cc675ab403, type: 3}
+  - {fileID: 692327676, guid: f0331276d9046c544943a7cc675ab403, type: 3}
+  - {fileID: 947404936, guid: f0331276d9046c544943a7cc675ab403, type: 3}
+  - {fileID: 2052342739, guid: f0331276d9046c544943a7cc675ab403, type: 3}
+  - {fileID: 1184190802, guid: f0331276d9046c544943a7cc675ab403, type: 3}
+  - {fileID: 1580034309, guid: f0331276d9046c544943a7cc675ab403, type: 3}
+  - {fileID: 819593784, guid: f0331276d9046c544943a7cc675ab403, type: 3}
+  - {fileID: 334813096, guid: f0331276d9046c544943a7cc675ab403, type: 3}
   _fps: 12
   _loop: 0

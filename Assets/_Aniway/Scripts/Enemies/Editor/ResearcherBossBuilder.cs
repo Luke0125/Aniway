@@ -16,7 +16,7 @@ namespace AniWay
         const string PurificationPath = "Assets/_Aniway/ScriptableObjects/Player/PlayerPurification_Test.asset";
         const string WaveRulesPath = Folder + "/WaveRules.asset";
         const string RingPath = PrefabFolder + "/SpawnRing.prefab";
-        const string DroneArtPath = "Assets/_Aniway/Art/Fx/Drone/DroneMove.png";
+        const string DroneArtPath = "Assets/_Aniway/Art/Fx/Drone/DroneBody.png";   // 방향 5줄 × 동작 21칸
         const string PillarArt = "Assets/_Aniway/Art/Map/Stage01Lab/BossProps/lab-pillar-";   // + contaminated · purified · steps
         const string PillarLightPath = "Assets/_Aniway/Art/Enemies/PurificationPillarLight.png";
         const int TelegraphCount = 3;   // 주사기 3줄을 한꺼번에 그린다
@@ -88,12 +88,23 @@ namespace AniWay
                 d.MoveRules = moveRules;
                 d.Attacks = new EnemyAttackData[] { laser };
             });
-            // 드론 그림 = 이동 그림 첫 장. 몸 너비(프로펠러 끝~끝)가 판정 지름이 되게 변환해 둔 그림이라 배율 1이고,
-            // 칸 가운데가 드론 가운데라 위치도 그대로다. 소환·이동·파괴 프레임은 GuardDroneVisual이 바꿔 낀다
-            Sprite droneArt = AssetDatabase.LoadAllAssetsAtPath(DroneArtPath).OfType<Sprite>().FirstOrDefault(s => s.name == "DroneMove_00");
-            if (droneArt == null) throw new System.InvalidOperationException("드론 그림이 없다 — 먼저 'AniWay → 동물 이펙트 프리팹 만들기'를 누른다: " + DroneArtPath);
-            return EnemyTestPrefabBuilder.BuildEnemy("Enemy_Drone", data, Color.white, circle, square, statusRules, droneArt,
-                root => { root.transform.Find("Body").localScale = Vector3.one; root.AddComponent<GuardDroneVisual>(); });
+            // 공 모양 몸통과 양옆 꼬투리의 너비가 판정 지름(0.56m)에 가깝게 48px = 1m로 그린 시트라 배율 1이고,
+            // 칸 가운데가 드론 가운데라 위치도 그대로다. 방향·동작에 맞는 그림은 GuardDroneVisual이 바꿔 낀다
+            Sprite[] art = AssetDatabase.LoadAllAssetsAtPath(DroneArtPath).OfType<Sprite>()
+                .OrderByDescending(s => s.rect.y).ThenBy(s => s.rect.x).ToArray();
+            if (art.Length != GuardDroneVisual.FrameCount)
+                throw new System.InvalidOperationException($"드론 그림이 {GuardDroneVisual.FrameCount}장이어야 하는데 {art.Length}장이다: {DroneArtPath}");
+            return EnemyTestPrefabBuilder.BuildEnemy("Enemy_Drone", data, Color.white, circle, square, statusRules, art[0],
+                root => { root.transform.Find("Body").localScale = Vector3.one; FillDroneFrames(root.AddComponent<GuardDroneVisual>(), art); });
+        }
+
+        static void FillDroneFrames(GuardDroneVisual visual, Sprite[] art)
+        {
+            var so = new SerializedObject(visual);
+            SerializedProperty frames = so.FindProperty("_frames");
+            frames.arraySize = art.Length;
+            for (int i = 0; i < art.Length; i++) frames.GetArrayElementAtIndex(i).objectReferenceValue = art[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static BossVolleyPattern BuildSyringePattern(Sprite circle)

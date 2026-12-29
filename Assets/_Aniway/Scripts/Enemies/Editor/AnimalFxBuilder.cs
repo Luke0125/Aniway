@@ -69,8 +69,8 @@ namespace AniWay
             ("Platypus", "EnemyDischarge", 9, 20f, false, Ground, "EnemyDischarge"),
             ("Roadrunner", "EnemyGust", 8, 36f, false, Above, "EnemyGust"),
             ("Drone", "DroneSpawn", 8, 12f, false, 0, "DroneSpawn"),
-            ("Drone", "DroneMove", 8, 8f, true, 0, "DroneMove"),
-            ("Drone", "DroneDestroy", 6, 10f, false, 4, "DroneDestroy"),
+            ("Drone", "DroneMove", 8, 10f, true, 0, "DroneMove"),
+            ("Drone", "DroneDestroy", 10, 14f, false, 4, "DroneDestroy"),
         };
 
         [MenuItem("AniWay/" + Title)]

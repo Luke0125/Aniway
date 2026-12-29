@@ -1,55 +1,7 @@
 fileFormatVersion: 2
 guid: f0331276d9046c544943a7cc675ab403
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -7740097151968588021
-    second: DroneSpawn_0
-  - first:
-      213: 1511026853184261337
-    second: DroneSpawn_1
-  - first:
-      213: -5236542703774563450
-    second: DroneSpawn_2
-  - first:
-      213: 3608736124319982509
-    second: DroneSpawn_3
-  - first:
-      213: -7267995053781308625
-    second: DroneSpawn_4
-  - first:
-      213: 954114766891478018
-    second: DroneSpawn_5
-  - first:
-      213: -4374152048146595942
-    second: DroneSpawn_6
-  - first:
-      213: 559978139137157477
-    second: DroneSpawn_7
-  - first:
-      213: -5488291858877159235
-    second: DroneSpawn_8
-  - first:
-      213: -2781168310175095565
-    second: DroneSpawn_9
-  - first:
-      213: 8314888629494453859
-    second: DroneSpawn_10
-  - first:
-      213: -3404367837026624655
-    second: DroneSpawn_11
-  - first:
-      213: -8602757483999606827
-    second: DroneSpawn_12
-  - first:
-      213: 7446052809224791
-    second: DroneSpawn_13
-  - first:
-      213: 6750672914814600703
-    second: DroneSpawn_14
-  - first:
-      213: -2970846009971483168
-    second: DroneSpawn_15
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -133,19 +85,6 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
     textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
@@ -163,18 +102,18 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 38
-        height: 42
-      alignment: 0
+        width: 48
+        height: 48
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 5, y: 3, z: 5, w: 3}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5629f419d0e4d0e46862a622650333b4
-      internalID: 1243999652
+      spriteID: 38f06b89c317c2a7dd08ae25851a333d
+      internalID: 2003375547
       vertices: []
       indices: 
       edges: []
@@ -183,20 +122,20 @@ TextureImporter:
       name: DroneSpawn_01
       rect:
         serializedVersion: 2
-        x: 38
+        x: 48
         y: 0
-        width: 38
-        height: 42
-      alignment: 0
+        width: 48
+        height: 48
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 5, y: 3, z: 5, w: 3}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4431880cb4421df46a6f02f4bc9ddd3c
-      internalID: -132301222
+      spriteID: 38b95d848107f5fcc84ff8ea0356a503
+      internalID: 692327676
       vertices: []
       indices: 
       edges: []
@@ -205,20 +144,20 @@ TextureImporter:
       name: DroneSpawn_02
       rect:
         serializedVersion: 2
-        x: 76
+        x: 96
         y: 0
-        width: 38
-        height: 42
-      alignment: 0
+        width: 48
+        height: 48
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 5, y: 3, z: 5, w: 3}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 983f4260e6db4b540891de60c0cc49e5
-      internalID: -996108961
+      spriteID: c4587dae3d1a9f2d3cfadd0421a6e793
+      internalID: 947404936
       vertices: []
       indices: 
       edges: []
@@ -227,20 +166,20 @@ TextureImporter:
       name: DroneSpawn_03
       rect:
         serializedVersion: 2
-        x: 114
+        x: 144
         y: 0
-        width: 38
-        height: 42
-      alignment: 0
+        width: 48
+        height: 48
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 5, y: 3, z: 5, w: 3}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d7ab8d2b51e4df4c8c7f0c11bfce57d
-      internalID: -1222106792
+      spriteID: dbed3c6f9e6e589e598b122b8e7198c1
+      internalID: 2052342739
       vertices: []
       indices: 
       edges: []
@@ -249,20 +188,20 @@ TextureImporter:
       name: DroneSpawn_04
       rect:
         serializedVersion: 2
-        x: 152
+        x: 192
         y: 0
-        width: 38
-        height: 42
-      alignment: 0
+        width: 48
+        height: 48
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 5, y: 3, z: 5, w: 3}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d12e1dea746e71546befdc7d76ce301f
-      internalID: 1236745399
+      spriteID: cf3b35b51a0d84b7353af896c7a7d562
+      internalID: 1184190802
       vertices: []
       indices: 
       edges: []
@@ -271,20 +210,20 @@ TextureImporter:
       name: DroneSpawn_05
       rect:
         serializedVersion: 2
-        x: 190
+        x: 240
         y: 0
-        width: 38
-        height: 42
-      alignment: 0
+        width: 48
+        height: 48
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 5, y: 3, z: 5, w: 3}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4411de1de5cab2c4eafcd049aa8dcffe
-      internalID: 1279888822
+      spriteID: 1fa81bea404216bb87bd3266686cedb1
+      internalID: 1580034309
       vertices: []
       indices: 
       edges: []
@@ -293,20 +232,20 @@ TextureImporter:
       name: DroneSpawn_06
       rect:
         serializedVersion: 2
-        x: 228
+        x: 288
         y: 0
-        width: 38
-        height: 42
-      alignment: 0
+        width: 48
+        height: 48
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 5, y: 3, z: 5, w: 3}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b60dd792146cb2742b60bb4affb497f9
-      internalID: 808148715
+      spriteID: c168c42f786648688663875074365ccf
+      internalID: 819593784
       vertices: []
       indices: 
       edges: []
@@ -315,20 +254,20 @@ TextureImporter:
       name: DroneSpawn_07
       rect:
         serializedVersion: 2
-        x: 266
+        x: 336
         y: 0
-        width: 38
-        height: 42
-      alignment: 0
+        width: 48
+        height: 48
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 5, y: 3, z: 5, w: 3}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce6a34f4c4f3cc5428d73a0b71089ce8
-      internalID: 955823581
+      spriteID: a9f785f054a3658d547f6def00f8ba2a
+      internalID: 334813096
       vertices: []
       indices: 
       edges: []
@@ -337,7 +276,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 38f5027b8f812d54cafd3c861ecb03ad
+    spriteID: 43007effa55f88ce46973138cdfe125a
     internalID: 0
     vertices: []
     indices: 
@@ -347,14 +286,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      DroneSpawn_00: 1243999652
-      DroneSpawn_01: -132301222
-      DroneSpawn_02: -996108961
-      DroneSpawn_03: -1222106792
-      DroneSpawn_04: 1236745399
-      DroneSpawn_05: 1279888822
-      DroneSpawn_06: 808148715
-      DroneSpawn_07: 955823581
+      DroneSpawn_00: 2003375547
+      DroneSpawn_01: 692327676
+      DroneSpawn_02: 947404936
+      DroneSpawn_03: 2052342739
+      DroneSpawn_04: 1184190802
+      DroneSpawn_05: 1580034309
+      DroneSpawn_06: 819593784
+      DroneSpawn_07: 334813096
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

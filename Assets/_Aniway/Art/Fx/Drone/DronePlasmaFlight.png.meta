@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 500
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -102,200 +102,154 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 28
+        height: 18
+      alignment: 9
+      pivot: {x: 0.64285714, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8088180cd7d25d59bcb51d44c7d2414c
-      internalID: 231493805
+      spriteID: fbcd63c4ceb9c4a5f8452436c0b0cdad
+      internalID: 1991485568
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: DronePlasmaFlight_01
       rect:
         serializedVersion: 2
-        x: 256
+        x: 28
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 28
+        height: 18
+      alignment: 9
+      pivot: {x: 0.64285714, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80e8112b37315ed5b8ca4def666c4b16
-      internalID: 252893533
+      spriteID: a7b6c27121546e6a07f679ca5775df9e
+      internalID: 1095283905
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: DronePlasmaFlight_02
       rect:
         serializedVersion: 2
-        x: 512
+        x: 56
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 28
+        height: 18
+      alignment: 9
+      pivot: {x: 0.64285714, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5bba57bd0f60522eada108acb8624954
-      internalID: 49465372
+      spriteID: 70aadc56657e480d499b4db8b0956fc0
+      internalID: 512940431
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: DronePlasmaFlight_03
       rect:
         serializedVersion: 2
-        x: 768
+        x: 84
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 28
+        height: 18
+      alignment: 9
+      pivot: {x: 0.64285714, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd56e080d8e75c70a83901c8577c9bd1
-      internalID: 112811872
+      spriteID: 727e764ad003a73dd899186c38943559
+      internalID: 627769667
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: DronePlasmaFlight_04
       rect:
         serializedVersion: 2
-        x: 1024
+        x: 112
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 28
+        height: 18
+      alignment: 9
+      pivot: {x: 0.64285714, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dd59d8b8c64c5506a936ec398b510737
-      internalID: 2305645
+      spriteID: e715bd4e58b260b1a3d51d1d5ff556ca
+      internalID: 1056362749
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: DronePlasmaFlight_05
       rect:
         serializedVersion: 2
-        x: 1280
+        x: 140
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 28
+        height: 18
+      alignment: 9
+      pivot: {x: 0.64285714, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 598955e1b9245c10ad212b5297a19745
-      internalID: 138685287
+      spriteID: bf86ce5b95dcc6e7b0ac4c611c2e2d00
+      internalID: 386055917
       vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DronePlasmaFlight_06
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2861ff5f710d591ebec52baa8f612643
-      internalID: 148807687
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DronePlasmaFlight_07
-      rect:
-        serializedVersion: 2
-        x: 1792
-        y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7c1bd8ddd3085f21a480985d3cdfbcd5
-      internalID: 211369418
-      vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: f97e96b8d66c5a4fbe5a03a037cd8cc0
+    spriteID: f992afb2a867c889ccb58bdac5e4d498
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      DronePlasmaFlight_00: 231493805
-      DronePlasmaFlight_01: 252893533
-      DronePlasmaFlight_02: 49465372
-      DronePlasmaFlight_03: 112811872
-      DronePlasmaFlight_04: 2305645
-      DronePlasmaFlight_05: 138685287
-      DronePlasmaFlight_06: 148807687
-      DronePlasmaFlight_07: 211369418
-  mipmapLimitGroupName:
+      DronePlasmaFlight_00: 1991485568
+      DronePlasmaFlight_01: 1095283905
+      DronePlasmaFlight_02: 512940431
+      DronePlasmaFlight_03: 627769667
+      DronePlasmaFlight_04: 1056362749
+      DronePlasmaFlight_05: 386055917
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

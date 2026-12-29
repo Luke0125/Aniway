@@ -1,28 +1,7 @@
 fileFormatVersion: 2
 guid: cb6b5e64b7030a34d8b9ef54d64560c7
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -8154592247192140180
-    second: DroneDestroy_0
-  - first:
-      213: 2360130466458246061
-    second: DroneDestroy_1
-  - first:
-      213: 3586794921857054794
-    second: DroneDestroy_2
-  - first:
-      213: -759406637970901029
-    second: DroneDestroy_3
-  - first:
-      213: 20788196090958531
-    second: DroneDestroy_4
-  - first:
-      213: -674809050541823519
-    second: DroneDestroy_5
-  - first:
-      213: -2551501155854265176
-    second: DroneDestroy_6
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -106,19 +85,6 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
     textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
@@ -136,9 +102,9 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 42
-        height: 36
-      alignment: 0
+        width: 72
+        height: 72
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -146,8 +112,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4981ab590c341354887eb5b0d705d341
-      internalID: 1631518385
+      spriteID: 1c7c485850796dcd3d39ed7e5203b21f
+      internalID: 37712750
       vertices: []
       indices: 
       edges: []
@@ -156,11 +122,11 @@ TextureImporter:
       name: DroneDestroy_01
       rect:
         serializedVersion: 2
-        x: 42
+        x: 72
         y: 0
-        width: 42
-        height: 36
-      alignment: 0
+        width: 72
+        height: 72
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -168,8 +134,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a90f1eb361dcc0f4393b01270562de2b
-      internalID: 1227740907
+      spriteID: a1b1b09564622c3700a7543608bd481e
+      internalID: 388195045
       vertices: []
       indices: 
       edges: []
@@ -178,11 +144,11 @@ TextureImporter:
       name: DroneDestroy_02
       rect:
         serializedVersion: 2
-        x: 84
+        x: 144
         y: 0
-        width: 42
-        height: 36
-      alignment: 0
+        width: 72
+        height: 72
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -190,8 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7609a687a8e9094b93d7ccd7aa7b818
-      internalID: -596237216
+      spriteID: e205d55b69769bfc5efa3846dd3fe97f
+      internalID: 966440332
       vertices: []
       indices: 
       edges: []
@@ -200,11 +166,11 @@ TextureImporter:
       name: DroneDestroy_03
       rect:
         serializedVersion: 2
-        x: 126
+        x: 216
         y: 0
-        width: 42
-        height: 36
-      alignment: 0
+        width: 72
+        height: 72
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -212,8 +178,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b770306cc442b44c850d6ac99271a1e
-      internalID: -1426043923
+      spriteID: 8144ed4b88d6c1492356de1efca68e0d
+      internalID: 1431014210
       vertices: []
       indices: 
       edges: []
@@ -222,11 +188,11 @@ TextureImporter:
       name: DroneDestroy_04
       rect:
         serializedVersion: 2
-        x: 168
+        x: 288
         y: 0
-        width: 42
-        height: 36
-      alignment: 0
+        width: 72
+        height: 72
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -234,8 +200,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80faf11855db35448a014acbc530778a
-      internalID: -1428717407
+      spriteID: 365c7e63e18f8073cec6a69f8f9982e3
+      internalID: 818307840
       vertices: []
       indices: 
       edges: []
@@ -244,11 +210,11 @@ TextureImporter:
       name: DroneDestroy_05
       rect:
         serializedVersion: 2
-        x: 210
+        x: 360
         y: 0
-        width: 42
-        height: 36
-      alignment: 0
+        width: 72
+        height: 72
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -256,8 +222,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5070910fa4f12924ca86b1a58da013c8
-      internalID: -667114337
+      spriteID: d2f5835c7fdfad28dc9f17ebbe44eb17
+      internalID: 902918148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DroneDestroy_06
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 72
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1844a34ce525095b970a298aa1c80ad8
+      internalID: 953325705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DroneDestroy_07
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 0
+        width: 72
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72f8a3bc272851fc712c3286be7e93a8
+      internalID: 71888085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DroneDestroy_08
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 72
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 049c6b9e13c0695ccd28646e4d65cfe9
+      internalID: 549101561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DroneDestroy_09
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 0
+        width: 72
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aef99f01c6b472a32a10bc4e7b60ce0f
+      internalID: 1658556889
       vertices: []
       indices: 
       edges: []
@@ -266,7 +320,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 64c9659167e00fb42ab0b9374ee7d2ac
+    spriteID: 2dc6f459081c4898dcafd0a8ff343aa5
     internalID: 0
     vertices: []
     indices: 
@@ -276,12 +330,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      DroneDestroy_00: 1631518385
-      DroneDestroy_01: 1227740907
-      DroneDestroy_02: -596237216
-      DroneDestroy_03: -1426043923
-      DroneDestroy_04: -1428717407
-      DroneDestroy_05: -667114337
+      DroneDestroy_00: 37712750
+      DroneDestroy_01: 388195045
+      DroneDestroy_02: 966440332
+      DroneDestroy_03: 1431014210
+      DroneDestroy_04: 818307840
+      DroneDestroy_05: 902918148
+      DroneDestroy_06: 953325705
+      DroneDestroy_07: 71888085
+      DroneDestroy_08: 549101561
+      DroneDestroy_09: 1658556889
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

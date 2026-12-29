@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 500
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -102,200 +102,154 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
+        width: 40
+        height: 40
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a04e6d58fae657b8b23846d6bb2bd774
-      internalID: 170303827
+      spriteID: 5790fc56f9b3fd62004e47702b802c51
+      internalID: 2105876438
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: DronePlasmaImpact_01
       rect:
         serializedVersion: 2
-        x: 256
+        x: 40
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
+        width: 40
+        height: 40
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df5a69a64004525896fc3eabef0e0de0
-      internalID: 267346246
+      spriteID: 3ce9fe18400d5d537e1f013578733bc7
+      internalID: 214389635
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: DronePlasmaImpact_02
       rect:
         serializedVersion: 2
-        x: 512
+        x: 80
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
+        width: 40
+        height: 40
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d00673e481d5c4280cf8e86089195ae
-      internalID: 240502910
+      spriteID: 282dc49a2066e6c70a5734ae70843b6e
+      internalID: 1193086738
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: DronePlasmaImpact_03
       rect:
         serializedVersion: 2
-        x: 768
+        x: 120
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
+        width: 40
+        height: 40
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59bac4d20d2d5afc84abbe365f3db917
-      internalID: 156710427
+      spriteID: b5c242b79e1d3d45395c1b51881a1130
+      internalID: 932372616
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: DronePlasmaImpact_04
       rect:
         serializedVersion: 2
-        x: 1024
+        x: 160
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
+        width: 40
+        height: 40
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dfe5ebc847d450feae9fa29a780bd4e0
-      internalID: 53636455
+      spriteID: 875bfef2405e6edd449ec127321ae8c9
+      internalID: 932128555
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: DronePlasmaImpact_05
       rect:
         serializedVersion: 2
-        x: 1280
+        x: 200
         y: 0
-        width: 256
-        height: 256
-      alignment: 0
+        width: 40
+        height: 40
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e15d81e8e39b595f86a8b7c9298df419
-      internalID: 120373204
+      spriteID: f85b9e91a6b718075e9b2bc307b4399c
+      internalID: 1918157250
       vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DronePlasmaImpact_06
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: be0e3a21d5095dc683ecf600bba7c67c
-      internalID: 252270126
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DronePlasmaImpact_07
-      rect:
-        serializedVersion: 2
-        x: 1792
-        y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 01a67529049d5710aa1106d1657dfcf5
-      internalID: 253962042
-      vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: e04fca5bd5905f9198217b7fc7669a1c
+    spriteID: a2c5c6de694c84a823f749357bcb4777
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      DronePlasmaImpact_00: 170303827
-      DronePlasmaImpact_01: 267346246
-      DronePlasmaImpact_02: 240502910
-      DronePlasmaImpact_03: 156710427
-      DronePlasmaImpact_04: 53636455
-      DronePlasmaImpact_05: 120373204
-      DronePlasmaImpact_06: 252270126
-      DronePlasmaImpact_07: 253962042
-  mipmapLimitGroupName:
+      DronePlasmaImpact_00: 2105876438
+      DronePlasmaImpact_01: 214389635
+      DronePlasmaImpact_02: 1193086738
+      DronePlasmaImpact_03: 932372616
+      DronePlasmaImpact_04: 932128555
+      DronePlasmaImpact_05: 1918157250
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
