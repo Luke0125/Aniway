@@ -1,49 +1,7 @@
 fileFormatVersion: 2
 guid: e4e5f0cbd464f4e05a3698044f336376
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -8589909221748346664
-    second: GasCanBurst_0
-  - first:
-      213: -2382578380168990102
-    second: GasCanBurst_1
-  - first:
-      213: 6469548112698770743
-    second: GasCanBurst_2
-  - first:
-      213: -9001750839045096543
-    second: GasCanBurst_3
-  - first:
-      213: -2396098945113452811
-    second: GasCanBurst_4
-  - first:
-      213: 5655834763198278039
-    second: GasCanBurst_5
-  - first:
-      213: -7937300742507309754
-    second: GasCanBurst_6
-  - first:
-      213: -4442260865365770579
-    second: GasCanBurst_7
-  - first:
-      213: -693327570621517093
-    second: GasCanBurst_8
-  - first:
-      213: 5342988053518625268
-    second: GasCanBurst_9
-  - first:
-      213: 6960398207240985807
-    second: GasCanBurst_10
-  - first:
-      213: 117560636660735622
-    second: GasCanBurst_11
-  - first:
-      213: -6980275502257513031
-    second: GasCanBurst_12
-  - first:
-      213: 4841690486699995381
-    second: GasCanBurst_13
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -127,20 +85,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -152,102 +97,14 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: GasCanBurst_10
-      rect:
-        serializedVersion: 2
-        x: 1500
-        y: 0
-        width: 150
-        height: 95
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fcc5dddaa4d489060800000000000000
-      internalID: 6960398207240985807
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GasCanBurst_11
-      rect:
-        serializedVersion: 2
-        x: 1650
-        y: 0
-        width: 150
-        height: 95
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 68e5bb3b6c8a1a100800000000000000
-      internalID: 117560636660735622
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GasCanBurst_12
-      rect:
-        serializedVersion: 2
-        x: 1800
-        y: 0
-        width: 150
-        height: 95
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9bd549de964112f90800000000000000
-      internalID: -6980275502257513031
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GasCanBurst_13
-      rect:
-        serializedVersion: 2
-        x: 1950
-        y: 0
-        width: 150
-        height: 95
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5f0342468d3213340800000000000000
-      internalID: 4841690486699995381
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: GasCanBurst_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 150
-        height: 95
-      alignment: 0
+        height: 150
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -255,8 +112,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 033fdb24bcda84c7e996f4657a5d0f62
-      internalID: -2085023798
+      spriteID: 87112e809418b57bf716f1cbeae73fb5
+      internalID: 1384305331
       vertices: []
       indices: 
       edges: []
@@ -268,8 +125,8 @@ TextureImporter:
         x: 150
         y: 0
         width: 150
-        height: 95
-      alignment: 0
+        height: 150
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -277,8 +134,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f85e51a490904e84a3552875ed3debb
-      internalID: -1752049301
+      spriteID: 307f0a5f7a8e7cf0ca6d5ea66517a3fa
+      internalID: 704156417
       vertices: []
       indices: 
       edges: []
@@ -290,8 +147,8 @@ TextureImporter:
         x: 300
         y: 0
         width: 150
-        height: 95
-      alignment: 0
+        height: 150
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -299,8 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 00c404eeeba144d2091157e13491d4ff
-      internalID: -543117827
+      spriteID: 7c9c2632f034b4e572d25fa70669b034
+      internalID: 985957123
       vertices: []
       indices: 
       edges: []
@@ -312,8 +169,8 @@ TextureImporter:
         x: 450
         y: 0
         width: 150
-        height: 95
-      alignment: 0
+        height: 150
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -321,8 +178,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1db26e6ba2c3449ead28e54b7e0f0d3
-      internalID: -1844279820
+      spriteID: 91fc1a0e6d48f744beacd927da2f2e8b
+      internalID: 897268794
       vertices: []
       indices: 
       edges: []
@@ -334,8 +191,8 @@ TextureImporter:
         x: 600
         y: 0
         width: 150
-        height: 95
-      alignment: 0
+        height: 150
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -343,8 +200,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 263ac16484c6144d5ae9950f34aaf7d5
-      internalID: -1237605088
+      spriteID: 158a964f1850dbd6b24119dcab3ea5e1
+      internalID: 152716634
       vertices: []
       indices: 
       edges: []
@@ -356,8 +213,8 @@ TextureImporter:
         x: 750
         y: 0
         width: 150
-        height: 95
-      alignment: 0
+        height: 150
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -365,8 +222,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f51fa7d218fb741368adc3359eee5102
-      internalID: 242884821
+      spriteID: cf0037a4b84526e6b90e2996cd932d99
+      internalID: 910156957
       vertices: []
       indices: 
       edges: []
@@ -378,8 +235,8 @@ TextureImporter:
         x: 900
         y: 0
         width: 150
-        height: 95
-      alignment: 0
+        height: 150
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -387,8 +244,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c735aedaa9214ba18280fc435c2bc94
-      internalID: 859282504
+      spriteID: 157e09704814098c7673f4dc40824421
+      internalID: 263603188
       vertices: []
       indices: 
       edges: []
@@ -400,8 +257,8 @@ TextureImporter:
         x: 1050
         y: 0
         width: 150
-        height: 95
-      alignment: 0
+        height: 150
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -409,52 +266,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4294035085f384a55b11bba26f4eb1c9
-      internalID: 663353315
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GasCanBurst_08
-      rect:
-        serializedVersion: 2
-        x: 1200
-        y: 0
-        width: 150
-        height: 95
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 32278a384abb545348f0077b12b0635f
-      internalID: -658911226
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GasCanBurst_09
-      rect:
-        serializedVersion: 2
-        x: 1350
-        y: 0
-        width: 150
-        height: 95
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2e284504cb20d430baeae129d2ca2ce4
-      internalID: -98245940
+      spriteID: 432f13fe6c97e11ec82f8d505404eacf
+      internalID: 1727081820
       vertices: []
       indices: 
       edges: []
@@ -463,7 +276,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: d7910ea3f10d4478999bcb961ecbc4f4
+    spriteID: ec79ac6aa9095957ae7536c2f6657956
     internalID: 0
     vertices: []
     indices: 
@@ -473,20 +286,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      GasCanBurst_00: -2085023798
-      GasCanBurst_01: -1752049301
-      GasCanBurst_02: -543117827
-      GasCanBurst_03: -1844279820
-      GasCanBurst_04: -1237605088
-      GasCanBurst_05: 242884821
-      GasCanBurst_06: 859282504
-      GasCanBurst_07: 663353315
-      GasCanBurst_08: -658911226
-      GasCanBurst_09: -98245940
-      GasCanBurst_10: 6960398207240985807
-      GasCanBurst_11: 117560636660735622
-      GasCanBurst_12: -6980275502257513031
-      GasCanBurst_13: 4841690486699995381
+      GasCanBurst_00: 1384305331
+      GasCanBurst_01: 704156417
+      GasCanBurst_02: 985957123
+      GasCanBurst_03: 897268794
+      GasCanBurst_04: 152716634
+      GasCanBurst_05: 910156957
+      GasCanBurst_06: 263603188
+      GasCanBurst_07: 1727081820
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

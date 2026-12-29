@@ -27,7 +27,7 @@ namespace AniWay
             ("BarrageCore", 16, 9f, true, GroundDevice),
             ("BarrageBullet", 10, 16.7f, true, Flight),
             ("GasCanFlight", 3, 4.3f, false, Flight),   // 3장을 비행 시간 0.7초에 걸쳐(3 ÷ 0.7)
-            ("GasCanBurst", 14, 8.3f, false, GroundBurst),
+            ("GasCanBurst", 8, 16f, false, GroundBurst),
             ("GasAreaSpread", 9, 8.3f, true, GroundArea),
             ("GasAreaFade", 7, 8.3f, false, GroundArea),
         };
