@@ -160,7 +160,7 @@ namespace AniWay
             _departing.flipX = _outward.x > 0;
             _departingAnimator = _departing.GetComponent<Animator>();
             _departingColor = _departing.color;
-            _particleOrigin = _departing.bounds.center;
+            _particleOrigin = BodyBounds.Of(_departing).center;
             _palette = _returning
                 ? BlessingPalette
                 : AnimalFxData.InheritedSkillPalette(chosen.Element);
@@ -261,8 +261,8 @@ namespace AniWay
             }
 
             for (int i = 0; i < _survivors.Count; i++)
-                _recipientBounds[i] = _survivors[i].bounds;
-            _effectFrame = _returning ? _recipientBounds[0] : _departing.bounds;
+                _recipientBounds[i] = BodyBounds.Of(_survivors[i]);
+            _effectFrame = _returning ? _recipientBounds[0] : BodyBounds.Of(_departing);
             foreach (Bounds recipient in _recipientBounds)
                 _effectFrame.Encapsulate(recipient);
             if (_returning)
@@ -304,10 +304,10 @@ namespace AniWay
 
         private void FrameReturn()
         {
-            _effectFrame = _departing.bounds;
+            _effectFrame = BodyBounds.Of(_departing);
             foreach (SpriteRenderer survivor in _survivors)
             {
-                Bounds body = survivor.bounds;
+                Bounds body = BodyBounds.Of(survivor);
                 Vector2 spread = BlessingHaloSpread(body, 1f) + Vector2.one * .20f;
                 _effectFrame.Encapsulate(new Bounds(BlessingHaloCenter(body), spread * 2f));
             }
@@ -433,7 +433,7 @@ namespace AniWay
         {
             var particles = new Particle[count];
             var random = new Random(103);
-            Vector2 extents = _departing.bounds.extents;
+            Vector2 extents = BodyBounds.Of(_departing).extents;
             for (int i = 0; i < count; i++)
             {
                 var dot = new GameObject("Farewell mote");

@@ -106,7 +106,7 @@ namespace AniWay
             float width = isTriggerTarget ? 1.25f : 0.62f;
             if (body != null && body.sprite != null)
             {
-                Bounds bounds = body.bounds;
+                Bounds bounds = BodyBounds.Of(body);
                 if (isTriggerTarget)
                 {
                     center = bounds.center + Vector3.up * Mathf.Min(bounds.size.y * 0.12f, 0.18f);

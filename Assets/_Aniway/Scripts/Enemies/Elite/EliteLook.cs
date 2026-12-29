@@ -157,7 +157,7 @@ namespace AniWay
         void DrawParticles(bool visible, float alpha, float pixel)
         {
             float elapsed = Time.time - _startedAt;
-            Bounds body = _body.bounds;
+            Bounds body = BodyBounds.Of(_body);
             for (int i = 0; i < _particles.Length; i++)
             {
                 SpriteRenderer particle = _particles[i];

@@ -162,7 +162,7 @@ namespace AniWay
         static Rect BodyRect(Camera cam, SpriteRenderer body)
         {
             if (body == null || !body.enabled) return default;
-            Bounds bounds = body.bounds;
+            Bounds bounds = BodyBounds.Of(body);
             Vector2 min = cam.WorldToScreenPoint(bounds.min), max = cam.WorldToScreenPoint(bounds.max);
             return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
         }

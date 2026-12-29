@@ -44,7 +44,7 @@ namespace AniWay
             AnyAttackCancelled = AnyRooted = null;
         }
 
-        Vector2 BodyCenter => _body != null ? (Vector2)_body.bounds.center : (Vector2)transform.position;
+        Vector2 BodyCenter => _body != null ? (Vector2)BodyBounds.Of(_body).center : (Vector2)transform.position;
 
         /// <summary>켜져 있으면 경직 게이지가 차지 않는다(보스의 등장·전환·영구 기절).</summary>
         public bool GaugeLocked { get; set; }
@@ -192,7 +192,7 @@ namespace AniWay
             if (!burning && !wet && !controlled && !_burnVisual.IsVisible && !_wetVisual.IsVisible && !_stunVisual.IsVisible)
                 return;
             Vector2 foot = transform.position;
-            Bounds body = _body != null ? _body.bounds : new Bounds(foot + Vector2.up * 0.35f, new Vector3(0.7f, 0.7f, 0f));
+            Bounds body = _body != null ? BodyBounds.Of(_body) : new Bounds(foot + Vector2.up * 0.35f, new Vector3(0.7f, 0.7f, 0f));
             float size = Mathf.Clamp(body.size.x, 0.75f, 1.5f);
             Vector2 lowBody = new Vector2(body.center.x, Mathf.Lerp(body.min.y, body.max.y, 0.38f));
             _burnVisual.Refresh(StatusFxKind.Burn, burning, transform, lowBody, size, 0.82f);

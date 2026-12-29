@@ -48,7 +48,8 @@ namespace AniWay
         {
             Rect bar = EnemyHpBars.PlayerBarArea;
             if (bar.width > 0f) return new Vector2(bar.center.x, bar.yMin - (FontSize * 0.6f + 4f) * DebugGui.Scale);
-            return DebugGui.ToGui(cam, new Vector2(body.bounds.center.x, body.bounds.max.y + AboveHead));
+            Bounds bounds = BodyBounds.Of(body);
+            return DebugGui.ToGui(cam, new Vector2(bounds.center.x, bounds.max.y + AboveHead));
         }
 
         // 지금 바꿀 수 있는 칸의 키만 [2][3]처럼 붙인다

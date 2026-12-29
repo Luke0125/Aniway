@@ -41,7 +41,7 @@ namespace AniWay
                 SpriteRenderer body = enemy != null ? enemy.BodySprite : boss != null ? boss.BodySprite : null;
                 if (body != null && body.sprite != null)
                 {
-                    Bounds bounds = body.bounds;
+                    Bounds bounds = BodyBounds.Of(body);
                     center = ElectricHead(bounds);
                     if (boss != null) center.x += boss.RenderedFacing.x * bounds.size.x * 0.20f;
                 }

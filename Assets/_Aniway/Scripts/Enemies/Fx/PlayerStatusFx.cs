@@ -54,7 +54,7 @@ namespace AniWay
             float scale = 1f;
             if (body != null && body.sprite != null)
             {
-                Bounds bounds = body.bounds;
+                Bounds bounds = BodyBounds.Of(body);
                 foot = new Vector2(bounds.center.x, bounds.min.y);
                 scale = Mathf.Clamp(Mathf.Max(bounds.size.x, bounds.size.y) / 0.88f, 0.9f, 1.65f);
             }
@@ -111,7 +111,7 @@ namespace AniWay
                 !_attackDown.IsVisible && !_hunger.IsVisible) return;
 
             Vector2 foot = Player.position;
-            Bounds bounds = body != null && body.sprite != null ? body.bounds :
+            Bounds bounds = body != null && body.sprite != null ? BodyBounds.Of(body) :
                 new Bounds(foot + Vector2.up * 0.35f, new Vector3(0.7f, 0.7f, 0f));
             foot.y = bounds.min.y;
             if (body != null && body.enabled && body.sprite != null)

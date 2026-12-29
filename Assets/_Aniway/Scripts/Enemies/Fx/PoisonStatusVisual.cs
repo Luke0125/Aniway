@@ -34,7 +34,7 @@ namespace AniWay
             {
                 // 체력바와 피해 숫자가 뜨는 가운데를 비우고 적의 왼쪽 위에 놓습니다.
                 Vector3 origin = _target.position;
-                Bounds bounds = _body != null ? _body.bounds : new Bounds(origin, Vector3.one);
+                Bounds bounds = _body != null ? BodyBounds.Of(_body) : new Bounds(origin, Vector3.one);
                 Vector2 at = new Vector2(bounds.min.x - BadgeSideGap, bounds.max.y + BadgeUpGap);
                 _badge = FrameFx.Spawn(_data.CobraVenomStacks, at, follow: _target,
                     followOffset: at - (Vector2)origin);

@@ -250,7 +250,7 @@ namespace AniWay
         // → 동물마다 지금까지 본 가장 높은 꼭대기를 기억해 두고 내려가지 않게 쓴다.
         float SteadyArtTop(PlayerAnimalData animal, SpriteRenderer art)
         {
-            float local = art.sprite.bounds.max.y;
+            float local = BodyBounds.Local(art.sprite).max.y;
             if (animal != null)
             {
                 if (_artTops.TryGetValue(animal, out float seen) && seen > local) local = seen;

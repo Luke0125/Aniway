@@ -45,14 +45,14 @@ namespace AniWay
         private static Vector2 Position(Transform target, SpriteRenderer body)
         {
             if (body == null || body.sprite == null) return target.position;
-            Bounds bounds = body.bounds;
+            Bounds bounds = BodyBounds.Of(body);
             return new Vector2(bounds.center.x, bounds.min.y + 0.02f);
         }
 
         private static float Scale(SpriteRenderer body)
         {
             const float ringDiameter = 1.45f;
-            float width = body != null && body.sprite != null ? body.bounds.size.x : 0.9f;
+            float width = body != null && body.sprite != null ? BodyBounds.Of(body).size.x : 0.9f;
             return Mathf.Clamp(width * 1.13f, 0.85f, 2.75f) / ringDiameter;
         }
     }

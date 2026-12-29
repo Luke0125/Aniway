@@ -117,7 +117,7 @@ namespace AniWay
             renderer.GetPropertyBlock(_properties);
             _properties.SetFloat(Melt, amount);
             _properties.SetVector(Foot, _center);
-            _properties.SetFloat(Height, Mathf.Max(0.05f, renderer.bounds.size.y));
+            _properties.SetFloat(Height, Mathf.Max(0.05f, BodyBounds.Of(renderer).size.y));
             renderer.SetPropertyBlock(_properties);
         }
 

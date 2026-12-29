@@ -68,7 +68,7 @@ namespace AniWay
             SpriteRenderer art = BodyArt(body);
             if (art != null && art.sprite != null)
             {
-                float top = art.bounds.max.y - art.transform.position.y;
+                float top = BodyBounds.Of(art).max.y - art.transform.position.y;
                 int id = body.gameObject.GetInstanceID();
                 if (_headTops.TryGetValue(id, out float highest) && highest > top) top = highest;
                 _headTops[id] = top;
