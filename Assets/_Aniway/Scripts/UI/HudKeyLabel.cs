@@ -69,6 +69,13 @@ namespace AniWay
             return name;
         }
 
+        /// <summary>안내 글에 넣는 키 이름: 짧은 이름을 받아 마우스 버튼은 '좌클릭'처럼 읽히는 말로, 비어 있으면 '미지정'으로.</summary>
+        internal static string SpokenName(string shortName)
+        {
+            if (string.IsNullOrEmpty(shortName)) return "미지정";
+            return shortName == "LMB" ? "좌클릭" : shortName == "RMB" ? "우클릭" : shortName;
+        }
+
         public static bool UsesRightMouseIcon(string path) => path == "<Mouse>/rightButton";
 
         public static bool IsMouse(string path) => path != null && path.StartsWith("<Mouse>");

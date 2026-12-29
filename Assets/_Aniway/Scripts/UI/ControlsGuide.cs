@@ -93,14 +93,7 @@ namespace AniWay
 
         static string Line(string name, string keys) => $"<color=#FFD27A>{name}</color><pos=24%>{keys}\n";
 
-        string Key(string action)
-        {
-            string name = _input.KeyName(action);
-            if (string.IsNullOrEmpty(name)) name = "미지정";
-            else if (name == "LMB") name = "좌클릭";
-            else if (name == "RMB") name = "우클릭";
-            return $"<b><color=#FFFFFF>{name}</color></b>";
-        }
+        string Key(string action) => $"<b><color=#FFFFFF>{HudKeyLabel.SpokenName(_input.KeyName(action))}</color></b>";
 
         // 화면 전체를 어둡게 덮는 판 + 가운데 안내 판 + 글자. 뒤 HUD 버튼이 눌리지 않게 덮개가 클릭을 받는다
         void Build(string body, float panelHeight)

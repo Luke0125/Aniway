@@ -65,6 +65,7 @@ namespace AniWay
         public bool IsSwapPaused => Time.time < _swapPausedUntil;
         public float SwapPauseRemaining => Mathf.Max(0f, _swapPausedUntil - Time.time);
         public float ManualCooldownRemaining => Mathf.Max(0f, _nextManualSwapTime - Time.time);
+        internal float SwapPauseSeconds => _swapData != null ? Mathf.Max(0f, _swapData.PauseDuration) : 0f;   // 교대한 뒤 조작이 멈추는 시간(안내 글)
         public SpriteRenderer BodyRenderer => _bodyRenderer;   // 연출(번쩍임·찌그러뜨림)이 몸 그림을 찾을 때 씁니다.
         public event Action<int, int, bool> Swapped;
         /// <summary>교대 키를 눌렀지만 대기가 남았거나 싸울 수 없는 동물이라 바뀌지 않았다(칸 번호). 화면·소리로 알려 줄 때 쓴다.</summary>

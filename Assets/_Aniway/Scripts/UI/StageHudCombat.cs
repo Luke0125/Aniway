@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace AniWay
 {
     /// <summary>HUD 가운데의 전투 정보: 위쪽 웨이브 판 · 보스 체력·경직 막대(이름·상태, 격앙 전 35% 선) · 오염 기둥 3개, 화면 가운데 방 이름 띠,
-    /// 정화 게이지, 화면 밖 적 화살표(네 방향, 그쪽 적 수), 화면 밖의 정화할 곳(HudPurifyMarks).
+    /// 정화 게이지, 화면 밖 적 화살표(네 방향, 그쪽 적 수), 화면 밖의 정화할 곳(HudPurifyMarks), 첫 판 안내 카드(HudHints).
     /// 띠는 줄 세우기(큐): 방에 들어가면 방 이름 → 웨이브가 시작되면 '웨이브 n' → 다 깨면 '방 클리어'를 차례로 1.5초씩 보인다.
     /// 띠가 떠 있는 동안은 띠 자리를 DebugGui에 알린다 → 띠와 겹치는 적 머리 위 표시(IMGUI — 캔버스보다 위에 그려진다)는 그리지 않는다.</summary>
     [DefaultExecutionOrder(220)]
@@ -39,6 +39,7 @@ namespace AniWay
         // 카메라 여유·반투명(HudScreenBands·HudOcclusionFade)이 읽는 위쪽 판: 보스 체력바 · 기둥 칸 · 웨이브 띠 순서
         internal GameObject[] TopPanels => new[] { _bossPanel, _pillarPanel, _wavePanel };
         internal GameObject WavePanel => _wavePanel;
+        internal RectTransform HintCard => _hints != null ? _hints.Card : null;
 
         private readonly int[] _offscreen = new int[4];
         private readonly Queue<string> _bannerQueue = new Queue<string>();
@@ -46,6 +47,7 @@ namespace AniWay
         private Canvas _canvas;
         private PlayerPurification _purification;
         private HudPurifyMarks _purifyMarks;
+        private HudHints _hints;
         private StageLabRoom _lastRoom;
         private int _shownWave;
         private bool _shownClear;
@@ -55,8 +57,13 @@ namespace AniWay
         {
             _purification = _player.GetComponent<PlayerPurification>();
             _canvas = _banner.GetComponentInParent<Canvas>().rootCanvas;
-            if (_edgeMarks.Length > 0)
-                _purifyMarks = new HudPurifyMarks((RectTransform)_edgeMarks[0].transform.parent, _edgeMarks[0].transform.GetSiblingIndex(), _skin);
+            if (_edgeMarks.Length == 0) return;
+            // 화면 밖 표시와 같은 묶음, 같은 그리기 순서에 코드로 만든다
+            var layer = (RectTransform)_edgeMarks[0].transform.parent;
+            int order = _edgeMarks[0].transform.GetSiblingIndex();
+            _purifyMarks = new HudPurifyMarks(layer, order, _skin);
+            _hints = gameObject.AddComponent<HudHints>();
+            _hints.Build(layer, order, _skin, _waveTitle.font, _player, _flow, _camera);
         }
 
         private void OnDisable() => DebugGui.CoveredArea = Rect.zero;

@@ -7,7 +7,7 @@ namespace AniWay
 {
     /// <summary>플레이어나 보스가 화면 끝 UI 칸 뒤에 들어가면 그 칸을 반투명(40%)하게 한다.
     /// 웨이브 판은 잡몹의 몸이나 머리 위 HP 막대가 겹쳐도 흐려진다.
-    /// 구역 7개 — 보스 체력바 · 기둥 칸 · 웨이브 띠 · 왼쪽 위 여정 칸 · 오른쪽 위 방 순서 표시 · 파티 칸 · 스킬 칸(큰 원·대시·습성·다음 스킬).
+    /// 구역 8개 — 보스 체력바 · 기둥 칸 · 웨이브 띠 · 왼쪽 위 여정 칸 · 오른쪽 위 방 순서 표시 · 파티 칸 · 첫 판 안내 카드 · 스킬 칸(큰 원·대시·습성·다음 스킬).
     /// 매 프레임 몸 그림의 화면 사각형과 구역 사각형이 겹치는지 보고, 겹친 구역 안의 그림·글자(Graphic)만 0.15초 동안 흐리게 바꾼다.
     /// 프리팹은 고치지 않는다(그림의 CanvasRenderer 투명도만 곱한다). 게임이 시작되면 스스로 하나 생기고 씬마다 HUD를 찾는다.</summary>
     [DefaultExecutionOrder(230)] // 카메라와 전투 HUD가 이번 프레임의 위치를 정한 뒤에 잰다.
@@ -69,6 +69,7 @@ namespace AniWay
             if (progress != null)
                 foreach (RectTransform corner in progress.CornerPanels) AddZone(corner);   // 여정 칸 · 방 순서 표시
             AddZone(party.PartyRects);
+            if (combat.HintCard != null) AddZone(combat.HintCard);   // 첫 판 안내 카드(뜬 동안만)
             var skills = new List<RectTransform>(party.SkillRects);
             skills.AddRange(party.HabitRects);
             skills.AddRange(party.NextSkillRects);
