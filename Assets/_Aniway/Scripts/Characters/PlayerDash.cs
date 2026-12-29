@@ -106,7 +106,7 @@ namespace AniWay
                 _movement.CancelMotion(this);
                 return;
             }
-            if (_input.DashPressedThisFrame) TryDash();
+            if (_input.DashRequested && TryDash()) _input.UseDash();
         }
 
         public bool TryDash()

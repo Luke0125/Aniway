@@ -75,9 +75,15 @@ namespace AniWay
         {
             if (!_input.isActiveAndEnabled) return;
             // Q와 E를 동시에 누르면 선택을 유지합니다.
-            if (_input.CycleSkillPressedThisFrame != _input.PreviousSkillPressedThisFrame)
-                TryCycleSkill(_input.PreviousSkillPressedThisFrame);
-            if (_input.SkillPressedThisFrame) TryUseSelectedSkill();
+            // 스킬을 바꾸면, 바꾸기 전에 일찍 눌러 둔 입력은 버립니다.
+            if (_input.CycleSkillPressedThisFrame != _input.PreviousSkillPressedThisFrame &&
+                TryCycleSkill(_input.PreviousSkillPressedThisFrame) && !_input.SkillPressedThisFrame)
+                _input.UseSkill();
+            // 쓰는 중인 스킬을 다시 누르는 조작(대지 돌진 멈추기)은 누른 순간에만 받습니다.
+            if (!_input.SkillRequested || (IsBusy && !_input.SkillPressedThisFrame) || !TryUseSelectedSkill()) return;
+            _input.UseSkill();
+            // 스킬보다 먼저 눌러 둔 대시가 방금 시작한 돌진을 취소하지 않게 합니다.
+            _input.UseDash();
         }
 
         public float GetCooldownRemaining(string skillId)

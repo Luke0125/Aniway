@@ -195,8 +195,9 @@ namespace AniWay
         private void LateUpdate()
         {
             if (!IsReady || IsGameOver) return;
-            if (!SwappedThisFrame && _input.isActiveAndEnabled && _input.SwapSlotRequested >= 0)
-                TryManualSwap(_input.SwapSlotRequested);
+            int requested = _input.SwapRequested;
+            if (!SwappedThisFrame && _input.isActiveAndEnabled && requested >= 0 && TryManualSwap(requested))
+                _input.UseSwap();
             if (_dash != null && _dash.IsDashing)
             {
                 float horizontal = _dash.LastDashDirection.x;

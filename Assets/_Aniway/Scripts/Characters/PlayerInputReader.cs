@@ -11,6 +11,8 @@ namespace AniWay
         internal const string HelpAction = "Player/Help";
 
         [SerializeField] private InputActionAsset _inputActions;
+        [SerializeField, Range(0f, 0.4f), Tooltip("대시·스킬·교대를 조금 일찍 눌렀을 때 기억하는 시간(초)입니다. 그 사이에 쓸 수 있게 되면 바로 나갑니다. 0이면 누른 순간에만 받습니다.")]
+        private float _earlyPressSeconds = 0.15f;
 
         internal bool GalleryControlled { get; set; }
 
@@ -33,6 +35,8 @@ namespace AniWay
         private InputAction _summaryAction;
         private InputAction _helpAction;
         private readonly InputAction[] _swapActions = new InputAction[3];
+        private float _dashPressedAt = float.NegativeInfinity, _skillPressedAt = float.NegativeInfinity, _swapPressedAt = float.NegativeInfinity;
+        private int _pressedSwapSlot = -1;
 
         public Vector2 MoveInput { get; private set; }
         public Vector2 AimScreenPosition { get; private set; }
@@ -48,6 +52,15 @@ namespace AniWay
         public bool SummaryHeld { get; private set; }
         public int SwapSlotRequested { get; private set; } = -1;
 
+        // 방금 눌렀거나, 조금 일찍 눌러서 아직 쓰지 못한 입력입니다. 쓴 쪽에서 Use…로 지워 한 번만 나가게 합니다.
+        internal bool DashRequested => IsFresh(_dashPressedAt);
+        internal bool SkillRequested => IsFresh(_skillPressedAt);
+        internal int SwapRequested => IsFresh(_swapPressedAt) ? _pressedSwapSlot : -1;
+        internal void UseDash() => _dashPressedAt = float.NegativeInfinity;
+        internal void UseSkill() => _skillPressedAt = float.NegativeInfinity;
+        internal void UseSwap() => _swapPressedAt = float.NegativeInfinity;
+        private bool IsFresh(float pressedAt) => Time.time - pressedAt <= _earlyPressSeconds;
+
         // 화면 안내용 키 이름(예: "Player/Dash" → "Shift"). 입력 설정의 바인딩을 읽어서 키를 바꾸면 안내 글자도 따라간다.
         public string KeyName(string actionName) => HudKeyLabel.ShortName(HudKeyLabel.BindingPath(_runtimeActions != null ? _runtimeActions : _inputActions, actionName));
 
@@ -60,7 +73,9 @@ namespace AniWay
 
         internal void ClearBlockedInput()
         {
-            if (GameplayBlocked) ClearInput();
+            if (!GameplayBlocked) return;
+            ClearInput();
+            ForgetPresses();
         }
 
         private void OnEnable()
@@ -167,11 +182,21 @@ namespace AniWay
 
         private void Update()
         {
-            if (GalleryControlled || GameplayBlocked)
+            // 창이 떠 있는 동안 누른 것은 기억하지 않습니다.
+            if (GalleryControlled || _gameplayBlockers.Count > 0)
             {
                 ClearInput();
+                ForgetPresses();
                 return;
             }
+            ReadInput();
+            RememberPresses();
+            // 교대 뒤 멈춘 동안에는 아무것도 하지 않지만, 멈춤이 끝나기 직전에 누른 것은 기억해 둡니다.
+            if (GameplayBlocked) ClearInput();
+        }
+
+        private void ReadInput()
+        {
             MoveInput = Vector2.ClampMagnitude(_moveAction.ReadValue<Vector2>(), 1f);
             AimScreenPosition = _aimAction.ReadValue<Vector2>();
             HasAimInput = _aimAction.activeControl != null;
@@ -191,6 +216,22 @@ namespace AniWay
                 if (_swapActions[i].WasPressedThisFrame()) { SwapSlotRequested = i; break; }
         }
 
+        private void RememberPresses()
+        {
+            if (DashPressedThisFrame) _dashPressedAt = Time.time;
+            if (SkillPressedThisFrame) _skillPressedAt = Time.time;
+            if (SwapSlotRequested < 0) return;
+            _swapPressedAt = Time.time;
+            _pressedSwapSlot = SwapSlotRequested;
+        }
+
+        private void ForgetPresses()
+        {
+            UseDash();
+            UseSkill();
+            UseSwap();
+        }
+
         private void OnDisable()
         {
             PlayerKeyBindings.Changed -= RefreshBindings;
@@ -201,6 +242,7 @@ namespace AniWay
             }
 
             ClearInput();
+            ForgetPresses();
         }
 
         private void ClearInput()
