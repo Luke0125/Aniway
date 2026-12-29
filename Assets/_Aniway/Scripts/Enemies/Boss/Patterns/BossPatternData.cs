@@ -7,6 +7,8 @@ namespace AniWay
     public abstract class BossPatternData : ScriptableObject
     {
         public string PatternName = "패턴";
+        [Tooltip("몸 동작 이름. 컨트롤러에서 '이름 + Windup + 방향'(예고)과 '이름 + 방향'(타격) 그림을 찾는다. 비우면 몸은 그대로 서 있다")]
+        public string Motion = "";
 
         [Header("시간(초)")]
         [Tooltip("예고 시간. 일반 공격의 최소 예고는 0.4초입니다.")]

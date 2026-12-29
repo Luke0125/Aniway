@@ -2,29 +2,11 @@ using UnityEngine;
 
 namespace AniWay
 {
-    // 기존 전갈 그림 전체를 기울여 어느 쪽 집게와 꼬리가 움직이는지 보여 줍니다.
-    // 충돌체와 바닥 예고 오브젝트는 움직이지 않습니다.
+    /// <summary>전갈 공격에 붙어 다니는 이펙트(꼬리에 맺히는 독, 모래를 가르는 자국). 보스를 따라다니다가 공격이 끝나거나 끊기면 함께 사라진다.
+    /// 몸 동작은 BossMotion이 맡는다. 충돌체와 바닥 예고 오브젝트는 움직이지 않는다.</summary>
     public sealed class ScorpionAttackPose : MonoBehaviour
     {
-        SpriteRenderer _body;
-        Quaternion _rest;
-        float _from, _to, _started, _duration, _returnSeconds;
         FrameFx _effect;
-
-        internal void Turn(SpriteRenderer body, float from, float to, float seconds, float returnSeconds = 0f)
-        {
-            if (body == null) return;
-            if (_body == null)
-            {
-                _body = body;
-                _rest = body.transform.localRotation;
-            }
-            _from = from;
-            _to = to;
-            _started = Time.time;
-            _duration = Mathf.Max(0.01f, seconds);
-            _returnSeconds = returnSeconds;
-        }
 
         internal void Follow(FxSlot art, Transform owner, Vector2 at, Vector2 direction, float seconds,
             bool fitAnimation = false)
@@ -49,31 +31,7 @@ namespace AniWay
             _effect = null;
         }
 
-        internal void Clear()
-        {
-            StopEffect();
-            if (_body != null) _body.transform.localRotation = _rest;
-            _body = null;
-        }
-
-        void LateUpdate()
-        {
-            if (_body == null) return;
-            float elapsed = Time.time - _started;
-            float angle = Mathf.SmoothStep(_from, _to, elapsed / _duration);
-            if (_returnSeconds > 0f && elapsed >= _duration)
-            {
-                float back = (elapsed - _duration) / _returnSeconds;
-                if (back >= 1f)
-                {
-                    _body.transform.localRotation = _rest;
-                    _body = null;
-                    return;
-                }
-                angle = Mathf.SmoothStep(_to, 0f, back);
-            }
-            _body.transform.localRotation = _rest * Quaternion.Euler(0f, 0f, angle);
-        }
+        internal void Clear() => StopEffect();
 
         void OnDisable() => Clear();
     }

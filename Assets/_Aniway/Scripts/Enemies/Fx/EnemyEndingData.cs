@@ -3,9 +3,10 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>적의 마지막 장면 그림(정화·처치). 동물마다 한 칸이고, 여기에 없는 적(드론·보스)은 예전처럼 흐려지며 사라진다.
+    /// <summary>적과 보스의 마지막 장면 그림(정화·처치). 동물마다 한 칸이고, 여기에 없는 적(드론)은 예전처럼 흐려지며 사라진다.
     /// Resources 폴더(ScriptableObjects/Enemies/Resources)에 두고 코드가 이름으로 읽는다 → 프리팹에 연결하지 않아도 된다.
-    /// 모든 그림은 적의 다른 그림과 같은 칸(80×60)·같은 기준점이라 몸 그림 자리에 그대로 바꿔 끼운다.</summary>
+    /// 모든 그림은 그 적의 다른 그림과 기준점이 같아서 몸 그림 자리에 그대로 바꿔 끼운다.
+    /// 보스는 정화 1(Reveal)을 본체를 정화하는 진행도에 맞춰 보이고(BossFeedback), 엘리트와 결정 칸은 비워 둔다.</summary>
     [CreateAssetMenu(menuName = "AniWay/적/정화·처치 마지막 장면 데이터", fileName = ResourceName)]
     public sealed class EnemyEndingData : ScriptableObject
     {

@@ -38,7 +38,7 @@ MonoBehaviour:
   PillarPrompt: "[{0}] \uC815\uD654"
   PillarPromptHeight: 0.45
   PillarPromptSize: 3.2
-  StunTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.5}
+  StunTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.25}
   StarColor: {r: 1, g: 0.88, b: 0.3, a: 1}
   StarCount: 3
   StarSize: 0.22
@@ -46,6 +46,7 @@ MonoBehaviour:
   StarTurnsPerSecond: 0.7
   StarOrbitFlatten: 0.35
   StarHeight: 0.3
+  StarOffset: {x: 0, y: 0}
   StunShakeSeconds: 0.25
   StunShakeAmplitude: 0.15
   StunRingRadius: 2

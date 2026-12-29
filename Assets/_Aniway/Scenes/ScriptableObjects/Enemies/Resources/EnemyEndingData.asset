@@ -524,3 +524,144 @@ MonoBehaviour:
     - {x: 0.1354, y: 0.3021, z: 0.677}
     - {x: 0.2604, y: 0.3438, z: 0.715}
     - {x: 0.2812, y: 0.4271, z: 0.792}
+  - Enemy: {fileID: 11400000, guid: 57257762f491d499fbbcf8ec83ed1021, type: 2}
+    Reveal:
+    - {fileID: 244637158, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 241578055, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1727425300, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1049051021, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 94292212, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 951699837, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1883240559, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 604748553, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 560721785, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 2055820964, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    EliteReveal: []
+    Happy:
+    - {fileID: 2055820964, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1357724889, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1615830613, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1301194297, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1615830613, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1471655447, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1615830613, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1301194297, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    Dissolve:
+    - {fileID: 1071939544, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 2103729230, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 849653726, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 484131086, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 912745644, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 408007828, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1335830353, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 237710451, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 893591366, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1455854387, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    Ash:
+    - {fileID: 356218795, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1217938230, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1503508965, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 2131561152, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1750268534, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1375277591, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 797208990, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1561968402, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1497209966, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    - {fileID: 1632581610, guid: 886930b6a401dfd3c15accfbe0248180, type: 3}
+    EliteAsh: []
+    Crystals: []
+    EliteCrystals: []
+  - Enemy: {fileID: 11400000, guid: c026ccb4bab89bc4bbb104ae8ac291d8, type: 2}
+    Reveal:
+    - {fileID: 1582492016, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 548976925, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 187244961, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1896818588, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1969535442, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 464506792, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1106901584, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1918740169, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 714859732, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 101924311, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    EliteReveal: []
+    Happy:
+    - {fileID: 101924311, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 5264792, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 997818732, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1458796181, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 997818732, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1592022198, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 997818732, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1458796181, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    Dissolve:
+    - {fileID: 1231454851, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1974957415, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 842252453, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 997892070, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 170590957, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 700494177, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 246147877, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 916433595, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1220566895, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1622975692, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    Ash:
+    - {fileID: 205497103, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 794457893, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1043050898, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 409164663, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1426553363, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 607119515, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 591157115, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 2104574399, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1805597847, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    - {fileID: 1327786674, guid: bc495617df2d3d5f9ee5e9d1feb83b85, type: 3}
+    EliteAsh: []
+    Crystals: []
+    EliteCrystals: []
+  - Enemy: {fileID: 11400000, guid: fe17c04ef31c9c847b973f0c20d73526, type: 2}
+    Reveal:
+    - {fileID: 47094447, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1425840538, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1107720445, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 246468704, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 925888369, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 317409335, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1913528016, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1496635190, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1916992966, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 15318808, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    EliteReveal: []
+    Happy:
+    - {fileID: 15318808, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1464047912, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1992504577, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1438658591, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1992504577, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1955924006, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1992504577, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1438658591, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    Dissolve:
+    - {fileID: 918034880, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 906400025, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 922589064, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 97690704, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1579896901, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1994608630, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 277323244, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1820759572, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 2037843981, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 182657990, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    Ash:
+    - {fileID: 227498584, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 566627115, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1095615601, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 641145114, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 2120984424, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1495290719, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 37984450, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 998848574, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 1667891905, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    - {fileID: 528417660, guid: 289b974621203eddd290c0b7dbaf71aa, type: 3}
+    EliteAsh: []
+    Crystals: []
+    EliteCrystals: []

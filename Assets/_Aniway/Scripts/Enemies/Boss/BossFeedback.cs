@@ -5,8 +5,8 @@ namespace AniWay
 {
     /// <summary>보스 연출. 보스의 알림과 상태를 '듣고 읽기만' 해서 도형·글자로 보여 준다(보스 행동은 바꾸지 않는다 — 관찰자).
     /// 35% 순간: 무적 1초 동안 흰 덮개 깜빡임·흔들림·보라 고리·'약해짐!' / 격앙: 몸 뒤 붉은 오라 맥박과 방패 / 기둥 가까이: '[정화 키] 정화' /
-    /// 영구 기절: 회색 덮개·도는 별·'기절 [정화 키] 길게 눌러 정화' / 본체 정화 중: 덮개가 하늘색으로 / 정화 완료·처치: 고리·흔들림·글자.
-    /// 몸 색 자체는 상태 효과 색(EnemyStatus)이 매 프레임 칠하므로 건드리지 않고, 몸 앞뒤에 따로 둔 그림만 바꾼다. 수치는 BossFxData에 있다.
+    /// 영구 기절: 회색 덮개·도는 별·'기절 [정화 키] 길게 눌러 정화' / 본체 정화 중: 오염이 발끝부터 걷히는 그림(없으면 덮개가 하늘색으로) / 정화 완료·처치: 고리·흔들림·글자.
+    /// 몸 색 자체는 상태 효과 색(EnemyStatus)이 매 프레임 칠하므로 건드리지 않는다. 몸 그림은 정화 중에만 바꿔 끼운다(그 밖의 동작은 BossMotion). 수치는 BossFxData에 있다.
     /// 덮개는 몸 모양 그대로의 실루엣(SpriteFlash, 재질은 HitFxData)이다. HitFxData가 없을 때만 예전처럼 둥근 원(_overlay)에 칠한다.
     /// 땅속에 숨은 동안(몸 그림이 꺼짐) 덮개도 숨는다 → 덮개만 허공에 보이지 않는다.</summary>
     [RequireComponent(typeof(BossBrain))]
@@ -21,11 +21,17 @@ namespace AniWay
         [Tooltip("안내 글자(기절한 보스 위·가까운 기둥 위)")]
         [SerializeField] TextMeshPro _prompt;
 
+        const int RevealMotes = 7;   // 오염이 한 단계 걷힐 때마다 오르는 빛 알갱이
+
         BossBrain _boss;
         BossPurifyChannel _channel;
+        EnemyStatus _status;
         BossFxData _fx;
         SpriteRenderer _defenseBadge;
         SpriteFlash _flash;   // 몸 모양 덮개. 없으면 둥근 원 덮개에 칠한다
+        Sprite[] _reveal;     // 본체를 정화하는 동안 오염이 걷히는 그림. 없으면 덮개 색으로만 알린다
+        int _revealed;        // 지금까지 걷힌 그림 번호. 정화를 멈추면 처음부터
+        Vector3 _stunHome;    // 별이 도는 자리(옮기기 전)
         string _key;
         string _stunLabel;
         float _flashUntil;
@@ -46,13 +52,18 @@ namespace AniWay
                 enabled = false;
                 return;
             }
-            GetComponent<EnemyStatus>().SetBaseColor(_fx.BodyColor);
+            _status = GetComponent<EnemyStatus>();
+            _status.SetBaseColor(_fx.BodyColor);
             RefreshPurifyKey();
             PlayerKeyBindings.Changed += RefreshPurifyKey;
             _stunLabel = $"<color=#{ColorUtility.ToHtmlStringRGB(_fx.StarColor)}>{_fx.StunText}</color>\n";
             HitFxData hitFx = HitFxData.Load();
             _flash = hitFx != null ? SpriteFlash.On(_boss.BodySprite, hitFx.FlashMaterial) : null;
             if (_flash != null) _overlay.gameObject.SetActive(false);   // 몸 모양 덮개를 쓰면 둥근 원은 늘 꺼 둔다
+            EnemyEndingData endings = EnemyEndingData.Load();
+            EnemyEndingData.Art ending = endings != null ? endings.ArtOf(_boss.Data) : null;
+            if (ending != null && ending.Reveal.Length > 0 && _boss.BodySprite != null) _reveal = ending.Reveal;
+            _stunHome = _stunMark.localPosition;
             _boss.WeakenStarted += OnWeakenStarted;
             _boss.Staggered += OnStaggered;
             _boss.PermanentlyStunned += OnStunned;
@@ -84,8 +95,32 @@ namespace AniWay
             UpdatePrompt();
         }
 
+        // 애니메이터가 이번 프레임의 기절 그림을 넣은 뒤에 정화되는 그림으로 바꿔 끼운다. 정화를 멈추면 다시 기절 그림이 보인다
+        void UpdateReveal()
+        {
+            if (_reveal == null || _finished || !IsPurifyingBody)
+            {
+                if (_revealed > 0 && !_finished) _status.SetBaseColor(_fx.BodyColor);
+                _revealed = 0;
+                return;
+            }
+            SpriteRenderer body = _boss.BodySprite;
+            int step = Mathf.Min((int)(_channel.Progress * _reveal.Length), _reveal.Length - 1);
+            body.sprite = _reveal[step];
+            if (step <= _revealed) return;
+            _revealed = step;
+            _status.SetBaseColor(Color.Lerp(_fx.BodyColor, Color.white, _channel.Progress));   // 오염 때문에 어둡던 몸도 함께 밝아진다
+            // 빛이 지나간 높이에서 맑은 빛 알갱이가 오른다
+            Bounds bounds = BodyBounds.Of(body);
+            float height = Mathf.Lerp(bounds.min.y + bounds.size.y * 0.2f, bounds.center.y + bounds.size.y * 0.15f, _channel.Progress);
+            for (int i = 0; i < RevealMotes; i++)
+                PixelBits.Emit(new Vector2(bounds.center.x + Random.Range(-0.45f, 0.45f) * bounds.size.x, height),
+                    new Vector2(Random.Range(-0.3f, 0.3f), Random.Range(0.5f, 1f)), 0f, Random.Range(0.35f, 0.6f), i % 3 == 0 ? 3 : 2, _fx.CleanColor);
+        }
+
         void LateUpdate()
         {
+            UpdateReveal();
             bool show = !_finished && _fx.DefenseBadge != null && _boss.EnragedDamageReduction > 0f
                 && !_boss.IsBurrowed && BodyShown;
             if (!show)
@@ -107,7 +142,7 @@ namespace AniWay
 
             // 중독 표시는 왼쪽 위에 오므로 방패는 몸의 오른쪽 위를 따라갑니다.
             SpriteRenderer body = _boss.BodySprite;
-            Bounds bounds = body != null ? body.bounds
+            Bounds bounds = body != null ? BodyBounds.Of(body)
                 : new Bounds(transform.position, Vector3.one * (_boss.Data.BodyRadius * 2f));
             _defenseBadge.transform.position = new Vector3(bounds.max.x + 0.24f, bounds.max.y + 0.12f, transform.position.z);
             _defenseBadge.enabled = true;
@@ -133,7 +168,7 @@ namespace AniWay
             _aura.color = c;
         }
 
-        // 덮개의 우선순위: 35% 무적 깜빡임 → 기절(정화 중이면 하늘색으로) → 없음
+        // 덮개의 우선순위: 35% 무적 깜빡임 → 기절(정화 중이면 걷히거나 하늘색으로) → 없음
         void UpdateOverlay(float now)
         {
             Color c = Color.clear;
@@ -145,7 +180,8 @@ namespace AniWay
             else if (_boss.IsPermanentlyStunned)
             {
                 float progress = IsPurifyingBody ? _channel.Progress : 0f;
-                c = Color.Lerp(_fx.StunTint, _fx.CleanColor, progress);
+                // 정화되는 그림이 있으면 덮개는 일찍 걷어 그림을 보여 준다
+                c = _reveal != null ? Color.Lerp(_fx.StunTint, Color.clear, progress * 4f) : Color.Lerp(_fx.StunTint, _fx.CleanColor, progress);
             }
             Paint(c);
         }
@@ -166,6 +202,8 @@ namespace AniWay
             bool on = _boss.IsPermanentlyStunned;
             _stunMark.gameObject.SetActive(on);
             if (!on) return;
+            Vector2 offset = _fx.StarOffset;
+            _stunMark.localPosition = _stunHome + new Vector3(_boss.RenderedFacing.x < 0f ? -offset.x : offset.x, offset.y, 0f);
             int count = _stunMark.childCount;
             float turn = now * _fx.StarTurnsPerSecond * Mathf.PI * 2f;
             for (int i = 0; i < count; i++)
@@ -232,7 +270,7 @@ namespace AniWay
             Finish(_fx.KilledColor, _fx.KilledText, _fx.KilledShakeSeconds, _fx.KilledShakeAmplitude);
         }
 
-        // 몸은 EnemyHealth가 0.3초 동안 흐리게 지운다. 고리·글자는 따로 떨어진 오브젝트라 그 뒤에도 남는다
+        // 몸은 마지막 장면(EnemyEnding)이 빛이나 재로 지운다. 고리·글자는 따로 떨어진 오브젝트라 그 뒤에도 남는다
         void Finish(Color color, string text, float shakeSeconds, float shakeAmplitude)
         {
             _finished = true;

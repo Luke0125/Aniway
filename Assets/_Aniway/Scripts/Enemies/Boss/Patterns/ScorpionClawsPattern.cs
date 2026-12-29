@@ -9,6 +9,9 @@ namespace AniWay
     {
         public FxSlot LeftArt;
         public FxSlot RightArt;
+        [Tooltip("보는 방향의 왼쪽·오른쪽 집게로 베는 몸 동작 이름")]
+        public string LeftMotion = "ClawL";
+        public string RightMotion = "ClawR";
         [Min(1)] public int HitDamage = 14;
         [Min(0.1f)] public float Radius = 3.1f;
         [Range(1f, 90f)] public float SideOffset = 45f;
@@ -48,15 +51,17 @@ namespace AniWay
         {
             boss.Telegraphs[0].ShowSector(cast.Origin, direction, Radius, HalfAngle);
             boss.FillTelegraphs(seconds);   // 예고 안쪽이 이번 집게가 나가는 순간 꽉 차게
-            float side = Mathf.Sign(Vector2.SignedAngle(cast.Dir, direction));
-            boss.SequencePose.Turn(boss.BodySprite, 0f, side * 13f, seconds);
+            boss.PlayWindup(MotionFor(cast, direction), seconds);
         }
+
+        // 베는 쪽에 있는 집게를 쓴다
+        string MotionFor(BossCast cast, Vector2 direction) =>
+            Vector2.SignedAngle(cast.Dir, direction) > 0f ? LeftMotion : RightMotion;
 
         void Strike(BossBrain boss, BossCast cast, Vector2 direction)
         {
-            float side = Mathf.Sign(Vector2.SignedAngle(cast.Dir, direction));
-            boss.SequencePose.Turn(boss.BodySprite, side * 13f, -side * 16f, Active);
-            FxSlot art = side > 0f ? LeftArt : RightArt;
+            boss.PlayStrike(MotionFor(cast, direction));
+            FxSlot art = Vector2.SignedAngle(cast.Dir, direction) > 0f ? LeftArt : RightArt;
             if (art?.Prefab != null)
             {
                 FrameFx effect = FrameFx.Spawn(art, cast.Origin, MathUtil.AngleOf(direction),

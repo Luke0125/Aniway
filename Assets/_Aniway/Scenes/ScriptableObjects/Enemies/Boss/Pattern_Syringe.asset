@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pattern_Syringe
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossVolleyPattern
   PatternName: "\uC8FC\uC0AC\uAE30 \uD22C\uCC99"
+  Motion: Shoot
   Telegraph: 0.7
   Active: 0.15
   Recover: 0.6

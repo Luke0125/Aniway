@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pattern_Crocodile_Roll
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossAreaPattern
   PatternName: "\uB370\uC2A4\uB864"
+  Motion: Roll
   Telegraph: 0.6
   Active: 0.2
   ReuseSeconds: 5

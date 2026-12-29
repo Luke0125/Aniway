@@ -12,7 +12,6 @@ namespace AniWay
     public class BossBrain : MonoBehaviour, IEnemyBody, IPullReceiver, ICombatState
     {
         public enum State { Intro, Move, Telegraph, Attack, Recover, Stagger, Transition, Stunned, Dead }
-        enum MotionDirection { Front, Back, Left, Right }
 
         const float TargetSearchInterval = 0.5f;
 
@@ -41,14 +40,13 @@ namespace AniWay
         int _strikes;   // 지금 패턴에서 나간 타격 수(이어지는 공격 알림에 쓴다)
         BossBurrowEffect _burrowEffect;
         Vector2 _burrowOrigin;
-        MotionDirection _motionDirection;
+        BossMotion _motion;             // 공격·약해짐·기절 동작. Animator가 없으면 null
+        BossFacing _motionDirection;
         bool _motionWalking;
+        bool _motionPlayed;             // 동작이 끝난 뒤 걷기·대기를 다시 틀어야 한다
         bool _stepping;
         Vector2 _attackFacing;
-        float _tailPhaseStartedAt;
         float _telegraphStartedAt;   // 지금 패턴의 예고를 시작한 시각
-        Quaternion _tailRestRotation;
-        bool _tailPoseActive;
         ScorpionAttackPose _sequencePose;
         float _fullRecoveryUntil;
         ScorpionClawsPattern _closeInClaws;
@@ -63,9 +61,9 @@ namespace AniWay
                 if (_motionAnimator == null) return _sprite != null && _sprite.flipX ? Vector2.left : Vector2.right;
                 return _motionDirection switch
                 {
-                    MotionDirection.Left => Vector2.left,
-                    MotionDirection.Right => Vector2.right,
-                    MotionDirection.Back => Vector2.up,
+                    BossFacing.Left => Vector2.left,
+                    BossFacing.Right => Vector2.right,
+                    BossFacing.Back => Vector2.up,
                     _ => Vector2.down,
                 };
             }
@@ -161,6 +159,7 @@ namespace AniWay
                 _body.forceReceiveLayers = _body.forceReceiveLayers.value & ~_targetLayers.value;
             }
             GroundShadow.Follow(_sprite);
+            if (_motionAnimator != null) _motion = new BossMotion(_motionAnimator, _sprite);
             Rng = new System.Random(_settings.Seed);
             _mover = new BossMover(_settings, _data, GroundObstacleLayers, Rng);
             _chooser = new BossPatternChooser(Rng);
@@ -253,11 +252,17 @@ namespace AniWay
 
         void LateUpdate()
         {
-            UpdateTailPose();
             if (_motionAnimator == null)
             {
                 if (_sprite != null && Target != null && !(CurrentPattern is BossTailSweepPattern))
                     _sprite.flipX = Target.position.x < transform.position.x;
+                return;
+            }
+            // 공격·약해짐·기절 동작이 나오는 동안에는 걷기·대기로 바꾸지 않고 방향도 그대로 둔다
+            if (_motion.Tick())
+            {
+                _motionDirection = _motion.Facing;
+                _motionPlayed = true;
                 return;
             }
 
@@ -266,22 +271,50 @@ namespace AniWay
             Vector2 facing = walking ? velocity : TargetPosition - Position;
             if (Current == State.Telegraph || Current == State.Attack) facing = _attackFacing;
 
-            MotionDirection direction = _motionDirection;
-            if (facing.sqrMagnitude > 0.0001f)
-            {
-                direction = Mathf.Abs(facing.x) > Mathf.Abs(facing.y)
-                    ? (facing.x < 0f ? MotionDirection.Left : MotionDirection.Right)
-                    : (facing.y > 0f ? MotionDirection.Back : MotionDirection.Front);
-            }
-            if (direction == _motionDirection && walking == _motionWalking) return;
+            BossFacing direction = FacingOf(facing);
+            if (direction == _motionDirection && walking == _motionWalking && !_motionPlayed) return;
 
-            float progress = walking && _motionWalking
+            float progress = walking && _motionWalking && !_motionPlayed
                 ? _motionAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime % 1f
                 : 0f;
-            _motionAnimator.Play($"Base Layer.{(walking ? "Walk" : "Idle")}{direction}", 0, progress);
+            if (_sprite != null) _sprite.flipX = false;   // 한쪽만 그린 동작을 뒤집어 보인 뒤일 수 있다
+            _motion.Show((walking ? "Walk" : "Idle") + direction, progress);
             _motionDirection = direction;
             _motionWalking = walking;
+            _motionPlayed = false;
         }
+
+        // 네 방향 가운데 가장 가까운 쪽. 방향이 없으면 지금 보는 쪽
+        BossFacing FacingOf(Vector2 facing)
+        {
+            if (facing.sqrMagnitude <= 0.0001f) return _motionDirection;
+            return Mathf.Abs(facing.x) > Mathf.Abs(facing.y)
+                ? (facing.x < 0f ? BossFacing.Left : BossFacing.Right)
+                : (facing.y > 0f ? BossFacing.Back : BossFacing.Front);
+        }
+
+        // 옆모습 하나만 그린 동작을 왼쪽으로 뒤집을지. 옆을 보고 있었으면 그쪽, 아니면 플레이어가 있는 쪽
+        bool LooksLeft => _motionDirection == BossFacing.Left ||
+            (_motionDirection != BossFacing.Right && TargetPosition.x < Position.x);
+
+        /// <summary>준비 동작을 seconds(예고 시간)에 맞춰 보이고, 공격이 나갈 때까지 마지막 자세로 버틴다. 이름이 비었거나 그림이 없으면 지금 그림 그대로다.</summary>
+        internal void PlayWindup(string motion, float seconds)
+        {
+            if (_motion == null) return;
+            _motionDirection = FacingOf(_attackFacing);
+            _motion.Windup(motion, _motionDirection, LooksLeft, seconds);
+        }
+
+        /// <summary>타격 동작. 실제로 맞는 순간에 부른다.</summary>
+        internal void PlayStrike(string motion)
+        {
+            if (_motion == null) return;
+            _motionDirection = FacingOf(_attackFacing);
+            _motion.Strike(motion, _motionDirection, LooksLeft);
+        }
+
+        /// <summary>쓰러지는 동작을 시작하고 걸리는 시간(초)을 돌려준다. 그림이 없으면 0이다.</summary>
+        internal float PlayDown() => _motion != null ? _motion.Down(_motionDirection, LooksLeft) : 0f;
 
         IEnumerator IntroRoutine()
         {
@@ -329,7 +362,7 @@ namespace AniWay
                 if (_pendingStagger <= 0f) continue;
                 float wait = _pendingStagger;
                 _pendingStagger = 0f;
-                BeginStagger();
+                BeginStagger(wait);
                 yield return new WaitForSeconds(wait);
             }
         }
@@ -359,6 +392,7 @@ namespace AniWay
             if (fullRecovery) _fullRecoveryUntil = Time.time + recoverySeconds;
             Current = State.Recover;
             CurrentPattern = null;
+            if (_motion != null) _motion.HoldUntil(Time.time + recoverySeconds);
             yield return new WaitForSeconds(recoverySeconds);
             if (_sequencePose != null) _sequencePose.Clear();
         }
@@ -371,10 +405,11 @@ namespace AniWay
             _chooser.MarkUsed(pattern);
             Current = State.Telegraph;
             _attackFacing = pattern is BossTailSweepPattern ? RenderedFacing : TargetPosition - Position;
-            _tailPhaseStartedAt = Time.time;
             _telegraphStartedAt = Time.time;
-            BossCast cast = pattern.ShowTelegraph(this);
             float telegraphSeconds = comboTelegraph ?? pattern.TelegraphSeconds;
+            // 앞 타격에서 바로 이어지는 공격은 앞 타격의 그림이 끝까지 보이게 준비 동작을 넣지 않는다
+            if (!comboTelegraph.HasValue) PlayWindup(pattern.Motion, telegraphSeconds);
+            BossCast cast = pattern.ShowTelegraph(this);
             FillTelegraphs(telegraphSeconds + pattern.HitDelay);   // 예고 안쪽이 실제로 맞는 순간에 한 번 꽉 차게(가스통은 그 뒤 떨어질 자리 원이 이어서 찬다)
             AnyTelegraphed?.Invoke(this, pattern, cast, telegraphSeconds);
             if (pattern is BossAreaPattern area && area.Burrow)
@@ -385,8 +420,8 @@ namespace AniWay
             HideTelegraphs();
 
             Current = State.Attack;
-            _tailPhaseStartedAt = Time.time;
             pattern.Perform(this, cast);
+            if (!IsBurrowed) PlayStrike(pattern.Motion);   // 아직 땅속이면 솟는 순간에 패턴이 부른다(모래 가르기)
             _strikes = 1;
             AnyAttackPerformed?.Invoke(this, pattern, cast);
             if (pattern is ScorpionSequencePattern sequence)
@@ -395,7 +430,6 @@ namespace AniWay
                 if (!sequence.KeepsFullRecovery && _sequencePose != null) _sequencePose.Clear();
             }
             else if (waitForActive) yield return new WaitForSeconds(pattern.Active);
-            ResetTailPose();
         }
 
         internal void BeginSequenceWarning(Vector2 facing)
@@ -457,30 +491,6 @@ namespace AniWay
             _stepping = false;
         }
 
-        void UpdateTailPose()
-        {
-            if (_sprite == null || !(CurrentPattern is BossTailSweepPattern tail)) return;
-            if (!_tailPoseActive)
-            {
-                _tailRestRotation = _sprite.transform.localRotation;
-                _tailPoseActive = true;
-            }
-
-            float elapsed = Time.time - _tailPhaseStartedAt;
-            float angle = Current == State.Telegraph
-                ? Mathf.Lerp(0f, -10f, elapsed / tail.TelegraphSeconds)
-                : Mathf.Lerp(-10f, 20f, elapsed / Mathf.Max(0.01f, tail.Active));
-            // 몸의 그림만 틀고, 콜라이더와 예고 범위는 고정합니다.
-            _sprite.transform.localRotation = _tailRestRotation * Quaternion.Euler(0f, 0f, angle);
-        }
-
-        void ResetTailPose()
-        {
-            if (!_tailPoseActive) return;
-            if (_sprite != null) _sprite.transform.localRotation = _tailRestRotation;
-            _tailPoseActive = false;
-        }
-
         IEnumerator BurrowTelegraph(BossAreaPattern area, BossCast cast, float telegraphSeconds)
         {
             if (area.BurrowHealPerTick > 0 && area.BurrowHealTickCount > 0)
@@ -515,6 +525,7 @@ namespace AniWay
             if (_burrowEffect != null) _burrowEffect.Sample(1f);
             SetBodyPosition(cast.Aim);
             _telegraphs[0].MovePinnedCircle(cast.Aim);
+            if (_motion != null) _motion.ShowLastPicture();   // 파고드는 자세에서 뛰어오르기 직전 자세로
             if (_burrowEffect != null) _burrowEffect.Rise(riseSeconds);
             yield return new WaitForSeconds(riseSeconds);
         }
@@ -561,14 +572,15 @@ namespace AniWay
 
         IEnumerator StaggerRoutine(float seconds)
         {
-            BeginStagger();
+            BeginStagger(seconds);
             yield return new WaitForSeconds(seconds);
             yield return MainLoop();
         }
 
-        void BeginStagger()
+        void BeginStagger(float seconds)
         {
             Current = State.Stagger;
+            if (_motion != null) _motion.Pose("Stagger", _motionDirection, LooksLeft, seconds);
             Staggered?.Invoke();
         }
 
@@ -587,6 +599,7 @@ namespace AniWay
         IEnumerator TransitionRoutine()
         {
             Current = State.Transition;
+            if (_motion != null) _motion.Pose("Weaken", _motionDirection, LooksLeft, _settings.TransitionSeconds);
             Protect(true);
             yield return new WaitForSeconds(_settings.TransitionSeconds);
             Protect(false);
@@ -603,6 +616,7 @@ namespace AniWay
             _hazards.ClearAll();
             Protect(true);
             Current = State.Stunned;
+            if (_motion != null) _motion.PoseForever("Stun", _motionDirection, LooksLeft);
             PermanentlyStunned?.Invoke();
         }
 
@@ -690,12 +704,12 @@ namespace AniWay
             StopAllCoroutines();
             ResetCloseIn();
             _stepping = false;
-            ResetTailPose();
             if (_sequencePose != null) _sequencePose.Clear();
             // 벽 아래에서 매복이 끊겼다면 안전한 잠수 시작점에서 다시 드러납니다.
             if (IsBurrowed && Physics2D.OverlapCircle(Position, _data.BodyRadius, GroundObstacleLayers) != null)
                 SetBodyPosition(_burrowOrigin);
             SetBurrow(false);
+            if (_motion != null) _motion.Stop();   // SetBurrow가 되돌린 재생 빠르기까지 원래대로
             HideTelegraphs();
             CurrentPattern = null;
             _pendingStagger = 0f;

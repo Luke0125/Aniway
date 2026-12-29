@@ -7,12 +7,14 @@ namespace AniWay
     [CreateAssetMenu(menuName = "AniWay/적/전갈 패턴/꼬리 세 번 찍기")]
     public sealed class ScorpionTailStompPattern : ScorpionSequencePattern
     {
-        const float StrikePoseSeconds = 0.12f;
-        const float FinalPoseReturnSeconds = 0.20f;
+        const float HeavyImpactSeconds = 0.32f;
 
         public FxSlot ImpactArt;
         public FxSlot SecondImpactArt;
         public FxSlot HeavyImpactArt;
+        [Tooltip("앞의 두 번과 마지막 한 번의 몸 동작 이름. 마지막은 꼬리가 땅에 박혀 회복이 끝날 때 뽑힌다")]
+        public string LightMotion = "Stomp";
+        public string HeavyMotion = "Heavy";
         [Min(1)] public int LightDamage = 12;
         [Min(1)] public int HeavyDamage = 22;
         [Min(0.1f)] public float LightRadius = 1.05f;
@@ -55,31 +57,23 @@ namespace AniWay
             boss.Telegraphs[0].ShowCircle(cast.Aim, heavy ? HeavyRadius : LightRadius, followBody: false);
             if (heavy) boss.Telegraphs[0].ShowLockOutline(boss.Settings.Fx != null ? boss.Settings.Fx.RingSprite : null);
             boss.FillTelegraphs(seconds);   // 예고 안쪽이 이번 찍기가 떨어지는 순간 꽉 차게
-            SpawnPose(boss, cast, 0f, heavy ? -30f : -12f, seconds);
+            boss.PlayWindup(heavy ? HeavyMotion : LightMotion, seconds);
         }
 
         void Strike(BossBrain boss, BossCast cast, int strike)
         {
             bool heavy = strike == 2;
             float radius = heavy ? HeavyRadius : LightRadius;
-            // 타격 자세는 반격 시간이 끝나기 전에 원래 각도로 돌아갑니다.
-            SpawnPose(boss, cast, heavy ? -30f : -12f, heavy ? 24f : 12f, StrikePoseSeconds,
-                heavy ? FinalPoseReturnSeconds : 0f);
+            boss.PlayStrike(heavy ? HeavyMotion : LightMotion);
             var hits = new List<IDamageable>();
             HitScan.Circle(cast.Aim, radius, boss.TargetLayers, hits);
             Damage(boss, hits, heavy ? HeavyDamage : LightDamage);
             FxSlot art = heavy ? HeavyImpactArt : strike == 1 && SecondImpactArt?.Prefab != null ? SecondImpactArt : ImpactArt;
             if (art?.Prefab == null) return;
-            float seconds = heavy ? StrikePoseSeconds + FinalPoseReturnSeconds : Active;
+            float seconds = heavy ? HeavyImpactSeconds : Active;
             // 세 그림 모두 원형 테두리의 반경을 1m로 가져옵니다.
             FrameFx.Spawn(art, cast.Aim, MathUtil.AngleOf(cast.Dir), scaleMultiplier: radius,
                 speed: art.Prefab.Duration / Mathf.Max(0.01f, seconds));
-        }
-
-        static void SpawnPose(BossBrain boss, BossCast cast, float from, float to, float seconds, float returnSeconds = 0f)
-        {
-            float side = cast.Dir.x < 0f ? -1f : 1f;
-            boss.SequencePose.Turn(boss.BodySprite, from * side, to * side, seconds, returnSeconds);
         }
     }
 }

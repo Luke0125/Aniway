@@ -9,7 +9,7 @@ namespace AniWay
     /// 쓰러짐(HP 0)과 정화 완료는 같은 순서로 끝난다(D5): 몸 충돌을 바로 끄고 → 알림을 보내고 → 마지막 장면(EnemyEnding)을 보이고 사라진다.</summary>
     public class EnemyHealth : MonoBehaviour, IDamageable
     {
-        const float LeaveFadeSeconds = 0.3f;   // 쓰러짐·정화 뒤 흐려지며 사라지는 시간(D5 — 마지막 장면 그림이 없는 드론·보스)
+        const float LeaveFadeSeconds = 0.3f;   // 쓰러짐·정화 뒤 흐려지며 사라지는 시간(D5 — 마지막 장면 그림이 없는 드론)
 
         [Tooltip("피해를 받을 때(HP 바·피격 연출 연결용). 상태 효과 피해에도 불린다")]
         public UnityEvent OnDamaged;
@@ -245,8 +245,8 @@ namespace AniWay
             AnyResolved?.Invoke(this, purified);
             if (_brain.Data.DropsFood) Resolved?.Invoke(this, purified);   // 음식은 이 신호 한 번에 1개 떨어진다
             notice.Invoke();
-            // 여섯 동물은 정화되면 원래 모습으로 돌아와 빛으로, 처치되면 재로 사라진다. 그 그림이 없는 적(드론·보스)은 흐려지며 사라진다
-            if (_brain is EnemyBrain enemy && EnemyEnding.Play(enemy, purified)) return;
+            // 동물과 보스는 정화되면 원래 모습으로 돌아와 빛으로, 처치되면 재로 사라진다. 그 그림이 없는 적(드론)은 흐려지며 사라진다
+            if (_brain is EnemyBrain enemy ? EnemyEnding.Play(enemy, purified) : _brain is BossBrain boss && EnemyEnding.Play(boss, purified)) return;
             StartCoroutine(FadeOut());
         }
 

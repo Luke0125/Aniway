@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pattern_Drones
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossSummonPattern
   PatternName: "\uACBD\uBE44 \uB4DC\uB860"
+  Motion: Command
   Telegraph: 0.9
   Active: 0.2
   Recover: 0.6

@@ -75,6 +75,7 @@ namespace AniWay
             HitScan.Box(cast.Origin, cast.Dir, length, LaneWidth, boss.TargetLayers, hits);
             Damage(boss, hits, EruptionDamage);
             boss.EmergeAt(cast.Aim);
+            boss.PlayStrike(Motion);   // 솟는 순간에 뛰어오른다
             FrameFx eruption = FrameFx.Spawn(EruptionArt, (cast.Origin + cast.Aim) * 0.5f, MathUtil.AngleOf(cast.Dir));
             if (eruption != null) eruption.Fit(new Vector2(length, LaneWidth));
         }

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pattern_Crocodile_Bite
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossAreaPattern
   PatternName: "\uBB3C\uC5B4\uB72F\uAE30"
+  Motion: Bite
   Telegraph: 0.65
   Active: 0.2
   ReuseSeconds: 2

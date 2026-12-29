@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pattern_Scorpion_TailStomp
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.ScorpionTailStompPattern
   PatternName: 꼬리 세 번 찍기
+  Motion: 
   Telegraph: 0.57
   Active: 0.12
   ReuseSeconds: 8
@@ -29,6 +30,8 @@ MonoBehaviour:
   HeavyImpactArt:
     Prefab: {fileID: 609674189242570780, guid: c99e357b97c856d1943779cd34585915, type: 3}
     Scale: 1
+  LightMotion: Stomp
+  HeavyMotion: Heavy
   LightDamage: 12
   HeavyDamage: 22
   LightRadius: 1.25

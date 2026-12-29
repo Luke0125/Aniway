@@ -59,9 +59,10 @@ namespace AniWay
             _sinking = sinking;
             _seconds = Mathf.Max(0.01f, seconds);
             _startedAt = Time.time;
-            _foot = new Vector3(_body.bounds.center.x, transform.position.y, _body.transform.position.z);
-            _height = Mathf.Max(0.1f, _body.bounds.max.y - _foot.y + 1f / 48f);
-            _width = Mathf.Max(0.5f, _body.bounds.size.x * 1.1f);
+            Bounds body = BodyBounds.Of(_body);   // 그림 칸은 동작마다 크기가 달라서 몸 상자로 잰다
+            _foot = new Vector3(body.center.x, transform.position.y, _body.transform.position.z);
+            _height = Mathf.Max(0.1f, body.max.y - _foot.y + 1f / 48f);
+            _width = Mathf.Max(0.5f, body.size.x * 1.1f);
             _body.sharedMaterial = _material;
             _body.enabled = true;
             _running = true;

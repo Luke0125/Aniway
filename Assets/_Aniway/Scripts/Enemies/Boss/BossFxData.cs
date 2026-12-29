@@ -74,6 +74,8 @@ namespace AniWay
         [Range(0.1f, 1f)] public float StarOrbitFlatten = 0.35f;
         [Tooltip("몸 가장자리에서 별까지의 높이(m)")]
         public float StarHeight = 0.3f;
+        [Tooltip("쓰러진 머리 위로 별을 옮기는 거리(m). x는 보는 쪽이 +")]
+        public Vector2 StarOffset;
         public float StunShakeSeconds = 0.25f;
         public float StunShakeAmplitude = 0.15f;
         public float StunRingRadius = 2f;

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pattern_GasCan
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossGasPattern
   PatternName: "\uC624\uC5FC \uAC00\uC2A4\uD1B5"
+  Motion: Throw
   Telegraph: 0.8
   Active: 0.2
   Recover: 0.6

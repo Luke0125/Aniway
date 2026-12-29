@@ -19,6 +19,8 @@ namespace AniWay
         [Range(1f, 30f)] public float SecondRotation = 11f;
         [Min(0.4f)] public float BetweenVolleys = 0.90f;
 
+        const float ShownStrikeSeconds = 0.25f;   // 첫 독침을 쏜 자세를 보이는 시간. 두 번째 예고 시간 안에서만 쓴다
+
         public override bool CanUse(BossBrain boss) =>
             ShotPrefab != null && Vector2.Distance(boss.Position, boss.TargetPosition) >= MinimumDistance &&
             WallCheck.IsClear(boss.Position, boss.TargetPosition, ShotPrefab.Radius, 0f, boss.WallLayers);
@@ -44,10 +46,14 @@ namespace AniWay
         internal override IEnumerator FinishSequence(BossBrain boss, BossCast cast)
         {
             boss.BeginSequenceWarning(cast.Dir);
+            float fireAt = Time.time + BetweenVolleys;
             Warn(boss, cast, SecondRotation, BetweenVolleys);
-            yield return new WaitForSeconds(BetweenVolleys);
+            yield return new WaitForSeconds(Mathf.Min(ShownStrikeSeconds, BetweenVolleys * 0.5f));
+            boss.PlayWindup(Motion, fireAt - Time.time);
+            yield return new WaitForSeconds(fireAt - Time.time);
             boss.EndSequenceWarning();
             Fire(boss, cast, SecondRotation);
+            boss.PlayStrike(Motion);
             yield return new WaitForSeconds(Active);
         }
 

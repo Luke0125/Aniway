@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pattern_Scorpion_Claws
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.ScorpionClawsPattern
   PatternName: 엇갈리는 집게
+  Motion: 
   Telegraph: 0.58
   Active: 0.12
   ReuseSeconds: 3.9
@@ -27,6 +28,8 @@ MonoBehaviour:
   RightArt:
     Prefab: {fileID: 609674189242570780, guid: 32e90ce2ba7054259302c8afb364f00a, type: 3}
     Scale: 1
+  LeftMotion: ClawL
+  RightMotion: ClawR
   HitDamage: 14
   Radius: 3.7
   SideOffset: 45

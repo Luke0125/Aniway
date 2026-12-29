@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pattern_Barrage
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossDevicePattern
   PatternName: "\uD0C4\uB9C9 \uC7A5\uCE58"
+  Motion: Command
   Telegraph: 0.8
   Active: 0.2
   Recover: 0.5

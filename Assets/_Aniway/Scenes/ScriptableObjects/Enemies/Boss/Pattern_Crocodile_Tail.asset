@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pattern_Crocodile_Tail
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossTailSweepPattern
   PatternName: "\uAF2C\uB9AC\uCE58\uAE30"
+  Motion: Tail
   Telegraph: 0.2
   Active: 0.12
   ReuseSeconds: 0

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pattern_Crocodile_Ambush
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossAreaPattern
   PatternName: "\uB9E4\uBCF5"
+  Motion: Emerge
   Telegraph: 1
   Active: 0.2
   ReuseSeconds: 6
