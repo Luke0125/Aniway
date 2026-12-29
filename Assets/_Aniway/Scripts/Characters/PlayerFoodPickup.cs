@@ -5,7 +5,10 @@ namespace AniWay
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class PlayerFoodPickup : MonoBehaviour
     {
+        [Tooltip("처치한 적이 남기는 음식")]
         [SerializeField] private Sprite _foodArt;
+        [Tooltip("정화한 적이 남기는 음식. 효과는 같고 그림만 다르다")]
+        [SerializeField] private Sprite _purifiedArt;
         private SpriteRenderer _sprite, _marker;
         private float _placedAt, _availableAt;
         internal bool IsPurifiedFood { get; private set; }
@@ -16,10 +19,8 @@ namespace AniWay
             source.enabled = false;
             _sprite = CreateVisual("Food sprite", source, source.sortingOrder);
             _sprite.sprite = _foodArt != null ? _foodArt : source.sprite;
-            _sprite.transform.localScale = Vector3.one * .9f;
             _marker = CreateVisual("Food ground marker", source, source.sortingOrder - 1);
             _marker.sprite = Resources.Load<Sprite>("FoodPickupMarker");
-            _marker.transform.localScale = Vector3.one * 1.30f;
         }
 
         private SpriteRenderer CreateVisual(string label, SpriteRenderer source, int sortingOrder)
@@ -37,10 +38,10 @@ namespace AniWay
 
         private void UpdateVisual()
         {
-            // 고기 그림만 띄우고, 바닥 표시와 획득 기준점은 같은 위치에 둡니다.
+            // 음식 그림만 띄우고, 바닥 표시와 획득 기준점은 같은 위치에 둡니다.
             float elapsed = Time.time - _placedAt;
             float bob = .5f + .5f * Mathf.Sin(elapsed * 5.2f);
-            _sprite.transform.localPosition = Vector3.up * (.17f + .11f * bob);
+            _sprite.transform.localPosition = Vector3.up * (.13f + .09f * bob);
             _marker.color = new Color(1f, 1f, 1f, .68f + .30f * bob);
         }
 
@@ -48,6 +49,8 @@ namespace AniWay
         {
             IsPurifiedFood = purified;
             transform.SetPositionAndRotation(position, Quaternion.identity);
+            if (purified && _purifiedArt != null) _sprite.sprite = _purifiedArt;
+            else if (_foodArt != null) _sprite.sprite = _foodArt;
             _sprite.color = _foodArt != null ? Color.white : data.MeatColor;
             _placedAt = Time.time;
             _availableAt = _placedAt + data.PickupDelay;
