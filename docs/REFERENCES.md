@@ -380,3 +380,9 @@
 - 버프 이펙트 4종(`Art/Fx/Buffs`의 ShieldPulse·FollowThrough·VenomBurst·OverflowShield)은 저장소에 있던 예전 그림을 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 게임 픽셀 크기와 또렷한 테두리로 옮긴 것이다. 모양의 출처는 예전 그림과 같다.
 - 도감의 정화 기둥 그림(`UI/Resources/FieldGuide/PillarIcon.png`)은 이 저장소의 정화 기둥 그림을 같은 방법으로 작게 만든 것이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
 - 이펙트의 범위와 시간은 그대로다. Unity 실기 확인은 아직 하지 않았다.
+
+## 적이 나타나는 장면 그림 (2026-12-30)
+
+- 바닥 표시 3종과 튀는 오염 2종(`Art/Fx/Spawn`)은 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 새로 그렸다.
+- 솟아나오는 몸 그림 12장(`Animation/Enemies`의 `Enemy_*_Rise`·`Elite_*_Rise`)은 이 저장소의 적 그림(서 있는 모습)에 같은 코드로 오염을 덮은 것이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 나올 자리와 예고 시간은 그대로다. Unity 실기 확인은 아직 하지 않았다.
