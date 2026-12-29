@@ -9,21 +9,6 @@ namespace AniWay
     {
         private Material _enemyPreviewMaterial;
 
-        // Top offset and height in each source strip, in catalog order.
-        private static readonly Vector2[] AnimalPortraitCrops =
-        {
-            new(7, 181), new(8, 181), new(51, 127), new(5, 181), new(29, 154), new(0, 200)
-        };
-        private static readonly Vector2[] EnemyPortraitCrops =
-        {
-            new(36, 153), new(36, 153), new(24, 165), new(65, 124), new(60, 129), new(65, 124)
-        };
-        private static readonly Vector2[] ElitePortraitCrops =
-        {
-            new(36, 163), new(30, 169), new(4, 188), new(51, 148), new(51, 148), new(67, 132)
-        };
-        private static readonly Vector2[] BossPortraitCrops = { new(41, 94), new(4, 143), new(42, 100) };
-
         private void OnDestroy()
         {
             if (_enemyPreviewMaterial != null) Destroy(_enemyPreviewMaterial);
@@ -41,8 +26,9 @@ namespace AniWay
             string elementName = element?.DisplayName ?? StageHudParty.ElementName(card.Animal.Element);
             Heading(card.Animal.DisplayName, elementName, color, 110, element?.Icon);
             Transform banner = Plate(_body, "Illustration Border", new Rect(608, 350, 1125, 211)).transform;
-            FramedPortrait(banner, new Rect(2, 2, 1121, 207), _art.Illustration("Animals", index, _art.Animals.Length),
-                AnimalPortraitCrops[index]);
+            Art(banner, "Illustration", new Rect(2, 2, 1121, 207), _art.Illustration("Animals", index, _art.Animals.Length));
+            Caption(banner, "기본 공격", 12, 104);
+            Caption(banner, "스킬", 748, 64);
             Detail(578, "속성", elementName, FieldGuideEntries.ElementDescription(card.Animal.Element), element?.Icon, color);
             Detail(697, "스킬", card.SkillName, card.SkillLine, card.SkillIcon, color, unframed: true);
             Detail(816, "습성", card.TraitName, card.TraitLine, card.TraitIcon, color, unframed: true);
@@ -69,14 +55,12 @@ namespace AniWay
             }
         }
 
-        private static void FramedPortrait(Transform parent, Rect area, Sprite sprite, Vector2 verticalCrop, float? centerX = null)
+        // 그림 왼쪽 위의 짧은 이름표
+        private void Caption(Transform parent, string text, float x, float width)
         {
-            Rect source = sprite.rect;
-            float height = verticalCrop.y;
-            float width = height * area.width / area.height;
-            float x = Mathf.Clamp((centerX ?? source.width * .5f) - width * .5f, 0, source.width - width);
-            CroppedArt(parent, "Illustration", area, sprite, new Rect(x / source.width,
-                1f - (verticalCrop.x + height) / source.height, width / source.width, height / source.height));
+            var tag = new Rect(x, 10, width, 32);
+            Art(parent, "Caption", tag, null, tint: new Color(0f, 0f, 0f, .55f));
+            Label(parent, text, tag, 21, Cream, TextAlignmentOptions.Center, false);
         }
 
         private static void UnframedIcon(Transform parent, Rect bounds, Sprite icon)
@@ -136,8 +120,7 @@ namespace AniWay
 
         private void EnemyPortrait(Transform parent, Rect bounds, int index, bool elite)
         {
-            Sprite portrait = _art.Illustration(elite ? "Elites" : "Enemies", index, _art.Animals.Length);
-            FramedPortrait(parent, bounds, portrait, (elite ? ElitePortraitCrops : EnemyPortraitCrops)[index], 232);
+            Art(parent, "Illustration", bounds, _art.Illustration(elite ? "Elites" : "Enemies", index, _art.Animals.Length));
         }
 
         private void AttackPreview(Transform panel, Rect area, Sprite frame, EnemyAttackData attack, bool enhanced)
@@ -207,22 +190,14 @@ namespace AniWay
         {
             Split();
             FieldGuideEntries.Terrain[] entries = FieldGuideEntries.Terrains;
-            // The first two strips are contamination views; the elite example is a standalone image.
+            // 큰 그림의 첫 두 칸은 늪과 사막의 오염 구역이다. 엘리트 그림만 따로 있다.
             const int illustrationCount = 5;
             bool eliteEntry = _terrain == FieldGuideEntries.EliteMob;
             bool contamination = _terrain == FieldGuideEntries.Contamination;
-            Sprite swampPool = _art.Image("SwampPool");
-            Sprite eliteExample = _art.Image("EliteExample");
             for (int i = 0; i < entries.Length; i++)
             {
                 int row = i;
-                Sprite thumbnail = i switch
-                {
-                    FieldGuideEntries.EliteMob => eliteExample,
-                    FieldGuideEntries.SwampPool => swampPool,
-                    _ => _art.Illustration("TerrainThumbs", i, illustrationCount)
-                };
-                ChooseRow(entries[i].Name, entries[i].Region, thumbnail,
+                ChooseRow(entries[i].Name, entries[i].Region, _art.Illustration("TerrainThumbs", i, illustrationCount),
                     new Rect(171, 281 + i * 132, 351, 113), _terrain == i, () => { _terrain = row; DrawPage(); });
             }
 
@@ -231,31 +206,25 @@ namespace AniWay
             Heading(entry.Name, entry.Region, color, contamination || eliteEntry ? 177 : 240);
             if (contamination)
             {
-                ContaminationView(608, 0, "2스테이지 · 늪지대", Mint, .24f, illustrationCount);
-                ContaminationView(1178, 1, "3스테이지 · 사막", Gold, .15f, illustrationCount);
+                ContaminationView(608, 0, "2스테이지 · 늪지대", Mint, illustrationCount);
+                ContaminationView(1178, 1, "3스테이지 · 사막", Gold, illustrationCount);
             }
-            else if (eliteEntry)
-            {
-                Transform panel = Plate(_body, "Elite illustration", new Rect(1010.5f, 350, 320, 311)).transform;
-                Art(panel, "Elite monster example", new Rect(3, 3, 314, 305), eliteExample, true);
-            }
-            else if (_terrain == FieldGuideEntries.SwampPool)
-            {
-                Plate(_body, "Illustration Border", new Rect(608, 350, 1125, 311));
-                CroppedArt(_body, "Swamp pool", new Rect(832, 352, 677, 307), swampPool, new Rect(0, .10f, 1, .64f));
-            }
-            else Banner(new Rect(608, 350, 1125, 311), _art.Illustration("Terrain", _terrain, illustrationCount));
+            else Banner(new Rect(608, 350, 1125, 311),
+                eliteEntry ? _art.Image("EliteExample") : _art.Illustration("Terrain", _terrain, illustrationCount));
             LineItem(new Rect(608, 676, 1125, 58), eliteEntry ? "등장 지역" : "등장 지형", entry.Location, color);
             LineItem(new Rect(608, 740, 1125, 58), eliteEntry ? "등장 조건" : "발생 조건", entry.Condition, Gold);
             LineItem(new Rect(608, 804, 1125, 58), eliteEntry ? "특징" : "효과", entry.Effect, Gold);
             LineItem(new Rect(608, 868, 1125, 58), "대응 팁", entry.Tip, Gold);
         }
 
-        private void ContaminationView(float x, int index, string name, Color color, float cropX, int count)
+        private void ContaminationView(float x, int index, string name, Color color, int count)
         {
             Transform card = Plate(_body, name, new Rect(x, 350, 555, 311)).transform;
-            CroppedArt(card, "Contaminated terrain", new Rect(3, 3, 549, 256), _art.Illustration("Terrain", index, count),
-                new Rect(cropX, 0, .62f, 1));
+            // 구역 두 칸이 있는 그림 가운데만 늘이지 않고 보여 준다
+            var view = new Rect(3, 3, 549, 257);
+            Sprite scene = _art.Illustration("Terrain", index, count);
+            float width = view.width / scene.rect.width, height = view.height / scene.rect.height;
+            CroppedArt(card, "Contaminated terrain", view, scene, new Rect((1f - width) * .5f, (1f - height) * .5f, width, height));
             Label(card, name, new Rect(0, 263, 555, 45), 27, color, TextAlignmentOptions.Center);
         }
 
@@ -275,11 +244,9 @@ namespace AniWay
             {
                 float x = 176 + i * 530;
                 Plate(_body, names[i], new Rect(x, 277, 508, 285));
-                Transform banner = Plate(_body, "Illustration Border", new Rect(x + 12, 289, 484, 163)).transform;
-                FramedPortrait(banner, new Rect(2, 2, 480, 159), _art.Illustration("Bosses", i, names.Length),
-                    BossPortraitCrops[i]);
-                Label(_body, names[i], new Rect(x, 458, 508, 56), 41, Cream, TextAlignmentOptions.Center);
-                Pill(FieldGuideEntries.BossRegions[i], x + 134, 511, 240, i == 0 ? new Color32(185, 220, 233, 255) : i == 1 ? Mint : Gold);
+                Banner(new Rect(x + 12, 289, 484, 208), _art.Illustration("Bosses", i, names.Length));
+                Label(_body, names[i], new Rect(x + 22, 501, 230, 56), 37, Cream);
+                Pill(FieldGuideEntries.BossRegions[i], x + 256, 508, 240, i == 0 ? new Color32(185, 220, 233, 255) : i == 1 ? Mint : Gold);
             }
 
             Plate(_body, "공통 기믹", new Rect(176, 580, 1568, 356));
@@ -338,7 +305,7 @@ namespace AniWay
             Transform card = Plate(_body, "정화", new Rect(536, 601, 362, 272)).transform;
             Label(card, "정화", new Rect(0, 6, 362, 52), 33, Mint, TextAlignmentOptions.Center);
             Transform scene = Plate(card, "Purification illustration", new Rect(14, 63, 334, 167)).transform;
-            CroppedArt(scene, "Weak enemy", new Rect(3, 3, 328, 139), _art.Image("Purify"), new Rect(0, .175f, 1, .825f));
+            Art(scene, "Weak enemy", new Rect(3, 3, 328, 139), _art.Image("Purify"));
             Art(scene, "HP frame", new Rect(14, 135, 306, 25), null, tint: Soft);
             Art(scene, "HP track", new Rect(16, 137, 302, 21), null, tint: Shade);
             var fill = Art(scene, "HP fill", new Rect(16, 137, 302, 21), _art.Hud.SlotHpBar, tint: Mint);
