@@ -25,8 +25,8 @@ namespace AniWay
         public Color BodyColor = new Color(0.47f, 0.55f, 0.42f);
 
         [Header("35% 순간(1초 무적 전환)")]
-        [Tooltip("무적인 동안 흰 덮개가 이 간격(초)으로 켜졌다 꺼진다")]
-        public float FlashBlinkSeconds = 0.08f;
+        [Tooltip("무적인 동안 흰 덮개가 이 간격(초)으로 켜졌다 꺼진다. 0.17보다 짧으면 1초에 3번 넘게 번쩍여 빛에 민감한 사람에게 위험하다")]
+        [Min(0.17f)] public float FlashBlinkSeconds = 0.17f;
         public Color FlashColor = new Color(1f, 1f, 1f, 0.85f);
         public float WeakenShakeSeconds = 0.35f;
         [Tooltip("흔들림 크기(m)")]
