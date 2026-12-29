@@ -315,3 +315,29 @@
 - 늘려 쓰던 이펙트 11종도 같은 방법으로 게임 픽셀 크기로 새로 그렸다. 9종은 새 파일이고(`PlatypusPulse`, `TurtleSwap`, `CobraSwap`, `WindSwap`, `PlatypusSwap`, `EnemyVenomSpray`, `EnemyWaterBurst`, `EnemyDischarge`, `EnemyGust`), `WindGather.png`와 `BarrageBullet.png`는 팀이 제공받은 예전 그림을 바꾼 것이다.
 - 예전 막대 그림(`enemy_hp_frame.png`·`enemy_hp_fill.png`)은 더 쓰지 않아 지웠다.
 - 피해, 예고 시간, 판정은 그대로다. Unity 실기 확인은 아직 하지 않았다.
+
+## 새 효과음 (2026-12-30)
+
+- 효과음을 전부 새로 만들었다(`Audio/Sfx/*.ogg`, 공격 예고는 2026-12-29 소리 그대로). Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·SciPy)로 아래 녹음을 자르고 겹치고, 낮은 울림·전기·종소리 같은 층은 합성해 더했다. 음성·음악을 만드는 AI는 쓰지 않았다.
+- 재료는 모두 저작권을 포기한(CC0 1.0) 묶음이다. 출처 표시 의무는 없지만 적어 둔다.
+
+| 묶음 | 만든 사람 | 주소 |
+|---|---|---|
+| 80 CC0 RPG SFX | rubberduck | https://opengameart.org/content/80-cc0-rpg-sfx |
+| 100 CC0 SFX | rubberduck | https://opengameart.org/content/100-cc0-sfx |
+| 100 CC0 SFX #2 | rubberduck | https://opengameart.org/content/100-cc0-sfx-2 |
+| 75 CC0 breaking / falling / hit SFX | rubberduck | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx |
+| 40 CC0 water / splash / slime SFX | rubberduck | https://opengameart.org/content/40-cc0-water-splash-slime-sfx |
+| 80 CC0 creature SFX | rubberduck | https://opengameart.org/content/80-cc0-creature-sfx |
+| 80 CC0 creture SFX #2 | rubberduck | https://opengameart.org/content/80-cc0-creture-sfx-2 |
+| 60 CC0 Sci-Fi SFX | rubberduck | https://opengameart.org/content/60-cc0-sci-fi-sfx |
+| 100 CC0 metal and wood SFX | rubberduck | https://opengameart.org/content/100-cc0-metal-and-wood-sfx |
+| 50 CC0 retro / synth SFX | rubberduck | https://opengameart.org/content/50-cc0-retro-synth-sfx |
+| 25 CC0 mud SFX | rubberduck | https://opengameart.org/content/25-cc0-mud-sfx |
+| 25 CC0 bang / firework SFX | rubberduck | https://opengameart.org/content/25-cc0-bang-firework-sfx |
+| Swishes Sound Pack | artisticdude | https://opengameart.org/content/swishes-sound-pack |
+| RPG Sound Pack | artisticdude | https://opengameart.org/content/rpg-sound-pack |
+| 50 RPG sound effects | Kenney | https://opengameart.org/content/50-rpg-sound-effects |
+
+- 부르는 곳이 없는 옛 파일(`bite`·`enemy_spawn`·`splash`·`step`·`stomp`·`throw`·`pierce`)은 팀 프로젝트 때의 것 그대로다.
+- Unity 실기 확인은 아직 하지 않았다.
