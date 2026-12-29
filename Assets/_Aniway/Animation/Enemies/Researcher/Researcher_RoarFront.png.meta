@@ -1,0 +1,416 @@
+fileFormatVersion: 2
+guid: 5a8127262fadce3378a5cd695384a930
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Researcher_RoarFront_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcb562fc1e1c4473bedf44ae0920a3bf
+      internalID: 633307345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_01
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c744e7ab014da36303b8d85a205794b8
+      internalID: 324531777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_02
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6da315033a1172bf85e205d62ceada9d
+      internalID: 1072399804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_03
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91c7357964a52c7f7058da50a2472846
+      internalID: 1333353974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_04
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b470fa3b6e25b39a56d120b3024f854e
+      internalID: 149688639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_05
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce56779cdd9c7f18fce6d5d69fad5433
+      internalID: 2096935089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_06
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5861eb7cc605526cecc6a3e801f4848a
+      internalID: 73396989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_07
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7da721db75e4b1543f1db6d4d9e336a
+      internalID: 685159764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_08
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85b31404806adb230114c96b3ee54ea7
+      internalID: 321686793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_09
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e74d71ae719167989a48ffaccec24af
+      internalID: 1683773869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_10
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78087bf9d9d532d17f69ac5361b32be7
+      internalID: 1110376649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_11
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a072749b50d1741b60e3e840ad19b2f
+      internalID: 1843098680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_RoarFront_12
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 0
+        width: 122
+        height: 116
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.22413793}
+      border: {x: 19, y: 0, z: 7, w: 20}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 877bf272f0a5029eb13da11c14635a30
+      internalID: 1559854130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 25a3a0d89b34f3d7d7fa0015f6032e06
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Researcher_RoarFront_00: 633307345
+      Researcher_RoarFront_01: 324531777
+      Researcher_RoarFront_02: 1072399804
+      Researcher_RoarFront_03: 1333353974
+      Researcher_RoarFront_04: 149688639
+      Researcher_RoarFront_05: 2096935089
+      Researcher_RoarFront_06: 73396989
+      Researcher_RoarFront_07: 685159764
+      Researcher_RoarFront_08: 321686793
+      Researcher_RoarFront_09: 1683773869
+      Researcher_RoarFront_10: 1110376649
+      Researcher_RoarFront_11: 1843098680
+      Researcher_RoarFront_12: 1559854130
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

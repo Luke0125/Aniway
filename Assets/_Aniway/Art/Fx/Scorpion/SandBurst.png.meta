@@ -1,31 +1,7 @@
 fileFormatVersion: 2
 guid: 855f9e40377fb8f40bb774105be61834
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -2468385890245778390
-    second: SandBurst_0
-  - first:
-      213: 6340608322682546249
-    second: SandBurst_1
-  - first:
-      213: -5230087317674148558
-    second: SandBurst_2
-  - first:
-      213: -7726457095315916583
-    second: SandBurst_3
-  - first:
-      213: -3089236946924379687
-    second: SandBurst_4
-  - first:
-      213: -6190390263137194107
-    second: SandBurst_5
-  - first:
-      213: 870367488274153710
-    second: SandBurst_6
-  - first:
-      213: -9188669329112268076
-    second: SandBurst_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -109,7 +85,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -126,18 +102,18 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 180
+        height: 126
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26984127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c6f11dcc74fe63c4488f0d099cc573c3
-      internalID: -1468656138
+      spriteID: 1e01aaf328d546cddda88508b7c71357
+      internalID: 1552074488
       vertices: []
       indices: 
       edges: []
@@ -146,20 +122,20 @@ TextureImporter:
       name: SandBurst_01
       rect:
         serializedVersion: 2
-        x: 128
+        x: 180
         y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 180
+        height: 126
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26984127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dfc772b3a3548114a90aa3c2bf310646
-      internalID: -1670440702
+      spriteID: ab5277d9138b558fd216de83b6804fa9
+      internalID: 2003776424
       vertices: []
       indices: 
       edges: []
@@ -168,20 +144,20 @@ TextureImporter:
       name: SandBurst_02
       rect:
         serializedVersion: 2
-        x: 256
+        x: 360
         y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 180
+        height: 126
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26984127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e54bb7e9ec894b644935f859984d8cce
-      internalID: -553025467
+      spriteID: 2087e91e511e9d6849b2e67dbb964084
+      internalID: 263594508
       vertices: []
       indices: 
       edges: []
@@ -190,20 +166,20 @@ TextureImporter:
       name: SandBurst_03
       rect:
         serializedVersion: 2
-        x: 384
+        x: 540
         y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 180
+        height: 126
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26984127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1088a0b90bf11724cac24c16332c5f52
-      internalID: 104022018
+      spriteID: df07fefae2b474965b9d2a50acb23c8e
+      internalID: 1748580524
       vertices: []
       indices: 
       edges: []
@@ -212,20 +188,20 @@ TextureImporter:
       name: SandBurst_04
       rect:
         serializedVersion: 2
-        x: 512
+        x: 720
         y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 180
+        height: 126
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26984127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ced8db5c5fc1e6c4fa1e19df02d30a44
-      internalID: 733879474
+      spriteID: 822d51e910a9243266e396654609da68
+      internalID: 1923638529
       vertices: []
       indices: 
       edges: []
@@ -234,20 +210,20 @@ TextureImporter:
       name: SandBurst_05
       rect:
         serializedVersion: 2
-        x: 640
+        x: 900
         y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 180
+        height: 126
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26984127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f3a484db0bf11845ac2c89f3b6e0c9e
-      internalID: -2074160148
+      spriteID: 9cbeb9ae307d56fc5cd40cc954310184
+      internalID: 1577712784
       vertices: []
       indices: 
       edges: []
@@ -256,20 +232,20 @@ TextureImporter:
       name: SandBurst_06
       rect:
         serializedVersion: 2
-        x: 768
+        x: 1080
         y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 180
+        height: 126
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26984127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67caa94140e000d468fba1293235b2ab
-      internalID: 44389255
+      spriteID: d6e370a468dcbe2fbc837694993bfc5d
+      internalID: 129618966
       vertices: []
       indices: 
       edges: []
@@ -278,20 +254,42 @@ TextureImporter:
       name: SandBurst_07
       rect:
         serializedVersion: 2
-        x: 896
+        x: 1260
         y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 180
+        height: 126
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26984127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69baba6c8e398ce4094722d523a45eb7
-      internalID: 38959780
+      spriteID: 8b91f7916cf2e8288eb2e795e72812ba
+      internalID: 1202984445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SandBurst_08
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 180
+        height: 126
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26984127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b2019053b102bddb612c1d99630bb1d
+      internalID: 753325084
       vertices: []
       indices: 
       edges: []
@@ -300,7 +298,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ed69bf5cf8f61d643a7c8bd1e40416ca
+    spriteID: a12df064bda145524bc73dc8381bc11d
     internalID: 0
     vertices: []
     indices: 
@@ -310,14 +308,15 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SandBurst_00: -1468656138
-      SandBurst_01: -1670440702
-      SandBurst_02: -553025467
-      SandBurst_03: 104022018
-      SandBurst_04: 733879474
-      SandBurst_05: -2074160148
-      SandBurst_06: 44389255
-      SandBurst_07: 38959780
+      SandBurst_00: 1552074488
+      SandBurst_01: 2003776424
+      SandBurst_02: 263594508
+      SandBurst_03: 1748580524
+      SandBurst_04: 1923638529
+      SandBurst_05: 1577712784
+      SandBurst_06: 129618966
+      SandBurst_07: 1202984445
+      SandBurst_08: 753325084
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

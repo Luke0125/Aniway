@@ -20,7 +20,7 @@ namespace AniWay
 
         static readonly (string name, int frames, float fps, int order, int loopFrom)[] Scorpion =
         {
-            ("PoisonPuddle", 8, 12, Ground, -1), ("SandBurst", 8, 16, Strike, -1), ("SilenceFan", 6, 16, Strike, -1),
+            ("PoisonPuddle", 8, 12, Ground, -1), ("SandBurst", 9, 16, Strike, -1), ("SilenceFan", 6, 16, Strike, -1),
             ("SilenceIcon", 1, 1, Status, 0), ("VenomCharge", 10, 16, Front, -1),
             ("SandSting", 8, 13, Flight, 0), ("HomingSting", 8, 13, Flight, 0), ("ChargedSting", 8, 16, Strike, -1),
             ("PoisonSplash", 8, 14, Strike, -1),
