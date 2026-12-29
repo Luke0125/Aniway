@@ -2,7 +2,7 @@ namespace AniWay
 {
     internal static class FieldGuideEntries
     {
-        internal static readonly string[] Tabs = { "이번 판", "적", "보스", "동물", "환경", "전투·정화" };
+        internal static readonly string[] Tabs = { "이번 판", "규칙", "적", "보스", "동물", "환경", "전투·정화" };
 
         internal static string ElementDescription(Element element) => element switch
         {

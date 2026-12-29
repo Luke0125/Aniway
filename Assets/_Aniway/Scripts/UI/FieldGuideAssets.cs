@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace AniWay
 {
@@ -14,6 +15,8 @@ namespace AniWay
         public AnimalCardData[] Animals;
         public EnemyData[] Enemies;
         public Sprite Food, Healing, Pillar, Defense;
+        [Tooltip("키 이름을 읽어 올 조작 설정. 타이틀에서 연 도감에는 플레이어가 없어서 여기서 직접 읽는다")]
+        public InputActionAsset Controls;
 
         private readonly Dictionary<string, Sprite> _images = new();
         private readonly Dictionary<string, Sprite[]> _strips = new();
@@ -44,6 +47,10 @@ namespace AniWay
             }
             return sprites[index];
         }
+
+        /// <summary>안내 글에 넣는 키 이름(바꾼 키도 반영). 예: Player/EatFood → F</summary>
+        internal string KeyName(string action) =>
+            HudKeyLabel.SpokenName(HudKeyLabel.ShortName(HudKeyLabel.BindingPath(Controls, action)));
 
         internal bool TryGetEnemy(string animalId, out EnemyData enemy, out FieldGuideEntries.Foe entry)
         {

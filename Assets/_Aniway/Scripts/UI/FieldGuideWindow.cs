@@ -17,7 +17,7 @@ namespace AniWay
         private static readonly Color Bronze = new Color32(111, 75, 52, 255);
         private static readonly Color Shade = new Color32(31, 21, 21, 255);
 
-        private enum Page { Run, Enemies, Bosses, Animals, Terrain, Combat }
+        private enum Page { Run, Rules, Enemies, Bosses, Animals, Terrain, Combat }
         private FieldGuideAssets _art;
         private GameObject _player;
         private RectTransform _canvasBox, _viewport, _body;
@@ -146,10 +146,10 @@ namespace AniWay
             for (int i = 0; i < labels.Length; i++)
             {
                 Page destination = (Page)i;
-                Button tab = Press(_viewport, labels[i], new Rect(147 + i * 273, 164, 260, 62), _art.Menu.ButtonNormal,
+                Button tab = Press(_viewport, labels[i], new Rect(147 + i * 234, 164, 222, 62), _art.Menu.ButtonNormal,
                     _art.Menu.ButtonHover, () => Show(destination), _art.Menu.ButtonPressed);
                 _tabs[i] = tab;
-                RectTransform caption = Box(tab.transform, "Caption", new Rect(20, 0, 220, 60));
+                RectTransform caption = Box(tab.transform, "Caption", new Rect(6, 0, 210, 60));
                 var layout = caption.gameObject.AddComponent<HorizontalLayoutGroup>();
                 layout.childAlignment = TextAnchor.MiddleCenter;
                 layout.spacing = 10;
@@ -158,8 +158,8 @@ namespace AniWay
                 var icon = Art(caption, "Tab Icon", new Rect(0, 0, 28, 28), _art.Illustration("TabIcons", i, labels.Length), true);
                 var iconSize = icon.gameObject.AddComponent<LayoutElement>();
                 iconSize.minWidth = iconSize.preferredWidth = iconSize.minHeight = iconSize.preferredHeight = 28;
-                _tabLabels[i] = Label(caption, labels[i], new Rect(0, 0, 220, 60), 32, Cream, TextAlignmentOptions.Center);
-                _tabMarks[i] = Art(tab.transform, "Current tab", new Rect(107, 56, 46, 2), null, tint: Gold);
+                _tabLabels[i] = Label(caption, labels[i], new Rect(0, 0, 172, 60), 30, Cream, TextAlignmentOptions.Center);
+                _tabMarks[i] = Art(tab.transform, "Current tab", new Rect(88, 56, 46, 2), null, tint: Gold);
             }
         }
 
@@ -187,6 +187,7 @@ namespace AniWay
             switch (_page)
             {
                 case Page.Run: DrawRun(); break;
+                case Page.Rules: DrawRules(); break;
                 case Page.Enemies: DrawEnemies(); break;
                 case Page.Bosses: DrawBosses(); break;
                 case Page.Animals: DrawAnimals(); break;
