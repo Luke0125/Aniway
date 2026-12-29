@@ -1,31 +1,7 @@
 fileFormatVersion: 2
 guid: abd4b97de8e037e41bf3af818900fa27
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 420991283195186980
-    second: Fox_Idle_0
-  - first:
-      213: 6499369822132175386
-    second: Fox_Idle_1
-  - first:
-      213: 5975362707896055044
-    second: Fox_Idle_2
-  - first:
-      213: 3500553189013071025
-    second: Fox_Idle_3
-  - first:
-      213: 6811086727476824066
-    second: Fox_Idle_4
-  - first:
-      213: -8179505995576468363
-    second: Fox_Idle_5
-  - first:
-      213: 3019536344121028819
-    second: Fox_Idle_6
-  - first:
-      213: -4293284621291375319
-    second: Fox_Idle_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,11 +102,11 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -146,13 +122,13 @@ TextureImporter:
       name: Fox_Idle_01
       rect:
         serializedVersion: 2
-        x: 48
+        x: 80
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -168,13 +144,13 @@ TextureImporter:
       name: Fox_Idle_02
       rect:
         serializedVersion: 2
-        x: 96
+        x: 160
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -190,13 +166,13 @@ TextureImporter:
       name: Fox_Idle_03
       rect:
         serializedVersion: 2
-        x: 144
+        x: 240
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -212,13 +188,13 @@ TextureImporter:
       name: Fox_Idle_04
       rect:
         serializedVersion: 2
-        x: 192
+        x: 320
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -234,13 +210,13 @@ TextureImporter:
       name: Fox_Idle_05
       rect:
         serializedVersion: 2
-        x: 240
+        x: 400
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -256,13 +232,13 @@ TextureImporter:
       name: Fox_Idle_06
       rect:
         serializedVersion: 2
-        x: 288
+        x: 480
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -278,13 +254,13 @@ TextureImporter:
       name: Fox_Idle_07
       rect:
         serializedVersion: 2
-        x: 336
+        x: 560
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -292,6 +268,182 @@ TextureImporter:
       bones: []
       spriteID: 7c4443b05268f9a4c9ee31e997d4c154
       internalID: -2000908661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Idle_08
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da97d572197ce2fd983499da0392fa8a
+      internalID: 858319097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Idle_09
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96aacac642c02aa92972421ba9b094e4
+      internalID: 1556595711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Idle_10
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddda4c0465f51eb2f763ccdc641cd1f0
+      internalID: 1629338184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Idle_11
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aadc86f5e2db46b3dce74f15d0a35101
+      internalID: 433285459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Idle_12
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7c068c22ce41a7b871ec0e600788149
+      internalID: 1132503244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Idle_13
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a08bb30b1fc76fe34f2fafac9958ba2a
+      internalID: 147729789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Idle_14
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cab2dd72b920da8de7ef518174c7937
+      internalID: 1571929123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Idle_15
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 113ce8a154b29897524e564e55efba93
+      internalID: 906491805
       vertices: []
       indices: 
       edges: []
@@ -318,6 +470,14 @@ TextureImporter:
       Fox_Idle_05: -959684888
       Fox_Idle_06: 1974225737
       Fox_Idle_07: -2000908661
+      Fox_Idle_08: 858319097
+      Fox_Idle_09: 1556595711
+      Fox_Idle_10: 1629338184
+      Fox_Idle_11: 433285459
+      Fox_Idle_12: 1132503244
+      Fox_Idle_13: 147729789
+      Fox_Idle_14: 1571929123
+      Fox_Idle_15: 906491805
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

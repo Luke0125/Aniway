@@ -1,31 +1,7 @@
 fileFormatVersion: 2
 guid: c4b949da5483b8aa313f889d29cbf6a6
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 1045174187675160317
-    second: Elite_Fox_Walk_0
-  - first:
-      213: 7372856299926882778
-    second: Elite_Fox_Walk_1
-  - first:
-      213: 4123599452306132901
-    second: Elite_Fox_Walk_2
-  - first:
-      213: 121776693467427713
-    second: Elite_Fox_Walk_3
-  - first:
-      213: -7564814631860592599
-    second: Elite_Fox_Walk_4
-  - first:
-      213: 6566697209257710286
-    second: Elite_Fox_Walk_5
-  - first:
-      213: -1919939128155651028
-    second: Elite_Fox_Walk_6
-  - first:
-      213: -4975111643698103842
-    second: Elite_Fox_Walk_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 41.25
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -126,12 +102,12 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5104166667, y: 0.5250651042}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -139,21 +115,21 @@ TextureImporter:
       spriteID: 1a81679b6f4797f3f9fe9d7eeba82a38
       internalID: 1081850690
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Fox_Walk_01
       rect:
         serializedVersion: 2
-        x: 48
+        x: 80
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5104166667, y: 0.5250651042}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -161,21 +137,21 @@ TextureImporter:
       spriteID: a7b0061d4ed1018759ebede1e06e1e2b
       internalID: -1789493267
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Fox_Walk_02
       rect:
         serializedVersion: 2
-        x: 96
+        x: 160
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5104166667, y: 0.5250651042}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -183,21 +159,21 @@ TextureImporter:
       spriteID: f2be20bd4bd738d31a4ef76cc155d18f
       internalID: -2099150315
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Fox_Walk_03
       rect:
         serializedVersion: 2
-        x: 144
+        x: 240
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5104166667, y: 0.5250651042}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -205,21 +181,21 @@ TextureImporter:
       spriteID: b1933a53156d668ac88646ea63dec959
       internalID: -1965155151
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Fox_Walk_04
       rect:
         serializedVersion: 2
-        x: 192
+        x: 320
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5104166667, y: 0.5250651042}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -227,21 +203,21 @@ TextureImporter:
       spriteID: a54b63f648934df58d4f8bdb6a22b597
       internalID: -609452738
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Fox_Walk_05
       rect:
         serializedVersion: 2
-        x: 240
+        x: 400
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5104166667, y: 0.5250651042}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -249,21 +225,21 @@ TextureImporter:
       spriteID: e5568d8c069c51f04958e1bf440e2ff6
       internalID: -83328274
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Fox_Walk_06
       rect:
         serializedVersion: 2
-        x: 288
+        x: 480
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5104166667, y: 0.5250651042}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -271,21 +247,21 @@ TextureImporter:
       spriteID: 487a3f7eda9ba193ff89aede00ed8ee9
       internalID: 107963778
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Fox_Walk_07
       rect:
         serializedVersion: 2
-        x: 336
+        x: 560
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5104166667, y: 0.5250651042}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -293,7 +269,7 @@ TextureImporter:
       spriteID: 81d90e216a5e17c620f126afda49d733
       internalID: 906102319
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []

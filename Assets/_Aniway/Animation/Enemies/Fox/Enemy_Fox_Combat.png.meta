@@ -97,17 +97,17 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_idle
+      name: Enemy_Fox_Combat_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -115,21 +115,21 @@ TextureImporter:
       spriteID: ebaf7a1f146657ac95e251e989f2700c
       internalID: 1741000000
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_brace
+      name: Enemy_Fox_Combat_01
       rect:
         serializedVersion: 2
-        x: 64
+        x: 80
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -137,21 +137,21 @@ TextureImporter:
       spriteID: 10078e6cb243539787d3299ea773ee55
       internalID: 1741000001
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_rise
+      name: Enemy_Fox_Combat_02
       rect:
         serializedVersion: 2
-        x: 128
+        x: 160
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -159,21 +159,21 @@ TextureImporter:
       spriteID: 2794b09a5f6355a0af9757b957b9eeef
       internalID: 1741000002
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_raised
+      name: Enemy_Fox_Combat_03
       rect:
         serializedVersion: 2
-        x: 192
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -181,21 +181,21 @@ TextureImporter:
       spriteID: aabae3d03add51929c4cced16885efc3
       internalID: 1741000003
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_lower
+      name: Enemy_Fox_Combat_04
       rect:
         serializedVersion: 2
-        x: 256
+        x: 320
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -203,21 +203,21 @@ TextureImporter:
       spriteID: 48caf85a37115d5cab8b4e7686132516
       internalID: 1741000004
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_crouch
+      name: Enemy_Fox_Combat_05
       rect:
         serializedVersion: 2
-        x: 320
+        x: 400
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -225,21 +225,21 @@ TextureImporter:
       spriteID: 644765b67f5452c8ab785ad956baf55f
       internalID: 1741000005
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_coil
+      name: Enemy_Fox_Combat_06
       rect:
         serializedVersion: 2
-        x: 384
+        x: 480
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -247,21 +247,21 @@ TextureImporter:
       spriteID: bc204d06bcaf5622a631fe9fcefb8287
       internalID: 1741000006
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_fall
+      name: Enemy_Fox_Combat_07
       rect:
         serializedVersion: 2
-        x: 448
+        x: 560
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -269,21 +269,21 @@ TextureImporter:
       spriteID: b7e956801a5c51fc933fb2aa1f7caac0
       internalID: 1741000007
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_hit
+      name: Enemy_Fox_Combat_08
       rect:
         serializedVersion: 2
-        x: 512
+        x: 640
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -291,21 +291,21 @@ TextureImporter:
       spriteID: 0fc5bfc8e82c5d2895605361a3503452
       internalID: 1741000008
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_follow
+      name: Enemy_Fox_Combat_09
       rect:
         serializedVersion: 2
-        x: 576
+        x: 720
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -313,21 +313,21 @@ TextureImporter:
       spriteID: 4ac2c3938e8054649c3ce860f07690f5
       internalID: 1741000009
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_push
+      name: Enemy_Fox_Combat_10
       rect:
         serializedVersion: 2
-        x: 640
+        x: 800
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -335,21 +335,21 @@ TextureImporter:
       spriteID: 7612e1bcfdbd536cbea78cc972da05b8
       internalID: 1741000010
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_extend
+      name: Enemy_Fox_Combat_11
       rect:
         serializedVersion: 2
-        x: 704
+        x: 880
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -357,21 +357,21 @@ TextureImporter:
       spriteID: ec7996666ab6591baec8b5ef9e446967
       internalID: 1741000011
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_air
+      name: Enemy_Fox_Combat_12
       rect:
         serializedVersion: 2
-        x: 768
+        x: 960
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -379,21 +379,21 @@ TextureImporter:
       spriteID: fec930f06fda508fbd59ecaadc2e8765
       internalID: 1741000012
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_reach
+      name: Enemy_Fox_Combat_13
       rect:
         serializedVersion: 2
-        x: 832
+        x: 1040
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -401,21 +401,21 @@ TextureImporter:
       spriteID: 3afc1b3bbda553588b26b5af389a45db
       internalID: 1741000013
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_land
+      name: Enemy_Fox_Combat_14
       rect:
         serializedVersion: 2
-        x: 896
+        x: 1120
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -423,21 +423,21 @@ TextureImporter:
       spriteID: 0824cdd61c335505b96bf6b3e8fb2853
       internalID: 1741000014
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Fox_Combat_return
+      name: Enemy_Fox_Combat_15
       rect:
         serializedVersion: 2
-        x: 960
+        x: 1200
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -445,7 +445,117 @@ TextureImporter:
       spriteID: 0db0d4eb78775ea5a6bd78f6ee21e016
       internalID: 1741000015
       vertices: []
-      indices:
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Fox_Combat_16
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bbf75400a052c5807c6e15cdabc15bb
+      internalID: 855409182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Fox_Combat_17
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 777fd94be239c87bfef301804dca4aa4
+      internalID: 1754542996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Fox_Combat_18
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 121354229a8cd6b806524980e41286fe
+      internalID: 294800250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Fox_Combat_19
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5b612d97719e908b472bd10a0a4f5e9
+      internalID: 132039213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Fox_Combat_20
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb8daedf253f489a3aa99bdd24905d25
+      internalID: 1679683084
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []
@@ -462,22 +572,27 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Enemy_Fox_Combat_idle: 1741000000
-      Enemy_Fox_Combat_brace: 1741000001
-      Enemy_Fox_Combat_rise: 1741000002
-      Enemy_Fox_Combat_raised: 1741000003
-      Enemy_Fox_Combat_lower: 1741000004
-      Enemy_Fox_Combat_crouch: 1741000005
-      Enemy_Fox_Combat_coil: 1741000006
-      Enemy_Fox_Combat_fall: 1741000007
-      Enemy_Fox_Combat_hit: 1741000008
-      Enemy_Fox_Combat_follow: 1741000009
-      Enemy_Fox_Combat_push: 1741000010
-      Enemy_Fox_Combat_extend: 1741000011
-      Enemy_Fox_Combat_air: 1741000012
-      Enemy_Fox_Combat_reach: 1741000013
-      Enemy_Fox_Combat_land: 1741000014
-      Enemy_Fox_Combat_return: 1741000015
+      Enemy_Fox_Combat_00: 1741000000
+      Enemy_Fox_Combat_01: 1741000001
+      Enemy_Fox_Combat_02: 1741000002
+      Enemy_Fox_Combat_03: 1741000003
+      Enemy_Fox_Combat_04: 1741000004
+      Enemy_Fox_Combat_05: 1741000005
+      Enemy_Fox_Combat_06: 1741000006
+      Enemy_Fox_Combat_07: 1741000007
+      Enemy_Fox_Combat_08: 1741000008
+      Enemy_Fox_Combat_09: 1741000009
+      Enemy_Fox_Combat_10: 1741000010
+      Enemy_Fox_Combat_11: 1741000011
+      Enemy_Fox_Combat_12: 1741000012
+      Enemy_Fox_Combat_13: 1741000013
+      Enemy_Fox_Combat_14: 1741000014
+      Enemy_Fox_Combat_15: 1741000015
+      Enemy_Fox_Combat_16: 855409182
+      Enemy_Fox_Combat_17: 1754542996
+      Enemy_Fox_Combat_18: 294800250
+      Enemy_Fox_Combat_19: 132039213
+      Enemy_Fox_Combat_20: 1679683084
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

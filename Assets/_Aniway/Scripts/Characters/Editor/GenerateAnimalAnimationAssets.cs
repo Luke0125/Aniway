@@ -26,16 +26,14 @@ namespace AniWay
         [MenuItem("Tools/AniWay/Import Player Motions")]
         public static void Run()
         {
-            foreach (string animal in new[] { "Turtle", "Fox", "Platypus", "Cobra", "Rhino", "Roadrunner" })
+            // 여우는 넣지 않는다: 새로 그린 여우는 칸 크기(80×60)와 동작(스킬·맞음·쓰러짐)이 달라, 이 메뉴로 만들면 예전 규칙으로 덮인다.
+            foreach (string animal in new[] { "Turtle", "Platypus", "Cobra", "Rhino", "Roadrunner" })
             {
                 string prefix = $"{Root}/{animal}/{animal}";
                 AnimationClip idle = CreateClip(prefix + "_Idle", 8, 8);
                 string walkPath = prefix + "_Walk";
-                // 여우는48px 그림의 별도 표시 크기·발 기준을 유지한다.
                 AnimationClip walk = File.Exists(walkPath + ".png")
-                    ? (animal == "Fox"
-                        ? AssetDatabase.LoadAssetAtPath<AnimationClip>(walkPath + ".anim")
-                        : CreateClip(walkPath, animal == "Cobra" ? 12 : 8, 12))
+                    ? CreateClip(walkPath, animal == "Cobra" ? 12 : 8, 12)
                     : null;
                 var controller = AnimatorController.CreateAnimatorControllerAtPath(prefix + ".controller");
                 controller.AddParameter("Moving", AnimatorControllerParameterType.Bool);
@@ -55,7 +53,7 @@ namespace AniWay
 
                 int attackRate = animal switch
                 {
-                    "Fox" or "Cobra" => 20,
+                    "Cobra" => 20,
                     "Turtle" or "Platypus" => 15,
                     "Roadrunner" => 30,
                     _ => 12

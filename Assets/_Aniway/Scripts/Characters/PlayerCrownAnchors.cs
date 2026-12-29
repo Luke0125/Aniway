@@ -17,11 +17,13 @@ namespace AniWay
             ["Roadrunner_AttackFinisher"] = new Vector2Int[] { new(38, 11), new(38, 9), new(36, 5), new(34, 3), new(32, 1), new(32, 1) },
             ["RoadrunnerFinisher_MoveAttack"] = new Vector2Int[] { new(32, 1), new(31, 1), new(36, 5), new(36, 3), new(33, 2), new(33, 2), new(32, 1), new(32, 0) },
 
-            ["Fox_Idle"] = new Vector2Int[] { new(34, 3), new(34, 3), new(33, 3), new(33, 2), new(33, 2), new(33, 2), new(33, 2), new(34, 3) },
-            ["Fox_Walk"] = new Vector2Int[] { new(38, 16), new(38, 16), new(38, 16), new(38, 16), new(38, 17), new(38, 16), new(38, 17), new(38, 16) },
-            ["Fox_Attack"] = new Vector2Int[] { new(34, 2), new(33, 2), new(38, 2), new(38, 2), new(35, 2), new(34, 2) },
-            ["Fox_MoveAttack"] = new Vector2Int[] { new(38, 16), new(38, 16), new(40, 17), new(40, 17), new(39, 17), new(38, 16), new(38, 16), new(38, 16) },
-            ["Fox_Dash"] = new Vector2Int[] { new(34, 2), new(38, 19), new(38, 18), new(38, 19), new(37, 19), new(34, 2) },
+            ["Fox_Idle"] = new Vector2Int[] { new(50, 15), new(50, 15), new(50, 15), new(50, 14), new(50, 14), new(50, 14), new(50, 15), new(50, 15), new(50, 15), new(50, 15), new(50, 15), new(50, 14), new(50, 14), new(50, 14), new(50, 15), new(50, 15) },
+            ["Fox_Walk"] = new Vector2Int[] { new(52, 18), new(51, 18), new(49, 18), new(48, 18), new(50, 18), new(52, 18), new(54, 19), new(54, 19) },
+            ["Fox_Attack"] = new Vector2Int[] { new(45, 16), new(57, 18), new(60, 22), new(58, 21), new(53, 18), new(51, 16) },
+            ["Fox_MoveAttack"] = new Vector2Int[] { new(51, 16), new(53, 18), new(54, 20), new(48, 18), new(49, 18), new(51, 18), new(54, 19), new(54, 19) },
+            ["Fox_Dash"] = new Vector2Int[] { new(52, 19), new(59, 22), new(60, 24), new(55, 23), new(60, 22), new(54, 20) },
+            ["Fox_Skill"] = new Vector2Int[] { new(52, 22), new(49, 15), new(60, 15), new(63, 18), new(68, 23), new(62, 25), new(54, 22), new(55, 34), new(54, 20), new(37, 15), new(42, 14), new(59, 23), new(39, 16), new(62, 23) },
+            ["Fox_Hurt"] = new Vector2Int[] { new(40, 18), new(50, 22), new(54, 32), new(58, 37), new(57, 39) },
 
             ["Cobra_Idle"] = new Vector2Int[] { new(34, 3), new(34, 2), new(33, 2), new(33, 2), new(33, 2), new(34, 3), new(34, 3), new(34, 3) },
             ["Cobra_Walk"] = new Vector2Int[] { new(34, 4), new(34, 4), new(35, 5), new(36, 6), new(36, 5), new(37, 5), new(38, 6), new(37, 5), new(35, 4), new(35, 5), new(34, 4), new(34, 4) },
