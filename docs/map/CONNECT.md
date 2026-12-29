@@ -46,6 +46,14 @@ RoomWaves의 Roster는 두 방 모두 EnemyRoster를 사용합니다. 방마다 
 - 물결, 반딧불, 수련처럼 움직이는 부분은 방 루트의 `Ambient` 아래에 있습니다. 그리는 차례는 −13이고, 충돌 상자는 없습니다. 웅덩이와 일부 장애물 8개에도 `AmbientFrames`가 붙어 있습니다.
 - 늪 문은 통로마다 `Swamp/Gates/<방>-gate-closed`·`<방>-gate-open`을 짝으로 씁니다. 문 그림에 그림자가 함께 들어 있어서 배경에는 문 그림자를 그리지 않습니다. 보스 방의 기둥은 `Swamp/BossProps/swamp-pillar-contaminated`·`swamp-pillar-purified`를 씁니다.
 
+## 문이 열리고 닫히는 그림
+
+- `StageLabExit`이 문 그림을 바꿀 때 `DoorMotion`이 사이 그림을 이어서 보여 줍니다. 실험실은 0.4초, 늪은 0.45초, 사막은 0.5초이고 닫힐 때는 1.7배 빠릅니다.
+- 막는 벽과 NavGrid는 예전과 같은 순간에 바뀝니다. 그림이 다 열리기 전에도 지나갈 수 있습니다.
+- 사이 그림은 `ScriptableObjects/Map/Resources/DoorMotionData`에서 닫힌 그림으로 찾습니다. 새 문을 만들면 여기에 한 칸을 더합니다. 없으면 한 번에 바뀝니다.
+- 칸의 크기, Pivot, Pixels Per Unit은 닫힌 그림과 같아야 합니다. 화면에 안 보이는 문은 움직이지 않습니다.
+- 문 열림 소리는 문 그림이 열리는 순간에 납니다. 보스 방도 보스를 처리해 그림이 열릴 때 나고, 지나가는 것은 예전처럼 작별을 확정한 뒤입니다.
+
 ## 오염 구역 그림
 
 - 위험 칸은 2×2m이고, 그림은 사방으로 0.5m 더 넓습니다. 밖으로 뻗은 줄기는 장식이며 판정은 `ContaminationZone.Area`만 씁니다.

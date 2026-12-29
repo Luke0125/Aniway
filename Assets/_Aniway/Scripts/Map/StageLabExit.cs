@@ -23,6 +23,8 @@ namespace AniWay
         private readonly List<SpriteRenderer> _passageMarkers = new List<SpriteRenderer>();
         private readonly List<Collider2D> _passageBlockers = new List<Collider2D>();
         public bool IsOpen { get; private set; }
+        /// <summary>문 그림이 열려 있는가. 보스를 처리하면 그림이 먼저 열리고, 지나가는 것은 작별 뒤에 된다(그때 IsOpen).</summary>
+        internal bool LooksOpen { get; private set; }
         internal Vector2 FarewellDoorPosition => _marker != null ? _marker.transform.position : transform.position;
         // Use the closed artwork so opening/hiding the door cannot move the camera limit.
         public float CameraRightEdge
@@ -174,6 +176,7 @@ namespace AniWay
         private void ApplyOpenState(bool open)
         {
             IsOpen = open;
+            LooksOpen = open;
             if (_blocker != null) _blocker.enabled = !open;
             if (_marker != null)
             {
@@ -184,10 +187,11 @@ namespace AniWay
 
         private void SetMarker(SpriteRenderer marker, bool open, Sprite sprite)
         {
+            if (marker == _marker) LooksOpen = open;
             if (_linkPassage) marker.enabled = !open || !_hideOpenMarker;
             if (sprite != null)
             {
-                marker.sprite = sprite;
+                DoorMotion.Show(marker, _closedSprite, sprite, open);
                 marker.color = Color.white;
             }
             else marker.color = open ? new Color(0.19f, 0.62f, 0.53f) : new Color(0.62f, 0.37f, 0.18f);

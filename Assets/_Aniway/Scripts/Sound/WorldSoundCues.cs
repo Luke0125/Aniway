@@ -147,17 +147,17 @@ namespace AniWay
             _nextHeartbeat = Time.time + Data.LowHpInterval;
         }
 
-        // 나가는 문: 닫힘 → 열림이 되면(전투 방은 다 처리한 뒤, 보스 방은 작별 뒤) '문 열림'. 방이 바뀐 첫 프레임은 지금 상태만 기억한다
+        // 나가는 문: 문 그림이 닫힘 → 열림이 되면(방의 적이나 보스를 다 처리한 뒤) '문 열림'. 방이 바뀐 첫 프레임은 지금 상태만 기억한다
         void PollExit(StageLabExit exit)
         {
             if (exit != _exit)
             {
                 _exit = exit;
-                _exitOpen = exit != null && exit.IsOpen;
+                _exitOpen = exit != null && exit.LooksOpen;
                 return;
             }
-            if (exit == null || exit.IsOpen == _exitOpen) return;
-            _exitOpen = exit.IsOpen;
+            if (exit == null || exit.LooksOpen == _exitOpen) return;
+            _exitOpen = exit.LooksOpen;
             if (_exitOpen) Play(Data.DoorOpen);
         }
 
