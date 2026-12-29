@@ -1,0 +1,646 @@
+fileFormatVersion: 2
+guid: d9004e6ef8e5a5f72ad5fc8736a9c258
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e90c3e9f19ed82d6cdfce4dc07b65ed7
+      internalID: 772451799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_01
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c76b96a1fa803db9ae65eab671259542
+      internalID: 724335588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_02
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eaa99235e24dc7ba020cb65a2578846
+      internalID: 940524949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_03
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99266dc2368170fa475e9a151ec6e23d
+      internalID: 47123243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_04
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bfcf065ceeca4da68a4d210dd91c7e9
+      internalID: 398838733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_05
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d87adca000ddbc0a237cb905f03fc0e9
+      internalID: 528314827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_06
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ec809da88ccbe9e524da1937b172ac3
+      internalID: 1062441633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_07
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5deda516c9dc3d2ea2010dfbff622378
+      internalID: 1900987512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_08
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 084191d05d772545bbc0ded450c97430
+      internalID: 1667188874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_09
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 762130ec02987aebb71b451dc4c33d3f
+      internalID: 1787761243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_10
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fbe4d1d7e3a57946d599be9750502cb
+      internalID: 329683337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_11
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 600407e1ff24145e8feaf5d1a750282f
+      internalID: 447181461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_12
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 828fa8409fe7646a47a663f811fb6005
+      internalID: 2058694147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_13
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf7ae020e65849923750f35fe9cfed7d
+      internalID: 407159773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_14
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d00fcee6a56b14adb7eb13b0868138ce
+      internalID: 2136794029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_15
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96af7a11ea365f96bb1c9a97b94e9df5
+      internalID: 304770726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_16
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 99
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23c815aa4abea383fda7d5d3983cc00b
+      internalID: 669187293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 899da14959d4189744b1c5f2381c9b56
+      internalID: 811322459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_18
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 0
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02c6250cb03ec5e0c0ff428895bfe129
+      internalID: 1551085155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_19
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 0
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89a8bac55498679ecdcd33becbb3f43b
+      internalID: 1503695083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_20
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 0
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5c96593e5bd70176aa2c01218e99448
+      internalID: 865116245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_21
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 0
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dae25f40076330183ddea89c9b48f3da
+      internalID: 2099376270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_HeavyLeft_22
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 0
+        width: 116
+        height: 99
+      alignment: 9
+      pivot: {x: 0.4137931, y: 0.26262626}
+      border: {x: 0, y: 0, z: 20, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25e20e363e1347232af6252e376358dd
+      internalID: 1984921519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3fae08b2c8bca63139e76f7b0c8e3979
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Scorpion_HeavyLeft_00: 772451799
+      Scorpion_HeavyLeft_01: 724335588
+      Scorpion_HeavyLeft_02: 940524949
+      Scorpion_HeavyLeft_03: 47123243
+      Scorpion_HeavyLeft_04: 398838733
+      Scorpion_HeavyLeft_05: 528314827
+      Scorpion_HeavyLeft_06: 1062441633
+      Scorpion_HeavyLeft_07: 1900987512
+      Scorpion_HeavyLeft_08: 1667188874
+      Scorpion_HeavyLeft_09: 1787761243
+      Scorpion_HeavyLeft_10: 329683337
+      Scorpion_HeavyLeft_11: 447181461
+      Scorpion_HeavyLeft_12: 2058694147
+      Scorpion_HeavyLeft_13: 407159773
+      Scorpion_HeavyLeft_14: 2136794029
+      Scorpion_HeavyLeft_15: 304770726
+      Scorpion_HeavyLeft_16: 669187293
+      Scorpion_HeavyLeft_17: 811322459
+      Scorpion_HeavyLeft_18: 1551085155
+      Scorpion_HeavyLeft_19: 1503695083
+      Scorpion_HeavyLeft_20: 865116245
+      Scorpion_HeavyLeft_21: 2099376270
+      Scorpion_HeavyLeft_22: 1984921519
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

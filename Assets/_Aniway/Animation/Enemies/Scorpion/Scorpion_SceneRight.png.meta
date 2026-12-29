@@ -1,0 +1,876 @@
+fileFormatVersion: 2
+guid: e01d0f200a0cb41a37d11f9238b2f65b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb278f87e4ca766cda0e2ddbfaa050c6
+      internalID: 1874706132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_01
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f6ef1651387ffbbc1129247a43bd1a6
+      internalID: 1561113348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_02
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71265dbe356e93ab1e608b62f8661d2c
+      internalID: 2024156502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_03
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5abe58c70549b25632bf3b77aee668d9
+      internalID: 1659780788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_04
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18378ef75fc67c9975ef399b49d432d0
+      internalID: 229820182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_05
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f042a4ece39437090c1a43f19dcbdbba
+      internalID: 1455797283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_06
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44b53696de3645338c02f0a4be216ec1
+      internalID: 1964552664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_07
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d99557b7002b35e0a92dea4d9652167
+      internalID: 1126192880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_08
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eef67b3fd2f9e0c346b3745be653e468
+      internalID: 1756250638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_09
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c02901d13deee81d978b54f1877d2da3
+      internalID: 1433640507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_10
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07f508b7a1534b24ae0142460b5e7005
+      internalID: 197202836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_11
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 990eca69f0f98c80c91cba7d2113f6e6
+      internalID: 680287981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_12
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be80cb7197979fe8db552f39eb302c7b
+      internalID: 1093905145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_13
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4baed927d44e79c9ee72cf300556177
+      internalID: 61361533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_14
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92ac63b78c106b906f3563cbc818da9e
+      internalID: 1937517079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_15
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8f10d71ab7e0001fdd7026800f6d17e
+      internalID: 826051262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_16
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 101
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e89b1c40309570bbbca1881c8b2e185
+      internalID: 130985263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b0708efc8e94cdbe8c0920f509dee9f
+      internalID: 635337227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_18
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 971ea44d5f51cc2a3b5296af6798ef2d
+      internalID: 1318480634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_19
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e04ee7baf5128497f815564717069143
+      internalID: 166151259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_20
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ead6a1c4b94fbf9c011b9b5ea0d3cb0a
+      internalID: 535672878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_21
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac1b47f17edb2c55366a3a5ca1471fe2
+      internalID: 1628098149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_22
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95ceecc25d9402260c1dc68f79b30c28
+      internalID: 1900898507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_23
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 297ffdda7476502a0e7c4574656cf36b
+      internalID: 439500563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_24
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65b07e7d8c7ab638cc05ff2139bf8447
+      internalID: 2146107930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_25
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92ced6ac3217e2f7041b362d168bd912
+      internalID: 1318444779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_26
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 597c6c61b7055cd559982df2cc3394d8
+      internalID: 2075194830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_27
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b54d9df8f33d16f8c176a94c34895cd
+      internalID: 39045903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_28
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a5008da918934d5735a7b74d003968e
+      internalID: 167702471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_29
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 218acfb6de6c332e355cbcfdf39820c3
+      internalID: 610305592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_30
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 497942f32b99e01bea97de55d32456d5
+      internalID: 1029684483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_31
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1571665d4bb968ea03e5c135d499b65c
+      internalID: 573681521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scorpion_SceneRight_32
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 0
+        width: 119
+        height: 101
+      alignment: 9
+      pivot: {x: 0.59663866, y: 0.25742574}
+      border: {x: 23, y: 0, z: 0, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a9860dbea726c6fbad1f96c0693f3d0
+      internalID: 1506097760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1b1d52cb1ad10b7412bbc75013a4d895
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Scorpion_SceneRight_00: 1874706132
+      Scorpion_SceneRight_01: 1561113348
+      Scorpion_SceneRight_02: 2024156502
+      Scorpion_SceneRight_03: 1659780788
+      Scorpion_SceneRight_04: 229820182
+      Scorpion_SceneRight_05: 1455797283
+      Scorpion_SceneRight_06: 1964552664
+      Scorpion_SceneRight_07: 1126192880
+      Scorpion_SceneRight_08: 1756250638
+      Scorpion_SceneRight_09: 1433640507
+      Scorpion_SceneRight_10: 197202836
+      Scorpion_SceneRight_11: 680287981
+      Scorpion_SceneRight_12: 1093905145
+      Scorpion_SceneRight_13: 61361533
+      Scorpion_SceneRight_14: 1937517079
+      Scorpion_SceneRight_15: 826051262
+      Scorpion_SceneRight_16: 130985263
+      Scorpion_SceneRight_17: 635337227
+      Scorpion_SceneRight_18: 1318480634
+      Scorpion_SceneRight_19: 166151259
+      Scorpion_SceneRight_20: 535672878
+      Scorpion_SceneRight_21: 1628098149
+      Scorpion_SceneRight_22: 1900898507
+      Scorpion_SceneRight_23: 439500563
+      Scorpion_SceneRight_24: 2146107930
+      Scorpion_SceneRight_25: 1318444779
+      Scorpion_SceneRight_26: 2075194830
+      Scorpion_SceneRight_27: 39045903
+      Scorpion_SceneRight_28: 167702471
+      Scorpion_SceneRight_29: 610305592
+      Scorpion_SceneRight_30: 1029684483
+      Scorpion_SceneRight_31: 573681521
+      Scorpion_SceneRight_32: 1506097760
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
