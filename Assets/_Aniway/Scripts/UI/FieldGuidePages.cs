@@ -362,7 +362,9 @@ namespace AniWay
             {
                 float x = start + i * (size + gap);
                 Art(cell, "Tile border", new Rect(x, 48, size, size), null, tint: Purple);
-                Art(cell, "Contamination tile", new Rect(x + 2, 50, size - 4, size - 4), tile);
+                // 그림 가장자리 1/6은 밖으로 뻗은 줄기라 위험 칸만 잘라 보여 줍니다.
+                CroppedArt(cell, "Contamination tile", new Rect(x + 2, 50, size - 4, size - 4), tile,
+                    new Rect(1f / 6f, 1f / 6f, 2f / 3f, 2f / 3f));
             }
             Label(cell, title, new Rect(9, 106, 286, 54), 31, Mint, TextAlignmentOptions.Center);
         }

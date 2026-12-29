@@ -31,6 +31,8 @@ namespace AniWay
         private RoomZones _current;
         private Sprite _swampSprite;
         private Sprite _desertSprite;
+        private Sprite[] _swampFrames;
+        private Sprite[] _desertFrames;
         private ContactFilter2D _playerFilter;
         private ContactFilter2D _terrainFilter;
         private bool _wasInside;
@@ -97,13 +99,24 @@ namespace AniWay
             Sprite sprite = stage == 2
                 ? (_swampSprite ??= Resources.Load<Sprite>("ContaminationSwamp"))
                 : (_desertSprite ??= Resources.Load<Sprite>("ContaminationDesert"));
+            Sprite[] frames = stage == 2
+                ? (_swampFrames ??= LoadFrames("ContaminationSwampFlow"))
+                : (_desertFrames ??= LoadFrames("ContaminationDesertFlow"));
             foreach (Rect area in _current.Candidates)
             {
                 if (OverlapsPlayer(area) || zones.Exists(zone => zone.Area.Overlaps(area))) continue;
-                zones.Add(ContaminationZone.Spawn(room.transform, area, sprite));
+                zones.Add(ContaminationZone.Spawn(room.transform, area, sprite, frames));
                 if (zones.Count >= target) return;
             }
             _current.RetryAt = Time.time + 0.25f;
+        }
+
+        // 움직이는 그림이 없으면 빈 배열이라 멈춘 그림만 보입니다.
+        private static Sprite[] LoadFrames(string path)
+        {
+            Sprite[] frames = Resources.LoadAll<Sprite>(path);
+            System.Array.Sort(frames, (a, b) => string.CompareOrdinal(a.name, b.name));
+            return frames;
         }
 
         private void CollectCandidates(StageLabRoom room, int stage, List<Rect> candidates)

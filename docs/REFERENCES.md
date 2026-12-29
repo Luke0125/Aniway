@@ -274,3 +274,8 @@
 - 그림 교체는 이름과 크기가 같아 충돌 상자와 방 구조를 바꾸지 않는다. 배양액·화면·경고등처럼 움직이는 부분은 8장짜리 그림띠(`*-ambient.png`)로 뽑아 씬에 그림 물체로 더했고, `AmbientFrames` 스크립트가 차례로 보여 준다.
 - 북쪽 벽에 붙는 배양 탱크 그림 2장(culture-tank-fox·culture-tank-turtle)을 같은 방법으로 그리고, Stage01_Lab 씬에 CultureTank_A·B로 놓았다. Console_A를 복사해 이름·자리·그림만 바꿨다. 통로 폭, 생성 지점과의 거리, 적 6종의 길찾기는 Unity 없이 계산으로 확인했다.
 - 네 방의 새 그림과 움직이는 부분은 Unity 실기 확인을 아직 하지 않았다.
+
+## 오염 구역 그림 (2026-12-29)
+
+- 늪과 사막의 오염 구역 그림을 새로 그렸다. Anthropic Claude Code가 pixelcore 0.4.0(MIT, https://github.com/xikhar/pixelcore)으로 코드로 그려 멈춘 그림 1장과 움직이는 그림 8장씩 뽑았다. 외부 그림 파일은 쓰지 않았다.
+- 위험 칸 크기(2×2m)와 생기는 규칙은 그대로다. Unity 실기 확인은 아직 하지 않았다.

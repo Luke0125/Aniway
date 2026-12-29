@@ -83,6 +83,8 @@ namespace AniWay
                         label.Contains("SandFloor") || label.Contains("North") || label.Contains("South") ||
                         label == "Exit_Door" || label.StartsWith("Exit_Door (")) continue;
                     if (renderer.GetComponentInParent<Rigidbody2D>() != null) continue;
+                    // 오염 구역은 바닥 그림이라 바위·유적처럼 앞으로 올리지 않습니다.
+                    if (renderer.GetComponent<ContaminationZone>() != null) continue;
                     var collider = renderer.GetComponentInParent<Collider2D>();
                     Transform root = collider != null ? collider.transform : renderer.transform;
                     if (root == room.transform || !Inside(root.position, 0.5f)) continue;
