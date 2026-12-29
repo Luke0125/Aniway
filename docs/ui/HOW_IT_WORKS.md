@@ -385,3 +385,10 @@ StageHud (캔버스 순서 0 — 작별 20·버프 500·일시정지 600 아래)
 - 습성 칸: 귀향한 동물의 습성 아이콘(작별 창 때 넣은 habit_동물)을 귀향한 순서대로(최대 2). 작별 기록(`PlayerFarewellController.History`)을 읽기만 한다.
 - 키 배지: 대시 = SHIFT, 보조 앞 원 = Q, 스킬 = 마우스 그림(우클릭). 모두 입력 설정에서 읽는다(`HudKeyLabel`). Q 배지는 앞 보조 원의 자식이라 보조 스킬이 없으면 같이 숨는다.
 - 이름판 글자는 시안대로 '스킬'·'대시'(스킬 이름은 Tab 요약에).
+
+## 11. 현장 도감 (2026-12-30)
+
+- **열기:** 게임 중에는 U 키, 타이틀 오른쪽 위와 일시정지 창에서는 물음표 단추. 창과 탭은 `FieldGuideWindow`, 쪽마다의 내용은 `FieldGuidePages` · `FieldGuideRunPage` · `FieldGuideRulesPage`, 글은 `FieldGuideEntries`에 있다. 모두 코드로 만들고 1920×1080 기준 자리를 쓴다.
+- **그림:** `UI/Resources/FieldGuide`. 여러 장을 세로로 이어 붙인 그림은 `_art.Illustration(이름, 순서, 개수)`가 같은 높이로 잘라 쓴다(순서는 `Catalog`의 동물 순서). 48px = 1m인 게임 그림을 3배(동물·적·엘리트)나 2배(보스·환경·전투)로 키워 놓았으므로 화면에서 더 늘이거나 줄이지 않는다. 맵이나 동물 그림이 바뀌면 이 그림도 다시 만든다.
+- **키 이름:** 설명 글에 키를 적을 때는 `_art.KeyName("Player/EatFood")`처럼 조작 설정에서 읽는다. 타이틀에서 연 도감에는 플레이어가 없어서 `Catalog`의 Controls 칸을 쓴다.
+- **탭을 더할 때:** `FieldGuideEntries.Tabs`, `FieldGuideWindow.Page`, `TabIcons.png`(34×34를 세로로)의 순서와 개수를 같이 맞춘다.
