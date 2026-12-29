@@ -1,0 +1,8437 @@
+fileFormatVersion: 2
+guid: eee1af690fbcd9b2218cd0c192797542
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: move-001-0
+  - first:
+      213: 21300001
+    second: move-001-1
+  - first:
+      213: 21300002
+    second: move-001-2
+  - first:
+      213: 21300003
+    second: move-001-3
+  - first:
+      213: 21300004
+    second: move-001-4
+  - first:
+      213: 21300005
+    second: move-001-5
+  - first:
+      213: 21300006
+    second: move-001-6
+  - first:
+      213: 21300007
+    second: move-001-7
+  - first:
+      213: 21300008
+    second: move-002-0
+  - first:
+      213: 21300009
+    second: move-002-1
+  - first:
+      213: 21300010
+    second: move-002-2
+  - first:
+      213: 21300011
+    second: move-002-3
+  - first:
+      213: 21300012
+    second: move-002-4
+  - first:
+      213: 21300013
+    second: move-002-5
+  - first:
+      213: 21300014
+    second: move-002-6
+  - first:
+      213: 21300015
+    second: move-002-7
+  - first:
+      213: 21300016
+    second: move-003-0
+  - first:
+      213: 21300017
+    second: move-003-1
+  - first:
+      213: 21300018
+    second: move-003-2
+  - first:
+      213: 21300019
+    second: move-003-3
+  - first:
+      213: 21300020
+    second: move-003-4
+  - first:
+      213: 21300021
+    second: move-003-5
+  - first:
+      213: 21300022
+    second: move-003-6
+  - first:
+      213: 21300023
+    second: move-003-7
+  - first:
+      213: 21300024
+    second: move-004-0
+  - first:
+      213: 21300025
+    second: move-004-1
+  - first:
+      213: 21300026
+    second: move-004-2
+  - first:
+      213: 21300027
+    second: move-004-3
+  - first:
+      213: 21300028
+    second: move-004-4
+  - first:
+      213: 21300029
+    second: move-004-5
+  - first:
+      213: 21300030
+    second: move-004-6
+  - first:
+      213: 21300031
+    second: move-004-7
+  - first:
+      213: 21300032
+    second: move-005-0
+  - first:
+      213: 21300033
+    second: move-005-1
+  - first:
+      213: 21300034
+    second: move-005-2
+  - first:
+      213: 21300035
+    second: move-005-3
+  - first:
+      213: 21300036
+    second: move-005-4
+  - first:
+      213: 21300037
+    second: move-005-5
+  - first:
+      213: 21300038
+    second: move-005-6
+  - first:
+      213: 21300039
+    second: move-005-7
+  - first:
+      213: 21300040
+    second: move-006-0
+  - first:
+      213: 21300041
+    second: move-006-1
+  - first:
+      213: 21300042
+    second: move-006-2
+  - first:
+      213: 21300043
+    second: move-006-3
+  - first:
+      213: 21300044
+    second: move-006-4
+  - first:
+      213: 21300045
+    second: move-006-5
+  - first:
+      213: 21300046
+    second: move-006-6
+  - first:
+      213: 21300047
+    second: move-006-7
+  - first:
+      213: 21300048
+    second: move-007-0
+  - first:
+      213: 21300049
+    second: move-007-1
+  - first:
+      213: 21300050
+    second: move-007-2
+  - first:
+      213: 21300051
+    second: move-007-3
+  - first:
+      213: 21300052
+    second: move-007-4
+  - first:
+      213: 21300053
+    second: move-007-5
+  - first:
+      213: 21300054
+    second: move-007-6
+  - first:
+      213: 21300055
+    second: move-007-7
+  - first:
+      213: 21300056
+    second: move-008-0
+  - first:
+      213: 21300057
+    second: move-008-1
+  - first:
+      213: 21300058
+    second: move-008-2
+  - first:
+      213: 21300059
+    second: move-008-3
+  - first:
+      213: 21300060
+    second: move-008-4
+  - first:
+      213: 21300061
+    second: move-008-5
+  - first:
+      213: 21300062
+    second: move-008-6
+  - first:
+      213: 21300063
+    second: move-008-7
+  - first:
+      213: 21300064
+    second: move-009-0
+  - first:
+      213: 21300065
+    second: move-009-1
+  - first:
+      213: 21300066
+    second: move-009-2
+  - first:
+      213: 21300067
+    second: move-009-3
+  - first:
+      213: 21300068
+    second: move-009-4
+  - first:
+      213: 21300069
+    second: move-009-5
+  - first:
+      213: 21300070
+    second: move-009-6
+  - first:
+      213: 21300071
+    second: move-009-7
+  - first:
+      213: 21300072
+    second: move-010-0
+  - first:
+      213: 21300073
+    second: move-010-1
+  - first:
+      213: 21300074
+    second: move-010-2
+  - first:
+      213: 21300075
+    second: move-010-3
+  - first:
+      213: 21300076
+    second: move-010-4
+  - first:
+      213: 21300077
+    second: move-010-5
+  - first:
+      213: 21300078
+    second: move-010-6
+  - first:
+      213: 21300079
+    second: move-010-7
+  - first:
+      213: 21300080
+    second: move-011-0
+  - first:
+      213: 21300081
+    second: move-011-1
+  - first:
+      213: 21300082
+    second: move-011-2
+  - first:
+      213: 21300083
+    second: move-011-3
+  - first:
+      213: 21300084
+    second: move-011-4
+  - first:
+      213: 21300085
+    second: move-011-5
+  - first:
+      213: 21300086
+    second: move-011-6
+  - first:
+      213: 21300087
+    second: move-011-7
+  - first:
+      213: 21300088
+    second: move-012-0
+  - first:
+      213: 21300089
+    second: move-012-1
+  - first:
+      213: 21300090
+    second: move-012-2
+  - first:
+      213: 21300091
+    second: move-012-3
+  - first:
+      213: 21300092
+    second: move-012-4
+  - first:
+      213: 21300093
+    second: move-012-5
+  - first:
+      213: 21300094
+    second: move-012-6
+  - first:
+      213: 21300095
+    second: move-012-7
+  - first:
+      213: 21300096
+    second: move-013-0
+  - first:
+      213: 21300097
+    second: move-013-1
+  - first:
+      213: 21300098
+    second: move-013-2
+  - first:
+      213: 21300099
+    second: move-013-3
+  - first:
+      213: 21300100
+    second: move-013-4
+  - first:
+      213: 21300101
+    second: move-013-5
+  - first:
+      213: 21300102
+    second: move-013-6
+  - first:
+      213: 21300103
+    second: move-013-7
+  - first:
+      213: 21300104
+    second: move-014-0
+  - first:
+      213: 21300105
+    second: move-014-1
+  - first:
+      213: 21300106
+    second: move-014-2
+  - first:
+      213: 21300107
+    second: move-014-3
+  - first:
+      213: 21300108
+    second: move-014-4
+  - first:
+      213: 21300109
+    second: move-014-5
+  - first:
+      213: 21300110
+    second: move-014-6
+  - first:
+      213: 21300111
+    second: move-014-7
+  - first:
+      213: 21300112
+    second: move-015-0
+  - first:
+      213: 21300113
+    second: move-015-1
+  - first:
+      213: 21300114
+    second: move-015-2
+  - first:
+      213: 21300115
+    second: move-015-3
+  - first:
+      213: 21300116
+    second: move-015-4
+  - first:
+      213: 21300117
+    second: move-015-5
+  - first:
+      213: 21300118
+    second: move-015-6
+  - first:
+      213: 21300119
+    second: move-015-7
+  - first:
+      213: 21300120
+    second: move-016-0
+  - first:
+      213: 21300121
+    second: move-016-1
+  - first:
+      213: 21300122
+    second: move-016-2
+  - first:
+      213: 21300123
+    second: move-016-3
+  - first:
+      213: 21300124
+    second: move-016-4
+  - first:
+      213: 21300125
+    second: move-016-5
+  - first:
+      213: 21300126
+    second: move-016-6
+  - first:
+      213: 21300127
+    second: move-016-7
+  - first:
+      213: 21300128
+    second: move-017-0
+  - first:
+      213: 21300129
+    second: move-017-1
+  - first:
+      213: 21300130
+    second: move-017-2
+  - first:
+      213: 21300131
+    second: move-017-3
+  - first:
+      213: 21300132
+    second: move-017-4
+  - first:
+      213: 21300133
+    second: move-017-5
+  - first:
+      213: 21300134
+    second: move-017-6
+  - first:
+      213: 21300135
+    second: move-017-7
+  - first:
+      213: 21300136
+    second: move-018-0
+  - first:
+      213: 21300137
+    second: move-018-1
+  - first:
+      213: 21300138
+    second: move-018-2
+  - first:
+      213: 21300139
+    second: move-018-3
+  - first:
+      213: 21300140
+    second: move-018-4
+  - first:
+      213: 21300141
+    second: move-018-5
+  - first:
+      213: 21300142
+    second: move-018-6
+  - first:
+      213: 21300143
+    second: move-018-7
+  - first:
+      213: 21300144
+    second: move-019-0
+  - first:
+      213: 21300145
+    second: move-019-1
+  - first:
+      213: 21300146
+    second: move-019-2
+  - first:
+      213: 21300147
+    second: move-019-3
+  - first:
+      213: 21300148
+    second: move-019-4
+  - first:
+      213: 21300149
+    second: move-019-5
+  - first:
+      213: 21300150
+    second: move-019-6
+  - first:
+      213: 21300151
+    second: move-019-7
+  - first:
+      213: 21300152
+    second: move-020-0
+  - first:
+      213: 21300153
+    second: move-020-1
+  - first:
+      213: 21300154
+    second: move-020-2
+  - first:
+      213: 21300155
+    second: move-020-3
+  - first:
+      213: 21300156
+    second: move-020-4
+  - first:
+      213: 21300157
+    second: move-020-5
+  - first:
+      213: 21300158
+    second: move-020-6
+  - first:
+      213: 21300159
+    second: move-020-7
+  - first:
+      213: 21300160
+    second: move-021-0
+  - first:
+      213: 21300161
+    second: move-021-1
+  - first:
+      213: 21300162
+    second: move-021-2
+  - first:
+      213: 21300163
+    second: move-021-3
+  - first:
+      213: 21300164
+    second: move-021-4
+  - first:
+      213: 21300165
+    second: move-021-5
+  - first:
+      213: 21300166
+    second: move-021-6
+  - first:
+      213: 21300167
+    second: move-021-7
+  - first:
+      213: 21300168
+    second: move-022-0
+  - first:
+      213: 21300169
+    second: move-022-1
+  - first:
+      213: 21300170
+    second: move-022-2
+  - first:
+      213: 21300171
+    second: move-022-3
+  - first:
+      213: 21300172
+    second: move-022-4
+  - first:
+      213: 21300173
+    second: move-022-5
+  - first:
+      213: 21300174
+    second: move-022-6
+  - first:
+      213: 21300175
+    second: move-022-7
+  - first:
+      213: 21300176
+    second: move-023-0
+  - first:
+      213: 21300177
+    second: move-023-1
+  - first:
+      213: 21300178
+    second: move-023-2
+  - first:
+      213: 21300179
+    second: move-023-3
+  - first:
+      213: 21300180
+    second: move-023-4
+  - first:
+      213: 21300181
+    second: move-023-5
+  - first:
+      213: 21300182
+    second: move-023-6
+  - first:
+      213: 21300183
+    second: move-023-7
+  - first:
+      213: 21300184
+    second: move-024-0
+  - first:
+      213: 21300185
+    second: move-024-1
+  - first:
+      213: 21300186
+    second: move-024-2
+  - first:
+      213: 21300187
+    second: move-024-3
+  - first:
+      213: 21300188
+    second: move-024-4
+  - first:
+      213: 21300189
+    second: move-024-5
+  - first:
+      213: 21300190
+    second: move-024-6
+  - first:
+      213: 21300191
+    second: move-024-7
+  - first:
+      213: 21300192
+    second: move-025-0
+  - first:
+      213: 21300193
+    second: move-025-1
+  - first:
+      213: 21300194
+    second: move-025-2
+  - first:
+      213: 21300195
+    second: move-025-3
+  - first:
+      213: 21300196
+    second: move-025-4
+  - first:
+      213: 21300197
+    second: move-025-5
+  - first:
+      213: 21300198
+    second: move-025-6
+  - first:
+      213: 21300199
+    second: move-025-7
+  - first:
+      213: 21300200
+    second: move-026-0
+  - first:
+      213: 21300201
+    second: move-026-1
+  - first:
+      213: 21300202
+    second: move-026-2
+  - first:
+      213: 21300203
+    second: move-026-3
+  - first:
+      213: 21300204
+    second: move-026-4
+  - first:
+      213: 21300205
+    second: move-026-5
+  - first:
+      213: 21300206
+    second: move-026-6
+  - first:
+      213: 21300207
+    second: move-026-7
+  - first:
+      213: 21300208
+    second: move-027-0
+  - first:
+      213: 21300209
+    second: move-027-1
+  - first:
+      213: 21300210
+    second: move-027-2
+  - first:
+      213: 21300211
+    second: move-027-3
+  - first:
+      213: 21300212
+    second: move-027-4
+  - first:
+      213: 21300213
+    second: move-027-5
+  - first:
+      213: 21300214
+    second: move-027-6
+  - first:
+      213: 21300215
+    second: move-027-7
+  - first:
+      213: 21300216
+    second: move-028-0
+  - first:
+      213: 21300217
+    second: move-028-1
+  - first:
+      213: 21300218
+    second: move-028-2
+  - first:
+      213: 21300219
+    second: move-028-3
+  - first:
+      213: 21300220
+    second: move-028-4
+  - first:
+      213: 21300221
+    second: move-028-5
+  - first:
+      213: 21300222
+    second: move-028-6
+  - first:
+      213: 21300223
+    second: move-028-7
+  - first:
+      213: 21300224
+    second: move-029-0
+  - first:
+      213: 21300225
+    second: move-029-1
+  - first:
+      213: 21300226
+    second: move-029-2
+  - first:
+      213: 21300227
+    second: move-029-3
+  - first:
+      213: 21300228
+    second: move-029-4
+  - first:
+      213: 21300229
+    second: move-029-5
+  - first:
+      213: 21300230
+    second: move-029-6
+  - first:
+      213: 21300231
+    second: move-029-7
+  - first:
+      213: 21300232
+    second: move-030-0
+  - first:
+      213: 21300233
+    second: move-030-1
+  - first:
+      213: 21300234
+    second: move-030-2
+  - first:
+      213: 21300235
+    second: move-030-3
+  - first:
+      213: 21300236
+    second: move-030-4
+  - first:
+      213: 21300237
+    second: move-030-5
+  - first:
+      213: 21300238
+    second: move-030-6
+  - first:
+      213: 21300239
+    second: move-030-7
+  - first:
+      213: 21300240
+    second: move-031-0
+  - first:
+      213: 21300241
+    second: move-031-1
+  - first:
+      213: 21300242
+    second: move-031-2
+  - first:
+      213: 21300243
+    second: move-031-3
+  - first:
+      213: 21300244
+    second: move-031-4
+  - first:
+      213: 21300245
+    second: move-031-5
+  - first:
+      213: 21300246
+    second: move-031-6
+  - first:
+      213: 21300247
+    second: move-031-7
+  - first:
+      213: 21300248
+    second: move-032-0
+  - first:
+      213: 21300249
+    second: move-032-1
+  - first:
+      213: 21300250
+    second: move-032-2
+  - first:
+      213: 21300251
+    second: move-032-3
+  - first:
+      213: 21300252
+    second: move-032-4
+  - first:
+      213: 21300253
+    second: move-032-5
+  - first:
+      213: 21300254
+    second: move-032-6
+  - first:
+      213: 21300255
+    second: move-032-7
+  - first:
+      213: 21300256
+    second: move-033-0
+  - first:
+      213: 21300257
+    second: move-033-1
+  - first:
+      213: 21300258
+    second: move-033-2
+  - first:
+      213: 21300259
+    second: move-033-3
+  - first:
+      213: 21300260
+    second: move-033-4
+  - first:
+      213: 21300261
+    second: move-033-5
+  - first:
+      213: 21300262
+    second: move-033-6
+  - first:
+      213: 21300263
+    second: move-033-7
+  - first:
+      213: 21300264
+    second: move-034-0
+  - first:
+      213: 21300265
+    second: move-034-1
+  - first:
+      213: 21300266
+    second: move-034-2
+  - first:
+      213: 21300267
+    second: move-034-3
+  - first:
+      213: 21300268
+    second: move-034-4
+  - first:
+      213: 21300269
+    second: move-034-5
+  - first:
+      213: 21300270
+    second: move-034-6
+  - first:
+      213: 21300271
+    second: move-034-7
+  - first:
+      213: 21300272
+    second: move-035-0
+  - first:
+      213: 21300273
+    second: move-035-1
+  - first:
+      213: 21300274
+    second: move-035-2
+  - first:
+      213: 21300275
+    second: move-035-3
+  - first:
+      213: 21300276
+    second: move-035-4
+  - first:
+      213: 21300277
+    second: move-035-5
+  - first:
+      213: 21300278
+    second: move-035-6
+  - first:
+      213: 21300279
+    second: move-035-7
+  - first:
+      213: 21300280
+    second: move-036-0
+  - first:
+      213: 21300281
+    second: move-036-1
+  - first:
+      213: 21300282
+    second: move-036-2
+  - first:
+      213: 21300283
+    second: move-036-3
+  - first:
+      213: 21300284
+    second: move-036-4
+  - first:
+      213: 21300285
+    second: move-036-5
+  - first:
+      213: 21300286
+    second: move-036-6
+  - first:
+      213: 21300287
+    second: move-036-7
+  - first:
+      213: 21300288
+    second: move-037-0
+  - first:
+      213: 21300289
+    second: move-037-1
+  - first:
+      213: 21300290
+    second: move-037-2
+  - first:
+      213: 21300291
+    second: move-037-3
+  - first:
+      213: 21300292
+    second: move-037-4
+  - first:
+      213: 21300293
+    second: move-037-5
+  - first:
+      213: 21300294
+    second: move-037-6
+  - first:
+      213: 21300295
+    second: move-037-7
+  - first:
+      213: 21300296
+    second: move-038-0
+  - first:
+      213: 21300297
+    second: move-038-1
+  - first:
+      213: 21300298
+    second: move-038-2
+  - first:
+      213: 21300299
+    second: move-038-3
+  - first:
+      213: 21300300
+    second: move-038-4
+  - first:
+      213: 21300301
+    second: move-038-5
+  - first:
+      213: 21300302
+    second: move-038-6
+  - first:
+      213: 21300303
+    second: move-038-7
+  - first:
+      213: 21300304
+    second: move-039-0
+  - first:
+      213: 21300305
+    second: move-039-1
+  - first:
+      213: 21300306
+    second: move-039-2
+  - first:
+      213: 21300307
+    second: move-039-3
+  - first:
+      213: 21300308
+    second: move-039-4
+  - first:
+      213: 21300309
+    second: move-039-5
+  - first:
+      213: 21300310
+    second: move-039-6
+  - first:
+      213: 21300311
+    second: move-039-7
+  - first:
+      213: 21300312
+    second: move-040-0
+  - first:
+      213: 21300313
+    second: move-040-1
+  - first:
+      213: 21300314
+    second: move-040-2
+  - first:
+      213: 21300315
+    second: move-040-3
+  - first:
+      213: 21300316
+    second: move-040-4
+  - first:
+      213: 21300317
+    second: move-040-5
+  - first:
+      213: 21300318
+    second: move-040-6
+  - first:
+      213: 21300319
+    second: move-040-7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: move-001-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1192
+        width: 152
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1df280fcef8cf66f2ffe75ba76b515
+      internalID: 21300000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-001-1
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 1192
+        width: 152
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c741bea8c6a122cd084038e29c5bca4
+      internalID: 21300001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-001-2
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 1192
+        width: 152
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f44aa2a9a0b55616d0f36a5369c7b53
+      internalID: 21300002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-001-3
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 1192
+        width: 152
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e33410ae923d4bf3dc43f37843e3d9
+      internalID: 21300003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-001-4
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 1192
+        width: 152
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a9c08d4dda34f5615422b002b99dea
+      internalID: 21300004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-001-5
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 1192
+        width: 152
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10cb6882ce4a569729221b9643413248
+      internalID: 21300005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-001-6
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 1192
+        width: 152
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a6a69a0889bb945f700b84ccd00ad4c
+      internalID: 21300006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-001-7
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 1192
+        width: 152
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: becc72e4ec4ca3b7249017029f0d2177
+      internalID: 21300007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-002-0
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 54
+        width: 60
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e52174b4f0b52e9270786e017d1913
+      internalID: 21300008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-002-1
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 54
+        width: 60
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab19f4e01fe93d31635da9efb47057c
+      internalID: 21300009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-002-2
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 54
+        width: 60
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 939140e88190a9bc9a814b147c669d03
+      internalID: 21300010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-002-3
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 54
+        width: 60
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afd75baab8d6137213b79f050d6aff4f
+      internalID: 21300011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-002-4
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 54
+        width: 60
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f99da66a2ecdc577307f5f56a1e0977
+      internalID: 21300012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-002-5
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 54
+        width: 60
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14eaec2c1e10e6ce2194277be815c8b0
+      internalID: 21300013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-002-6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 18
+        width: 60
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 666ea12a436ef33784d7a64a712a65cf
+      internalID: 21300014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-002-7
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 18
+        width: 60
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cceaae88fc325e02ad820f942c4c2d7
+      internalID: 21300015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-003-0
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 634
+        width: 68
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87d2edf317d0190e3377cfff64fb9a5
+      internalID: 21300016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-003-1
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 634
+        width: 68
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3f281009e2d466bade72228becf2ee8
+      internalID: 21300017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-003-2
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 634
+        width: 68
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8546b63fa710c9b96425003d3307aef
+      internalID: 21300018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-003-3
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 634
+        width: 68
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f57790870d54ab7256ec1b5f6dfba0d9
+      internalID: 21300019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-003-4
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 634
+        width: 68
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2b8eb156e27d68acb0187ab8e64ce25
+      internalID: 21300020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-003-5
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 634
+        width: 68
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd407fcb08613268edba5da83992770
+      internalID: 21300021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-003-6
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 634
+        width: 68
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eca69799b335e53678ae6f42445a7e7
+      internalID: 21300022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-003-7
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 634
+        width: 68
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8cb4c606adcd5b191160cb5781655df
+      internalID: 21300023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-004-0
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 82
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d39dbdaa4f67519a69e770c7e736ba6
+      internalID: 21300024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-004-1
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 82
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf69e4e0ef50ca072dd26723df9099e
+      internalID: 21300025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-004-2
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 82
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb131ad5a8a5248a3641afe18ccacb85
+      internalID: 21300026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-004-3
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 82
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1691e5d40005403eaa32563bcf65ff
+      internalID: 21300027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-004-4
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 82
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 626b8a79d5e0f3ce30987186b59d4ab1
+      internalID: 21300028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-004-5
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 82
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc54aa0f110ec4576999058cba73c15
+      internalID: 21300029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-004-6
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 82
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d304df2e8a9c65da962206eeffad659c
+      internalID: 21300030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-004-7
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 82
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df66edd779b30d363182469493d3dd90
+      internalID: 21300031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-005-0
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 166
+        width: 64
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f223d9d5f02f6096f9e62c02163ff22
+      internalID: 21300032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-005-1
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 166
+        width: 64
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5d3fb4abad33c267129cd29d0e838a
+      internalID: 21300033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-005-2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 120
+        width: 64
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f25d04a9bf1392e64a37fcdb14117f4d
+      internalID: 21300034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-005-3
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 120
+        width: 64
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36c1c99f047d8190eefc24ea831fa2c
+      internalID: 21300035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-005-4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 120
+        width: 64
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17094a8c4626c68c6ff4ee0b56789bb2
+      internalID: 21300036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-005-5
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 120
+        width: 64
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1470c1cdd71a6cd6326d86a4a061fc31
+      internalID: 21300037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-005-6
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 120
+        width: 64
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ed4a0c95b4a655e2166a251de56ba1
+      internalID: 21300038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-005-7
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 120
+        width: 64
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d22ccd141cd74251aa376b8bd5fe69
+      internalID: 21300039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-006-0
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 84
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05725d99fa87ec49ae1d45e178d37cab
+      internalID: 21300040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-006-1
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 84
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 036ca1e3ebca999a841f24f246f991e6
+      internalID: 21300041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-006-2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 42
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8766586e9a7d1fa04dceb5886ae193b
+      internalID: 21300042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-006-3
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 42
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 436089139b5c6f225aea0e737a0b782b
+      internalID: 21300043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-006-4
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 42
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea74a22342d432f70182927518e4f229
+      internalID: 21300044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-006-5
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 42
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e52e13118d1741e0fd7828049e59216
+      internalID: 21300045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-006-6
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 42
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43f14031ef89a19351741e9ebbfd991
+      internalID: 21300046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-006-7
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 42
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 053900b2d309903c4016446252cf9cb8
+      internalID: 21300047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-007-0
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 460
+        width: 98
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4df8f2e076f4c37b2f92d20e30eb4b
+      internalID: 21300048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-007-1
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 460
+        width: 98
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c49ace5808149286f4ed3ffec54b37
+      internalID: 21300049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-007-2
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 460
+        width: 98
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 499dee184ede73cab159f0ec9881e1b5
+      internalID: 21300050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-007-3
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 460
+        width: 98
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e60b744b6c7a49073a3fcca2ada6174a
+      internalID: 21300051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-007-4
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 460
+        width: 98
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f58c368afd42cfa58003daa489d9e60
+      internalID: 21300052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-007-5
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 460
+        width: 98
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9624948238ddf6b43886d3a1c313b6bc
+      internalID: 21300053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-007-6
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 460
+        width: 98
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86c8b944ca0a7036a99fec821969bdf3
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-007-7
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 460
+        width: 98
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca87664c0992e0a895ba0acc6a84c1a
+      internalID: 21300055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-008-0
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 462
+        width: 152
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0555cecd74a95cec5c302b8021833666
+      internalID: 21300056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-008-1
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 462
+        width: 152
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f60e859e124708218494cddf5bc1ed1
+      internalID: 21300057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-008-2
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 462
+        width: 152
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2b44a2fe4db2d20e05121a26978164
+      internalID: 21300058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-008-3
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 462
+        width: 152
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a46426e83dfda3a880350a96f21f3f
+      internalID: 21300059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-008-4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 386
+        width: 152
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7598315f26c1b701e82eb0d7ee963e6
+      internalID: 21300060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-008-5
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 386
+        width: 152
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1fcac8baaa74d304a69c989d8cfc0c
+      internalID: 21300061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-008-6
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 386
+        width: 152
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba401decafd023d2bd0b2f1cde2d5b7
+      internalID: 21300062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-008-7
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 386
+        width: 152
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b7f4920dcccfa915df8afd76f21f4a0
+      internalID: 21300063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-009-0
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 730
+        width: 196
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039e5823ad3f2d9cecce9e8185017e52
+      internalID: 21300064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-009-1
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 730
+        width: 196
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69020d0cd5a3d61a80f8c7949c4dbf32
+      internalID: 21300065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-009-2
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 730
+        width: 196
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006c3db4afc6cf495f58f3e4e7b95795
+      internalID: 21300066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-009-3
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 730
+        width: 196
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c211f10dc7672a9e3fe31d3747f136c5
+      internalID: 21300067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-009-4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 624
+        width: 196
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd9794ddf5d0e36da297a661d65c0f0
+      internalID: 21300068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-009-5
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 624
+        width: 196
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 441c545960fa89b2de367ff3d8272da7
+      internalID: 21300069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-009-6
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 624
+        width: 196
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c176d20939a5e5c5a4c4b30f73bbee08
+      internalID: 21300070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-009-7
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 624
+        width: 196
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768e23c1befa65711754d84a5ae70a5f
+      internalID: 21300071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-010-0
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 78
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67b6cb3e65d1fa3a768880204a089416
+      internalID: 21300072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-010-1
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 78
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85297d4f8309e1ba7ba0816ff05d84b3
+      internalID: 21300073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-010-2
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 78
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4c7b5dc5bcae97d104d720dd1a3c05
+      internalID: 21300074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-010-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 78
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9ba45090da357a0dd4b5e7ff2908bd
+      internalID: 21300075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-010-4
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 78
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e35bab4971d1c936d0f7626c85eb3a20
+      internalID: 21300076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-010-5
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 78
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b633d637823ed6452fcfcd098b482452
+      internalID: 21300077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-010-6
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 78
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b14fab2c9bcdafc5571008ddb85d23
+      internalID: 21300078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-010-7
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 78
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf8efa09c70708301f46fee2996fe968
+      internalID: 21300079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-011-0
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 840
+        width: 202
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481f3837596fbad5202e68810e5136e1
+      internalID: 21300080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-011-1
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 840
+        width: 202
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b7a31582af8f319cf88fac716f5b30
+      internalID: 21300081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-011-2
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 840
+        width: 202
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385afa0fbd0f955b75e1e58ee24aa4d1
+      internalID: 21300082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-011-3
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 840
+        width: 202
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a898b5630ef3df176fbaeb76d2e9ef0
+      internalID: 21300083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-011-4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 726
+        width: 202
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c07db87e61001b2505c70a943d1b28e1
+      internalID: 21300084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-011-5
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 726
+        width: 202
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b964ac741c3c2928db89a7c4dc5fff
+      internalID: 21300085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-011-6
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 726
+        width: 202
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c4cad99e282fa9180f6c3a3425332df
+      internalID: 21300086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-011-7
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 726
+        width: 202
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c156a363c14894dc67f521ca491b073
+      internalID: 21300087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-012-0
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 268
+        width: 116
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4b79ad19184e211cdcaad83b610ea2
+      internalID: 21300088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-012-1
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 268
+        width: 116
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ae87ca0b4b173399be4413361d0347
+      internalID: 21300089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-012-2
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 268
+        width: 116
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4f9dcbaa52ef771e18e8c0609f2d95
+      internalID: 21300090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-012-3
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 268
+        width: 116
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf9f3f2e18ff8045184c98fb4b6384b
+      internalID: 21300091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-012-4
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 268
+        width: 116
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b88f2775b3da6c9d6fe6341d47af46
+      internalID: 21300092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-012-5
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 268
+        width: 116
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90582d8bb150a68843099d67daa9a26
+      internalID: 21300093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-012-6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 212
+        width: 116
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9eecaee824b46ff767971916fb5386
+      internalID: 21300094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-012-7
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 212
+        width: 116
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2749ce0dd58c8d0d9d3f48199e2386e4
+      internalID: 21300095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-013-0
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 166
+        width: 114
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2573e742a7679879f61ca7b8865bde9e
+      internalID: 21300096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-013-1
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 166
+        width: 114
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd96ed651f36256565ed481b5d64e595
+      internalID: 21300097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-013-2
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 166
+        width: 114
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e18af91fb5bd1f80cd629fd8570fe4
+      internalID: 21300098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-013-3
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 166
+        width: 114
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e980de10405e570b55c63fb3b2d7c7e
+      internalID: 21300099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-013-4
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 166
+        width: 114
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d13a74c53f8e8113aa7012eff71bdb3
+      internalID: 21300100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-013-5
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 166
+        width: 114
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 738ff12fddc1c770355caed8ab6dcf09
+      internalID: 21300101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-013-6
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 166
+        width: 114
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bef5e28d9e3cd075d7d9910747b5fb8
+      internalID: 21300102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-013-7
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 166
+        width: 114
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6afd7c95da44c9ffddcd1f1b89d7cd38
+      internalID: 21300103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-014-0
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 320
+        width: 140
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5066df283425f74ab0e1200954204cbf
+      internalID: 21300104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-014-1
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 320
+        width: 140
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f761eac562f905d48488198f673c833
+      internalID: 21300105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-014-2
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 320
+        width: 140
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1baf4be337499af40b58f80dd6c9c9
+      internalID: 21300106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-014-3
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 320
+        width: 140
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e0e72bb41f4b242c3b00bab55ad7be
+      internalID: 21300107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-014-4
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 320
+        width: 140
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a81e7fe03f91e31735d3545f0f54cca4
+      internalID: 21300108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-014-5
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 320
+        width: 140
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b0b9296bf4344eef3ae3df6790b3d73
+      internalID: 21300109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-014-6
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 320
+        width: 140
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 288b71e27b9fa14245a135af73c651a0
+      internalID: 21300110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-014-7
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 320
+        width: 140
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289df6c4730b8c1b28100289ca8fcd33
+      internalID: 21300111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-015-0
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 390
+        width: 114
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f97877efcd2c71fdbfbc29cd8d9b6a1
+      internalID: 21300112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-015-1
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 390
+        width: 114
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4904f182c8e6b7066bfba609ce301f2
+      internalID: 21300113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-015-2
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 390
+        width: 114
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6fcee829dbc96426a7cb7b74d3ee82e
+      internalID: 21300114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-015-3
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 390
+        width: 114
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3f707de9bcce1352a7675175f4924f
+      internalID: 21300115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-015-4
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 390
+        width: 114
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ac5663963bcb57c3e92d1c8d04866c
+      internalID: 21300116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-015-5
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 390
+        width: 114
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d30029adacfd380271ab5343dcff01
+      internalID: 21300117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-015-6
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 390
+        width: 114
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78fb81343f97a04dfc67b791bd927b6b
+      internalID: 21300118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-015-7
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 390
+        width: 114
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a124d48bd57ca553a26d51cbdb2311
+      internalID: 21300119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-016-0
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1076
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb744d5e25a20f338112b31c040b13b2
+      internalID: 21300120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-016-1
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 1076
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a05cfc2dd59d39ac302827752dbc391
+      internalID: 21300121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-016-2
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 1076
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907911b821a0d21139dd2de1c041b29d
+      internalID: 21300122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-016-3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 946
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6365f205fe91f590f199f2a49a96d023
+      internalID: 21300123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-016-4
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 946
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42dc4750c3544b1a2ea125200783cf89
+      internalID: 21300124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-016-5
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 946
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d43bc425f0f0386e63d8c8a904745f
+      internalID: 21300125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-016-6
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 946
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0218d18015b5c34ea50232f1fa76a3fc
+      internalID: 21300126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-016-7
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 946
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61842383fd2e11cb807a6e7b5cfae031
+      internalID: 21300127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-017-0
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 44
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61edde0bf3b654098d1918b29eedab3a
+      internalID: 21300128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-017-1
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 44
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e0b976c0032e84a4eda1ae469670c80
+      internalID: 21300129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-017-2
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 44
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6a67c2a90c15bc2d24dd22cb47504b
+      internalID: 21300130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-017-3
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 44
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34b8b4314fc546a57ec892b9c508000d
+      internalID: 21300131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-017-4
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 44
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882b9ec4e10ffb67afac3f01c7008933
+      internalID: 21300132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-017-5
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 44
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9aaaff7e825cd2e4632f8eb0bf7c545
+      internalID: 21300133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-017-6
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 44
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1b37aacbce9f6c34977cfadcc37118e
+      internalID: 21300134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-017-7
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 44
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18453600b998738429b00ef66f7c3028
+      internalID: 21300135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-018-0
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 948
+        width: 192
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7418e05bacc8402eced1c857d18a5e8
+      internalID: 21300136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-018-1
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 948
+        width: 192
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20304a20caa867a9baa93ab394d3bd52
+      internalID: 21300137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-018-2
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 948
+        width: 192
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480c45c47e81d07b1c5ea3614765128b
+      internalID: 21300138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-018-3
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 948
+        width: 192
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 333c00843611e3bceb3903447798b459
+      internalID: 21300139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-018-4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 832
+        width: 192
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826301dfcb81eaa621075ebf02cd1b97
+      internalID: 21300140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-018-5
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 832
+        width: 192
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b08f894e290161dc65ed8467d95ac9c
+      internalID: 21300141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-018-6
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 832
+        width: 192
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5f34c55e9308bdcf0b17098116123b3
+      internalID: 21300142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-018-7
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 832
+        width: 192
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2aa77f3aea3ad7b4f9f3193ba3228e8
+      internalID: 21300143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-019-0
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 48
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70cc7cb502a79bb9b4e66ca31689fc17
+      internalID: 21300144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-019-1
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 48
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b17875517263025a140066a7e32ebc
+      internalID: 21300145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-019-2
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 48
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3077b49c6d6f5469f94f8034f4e3ae23
+      internalID: 21300146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-019-3
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 48
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e02047d04d41645ba0b6181467351a0d
+      internalID: 21300147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-019-4
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 48
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90beca489c37d7d01c9dd6dca4168f72
+      internalID: 21300148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-019-5
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 48
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f548eab95e0a37c1f79d211efd8b7e28
+      internalID: 21300149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-019-6
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 48
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5901e25cdca76018efa71acfa07b23a2
+      internalID: 21300150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-019-7
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 48
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a83bd2a5dd0e111846947dde7faf6a
+      internalID: 21300151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-020-0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 4
+        width: 162
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3adf6db2a530915e2c35603a79814bc
+      internalID: 21300152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-020-1
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 4
+        width: 162
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d180bac10bee4b3e4cf8da6661b6fe
+      internalID: 21300153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-020-2
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 4
+        width: 162
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c57139ff781d06c5f926615694c044
+      internalID: 21300154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-020-3
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 4
+        width: 162
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c18cd4a56e46060cf3d6fd7fee4cccd8
+      internalID: 21300155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-020-4
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 4
+        width: 162
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ed437412725f2cf5009f2609082d5e
+      internalID: 21300156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-020-5
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 4
+        width: 162
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd1477687f9f95b4542104f715ed0023
+      internalID: 21300157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-020-6
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 4
+        width: 162
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e93ae63a6809435dea7d6f43cf23c2
+      internalID: 21300158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-020-7
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 4
+        width: 162
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01b3c681a07a5996bf4318db7fd726bf
+      internalID: 21300159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-021-0
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 214
+        width: 58
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec9ef753a512685518294046c1e9cbf
+      internalID: 21300160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-021-1
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 214
+        width: 58
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56bad5b2d7c340a4a2d1d4b5c2963545
+      internalID: 21300161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-021-2
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 214
+        width: 58
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fcd8e8d976b730f2f5e1326ec9062d9
+      internalID: 21300162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-021-3
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 214
+        width: 58
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5686ff934f8c00d86f3c6852744ded18
+      internalID: 21300163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-021-4
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 214
+        width: 58
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b90c80539763d188cb2c4697a99114a8
+      internalID: 21300164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-021-5
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 214
+        width: 58
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ef83668b00e01c9a654f84b76fd6ce
+      internalID: 21300165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-021-6
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 214
+        width: 58
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299c3093ee11c619857e6190ae26ad91
+      internalID: 21300166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-021-7
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 214
+        width: 58
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba89d749da726ad52b5a66caa461e4a
+      internalID: 21300167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-022-0
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 262
+        width: 68
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dda01ea3613edc581fe2e5681c011d8
+      internalID: 21300168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-022-1
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 262
+        width: 68
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f53a9eda53c62e1c692587cc6ff024
+      internalID: 21300169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-022-2
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 262
+        width: 68
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0623df4ca53aea1dcfe902fcce4c6aa0
+      internalID: 21300170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-022-3
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 262
+        width: 68
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f7ef78f6dfc4ce4c4255247432f4900
+      internalID: 21300171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-022-4
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 262
+        width: 68
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673fa59e706be5e0185aaaff5e8ff795
+      internalID: 21300172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-022-5
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 262
+        width: 68
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6feecb67b82dca013f485611ca3cdc7
+      internalID: 21300173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-022-6
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 262
+        width: 68
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80cd7fca950bbec06c8d78af09b664db
+      internalID: 21300174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-022-7
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 262
+        width: 68
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfe5dd27fd6a633aa239f4f0241f801d
+      internalID: 21300175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-023-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1342
+        width: 192
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c747e5467c8dfd3d8451c5391fa41895
+      internalID: 21300176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-023-1
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 1342
+        width: 192
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde37eda910713b2a682569021a38f9a
+      internalID: 21300177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-023-2
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 1342
+        width: 192
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd116eb6c131dd39d095c6b07716de66
+      internalID: 21300178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-023-3
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 1342
+        width: 192
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dbbea0a87f6436470df3020a716d04e
+      internalID: 21300179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-023-4
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 1342
+        width: 192
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc294297d7ec5b6db47c12f787d02cfd
+      internalID: 21300180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-023-5
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 1342
+        width: 192
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8348ab4fd802ee2330defad0acca2046
+      internalID: 21300181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-023-6
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 1342
+        width: 192
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd0c23cb6571e959912687eb6b097e5
+      internalID: 21300182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-023-7
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 1342
+        width: 192
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8efc8a43c92b13ae2b38422f0d0713d
+      internalID: 21300183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-024-0
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 124
+        width: 74
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b0c0e9d4dcd29cf785883f0f7e7a5a
+      internalID: 21300184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-024-1
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 124
+        width: 74
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da7946291d41eb8d96965ab37e52deed
+      internalID: 21300185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-024-2
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 124
+        width: 74
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ffee06d135d0530a1ec342399d8c282
+      internalID: 21300186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-024-3
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 124
+        width: 74
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58da15e49dd092f0187735f8cef53215
+      internalID: 21300187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-024-4
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 124
+        width: 74
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae4eb2cdb91bab1c023b40df15c809c7
+      internalID: 21300188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-024-5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 78
+        width: 74
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b895957334d99b2c767b68d941c9c5
+      internalID: 21300189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-024-6
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 78
+        width: 74
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1c279114cca42ed9c2cff598f2fc28
+      internalID: 21300190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-024-7
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 78
+        width: 74
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c9abee7f8d55f037e7f869405d69d9f
+      internalID: 21300191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-025-0
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 330
+        width: 84
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 470b41d0ef008866ae24e1435adc72cb
+      internalID: 21300192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-025-1
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 330
+        width: 84
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10e3310f7a86021f5e86f0c929131192
+      internalID: 21300193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-025-2
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 330
+        width: 84
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9950f5ede30121b688dd79d4cdc5b1ff
+      internalID: 21300194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-025-3
+      rect:
+        serializedVersion: 2
+        x: 1564
+        y: 330
+        width: 84
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3107a9448fb60e1a3dad87bdd93646
+      internalID: 21300195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-025-4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 262
+        width: 84
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a2d2e842f2a870c1685e9eb09e5d829
+      internalID: 21300196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-025-5
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 262
+        width: 84
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d5631106c7038bb436d9e74b1520c7
+      internalID: 21300197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-025-6
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 262
+        width: 84
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67463fc80b03ccb5c184f6e28e200b5
+      internalID: 21300198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-025-7
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 262
+        width: 84
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b958bdabec9a696a75d77c35ca62214a
+      internalID: 21300199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-026-0
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 50
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2ebd948394bd47940e5461f7aeebd5
+      internalID: 21300200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-026-1
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 50
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22f6cfbe717649d83ec946b0cf18380
+      internalID: 21300201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-026-2
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 50
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84da7940eb4f0cbe08b8d8685102f590
+      internalID: 21300202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-026-3
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 50
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e06023dd10c89e4d1faad0bd085d1a
+      internalID: 21300203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-026-4
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 50
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7fc20684e9df41ba6c33631c073419d
+      internalID: 21300204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-026-5
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 50
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e12f4ca8b49c1c0dfe3370845c8081f
+      internalID: 21300205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-026-6
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 50
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2ae2475338d06ba5830e435a8194e2
+      internalID: 21300206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-026-7
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 50
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72130ee52d5cbcd6446457661546e0ad
+      internalID: 21300207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-027-0
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 18
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e365c4e687ec248df7c4d084be5f6d2
+      internalID: 21300208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-027-1
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 18
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93df92fb89a3a70fc06d8194f08f5ef
+      internalID: 21300209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-027-2
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 18
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b5107da7362f086fca6ee4ca624069
+      internalID: 21300210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-027-3
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 18
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ea688747b5c97ee5643589c1e00a3d
+      internalID: 21300211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-027-4
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 18
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f18d86f148879cf5678a235a47e7ce
+      internalID: 21300212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-027-5
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 18
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bcfcaea7d5bbf2abd0db23b381e18da
+      internalID: 21300213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-027-6
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 18
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 275a51b234d117040ec639409c76bfc8
+      internalID: 21300214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-027-7
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 18
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11e8612520454754345fce799695327
+      internalID: 21300215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-028-0
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1212
+        width: 182
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba768e245f09b140749f641010b9efc6
+      internalID: 21300216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-028-1
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 1212
+        width: 182
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6787e07d3c1f935428171756070ab0ce
+      internalID: 21300217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-028-2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1062
+        width: 182
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 586fcf558aaf4e95743d75d34c26bf43
+      internalID: 21300218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-028-3
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 1062
+        width: 182
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267b3802e8a3f2605e98fbe8051f49d2
+      internalID: 21300219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-028-4
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1062
+        width: 182
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8c7f7a13815efc7e8c83a473e2b4f4
+      internalID: 21300220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-028-5
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1062
+        width: 182
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d24328189e2f42fe51990016957792
+      internalID: 21300221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-028-6
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 1062
+        width: 182
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d1efe7a2973d0fd24d7392e9a47972
+      internalID: 21300222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-028-7
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1062
+        width: 182
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c47265cbb90198ec229fb7e8f0924dc4
+      internalID: 21300223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-029-0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 78
+        width: 70
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7de309766d710fe554f7c7f3355e412
+      internalID: 21300224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-029-1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 78
+        width: 70
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806e36884c18ccd54143bd361e1cca81
+      internalID: 21300225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-029-2
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 78
+        width: 70
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b81e690255762620b7a2a9d0670efef
+      internalID: 21300226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-029-3
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 78
+        width: 70
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d98b8ac9df56c58d1b2cc94636f56c
+      internalID: 21300227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-029-4
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 78
+        width: 70
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00eb5501dd5b86bf018f134451b07081
+      internalID: 21300228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-029-5
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 78
+        width: 70
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cfb54051305fdd0a5737b0e3f557815
+      internalID: 21300229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-029-6
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 78
+        width: 70
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 969cc98031464b5f040f96f0fb11994a
+      internalID: 21300230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-029-7
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 78
+        width: 70
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac1ac08426ddec5089d930970292b15
+      internalID: 21300231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-030-0
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 216
+        width: 180
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6953aa35e71312a8f0c4b56cdd0aec25
+      internalID: 21300232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-030-1
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 216
+        width: 180
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d24f303ee6f8146c9cf23ed9d7de75
+      internalID: 21300233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-030-2
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 216
+        width: 180
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 749e7ea668eeae9f02b49ad39386be42
+      internalID: 21300234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-030-3
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 216
+        width: 180
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7265fcc20bdfbd0d851e151184e818
+      internalID: 21300235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-030-4
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 216
+        width: 180
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3b5d81a21cff2db886d723c8808acc
+      internalID: 21300236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-030-5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 166
+        width: 180
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4925d5f2a40568737ac05f272bdda1e0
+      internalID: 21300237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-030-6
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 166
+        width: 180
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c37d9f376dbb947285acbd40e5e3a6b
+      internalID: 21300238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-030-7
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 166
+        width: 180
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a210def85719cdf395cea5bd3bc483
+      internalID: 21300239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-031-0
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 548
+        width: 40
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d26eb1172ed29f9f08c1bb3a09d22ccc
+      internalID: 21300240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-031-1
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 548
+        width: 40
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2740791e461ab8e7631049e8bc099a26
+      internalID: 21300241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-031-2
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 548
+        width: 40
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62864f64fcad8dff9ac74245405f0101
+      internalID: 21300242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-031-3
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 548
+        width: 40
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb81ef778105a271b6dea1d4ec60d903
+      internalID: 21300243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-031-4
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 548
+        width: 40
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c88e7ebe639d3680507f2fa6c6b9ec41
+      internalID: 21300244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-031-5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 458
+        width: 40
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 838d07e30efdbf96e21c7914cf2f113f
+      internalID: 21300245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-031-6
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 458
+        width: 40
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80815e67284d340dabbe293f1d489f4d
+      internalID: 21300246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-031-7
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 458
+        width: 40
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa67eaf6a0b028cc452ab2da674f867
+      internalID: 21300247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-032-0
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 538
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a692f385e074bb3e76437462fce1997
+      internalID: 21300248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-032-1
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 538
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c82570ec34a481a3ef8769d669d2a8
+      internalID: 21300249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-032-2
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 538
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3756815fef3e046eb50bd51fe76778
+      internalID: 21300250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-032-3
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 538
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d27a3b13ff6710f29ed6a2d546428c53
+      internalID: 21300251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-032-4
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 538
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb7f52690e97776d7d37a71950806e32
+      internalID: 21300252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-032-5
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 538
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b5303987520be2e3fe79497c268d3be
+      internalID: 21300253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-032-6
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 538
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57fb491f3c6261ec0bb0de756753d9ea
+      internalID: 21300254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-032-7
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 538
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf89fe71765ee9f46446d516d42299bf
+      internalID: 21300255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-033-0
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 122
+        width: 68
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71072ad12f0ce5cc63f79b8b7ec91a26
+      internalID: 21300256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-033-1
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 122
+        width: 68
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612580cadcd52d76da9300efd549b8a9
+      internalID: 21300257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-033-2
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 122
+        width: 68
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d988cd14de280cc25edaf85f22e166
+      internalID: 21300258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-033-3
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 122
+        width: 68
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b9f1a4e1ac884ea39806d1327f2242
+      internalID: 21300259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-033-4
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 122
+        width: 68
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58af25cd5b38a373762db59c795baf1c
+      internalID: 21300260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-033-5
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 122
+        width: 68
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e214cd555c35319f1c6abe03732e274
+      internalID: 21300261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-033-6
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 122
+        width: 68
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b48adc092904df32331c61763ef251
+      internalID: 21300262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-033-7
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 122
+        width: 68
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a5769605d8a55ad1e0de51155cfe36
+      internalID: 21300263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-034-0
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 20
+        width: 68
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 053e91dc25d74b345d656a5d1cecbc23
+      internalID: 21300264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-034-1
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 20
+        width: 68
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e9bb3f47c5eb5f43956e1675831ae43
+      internalID: 21300265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-034-2
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 20
+        width: 68
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6579fe1fa46af4830437386d11921369
+      internalID: 21300266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-034-3
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 20
+        width: 68
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61330ca19d88938cb5deb29027ecfba
+      internalID: 21300267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-034-4
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 20
+        width: 68
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad532352a5e5ffb58b855a10497736c5
+      internalID: 21300268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-034-5
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 20
+        width: 68
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7403def6c1caf6ae555c0545bb2d2cbc
+      internalID: 21300269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-034-6
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 20
+        width: 68
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4e90df6560ba48e2a8139b52de13ba
+      internalID: 21300270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-034-7
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 20
+        width: 68
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15322a565e0b91aacd3b7cefca60a48
+      internalID: 21300271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-035-0
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 24
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccbb4c7b36a49f1efe438e7cbed13e10
+      internalID: 21300272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-035-1
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 24
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9a46781206d233b6f2db0e804d1073
+      internalID: 21300273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-035-2
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 24
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d847b91693e7dd45ddda4af71c833fd4
+      internalID: 21300274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-035-3
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 24
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec96815dcc970a30cf497a027d2ec18
+      internalID: 21300275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-035-4
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 24
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5081ed199ea4b60db64daf43b8a3ba38
+      internalID: 21300276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-035-5
+      rect:
+        serializedVersion: 2
+        x: 1612
+        y: 24
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a9e07f4c49109d1386679674bf7280
+      internalID: 21300277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-035-6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b65e6d4619736dbe34046a076b6317e
+      internalID: 21300278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-035-7
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e1df859e9ad916a687d782c0a2995f2
+      internalID: 21300279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-036-0
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 636
+        width: 58
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c54c20c81978ac9b0051873b34eba35
+      internalID: 21300280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-036-1
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 636
+        width: 58
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff31d96b8dba52b9b6c3cfb5b89990e
+      internalID: 21300281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-036-2
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 636
+        width: 58
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c751e53d51906738eb78212a4f541eca
+      internalID: 21300282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-036-3
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 636
+        width: 58
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef704a19dd994bd492ab218a25f69f2
+      internalID: 21300283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-036-4
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 636
+        width: 58
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4552475ae2375b41b84180a389a58a78
+      internalID: 21300284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-036-5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 534
+        width: 58
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bb2e7365cef6ea652edc770a7cd4b2a
+      internalID: 21300285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-036-6
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 534
+        width: 58
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e88930d43effed15cd03d48a9eef0a27
+      internalID: 21300286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-036-7
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 534
+        width: 58
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983d7b0f9ee8d027cc74ef8635739ac5
+      internalID: 21300287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-037-0
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 534
+        width: 56
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf51693036111ab2aa7871d17f24009a
+      internalID: 21300288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-037-1
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 534
+        width: 56
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99de4d486d02747c5ff39058bf376581
+      internalID: 21300289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-037-2
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 534
+        width: 56
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9608516342557d0d48ac7413f3c4d37
+      internalID: 21300290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-037-3
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 534
+        width: 56
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb1ea1dcab089f43cb30ef9eb1fd240
+      internalID: 21300291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-037-4
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 534
+        width: 56
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8638b246b350ce1b0d2b4c34768f4919
+      internalID: 21300292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-037-5
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 534
+        width: 56
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6fbfe0172659bb0daf64310e0d3bd2b
+      internalID: 21300293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-037-6
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 534
+        width: 56
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 551e84575f7af5e91edfb239c95842a2
+      internalID: 21300294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-037-7
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 534
+        width: 56
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fb71ac98f9c5d31435461825b36c5b3
+      internalID: 21300295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-038-0
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 122
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ccd75ac0814a8dbf0003d9a251a916
+      internalID: 21300296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-038-1
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 122
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44862a7e7528cef70b709e37ac98c004
+      internalID: 21300297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-038-2
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 122
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 547f8e129d71e255164800f168c1a5b5
+      internalID: 21300298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-038-3
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 122
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0236e7cae1a16929a17c959a3585f5
+      internalID: 21300299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-038-4
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 122
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ca0381d562eca92824b1f4ef24adb4
+      internalID: 21300300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-038-5
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 122
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bda8d4c34bb508db0e0bce423514ba72
+      internalID: 21300301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-038-6
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 122
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc2ce498803f18994de44ea78f31713
+      internalID: 21300302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-038-7
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 122
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f971515be7a74c9ccd2c79786e155d69
+      internalID: 21300303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-039-0
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 18
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e06d35b3d1c4bafd4c9d4ee1cd1436bb
+      internalID: 21300304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-039-1
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 18
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2226bd88434ab63bf41443b85c4e670a
+      internalID: 21300305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-039-2
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 18
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ed35165dd75b5b099a9c1eacb572c11
+      internalID: 21300306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-039-3
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 18
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352b9932c72edbbf44375fb9e15c29d9
+      internalID: 21300307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-039-4
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 18
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3381807ae11fde0976b964841d74ca22
+      internalID: 21300308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-039-5
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 18
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ded1e726beae2a817c4f02a9f72f2a
+      internalID: 21300309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-039-6
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 18
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c297f993294eb40604a0f7af01c3f2d
+      internalID: 21300310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-039-7
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 18
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d50fffd9ecbdee3882375fed932b77b
+      internalID: 21300311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-040-0
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 390
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd923c0c62a953cdebb4ab9ff35e6a8
+      internalID: 21300312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-040-1
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 390
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c1983d0dab56a1589bfbf9bcaf06b3
+      internalID: 21300313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-040-2
+      rect:
+        serializedVersion: 2
+        x: 1612
+        y: 390
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb5e9ce43f9b930c91cfb0947801fe0
+      internalID: 21300314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-040-3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 318
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 376ea725a92c3fc11493db5986c63baa
+      internalID: 21300315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-040-4
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 318
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304cdf5b37fe6de05c790636b5c3f333
+      internalID: 21300316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-040-5
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 318
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8916d8eeeb4207efc2f01f3d3074d072
+      internalID: 21300317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-040-6
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 318
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d40609dc995516099d0c5b3c3fe484
+      internalID: 21300318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: move-040-7
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 318
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46e61fecb06e3cc3dd3425c97d48957
+      internalID: 21300319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      move-001-0: 21300000
+      move-001-1: 21300001
+      move-001-2: 21300002
+      move-001-3: 21300003
+      move-001-4: 21300004
+      move-001-5: 21300005
+      move-001-6: 21300006
+      move-001-7: 21300007
+      move-002-0: 21300008
+      move-002-1: 21300009
+      move-002-2: 21300010
+      move-002-3: 21300011
+      move-002-4: 21300012
+      move-002-5: 21300013
+      move-002-6: 21300014
+      move-002-7: 21300015
+      move-003-0: 21300016
+      move-003-1: 21300017
+      move-003-2: 21300018
+      move-003-3: 21300019
+      move-003-4: 21300020
+      move-003-5: 21300021
+      move-003-6: 21300022
+      move-003-7: 21300023
+      move-004-0: 21300024
+      move-004-1: 21300025
+      move-004-2: 21300026
+      move-004-3: 21300027
+      move-004-4: 21300028
+      move-004-5: 21300029
+      move-004-6: 21300030
+      move-004-7: 21300031
+      move-005-0: 21300032
+      move-005-1: 21300033
+      move-005-2: 21300034
+      move-005-3: 21300035
+      move-005-4: 21300036
+      move-005-5: 21300037
+      move-005-6: 21300038
+      move-005-7: 21300039
+      move-006-0: 21300040
+      move-006-1: 21300041
+      move-006-2: 21300042
+      move-006-3: 21300043
+      move-006-4: 21300044
+      move-006-5: 21300045
+      move-006-6: 21300046
+      move-006-7: 21300047
+      move-007-0: 21300048
+      move-007-1: 21300049
+      move-007-2: 21300050
+      move-007-3: 21300051
+      move-007-4: 21300052
+      move-007-5: 21300053
+      move-007-6: 21300054
+      move-007-7: 21300055
+      move-008-0: 21300056
+      move-008-1: 21300057
+      move-008-2: 21300058
+      move-008-3: 21300059
+      move-008-4: 21300060
+      move-008-5: 21300061
+      move-008-6: 21300062
+      move-008-7: 21300063
+      move-009-0: 21300064
+      move-009-1: 21300065
+      move-009-2: 21300066
+      move-009-3: 21300067
+      move-009-4: 21300068
+      move-009-5: 21300069
+      move-009-6: 21300070
+      move-009-7: 21300071
+      move-010-0: 21300072
+      move-010-1: 21300073
+      move-010-2: 21300074
+      move-010-3: 21300075
+      move-010-4: 21300076
+      move-010-5: 21300077
+      move-010-6: 21300078
+      move-010-7: 21300079
+      move-011-0: 21300080
+      move-011-1: 21300081
+      move-011-2: 21300082
+      move-011-3: 21300083
+      move-011-4: 21300084
+      move-011-5: 21300085
+      move-011-6: 21300086
+      move-011-7: 21300087
+      move-012-0: 21300088
+      move-012-1: 21300089
+      move-012-2: 21300090
+      move-012-3: 21300091
+      move-012-4: 21300092
+      move-012-5: 21300093
+      move-012-6: 21300094
+      move-012-7: 21300095
+      move-013-0: 21300096
+      move-013-1: 21300097
+      move-013-2: 21300098
+      move-013-3: 21300099
+      move-013-4: 21300100
+      move-013-5: 21300101
+      move-013-6: 21300102
+      move-013-7: 21300103
+      move-014-0: 21300104
+      move-014-1: 21300105
+      move-014-2: 21300106
+      move-014-3: 21300107
+      move-014-4: 21300108
+      move-014-5: 21300109
+      move-014-6: 21300110
+      move-014-7: 21300111
+      move-015-0: 21300112
+      move-015-1: 21300113
+      move-015-2: 21300114
+      move-015-3: 21300115
+      move-015-4: 21300116
+      move-015-5: 21300117
+      move-015-6: 21300118
+      move-015-7: 21300119
+      move-016-0: 21300120
+      move-016-1: 21300121
+      move-016-2: 21300122
+      move-016-3: 21300123
+      move-016-4: 21300124
+      move-016-5: 21300125
+      move-016-6: 21300126
+      move-016-7: 21300127
+      move-017-0: 21300128
+      move-017-1: 21300129
+      move-017-2: 21300130
+      move-017-3: 21300131
+      move-017-4: 21300132
+      move-017-5: 21300133
+      move-017-6: 21300134
+      move-017-7: 21300135
+      move-018-0: 21300136
+      move-018-1: 21300137
+      move-018-2: 21300138
+      move-018-3: 21300139
+      move-018-4: 21300140
+      move-018-5: 21300141
+      move-018-6: 21300142
+      move-018-7: 21300143
+      move-019-0: 21300144
+      move-019-1: 21300145
+      move-019-2: 21300146
+      move-019-3: 21300147
+      move-019-4: 21300148
+      move-019-5: 21300149
+      move-019-6: 21300150
+      move-019-7: 21300151
+      move-020-0: 21300152
+      move-020-1: 21300153
+      move-020-2: 21300154
+      move-020-3: 21300155
+      move-020-4: 21300156
+      move-020-5: 21300157
+      move-020-6: 21300158
+      move-020-7: 21300159
+      move-021-0: 21300160
+      move-021-1: 21300161
+      move-021-2: 21300162
+      move-021-3: 21300163
+      move-021-4: 21300164
+      move-021-5: 21300165
+      move-021-6: 21300166
+      move-021-7: 21300167
+      move-022-0: 21300168
+      move-022-1: 21300169
+      move-022-2: 21300170
+      move-022-3: 21300171
+      move-022-4: 21300172
+      move-022-5: 21300173
+      move-022-6: 21300174
+      move-022-7: 21300175
+      move-023-0: 21300176
+      move-023-1: 21300177
+      move-023-2: 21300178
+      move-023-3: 21300179
+      move-023-4: 21300180
+      move-023-5: 21300181
+      move-023-6: 21300182
+      move-023-7: 21300183
+      move-024-0: 21300184
+      move-024-1: 21300185
+      move-024-2: 21300186
+      move-024-3: 21300187
+      move-024-4: 21300188
+      move-024-5: 21300189
+      move-024-6: 21300190
+      move-024-7: 21300191
+      move-025-0: 21300192
+      move-025-1: 21300193
+      move-025-2: 21300194
+      move-025-3: 21300195
+      move-025-4: 21300196
+      move-025-5: 21300197
+      move-025-6: 21300198
+      move-025-7: 21300199
+      move-026-0: 21300200
+      move-026-1: 21300201
+      move-026-2: 21300202
+      move-026-3: 21300203
+      move-026-4: 21300204
+      move-026-5: 21300205
+      move-026-6: 21300206
+      move-026-7: 21300207
+      move-027-0: 21300208
+      move-027-1: 21300209
+      move-027-2: 21300210
+      move-027-3: 21300211
+      move-027-4: 21300212
+      move-027-5: 21300213
+      move-027-6: 21300214
+      move-027-7: 21300215
+      move-028-0: 21300216
+      move-028-1: 21300217
+      move-028-2: 21300218
+      move-028-3: 21300219
+      move-028-4: 21300220
+      move-028-5: 21300221
+      move-028-6: 21300222
+      move-028-7: 21300223
+      move-029-0: 21300224
+      move-029-1: 21300225
+      move-029-2: 21300226
+      move-029-3: 21300227
+      move-029-4: 21300228
+      move-029-5: 21300229
+      move-029-6: 21300230
+      move-029-7: 21300231
+      move-030-0: 21300232
+      move-030-1: 21300233
+      move-030-2: 21300234
+      move-030-3: 21300235
+      move-030-4: 21300236
+      move-030-5: 21300237
+      move-030-6: 21300238
+      move-030-7: 21300239
+      move-031-0: 21300240
+      move-031-1: 21300241
+      move-031-2: 21300242
+      move-031-3: 21300243
+      move-031-4: 21300244
+      move-031-5: 21300245
+      move-031-6: 21300246
+      move-031-7: 21300247
+      move-032-0: 21300248
+      move-032-1: 21300249
+      move-032-2: 21300250
+      move-032-3: 21300251
+      move-032-4: 21300252
+      move-032-5: 21300253
+      move-032-6: 21300254
+      move-032-7: 21300255
+      move-033-0: 21300256
+      move-033-1: 21300257
+      move-033-2: 21300258
+      move-033-3: 21300259
+      move-033-4: 21300260
+      move-033-5: 21300261
+      move-033-6: 21300262
+      move-033-7: 21300263
+      move-034-0: 21300264
+      move-034-1: 21300265
+      move-034-2: 21300266
+      move-034-3: 21300267
+      move-034-4: 21300268
+      move-034-5: 21300269
+      move-034-6: 21300270
+      move-034-7: 21300271
+      move-035-0: 21300272
+      move-035-1: 21300273
+      move-035-2: 21300274
+      move-035-3: 21300275
+      move-035-4: 21300276
+      move-035-5: 21300277
+      move-035-6: 21300278
+      move-035-7: 21300279
+      move-036-0: 21300280
+      move-036-1: 21300281
+      move-036-2: 21300282
+      move-036-3: 21300283
+      move-036-4: 21300284
+      move-036-5: 21300285
+      move-036-6: 21300286
+      move-036-7: 21300287
+      move-037-0: 21300288
+      move-037-1: 21300289
+      move-037-2: 21300290
+      move-037-3: 21300291
+      move-037-4: 21300292
+      move-037-5: 21300293
+      move-037-6: 21300294
+      move-037-7: 21300295
+      move-038-0: 21300296
+      move-038-1: 21300297
+      move-038-2: 21300298
+      move-038-3: 21300299
+      move-038-4: 21300300
+      move-038-5: 21300301
+      move-038-6: 21300302
+      move-038-7: 21300303
+      move-039-0: 21300304
+      move-039-1: 21300305
+      move-039-2: 21300306
+      move-039-3: 21300307
+      move-039-4: 21300308
+      move-039-5: 21300309
+      move-039-6: 21300310
+      move-039-7: 21300311
+      move-040-0: 21300312
+      move-040-1: 21300313
+      move-040-2: 21300314
+      move-040-3: 21300315
+      move-040-4: 21300316
+      move-040-5: 21300317
+      move-040-6: 21300318
+      move-040-7: 21300319
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
