@@ -189,7 +189,11 @@ namespace AniWay
         {
             Play(Data.BossIntro);
             Play(Data.DoorLock);   // 싸움이 시작되면 보스 방 문이 닫힌다(StageLabRoom.LockDoors)
-            PlayVoice(0.7f);
+            BossBrain boss = _room != null ? _room.Boss : null;
+            BossFxData fx = boss != null ? boss.Settings.Fx : null;
+            if (fx == null) return;
+            if (fx.RisesFromGround) Play(Data.EmergeOf(boss.Data), 1f, fx.EntranceRiseAt);
+            PlayVoice(fx.EntranceRoarAt);   // 포효하는 동작과 같은 때
         }
 
         void OnBossWeakened()

@@ -21,6 +21,7 @@ namespace AniWay
         private PlayerPartyController _party;
         private PlayerFarewellController _farewell;
         private StageFarewellCutscene _farewellCutscene;
+        private BossEntranceScene _bossEntrance;
         private PlayerBuffs _buffs;
         private AchievementRun _achievements;
         private StageContamination _contamination;
@@ -40,6 +41,7 @@ namespace AniWay
         public StageLabRoom CurrentRoom => _rooms[_roomIndex];
         public bool IsChoosingBuff => _buffs != null && _buffs.IsChoosing;
         public bool IsRunComplete { get; private set; }
+        internal bool IsShowingBoss => _bossEntrance != null;
         public string StageName => StageNames[StageNumber - 1];
         public BossRoom CurrentStageBoss => BossRoomAt(StageNumber).Boss;
         public bool? Outcome(int stage)
@@ -70,7 +72,10 @@ namespace AniWay
         private void OnEnable()
         {
             for (int stage = 1; stage <= StageCount; stage++)
+            {
                 BossRoomAt(stage).Exit.Approached += OnBossExitApproached;
+                BossRoomAt(stage).Boss.OnBossStarted.AddListener(OnBossStarted);
+            }
             _farewell.Completed += OnFarewellCompleted;
             _farewell.PlayPresentation = PlayFarewell;
         }
@@ -78,12 +83,43 @@ namespace AniWay
         private void OnDisable()
         {
             _exitGuide?.Hide();
+            EndBossEntrance();
             for (int stage = 1; stage <= StageCount; stage++)
+            {
                 BossRoomAt(stage).Exit.Approached -= OnBossExitApproached;
+                BossRoomAt(stage).Boss.OnBossStarted.RemoveListener(OnBossStarted);
+            }
             if (_farewell == null) return;
             _farewell.PlayPresentation = null;
             EndFarewell();
             _farewell.Completed -= OnFarewellCompleted;
+        }
+
+        // 보스가 나타난 방을 찾아 등장 장면을 시작합니다. 보스 방은 화면보다 넓어서 장면이 없으면 등장이 화면 밖에서 끝납니다.
+        private void OnBossStarted()
+        {
+            if (_camera == null || !_camera.orthographic || !_party.IsReady || _party.IsGameOver) return;
+            for (int stage = 1; stage <= StageCount; stage++)
+            {
+                BossBrain boss = BossRoomAt(stage).Boss.Boss;
+                if (boss == null || boss.Current != BossBrain.State.Intro) continue;
+                EndBossEntrance();
+                _bossEntrance = new BossEntranceScene(boss, stage, StageNames[stage - 1], this, _player, HudCanvas());
+                return;
+            }
+        }
+
+        private void EndBossEntrance()
+        {
+            if (_bossEntrance == null) return;
+            _bossEntrance.Dispose();
+            _bossEntrance = null;
+        }
+
+        private static Canvas HudCanvas()
+        {
+            var hud = FindFirstObjectByType<StageHudCombat>();
+            return hud != null ? hud.GetComponentInParent<Canvas>() : null;
         }
 
         private void OnBossExitApproached(StageLabExit exit, Rigidbody2D body)
@@ -135,9 +171,7 @@ namespace AniWay
             float left = room.Center.x - room.SizeWithWalls.x * .5f;
             float vertical = room.Center.y - room.transform.position.y + _verticalCameraMargin;
             var roomView = Rect.MinMaxRect(left, room.Center.y - vertical, right, room.Center.y + vertical);
-            var hud = FindFirstObjectByType<StageHudCombat>();
-            Canvas canvas = hud != null ? hud.GetComponentInParent<Canvas>() : null;
-            _farewellCutscene = new StageFarewellCutscene(record, _party, room, roomView, _player, _camera, canvas);
+            _farewellCutscene = new StageFarewellCutscene(record, _party, room, roomView, _player, _camera, HudCanvas());
             return true;
         }
 
@@ -230,6 +264,7 @@ namespace AniWay
                 if (_farewell.IsPresenting && _farewellCutscene.Tick()) return;
                 EndFarewell();
             }
+            if (_bossEntrance != null && (_party.IsGameOver || !_bossEntrance.Tick())) EndBossEntrance();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             ContinueDeveloperTravel();
 #endif
@@ -270,13 +305,20 @@ namespace AniWay
             // HUD bands must not extend the camera beyond the wall exterior.
             float verticalHalf = center.y - cameraRoom.transform.position.y + _verticalCameraMargin;
             float height = Mathf.Min(_viewHalfHeight, verticalHalf, (right - left) * 0.5f / _camera.aspect);
+            Rect area = Rect.MinMaxRect(left, center.y - verticalHalf, right, center.y + verticalHalf);
+            Vector2 view = ClampView(area, position, height, _camera.aspect);
+            if (_bossEntrance != null) _bossEntrance.Frame(area, _camera.aspect, ref view, ref height);
             _camera.orthographicSize = height;
-            Vector2 view = new Vector2(height * _camera.aspect, height);
-            float low = center.y - verticalHalf + height, high = center.y + verticalHalf - height;
-            _camera.transform.position = new Vector3(
-                Mathf.Clamp(position.x, left + view.x, right - view.x),
-                low <= high ? Mathf.Clamp(position.y, low, high) : (low + high) * 0.5f,
-                _camera.transform.position.z);
+            _camera.transform.position = new Vector3(view.x, view.y, _camera.transform.position.z);
+        }
+
+        // 화면이 area 밖을 비추지 않게 카메라 자리를 옮깁니다. height는 화면 높이의 절반입니다.
+        internal static Vector2 ClampView(Rect area, Vector2 position, float height, float aspect)
+        {
+            float width = height * aspect;
+            float low = area.yMin + height, high = area.yMax - height;
+            return new Vector2(Mathf.Clamp(position.x, area.xMin + width, area.xMax - width),
+                low <= high ? Mathf.Clamp(position.y, low, high) : (low + high) * 0.5f);
         }
     }
 }

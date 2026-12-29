@@ -46,6 +46,8 @@ namespace AniWay
 
             // 각 스테이지의 시작 방에서는 파티 전체의 시간 소모를 멈춥니다.
             if (IsInRestRoom) return;
+            // 보스가 등장하는 장면 동안에는 조작할 수 없으므로 배고픔도 세지 않습니다.
+            if (_stageFlow != null && _stageFlow.IsShowingBoss) return;
 
             // 교대에 맞춰 이번 프레임의 조작 슬롯에만 빠른 소모율을 적용합니다.
             int activeSlot = _party.CurrentSlotIndex;

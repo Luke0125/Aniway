@@ -82,7 +82,7 @@ namespace AniWay
             return band;
         }
 
-        static TextMeshProUGUI Label(Transform parent, string name, TMP_FontAsset font,
+        internal static TextMeshProUGUI Label(Transform parent, string name, TMP_FontAsset font,
             float size, Vector2 anchor, FontStyles style)
         {
             var label = new GameObject(name, typeof(RectTransform)).AddComponent<TextMeshProUGUI>();

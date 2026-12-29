@@ -45,6 +45,7 @@ namespace AniWay
         bool _motionWalking;
         bool _motionPlayed;             // 동작이 끝난 뒤 걷기·대기를 다시 틀어야 한다
         bool _stepping;
+        bool _turnedAway;               // 등장할 때 돌아서기 전까지 등을 보인다
         Vector2 _attackFacing;
         float _telegraphStartedAt;   // 지금 패턴의 예고를 시작한 시각
         ScorpionAttackPose _sequencePose;
@@ -103,6 +104,8 @@ namespace AniWay
         private float _stillSince;
         internal float SecondsSinceSpawn => Time.time - _spawnedAt;
         internal bool IsChannelingPillar => _purifyChannel != null && _purifyChannel.IsChannelingPillar;
+        /// <summary>등장 장면(BossEntranceScene)이 보이는 동안 켜진다. 켜져 있으면 장면이 끝난 뒤에 싸움을 시작한다.</summary>
+        internal bool InEntranceScene { get; set; }
         public float StationarySeconds => IsChannelingPillar ? 0f : Time.time - _stillSince;
         public bool IsEnraged => _enraged;
         internal float EnragedDamageReduction => IsEnraged && !IsPermanentlyStunned
@@ -271,6 +274,7 @@ namespace AniWay
             bool walking = _stepping || (Current == State.Move && Target != null && velocity.sqrMagnitude > 0.0001f);
             Vector2 facing = walking ? velocity : TargetPosition - Position;
             if (Current == State.Telegraph || Current == State.Attack) facing = _attackFacing;
+            if (_turnedAway) facing = Vector2.up;
 
             BossFacing direction = FacingOf(facing);
             if (direction == _motionDirection && walking == _motionWalking && !_motionPlayed) return;
@@ -321,9 +325,52 @@ namespace AniWay
         {
             Current = State.Intro;
             Protect(true);
+            StartCoroutine(EntranceMotion());
             yield return new WaitForSeconds(_settings.IntroSeconds);
+            if (InEntranceScene)
+            {
+                while (InEntranceScene) yield return null;
+                // 장면에 더 쓴 시간은 세지 않는다 → 몇 초 뒤부터 쓰는 공격이 장면이 없을 때와 같은 때에 나온다
+                _spawnedAt = Time.time - _settings.IntroSeconds;
+                _stillCenter = TargetPosition;
+                _stillSince = Time.time;
+            }
             Protect(false);
             yield return MainLoop();
+        }
+
+        // 등장 동작: 땅속에서 솟거나(악어·전갈) 등을 보이고 서 있다가 돌아서서(연구원) 포효한다.
+        // 보이는 것만 바꾼다. 움직이지 않고 맞지 않는 시간은 IntroRoutine이 정한다
+        IEnumerator EntranceMotion()
+        {
+            BossFxData fx = _settings.Fx;
+            if (_motion == null || _sprite == null || fx == null) yield break;
+            if (_settings.IntroSeconds <= fx.EntranceRoarAt) yield break;   // 동작이 들어갈 시간이 없으면 바로 서 있는다
+            float startedAt = Time.time;
+            bool left = TargetPosition.x < Position.x;
+            BossFacing side = left ? BossFacing.Left : BossFacing.Right;
+            if (fx.RisesFromGround)
+            {
+                if (_burrowEffect == null) _burrowEffect = gameObject.AddComponent<BossBurrowEffect>();
+                bool hidden = _burrowEffect.Sink(_sprite, fx, BossBurrowEffect.Duration);
+                if (hidden) _burrowEffect.Sample(1f);
+                while (Time.time - startedAt < fx.EntranceRiseAt)
+                {
+                    if (hidden) _burrowEffect.ShowTravelRipple((Time.time - startedAt) / fx.EntranceRiseAt);
+                    yield return null;
+                }
+                _burrowEffect.Rise(BossBurrowEffect.Duration);
+                _motion.Strike("Emerge", side, left);
+                FrameFx burst = FrameFx.Spawn(fx.EntranceBurst, Position);
+                if (burst != null) burst.SortRelativeTo(_sprite, 1);   // 터지는 진흙·모래가 솟는 몸을 앞에서 가린다
+                ScreenShake.Play(fx.EntranceShakeSeconds, fx.EntranceShakeAmplitude);
+            }
+            else _turnedAway = true;
+
+            while (Time.time - startedAt < fx.EntranceRoarAt) yield return null;
+            _turnedAway = false;
+            _motion.Pose("Roar", side, left, startedAt + _settings.IntroSeconds - Time.time);
+            ScreenShake.Play(fx.RoarShakeSeconds, fx.RoarShakeAmplitude);
         }
 
         // 평소의 흐름: 움직이고 → 패턴을 고르고 → 예고 → 공격 → 회복
@@ -704,12 +751,13 @@ namespace AniWay
         {
             StopAllCoroutines();
             ResetCloseIn();
-            _stepping = false;
+            _stepping = _turnedAway = false;
             if (_sequencePose != null) _sequencePose.Clear();
             // 벽 아래에서 매복이 끊겼다면 안전한 잠수 시작점에서 다시 드러납니다.
             if (IsBurrowed && Physics2D.OverlapCircle(Position, _data.BodyRadius, GroundObstacleLayers) != null)
                 SetBodyPosition(_burrowOrigin);
             SetBurrow(false);
+            if (_burrowEffect != null) _burrowEffect.Cancel();   // 등장하며 솟는 도중에 끊겨도 몸이 보이게
             if (_motion != null) _motion.Stop();   // SetBurrow가 되돌린 재생 빠르기까지 원래대로
             HideTelegraphs();
             CurrentPattern = null;

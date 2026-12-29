@@ -21,6 +21,25 @@ namespace AniWay
         public InputActionAsset Controls;
         public string PurifyAction = "Player/Purify";
 
+        [Header("등장 — 방에 들어온 뒤 싸움이 시작되기 전(움직이지도 맞지도 않는 동안). 보이는 것만 바꾼다")]
+        [Tooltip("켜면 땅속에서 솟는다(악어·전갈). 끄면 등을 보이고 서 있다가 돌아선다(연구원)")]
+        public bool RisesFromGround;
+        [Tooltip("솟는 때(초). 카메라가 보스에 닿는 때(BossEntranceScene)와 맞춘다")]
+        [Min(0f)] public float EntranceRiseAt = 0.45f;
+        [Tooltip("솟는 순간 터지는 진흙·모래")]
+        public FxSlot EntranceBurst = new FxSlot();
+        public float EntranceShakeSeconds = 0.25f;
+        [Tooltip("흔들림 크기(m)")]
+        public float EntranceShakeAmplitude = 0.16f;
+        [Tooltip("포효를 시작하는 때(초). 끝나는 때는 무적이 풀리는 때(BossData.IntroSeconds)와 같다. 목소리도 이때 난다")]
+        [Min(0f)] public float EntranceRoarAt = 0.8f;
+        public float RoarShakeSeconds = 0.55f;
+        public float RoarShakeAmplitude = 0.07f;
+
+        [Header("땅속을 드나들 때 발밑에 번지는 색(진하기는 코드가 정한다)")]
+        public Color BurrowPoolColor = new Color(0.09f, 0.16f, 0.12f);
+        public Color BurrowRippleColor = new Color(0.40f, 0.51f, 0.27f);
+
         [Header("몸 색 — 오염 색(탁한 초록회색). 상태 효과 색은 이 위에 섞인다")]
         public Color BodyColor = new Color(0.47f, 0.55f, 0.42f);
 

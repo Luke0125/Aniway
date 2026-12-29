@@ -15,6 +15,7 @@ namespace AniWay
         Animator _animator;
         float _originalSpeed, _startedAt, _seconds, _width, _height;
         Vector3 _foot;
+        Color _poolColor, _rippleColor;
         bool _captured, _sinking, _running;
 
         public bool Sink(SpriteRenderer body, BossFxData fx, float seconds)
@@ -35,6 +36,8 @@ namespace AniWay
             {
                 _pool = MakeSurface("Burrow mud pool", fx.DiscSprite, body.sortingOrder - 2);
                 _ripple = MakeSurface("Burrow water ripple", fx.RingSprite, body.sortingOrder - 1);
+                _poolColor = fx.BurrowPoolColor;
+                _rippleColor = fx.BurrowRippleColor;
             }
             Begin(true, seconds);
             return true;
@@ -50,8 +53,8 @@ namespace AniWay
             if (!_captured) return;
             _foot = new Vector3(transform.position.x, transform.position.y, _foot.z);
             float strength = Mathf.Sin(progress * Mathf.PI);
-            PaintSurface(_pool, new Color(0.09f, 0.16f, 0.12f, 0.65f), 0.7f, strength);
-            PaintSurface(_ripple, new Color(0.40f, 0.51f, 0.27f, 0.85f), 0.85f, strength);
+            PaintSurface(_pool, _poolColor, 0.7f, 0.65f * strength);
+            PaintSurface(_ripple, _rippleColor, 0.85f, 0.85f * strength);
         }
 
         void Begin(bool sinking, float seconds)
@@ -85,9 +88,8 @@ namespace AniWay
             _properties.SetVector(Foot, _foot);
             _properties.SetFloat(Height, _height);
             _body.SetPropertyBlock(_properties);
-            PaintSurface(_pool, new Color(0.09f, 0.16f, 0.12f, 0.9f), Mathf.Lerp(0.85f, 1f, progress),
-                _sinking ? 1f : 1f - progress);
-            PaintSurface(_ripple, new Color(0.40f, 0.51f, 0.27f, 0.7f), Mathf.Lerp(0.9f, 1.3f, t), Mathf.Sin(t * Mathf.PI));
+            PaintSurface(_pool, _poolColor, Mathf.Lerp(0.85f, 1f, progress), 0.9f * (_sinking ? 1f : 1f - progress));
+            PaintSurface(_ripple, _rippleColor, Mathf.Lerp(0.9f, 1.3f, t), 0.7f * Mathf.Sin(t * Mathf.PI));
             if (t < 1f) return;
             _running = false;
             if (_sinking)
@@ -118,7 +120,7 @@ namespace AniWay
             float unit = Mathf.Max(0.01f, surface.sprite.bounds.size.x);
             surface.transform.position = _foot;
             surface.transform.localScale = new Vector3(_width * scale / unit, _width * scale * 0.28f / unit, 1f);
-            color.a *= alpha;
+            color.a = alpha;
             surface.color = color;
             surface.enabled = alpha > 0.001f;
         }

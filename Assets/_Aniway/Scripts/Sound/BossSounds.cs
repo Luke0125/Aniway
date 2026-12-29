@@ -26,5 +26,7 @@ namespace AniWay
     {
         public EnemyData Boss;
         public SoundSlot Voice = new SoundSlot();
+        [Tooltip("등장할 때 땅에서 솟는 소리. 비우면 내지 않는다")]
+        public SoundSlot Emerge = new SoundSlot();
     }
 }

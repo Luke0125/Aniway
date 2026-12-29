@@ -159,10 +159,13 @@ namespace AniWay
             return null;
         }
 
-        internal SoundSlot VoiceOf(EnemyData boss)
+        internal SoundSlot VoiceOf(EnemyData boss) => VoicesOf(boss)?.Voice;
+        internal SoundSlot EmergeOf(EnemyData boss) => VoicesOf(boss)?.Emerge;
+
+        private BossVoiceSounds VoicesOf(EnemyData boss)
         {
-            foreach (BossVoiceSounds voice in BossVoices)
-                if (voice.Boss == boss && boss != null) return voice.Voice;
+            foreach (BossVoiceSounds voices in BossVoices)
+                if (voices.Boss == boss && boss != null) return voices;
             return null;
         }
 

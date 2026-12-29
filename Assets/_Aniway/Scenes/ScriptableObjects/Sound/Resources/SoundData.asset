@@ -1222,6 +1222,14 @@ MonoBehaviour:
       MinGap: 0.5
       Priority: 2
       DuckMusic: 0
+    Emerge:
+      Clip: {fileID: 0}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0.02
+      MinGap: 0.5
+      Priority: 0
+      DuckMusic: 0
   - Boss: {fileID: 11400000, guid: c026ccb4bab89bc4bbb104ae8ac291d8, type: 2}
     Voice:
       Clip: {fileID: 8300000, guid: d9ee122a9aec723667b735261fcae625, type: 3}
@@ -1232,11 +1240,27 @@ MonoBehaviour:
       MinGap: 0.5
       Priority: 2
       DuckMusic: 0
+    Emerge:
+      Clip: {fileID: 8300000, guid: 8b77c63a2406ae6980e78d6b84be75ac, type: 3}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0.02
+      MinGap: 0.5
+      Priority: 2
+      DuckMusic: 0
   - Boss: {fileID: 11400000, guid: fe17c04ef31c9c847b973f0c20d73526, type: 2}
     Voice:
       Clip: {fileID: 8300000, guid: c964cac9ef1fbacb257e0a698b8e05f8, type: 3}
       Variations:
       - {fileID: 8300000, guid: 106f2466b1ada509cd49bc8f94b22168, type: 3}
+      Volume: 1
+      PitchJitter: 0.02
+      MinGap: 0.5
+      Priority: 2
+      DuckMusic: 0
+    Emerge:
+      Clip: {fileID: 8300000, guid: bd42b0ae7f11796579017972a829e200, type: 3}
+      Variations: []
       Volume: 1
       PitchJitter: 0.02
       MinGap: 0.5

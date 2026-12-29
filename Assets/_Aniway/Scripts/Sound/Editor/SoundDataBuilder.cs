@@ -64,10 +64,10 @@ namespace AniWay
             ("Pattern_Scorpion_TailStomp", new[] { ("Strike", "scorp_stomp"), ("Second", "scorp_stomp"), ("Third", "scorp_stomp_heavy") }),
         };
 
-        // 보스(Enemies/이름.asset) → 목소리 파일
-        static readonly (string boss, string file)[] BossVoices =
+        // 보스(Enemies/이름.asset) → 목소리 파일, 등장할 때 땅속에서 솟는 소리 파일(솟지 않으면 null)
+        static readonly (string boss, string voice, string emerge)[] BossVoices =
         {
-            ("Enemy_Researcher", "researcher_alarm"), ("Enemy_Crocodile", "croc_roar"), ("Enemy_Scorpion", "scorp_hiss"),
+            ("Enemy_Researcher", "researcher_alarm", null), ("Enemy_Crocodile", "croc_roar", "croc_emerge"), ("Enemy_Scorpion", "scorp_hiss", "scorp_erupt"),
         };
 
         // 배경 음악 칸 → 파일(Audio/Music/이름.ogg)
@@ -167,8 +167,12 @@ namespace AniWay
         static int LinkBossVoices(SerializedProperty voices)
         {
             int linked = 0;
-            foreach (var (boss, file) in BossVoices)
-                linked += LinkSlot(FindOrAdd(voices, "Boss", $"{EnemyFolder}/{boss}.asset", "Voice").FindPropertyRelative("Voice"), file, boss);
+            foreach (var (boss, voice, emerge) in BossVoices)
+            {
+                SerializedProperty item = FindOrAdd(voices, "Boss", $"{EnemyFolder}/{boss}.asset", "Voice", "Emerge");
+                linked += LinkSlot(item.FindPropertyRelative("Voice"), voice, boss);
+                if (emerge != null) linked += LinkSlot(item.FindPropertyRelative("Emerge"), emerge, boss + ".Emerge");
+            }
             return linked;
         }
 
