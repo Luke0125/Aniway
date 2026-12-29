@@ -41,7 +41,7 @@ namespace AniWay
             zone._end = rules.FireEndFrames;
             zone._fps = rules.FireArtFps;
             zone._artFrom = Time.time + rules.FireArtDelay;
-            float scale = radius * 2f / Mathf.Max(0.1f, slot.Scale * slot.Prefab.Width);   // 적 착지 불꽃(EnemyAttackFx.Area)과 같은 크기
+            float scale = slot.ScaleTo(radius * 2f);   // 적 착지 불꽃(EnemyAttackFx.Area)과 같은 크기
             var material = Resources.Load<Material>("EnemyAttackFx");                      // 적 이펙트 색 그대로
             zone._placeArt = () => zone.AddArt(slot, center, new Vector2(scale, scale * rules.FireArtStretchY), material);
         }

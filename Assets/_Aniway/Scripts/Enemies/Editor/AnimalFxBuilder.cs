@@ -43,7 +43,7 @@ namespace AniWay
             ("Cobra", "PoisonDOT", 6, 10f, true, Ground, "CobraPoisonDot"),
             ("Roadrunner", "WindThrust", 8, 40f, false, 16, "WindThrust"),
             ("Roadrunner", "WindFinisher", 8, 40f, false, 16, "WindFinisher"),
-            ("Roadrunner", "WindGather", 8, 15f, true, 9, "WindGather"),
+            ("Roadrunner", "WindGather", 9, 20f, false, 9, "WindGather"),
             ("Roadrunner", "WindImpact", 8, 26f, false, 16, "WindImpact"),
             ("Roadrunner", "WindTrail", 8, 28f, false, 9, "WindTrail"),
             ("Roadrunner", "WindHit", 8, 35f, false, 16, "WindHit"),
@@ -59,6 +59,15 @@ namespace AniWay
             ("Platypus", "PlatypusAttackCancel", 8, 17f, false, 16, "PlatypusAttackCancel"),
             ("Platypus", "PlatypusOpeningSpark", 8, 16f, false, 16, "PlatypusWeaknessSense"),
             ("Rhino", "RhinoBindRocks", 8, 20f, false, 16, "RhinoBindRocks"),
+            ("Platypus", "PlatypusPulse", 10, 18f, false, Ground, "PlatypusPulse"),
+            ("Turtle", "TurtleSwap", 8, 20f, false, Ground, "SwapTurtle"),
+            ("Roadrunner", "WindSwap", 8, 20f, false, Ground, "SwapRoadrunner"),
+            ("Platypus", "PlatypusSwap", 8, 20f, false, Ground, "SwapPlatypus"),
+            ("Cobra", "CobraSwap", 8, 20f, false, Ground, "SwapCobra"),
+            ("Cobra", "EnemyVenomSpray", 8, 20f, false, Above, "EnemyVenomSpray"),
+            ("Turtle", "EnemyWaterBurst", 8, 20f, false, Ground, "EnemyWaterBurst"),
+            ("Platypus", "EnemyDischarge", 9, 20f, false, Ground, "EnemyDischarge"),
+            ("Roadrunner", "EnemyGust", 8, 36f, false, Above, "EnemyGust"),
             ("Drone", "DroneSpawn", 8, 12f, false, 0, "DroneSpawn"),
             ("Drone", "DroneMove", 8, 8f, true, 0, "DroneMove"),
             ("Drone", "DroneDestroy", 6, 10f, false, 4, "DroneDestroy"),
@@ -115,6 +124,9 @@ namespace AniWay
         {
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new System.InvalidOperationException("시트 그림이 없다: " + path);
+            // 여러 줄이거나 기준점을 옮겨 이미 잘라 둔 시트는 그대로 읽는다
+            Sprite[] cut = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(sprite => sprite.name).ToArray();
+            if (cut.Length == count && cut.Any(s => s.rect.y > 0f || s.pivot != s.rect.size * 0.5f)) return cut;
             importer.GetSourceTextureWidthAndHeight(out int width, out int height);
             if (width % count != 0) throw new System.InvalidOperationException($"{path}: 너비 {width}px가 프레임 {count}개로 나누어떨어지지 않는다");
             int cell = width / count;

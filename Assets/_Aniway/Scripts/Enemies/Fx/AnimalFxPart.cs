@@ -59,11 +59,11 @@ namespace AniWay
         protected FrameFx SpawnSkillFx(Element castElement, FxSlot slot, Vector2 position,
             float angle = 0f, Transform follow = null, bool flipX = false,
             float scaleMultiplier = 1f, float duration = 0f, Vector2 followOffset = default,
-            bool holdLastFrame = false)
+            bool holdLastFrame = false, float speed = 1f)
         {
             Material tint = castElement != Element.None ? _skillTintMaterial : null;
             FrameFx effect = FrameFx.Spawn(slot, position, angle, follow, flipX, scaleMultiplier,
-                duration, followOffset, holdLastFrame, materialOverride: tint);
+                duration, followOffset, holdLastFrame, speed, tint);
             if (effect != null && tint != null)
                 effect.ApplySkillPalette(AnimalFxData.InheritedSkillPalette(castElement), Fx.InheritedSkillToneRange(slot));
             return effect;

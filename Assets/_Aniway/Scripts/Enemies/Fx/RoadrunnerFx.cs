@@ -77,8 +77,10 @@ namespace AniWay
 
         void ShowGatherHit(Vector2 center) => SpawnSkillFx(_gather.CastElement, Fx.WindImpact, center);
 
+        // 바깥에서 가운데로 감겨 드는 바람이 실제로 당기는 시간과 같이 끝나고, 모인 자리에서 흩어진다
         void ShowGather() => SpawnSkillFx(_gather.CastElement, Fx.WindGather, _gather.LastCenter,
-            scaleMultiplier: _gather.LastRadius * 2f, duration: _gather.Data.PullDuration);
+            scaleMultiplier: Fx.WindGather.ScaleTo(_gather.LastRadius * 2f),
+            speed: Fx.GatherPullSeconds / Mathf.Max(0.05f, _gather.Data.PullDuration));
 
         void LateUpdate()
         {

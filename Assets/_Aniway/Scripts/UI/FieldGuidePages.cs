@@ -131,7 +131,7 @@ namespace AniWay
         private static Sprite AttackFrame(FxSlot slot)
         {
             FrameFx prefab = slot?.Prefab;
-            return prefab != null ? prefab.FrameAt(prefab.Duration * .5f) : null;
+            return prefab != null ? prefab.FrameAt(prefab.Duration * .4f) : null;
         }
 
         private void EnemyPortrait(Transform parent, Rect bounds, int index, bool elite)

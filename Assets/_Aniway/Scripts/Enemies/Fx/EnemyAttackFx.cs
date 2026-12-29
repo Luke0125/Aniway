@@ -3,7 +3,8 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>잡몹 공격에 플레이어 동물 이펙트를 재사용하고, 전용 재질로 오염 색만 바꾼다.</summary>
+    /// <summary>잡몹 공격 이펙트. 플레이어 동물 그림을 같이 쓰거나 적 전용 그림을 쓰고, 전용 재질로 오염 색만 바꾼다.
+    /// 그림은 공격 크기에 맞춰 게임 픽셀 크기로 그려 두었다 → 늘리지 않는다(FxSlot.ScaleTo).</summary>
     internal static class EnemyAttackFx
     {
         static AnimalFxData _fx;
@@ -29,13 +30,15 @@ namespace AniWay
             if (attack == null || !Ready()) return null;
             return attack switch
             {
-                MeleeArcAttackData => MeleeSlot(enemy.Element),
+                MeleeArcAttackData melee => MeleeSlot(enemy.Element, melee.Radius),
                 ChargeAttackData => ChargeSlot(enemy.Element),
                 LineAttackData => LineSlot,
                 ProjectileAttackData projectile => projectile.FlightArt?.Prefab != null
                     ? projectile.FlightArt : FlightSlot(projectile.Element),
                 LobAttackData => FlightSlot(enemy.Element),
-                LeapAttackData or ShellAttackData or BurstAttackData => AreaSlot(enemy.Element),
+                LeapAttackData leap => AreaSlot(enemy.Element, leap.LandRadius),
+                ShellAttackData shell => AreaSlot(enemy.Element, shell.WaveRadius),
+                BurstAttackData burst => AreaSlot(enemy.Element, burst.Radius),
                 _ => null,
             };
         }
@@ -50,9 +53,9 @@ namespace AniWay
         internal static void Melee(EnemyBrain owner, Vector2 direction, float range)
         {
             if (!CanShow(owner) || !Ready()) return;
-            FxSlot slot = MeleeSlot(owner.Data.Element);
+            FxSlot slot = MeleeSlot(owner.Data.Element, range);
             Vector2 at = owner.Position + direction * (range * _fx.SlashReach);
-            Spawn(slot, at, direction, scale: owner.Data.Element == Element.Wind ? range : 1f);
+            Spawn(slot, at, direction);
         }
 
         internal static void Line(EnemyBrain owner, Vector2 direction, float length)
@@ -60,8 +63,7 @@ namespace AniWay
             if (!CanShow(owner) || !Ready()) return;
             FxSlot slot = LineSlot;
             if (slot.Prefab == null) return;
-            Spawn(slot, owner.Position + direction * (length * 0.5f), direction,
-                scale: length / Mathf.Max(0.1f, slot.Scale * slot.Prefab.Width));
+            Spawn(slot, owner.Position + direction * (length * 0.5f), direction, scale: slot.ScaleTo(length));
         }
 
         internal static void Area(EnemyBrain owner, Vector2 at, float radius)
@@ -72,10 +74,9 @@ namespace AniWay
 
         static void Area(Element element, Vector2 at, float radius)
         {
-            FxSlot slot = AreaSlot(element);
+            FxSlot slot = AreaSlot(element, radius);
             if (slot.Prefab == null) return;
-            Spawn(slot, at, Vector2.right,
-                scale: radius * 2f / Mathf.Max(0.1f, slot.Scale * slot.Prefab.Width));
+            Spawn(slot, at, Vector2.right, scale: slot.ScaleTo(radius * 2f));
         }
 
         internal static void Charge(EnemyBrain owner, Vector2 direction, float duration)
@@ -111,25 +112,26 @@ namespace AniWay
             return Spawn(slot, projectile.transform.position, direction, projectile.transform, hold: true);
         }
 
-        static FxSlot MeleeSlot(Element element) => element switch
+        // 찌르는 바람은 두 크기가 있다: 돌진을 시작할 때의 짧은 것과 쪼기의 긴 것
+        static FxSlot MeleeSlot(Element element, float range) => element switch
         {
             Element.Fire => _fx.FoxSlash,
             Element.Earth => _fx.RhinoSlash,
-            _ => _fx.WindThrust,
+            _ => range > 1.2f ? _fx.EnemyGust : _fx.WindThrust,
         };
 
-        static FxSlot LineSlot => _fx.WindThrust;
+        static FxSlot LineSlot => _fx.EnemyVenomSpray;
 
         static FxSlot ChargeSlot(Element element) => element == Element.Wind ? _fx.WindTrail : _fx.RhinoChargeTrail;
 
-        static FxSlot AreaSlot(Element element) => element switch
+        static FxSlot AreaSlot(Element element, float radius) => element switch
         {
             Element.Fire => _fx.FoxLanding,
             Element.Earth => _fx.RhinoSlam,
-            Element.Water => _fx.TurtleEnemyHit,
-            Element.Electric => _fx.PlatypusImpact,
-            Element.Poison => _fx.CobraFangImpact,
-            _ => _fx.WindImpact,
+            Element.Water => radius > 1.6f ? _fx.SwapTurtle : _fx.EnemyWaterBurst,   // 껍질 파동(2m)과 물 던지기(1.2m)
+            Element.Electric => _fx.EnemyDischarge,
+            Element.Poison => _fx.SwapCobra,
+            _ => _fx.SwapRoadrunner,
         };
 
         static FxSlot FlightSlot(Element element) => element switch
@@ -145,8 +147,20 @@ namespace AniWay
         {
             if (flight == null || !flight.IsFollowing(projectile)) return;
             flight.Stop();
-            if (Ready()) Area(element, at, 0.4f);
+            if (!Ready()) return;
+            FxSlot hit = HitSlot(element);
+            if (hit.Prefab != null) Spawn(hit, at, Vector2.right);
         }
+
+        // 탄이 부딪힌 자리의 작은 터짐: 그린 크기 그대로
+        static FxSlot HitSlot(Element element) => element switch
+        {
+            Element.Fire => _fx.FoxFireHit,
+            Element.Water => _fx.TurtleEnemyHit,
+            Element.Electric => _fx.PlatypusImpact,
+            Element.Poison => _fx.CobraFangImpact,
+            _ => _fx.WindHit,
+        };
 
         internal static void Lob(LobProjectile lob, EnemyBrain owner, float radius)
         {

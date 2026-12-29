@@ -467,17 +467,7 @@ namespace AniWay
             EffectButton("기본 공격 · 타격", impact);
             if (_actor.Category == 0)
             {
-                FxSlot swap = _actor.Id switch
-                {
-                    "Fox" => _fx.FoxLanding,
-                    "Rhino" => _fx.RhinoSlam,
-                    "Cobra" => _fx.CobraFangImpact,
-                    "Turtle" => _fx.TurtlePassiveRipple,
-                    "Roadrunner" => _fx.WindImpact,
-                    "Platypus" => _fx.PlatypusDetectionWave,
-                    _ => null,
-                };
-                EffectButton("교대 공격", swap);
+                EffectButton("교대 공격", _fx.SwapSlot(_actor.Id));
             }
             if (_actor.Category == 0)
                 foreach (var clip in _actor.Clips)

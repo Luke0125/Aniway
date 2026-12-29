@@ -14,7 +14,6 @@ namespace AniWay
         const string Title = "보스 공격 이펙트 프리팹 만들기";
         const string Boss = "Researcher";
         const string PatternFolder = Folder + "/Boss";
-        const int BarrageFlightFrames = 30;   // 뒤의 8장은 소멸 연출이라 날아가는 탄에 반복하지 않습니다.
         // 정렬(모두 Default 레이어 안의 순서). 지금 씬: 바닥 -12 · 벽 -5 · 문 -4 · 엄폐물 -3 · 적 예고 -1 · 적·보스 몸 0 · 플레이어 몸 10
         // 바닥 그림(장판 -6 · 장치 구슬 -4 · 가스통 폭발 -2)은 바닥 위, 예고와 모든 몸 아래 / 날아가는 것·주사기 맞음(21 · 16)은 모든 몸 위
         // 가스통은 플레이어 쪽에 떨어지므로 폭발 연기는 장판·벽·엄폐물 위에 피어오르되 예고와 몸은 가리지 않는 -2(같은 수인 보스 오라는 몸 뒤 옅은 빛)
@@ -26,7 +25,7 @@ namespace AniWay
             ("SyringeFlight", 15, 14f, true, Flight),
             ("SyringeHit", 13, 14f, false, Above),
             ("BarrageCore", 16, 9f, true, GroundDevice),
-            ("BarrageBullet", 38, 16.7f, true, Flight),
+            ("BarrageBullet", 10, 16.7f, true, Flight),
             ("GasCanFlight", 3, 4.3f, false, Flight),   // 3장을 비행 시간 0.7초에 걸쳐(3 ÷ 0.7)
             ("GasCanBurst", 14, 8.3f, false, GroundBurst),
             ("GasAreaSpread", 9, 8.3f, true, GroundArea),
@@ -62,7 +61,6 @@ namespace AniWay
                     "GasAreaSpread" => LoadGasFrames(path, e.frames)
                         .Concat(LoadGasFrames($"{AnimalFxBuilder.ArtRoot}/{Boss}/GasAreaHold.png", 8)).ToArray(),
                     "GasAreaFade" => LoadGasFrames(path, e.frames),
-                    "BarrageBullet" => AnimalFxBuilder.ImportStrip(path, e.frames).Take(BarrageFlightFrames).ToArray(),
                     _ => AnimalFxBuilder.ImportStrip(path, e.frames),
                 };
                 int loopStartFrame = e.effect == "GasAreaSpread" ? e.frames : 0;

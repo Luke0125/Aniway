@@ -66,13 +66,32 @@ namespace AniWay
         [Header("오리너구리")]
         public FxSlot PlatypusFlight = new FxSlot();
         public FxSlot PlatypusImpact = new FxSlot();
+        [Tooltip("작은 전기 고리(코뿔소 습성을 이어받은 공격이 맞은 자리)")]
         public FxSlot PlatypusDetectionWave = new FxSlot();
         public FxSlot PlatypusAttackCancel = new FxSlot();
         public FxSlot PlatypusParalysis = new FxSlot();
         public FxSlot PlatypusWeaknessSense = new FxSlot();
+        [Tooltip("감지 파동: 판정 반경까지 퍼지는 번개 고리")]
+        public FxSlot PlatypusPulse = new FxSlot();
 
         [Header("속박 연출")]
         public FxSlot RhinoBindRocks = new FxSlot();
+
+        [Header("교대 공격 — 들어온 동물의 퍼짐(여우는 착지, 코뿔소는 내려찍기 그림을 같이 쓴다)")]
+        public FxSlot SwapTurtle = new FxSlot();
+        public FxSlot SwapRoadrunner = new FxSlot();
+        public FxSlot SwapPlatypus = new FxSlot();
+        public FxSlot SwapCobra = new FxSlot();
+
+        [Header("적 공격 전용 그림(색은 오염 재질이 바꾼다)")]
+        [Tooltip("코브라 독 뿜기: 직선 줄기")]
+        public FxSlot EnemyVenomSpray = new FxSlot();
+        [Tooltip("거북이 물 던지기가 떨어진 자리")]
+        public FxSlot EnemyWaterBurst = new FxSlot();
+        [Tooltip("오리너구리 방전: 몸 둘레의 번개 고리")]
+        public FxSlot EnemyDischarge = new FxSlot();
+        [Tooltip("큰길달리기새 쪼기: 찌르는 바람")]
+        public FxSlot EnemyGust = new FxSlot();
 
         [Header("경비 드론")]
         public FxSlot DroneSpawn = new FxSlot();
@@ -102,7 +121,7 @@ namespace AniWay
         // Pale source art needs a narrower input range so its details do not all become highlights.
         internal Vector2 InheritedSkillToneRange(FxSlot slot)
         {
-            if (slot == PlatypusDetectionWave) return new Vector2(0.89f, 1f);
+            if (slot == PlatypusPulse) return new Vector2(0.56f, 1f);
             if (slot == TurtleShieldCreate || slot == TurtleShieldHit || slot == TurtleShieldBreak)
                 return new Vector2(0.46f, 1f);
             if (slot == RhinoChargeTrail) return new Vector2(0.12f, 0.86f);
@@ -125,11 +144,23 @@ namespace AniWay
         [Tooltip("도약·돌진 중 자취를 남기는 간격(m). 이만큼 움직일 때마다 하나 — 제자리에서는 쌓이지 않는다")]
         [Min(0.1f)] public float TrailSpacing = 0.6f;
 
-        [Header("교대 공격 — 들어온 동물의 퍼짐 이펙트(여우 착지·코뿔소 내려찍기·코브라 독 폭발·거북이 물결·큰길 돌풍 적중·오리너구리 감지 파동)")]
-        [Tooltip("이펙트 크기 = 교대 공격 지름 × 이 값(0.8 → 반경 2m면 3.2m: 범위 바로 안쪽)")]
-        [Range(0.3f, 1.5f)] public float SwapFxFill = 0.8f;
+        [Header("빠르기")]
         [Tooltip("교대 공격 이펙트를 넘기는 빠르기 배수(1보다 작으면 느리게 — 들어오는 동물이 포털에서 올라오는 동안 이어지게)")]
         [Range(0.5f, 3f)] public float SwapFxSpeed = 0.9f;
+        [Tooltip("바람 모으기 그림에서 끌어당기는 부분의 길이(초). 실제로 당기는 시간에 맞춰 넘기는 빠르기를 바꾼다")]
+        [Min(0.05f)] public float GatherPullSeconds = 0.3f;
+
+        /// <summary>교대 공격 때 보일 퍼짐 그림(들어온 동물의 AnimalId로 고른다).</summary>
+        internal FxSlot SwapSlot(string animalId) => animalId switch
+        {
+            "Fox" => FoxLanding,
+            "Rhino" => RhinoSlam,
+            "Turtle" => SwapTurtle,
+            "Roadrunner" => SwapRoadrunner,
+            "Platypus" => SwapPlatypus,
+            "Cobra" => SwapCobra,
+            _ => null,
+        };
 
         /// <summary>Resources 폴더에서 이름으로 읽는다. 없으면 null.</summary>
         public static AnimalFxData Load() => Resources.Load<AnimalFxData>(ResourceName);

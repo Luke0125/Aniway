@@ -42,6 +42,7 @@ MonoBehaviour:
   RhinoSlam:
     Prefab: {fileID: 341935018300134682, guid: 11885d08112d345cba41e5424935a4d7, type: 3}
     Scale: 1
+    ArtWidth: 4
   RhinoElastic:
     Prefab: {fileID: 6268840179780625610, guid: 3d811af4088534bb78562963fbfb8870, type: 3}
     Scale: 1
@@ -72,6 +73,7 @@ MonoBehaviour:
   WindGather:
     Prefab: {fileID: 6450058473321243675, guid: f4191ec9262396b4f98e414a003f7beb, type: 3}
     Scale: 1
+    ArtWidth: 6
   WindImpact:
     Prefab: {fileID: 4578016552940814138, guid: 62c31f7e50f04ee4ba7849fb1309f04f, type: 3}
     Scale: 1
@@ -117,9 +119,45 @@ MonoBehaviour:
   PlatypusWeaknessSense:
     Prefab: {fileID: 7323975571053405239, guid: 07162353aa4344d1aaee389c9a5b3c3f, type: 3}
     Scale: 1
+  PlatypusPulse:
+    Prefab: {fileID: 1031863631626461367, guid: 6cae6d55df21a7c35ee6b08a0f7c3496, type: 3}
+    Scale: 1
+    ArtWidth: 9
   RhinoBindRocks:
     Prefab: {fileID: 3396268094556993238, guid: 5825df8194eca344588547f8375d8207, type: 3}
     Scale: 1
+  SwapTurtle:
+    Prefab: {fileID: 1722810426343915345, guid: 84903a46d808589f94488afbaa7eada9, type: 3}
+    Scale: 1
+    ArtWidth: 4
+  SwapRoadrunner:
+    Prefab: {fileID: 2137249153563240671, guid: 506c747ab34fba380d0ce509783f50b9, type: 3}
+    Scale: 1
+    ArtWidth: 4
+  SwapPlatypus:
+    Prefab: {fileID: 1732923549810218324, guid: a1b8c7e6c82380d6ad8a0f98df4d2b1f, type: 3}
+    Scale: 1
+    ArtWidth: 4
+  SwapCobra:
+    Prefab: {fileID: 2110273933363252553, guid: 11452e7f540ba1bb4df6cf46fabaa700, type: 3}
+    Scale: 1
+    ArtWidth: 4
+  EnemyVenomSpray:
+    Prefab: {fileID: 1546987924148174488, guid: 47b4de9478f5668016176ed306f2c629, type: 3}
+    Scale: 1
+    ArtWidth: 6
+  EnemyWaterBurst:
+    Prefab: {fileID: 1030375515391077436, guid: aecab19c1c835a7966ff8f96699429d9, type: 3}
+    Scale: 1
+    ArtWidth: 2.4
+  EnemyDischarge:
+    Prefab: {fileID: 1842626821755882201, guid: 23e34e275378df4ac2a497431893b570, type: 3}
+    Scale: 1
+    ArtWidth: 3.6
+  EnemyGust:
+    Prefab: {fileID: 1306726883433774263, guid: fa93a6d385a6fbbcddee246a2f11503a, type: 3}
+    Scale: 1
+    ArtWidth: 1.5
   DroneSpawn:
     Prefab: {fileID: 5074254111367541037, guid: 17954025240933f4e8f9b46e2d109d42, type: 3}
     Scale: 1
@@ -137,5 +175,5 @@ MonoBehaviour:
   CobraDashColor: {r: 0.35, g: 0.9, b: 0.38, a: 1}
   SlashReach: 0.5
   TrailSpacing: 0.6
-  SwapFxFill: 0.8
   SwapFxSpeed: 0.9
+  GatherPullSeconds: 0.3
