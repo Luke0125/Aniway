@@ -268,8 +268,9 @@
 
 - OpenAI 이미지 생성으로 투명 배경의 8프레임 전기 스프라이트를 만들었다. 금빛 지그재그가 적 몸 양옆에서 두 번 튄 뒤 작은 불꽃으로 사라지도록 구성했다. OpenAI Codex로 64×64px 프레임을 Unity에 연결했다.
 
-## 1스테이지 전투 방 1 배경 (2026-12-29)
+## 1스테이지 실험실 배경 (2026-12-29)
 
-- 전투 방 1의 바닥, 북쪽·남쪽 벽, Console_A/B 그림을 새로 그렸다. Anthropic Claude Code가 pixelcore 0.4.0(MIT, https://github.com/xikhar/pixelcore)으로 장면을 코드로 그려 48 PPU 픽셀 그림으로 뽑았다. 외부 그림 파일은 쓰지 않았고, 타일 배치와 색은 기존 전투 방 1 그림에 맞췄다. 옆 방 벽과 겹치는 북쪽·남쪽 벽 양 끝 1m는 기존 그림 그대로다.
-- 그림 교체는 이름과 크기가 같아 충돌 상자·씬·코드를 바꾸지 않는다. Unity 실기 확인은 아직 하지 않았다.
-- 북쪽 벽에 붙는 배양 탱크 그림 2장(culture-tank-fox·culture-tank-turtle)을 같은 방법으로 더하고, Stage01_Lab 씬에 CultureTank_A·B로 놓았다. Console_A를 복사해 이름·자리·그림만 바꿨다. 통로 폭, 생성 지점과의 거리, 적 6종의 길찾기는 Unity 없이 계산으로 확인했다.
+- 실험실 네 방의 바닥·벽·문, 콘솔·정화 기둥·책상 그림을 새로 그렸다. Anthropic Claude Code가 pixelcore 0.4.0(MIT, https://github.com/xikhar/pixelcore)으로 장면을 코드로 그려 48 PPU 픽셀 그림으로 뽑았다. 외부 그림 파일은 쓰지 않았다.
+- 그림 교체는 이름과 크기가 같아 충돌 상자와 방 구조를 바꾸지 않는다. 배양액·화면·경고등처럼 움직이는 부분은 8장짜리 그림띠(`*-ambient.png`)로 뽑아 씬에 그림 물체로 더했고, `AmbientFrames` 스크립트가 차례로 보여 준다.
+- 북쪽 벽에 붙는 배양 탱크 그림 2장(culture-tank-fox·culture-tank-turtle)을 같은 방법으로 그리고, Stage01_Lab 씬에 CultureTank_A·B로 놓았다. Console_A를 복사해 이름·자리·그림만 바꿨다. 통로 폭, 생성 지점과의 거리, 적 6종의 길찾기는 Unity 없이 계산으로 확인했다.
+- 네 방의 새 그림과 움직이는 부분은 Unity 실기 확인을 아직 하지 않았다.
