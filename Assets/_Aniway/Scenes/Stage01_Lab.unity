@@ -5992,8 +5992,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.EnemyHpBars
   _rules: {fileID: 11400000, guid: d82ccfd76fdc44ccca739d970f0a56e5, type: 2}
-  _frame: {fileID: 2800000, guid: e715172af32efc0408452f2d5e8b4c85, type: 3}
-  _fill: {fileID: 2800000, guid: c722de4c983b9ff4d9e2f1e8bcf182c8, type: 3}
   _barSize: {x: 1.2, y: 0.14}
   _barAboveHead: 0.25
   _barColor: {r: 0.9, g: 0.3, b: 0.3, a: 1}
@@ -6001,7 +5999,6 @@ MonoBehaviour:
   _lowHpThreshold: 0.3
   _playerBarColor: {r: 0.37, g: 0.92, b: 0.4, a: 1}
   _shieldBarColor: {r: 0.88, g: 0.94, b: 1, a: 1}
-  _fontSize: 26
   _numberSeconds: 0.9
   _numberRise: 0.8
   _numberSpread: 0.3
@@ -6012,7 +6009,6 @@ MonoBehaviour:
   _numberDrift: 0.35
   _wallHitColor: {r: 1, g: 0.45, b: 0.45, a: 1}
   _defendedColor: {r: 0.62, g: 0.64, b: 0.68, a: 1}
-  _defendedScale: 0.75
 --- !u!4 &414238616
 Transform:
   m_ObjectHideFlags: 0
