@@ -1,28 +1,7 @@
 fileFormatVersion: 2
 guid: 9dcb48dcb30e4fd43b6fbc7f20377c00
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -7258276774102282424
-    second: VenomCharge_0
-  - first:
-      213: -6148985302632683796
-    second: VenomCharge_1
-  - first:
-      213: 9176476616942668294
-    second: VenomCharge_2
-  - first:
-      213: 5813710428894476055
-    second: VenomCharge_3
-  - first:
-      213: 5996292064813823975
-    second: VenomCharge_4
-  - first:
-      213: -7076773640861538511
-    second: VenomCharge_5
-  - first:
-      213: 7369705044342133314
-    second: VenomCharge_6
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -106,7 +85,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -123,9 +102,9 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 80
-        height: 80
-      alignment: 0
+        width: 68
+        height: 68
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -133,8 +112,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b8439b283856654e80eda87e4f162b4
-      internalID: 28390196
+      spriteID: b56505a1d028cd17893e2bb92d3328c7
+      internalID: 398886015
       vertices: []
       indices: 
       edges: []
@@ -143,11 +122,11 @@ TextureImporter:
       name: VenomCharge_01
       rect:
         serializedVersion: 2
-        x: 80
+        x: 68
         y: 0
-        width: 80
-        height: 80
-      alignment: 0
+        width: 68
+        height: 68
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -155,8 +134,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a9b41d88af95570448ec7020bdbb99b0
-      internalID: -1365868857
+      spriteID: 23fe7684fd06a5d034e6dc5866ada8e7
+      internalID: 318641897
       vertices: []
       indices: 
       edges: []
@@ -165,11 +144,11 @@ TextureImporter:
       name: VenomCharge_02
       rect:
         serializedVersion: 2
-        x: 160
+        x: 136
         y: 0
-        width: 80
-        height: 80
-      alignment: 0
+        width: 68
+        height: 68
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -177,8 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b16cece35f56cc4e8d6825a885983b7
-      internalID: -1868711725
+      spriteID: e9085f78f29c74a081b8ac4e3d369925
+      internalID: 1605606726
       vertices: []
       indices: 
       edges: []
@@ -187,11 +166,11 @@ TextureImporter:
       name: VenomCharge_03
       rect:
         serializedVersion: 2
-        x: 240
+        x: 204
         y: 0
-        width: 80
-        height: 80
-      alignment: 0
+        width: 68
+        height: 68
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -199,8 +178,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a1697261c02c3f4cbcb0748617f893e
-      internalID: 1291214641
+      spriteID: efb7cd50b6169fd14ddc8ab82597a6c3
+      internalID: 581284210
       vertices: []
       indices: 
       edges: []
@@ -209,11 +188,11 @@ TextureImporter:
       name: VenomCharge_04
       rect:
         serializedVersion: 2
-        x: 320
+        x: 272
         y: 0
-        width: 80
-        height: 80
-      alignment: 0
+        width: 68
+        height: 68
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -221,8 +200,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6708001c11e292448893d498c8e609dd
-      internalID: -1900980445
+      spriteID: 8ebb7647ff6443994df6cedcafec3369
+      internalID: 1921718625
       vertices: []
       indices: 
       edges: []
@@ -231,11 +210,11 @@ TextureImporter:
       name: VenomCharge_05
       rect:
         serializedVersion: 2
-        x: 400
+        x: 340
         y: 0
-        width: 80
-        height: 80
-      alignment: 0
+        width: 68
+        height: 68
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -243,8 +222,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4ebd532ba9689a442938b7f6b856deca
-      internalID: 161968735
+      spriteID: 57f6fcc31e35bc409291ec64cd44a8c5
+      internalID: 987450702
       vertices: []
       indices: 
       edges: []
@@ -253,11 +232,11 @@ TextureImporter:
       name: VenomCharge_06
       rect:
         serializedVersion: 2
-        x: 480
+        x: 408
         y: 0
-        width: 80
-        height: 80
-      alignment: 0
+        width: 68
+        height: 68
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -265,8 +244,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb310a2025140054b89a477c0c8505cf
-      internalID: 1741745507
+      spriteID: 78fbb396ca874eb24a9739e8e6c4251d
+      internalID: 677748850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomCharge_07
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 0
+        width: 68
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 259fd06f3256bebe3098cbc5e2b701b1
+      internalID: 1815476671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomCharge_08
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 0
+        width: 68
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0eb4b0daf38baf9ab0367ac0444a69e
+      internalID: 2055781242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomCharge_09
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 0
+        width: 68
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b398a621009c05e15aad6b9095339561
+      internalID: 1734809521
       vertices: []
       indices: 
       edges: []
@@ -275,7 +320,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: c42a6c63402022e479f1a1b847fb77da
+    spriteID: 7bf30093ab759af4933adb68eee354f2
     internalID: 0
     vertices: []
     indices: 
@@ -285,13 +330,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      VenomCharge_00: 28390196
-      VenomCharge_01: -1365868857
-      VenomCharge_02: -1868711725
-      VenomCharge_03: 1291214641
-      VenomCharge_04: -1900980445
-      VenomCharge_05: 161968735
-      VenomCharge_06: 1741745507
+      VenomCharge_00: 398886015
+      VenomCharge_01: 318641897
+      VenomCharge_02: 1605606726
+      VenomCharge_03: 581284210
+      VenomCharge_04: 1921718625
+      VenomCharge_05: 987450702
+      VenomCharge_06: 677748850
+      VenomCharge_07: 1815476671
+      VenomCharge_08: 2055781242
+      VenomCharge_09: 1734809521
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

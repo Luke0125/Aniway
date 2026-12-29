@@ -7,6 +7,13 @@ namespace AniWay
     [CreateAssetMenu(menuName = "AniWay/적/전갈 패턴/모래 가르기")]
     public sealed class ScorpionSandRidgePattern : ScorpionSequencePattern
     {
+        // 둔덕과 결정은 그림을 늘리지 않고 줄을 따라 여러 개 세웁니다.
+        const float MoundSpacing = 0.62f;
+        const float MoundSway = 0.2f;
+        const float CrystalSpacing = 0.9f;
+        const float CrystalDrop = 0.3f;        // 위로 솟는 그림이라 밑동을 조금 내려 줄 가운데에 오게
+        const float DepthPerMeter = 0.001f;    // 아래쪽 결정이 앞에 보이게
+
         public FxSlot TravelArt;
         public FxSlot EruptionArt;
         [Min(1)] public int TravelDamage = 14;
@@ -35,8 +42,6 @@ namespace AniWay
 
         public override void Perform(BossBrain boss, BossCast cast)
         {
-            boss.SequencePose.Follow(TravelArt, boss.transform, cast.Origin, cast.Dir, Active, fitAnimation: true);
-            boss.SequencePose.FitTravel(cast.Origin, cast.Origin, LaneWidth);
             DrawLane(boss, cast);
         }
 
@@ -47,6 +52,7 @@ namespace AniWay
             float started = Time.time;
             float duration = Mathf.Max(0.01f, Active);
             Vector2 previous = cast.Origin;
+            int mounds = 0;
             while (true)
             {
                 yield return null;
@@ -59,13 +65,12 @@ namespace AniWay
                     hits.RemoveAll(target => !alreadyHit.Add(target));
                     Damage(boss, hits, TravelDamage);
                     boss.MoveSequenceBody(next);
-                    boss.SequencePose.FitTravel(cast.Origin, next, LaneWidth);
+                    mounds = RaiseMounds(cast, next, mounds, duration * (1f - progress) + EruptionWarning);
                     previous = next;
                 }
                 if (progress >= 1f) break;
             }
 
-            boss.SequencePose.StopEffect();
             boss.BeginSequenceWarning(cast.Dir);
             DrawLane(boss, cast);
             boss.FillTelegraphs(EruptionWarning);   // 분출 예고 안쪽이 분출하는 순간 꽉 차게
@@ -76,8 +81,39 @@ namespace AniWay
             Damage(boss, hits, EruptionDamage);
             boss.EmergeAt(cast.Aim);
             boss.PlayStrike(Motion);   // 솟는 순간에 뛰어오른다
-            FrameFx eruption = FrameFx.Spawn(EruptionArt, (cast.Origin + cast.Aim) * 0.5f, MathUtil.AngleOf(cast.Dir));
-            if (eruption != null) eruption.Fit(new Vector2(length, LaneWidth));
+            Erupt(cast, length);
+        }
+
+        /// <summary>몸이 지나간 자리마다 모래가 솟고, 그 아래의 금이 분출하는 순간까지 밝아진다. 지금까지 세운 개수를 돌려준다.</summary>
+        int RaiseMounds(BossCast cast, Vector2 body, int count, float secondsToEruption)
+        {
+            if (TravelArt?.Prefab == null) return count;
+            Vector2 side = new Vector2(-cast.Dir.y, cast.Dir.x);
+            float passed = Vector2.Distance(cast.Origin, body);
+            for (; (count + 0.5f) * MoundSpacing <= passed; count++)
+            {
+                bool even = count % 2 == 0;
+                Vector2 at = cast.Origin + cast.Dir * ((count + 0.5f) * MoundSpacing) + side * (even ? MoundSway : -MoundSway);
+                FrameFx.Spawn(TravelArt, at, flipX: even,
+                    speed: TravelArt.Prefab.Duration / Mathf.Max(0.01f, secondsToEruption));
+            }
+            return count;
+        }
+
+        /// <summary>줄 전체에서 독 결정이 두 줄로 어긋나게 솟는다.</summary>
+        void Erupt(BossCast cast, float length)
+        {
+            if (EruptionArt?.Prefab == null) return;
+            Vector2 side = new Vector2(-cast.Dir.y, cast.Dir.x) * (LaneWidth * 0.24f);
+            int count = Mathf.Max(1, Mathf.RoundToInt(length / CrystalSpacing));
+            for (int i = 0; i < count * 2; i++)
+            {
+                bool left = i % 2 == 0;
+                float along = (i / 2 + (left ? 0.3f : 0.7f)) * length / count;
+                Vector2 at = cast.Origin + cast.Dir * along + (left ? side : -side) + Vector2.down * CrystalDrop;
+                FrameFx crystal = FrameFx.Spawn(EruptionArt, at, flipX: i / 2 % 2 == (left ? 0 : 1));
+                crystal.transform.position = new Vector3(at.x, at.y, (at.y - cast.Aim.y) * DepthPerMeter);
+            }
         }
 
         Vector2 EndPoint(BossBrain boss, Vector2 origin, Vector2 offset)

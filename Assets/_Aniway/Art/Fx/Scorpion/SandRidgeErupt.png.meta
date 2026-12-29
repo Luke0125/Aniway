@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -102,108 +102,223 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 434
-        height: 205
+        width: 104
+        height: 124
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
+      pivot: {x: 0.5, y: 0.17741935}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d95e74dfac5b5f5a90e015a777e57611
-      internalID: 256958906
+      spriteID: 40512addc1d1713aea24fb7b2b112ac9
+      internalID: 1394174610
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SandRidgeErupt_01
       rect:
         serializedVersion: 2
-        x: 434
+        x: 104
         y: 0
-        width: 434
-        height: 205
+        width: 104
+        height: 124
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
+      pivot: {x: 0.5, y: 0.17741935}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e8bd541be4f05c4393d612a11fea6641
-      internalID: 66574963
+      spriteID: 5c4566ac1300f888801f95f6a34d2956
+      internalID: 1067504613
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SandRidgeErupt_02
       rect:
         serializedVersion: 2
-        x: 868
+        x: 208
         y: 0
-        width: 434
-        height: 205
+        width: 104
+        height: 124
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
+      pivot: {x: 0.5, y: 0.17741935}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18774f025e415c31afe21285a45d56a7
-      internalID: 218047904
+      spriteID: e83f2ea071fd6c8c5712e47f440b952a
+      internalID: 1767723610
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SandRidgeErupt_03
       rect:
         serializedVersion: 2
-        x: 1302
+        x: 312
         y: 0
-        width: 434
-        height: 205
+        width: 104
+        height: 124
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
+      pivot: {x: 0.5, y: 0.17741935}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6c68035e3195f29a5b3607a275eaa54
-      internalID: 259650086
+      spriteID: 83f949eefda5a54e69f144fb4493ba8d
+      internalID: 1564144147
       vertices: []
-      indices:
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SandRidgeErupt_04
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 104
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17741935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18c98cc4ac3c6f17ce65c40818b8c5a7
+      internalID: 1141447289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SandRidgeErupt_05
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 0
+        width: 104
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17741935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ead30eb54afc7c388f3b1596d95fb4bb
+      internalID: 1528094321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SandRidgeErupt_06
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 104
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17741935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2690d7b4adeab0b8e7749e2a19044f1d
+      internalID: 15482213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SandRidgeErupt_07
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 0
+        width: 104
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17741935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc29b60dc64dc0818e47bb60e1d27830
+      internalID: 2107085775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SandRidgeErupt_08
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 104
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17741935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f038b69bd9ec59068644d926db136b18
+      internalID: 832442698
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: ca1d2577af0e5de2812918580e9b010c
+    spriteID: 94f27163dd733dbf11841acf4e214260
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SandRidgeErupt_00: 256958906
-      SandRidgeErupt_01: 66574963
-      SandRidgeErupt_02: 218047904
-      SandRidgeErupt_03: 259650086
-  mipmapLimitGroupName:
+      SandRidgeErupt_00: 1394174610
+      SandRidgeErupt_01: 1067504613
+      SandRidgeErupt_02: 1767723610
+      SandRidgeErupt_03: 1564144147
+      SandRidgeErupt_04: 1141447289
+      SandRidgeErupt_05: 1528094321
+      SandRidgeErupt_06: 15482213
+      SandRidgeErupt_07: 2107085775
+      SandRidgeErupt_08: 832442698
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

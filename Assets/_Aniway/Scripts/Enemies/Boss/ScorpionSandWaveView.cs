@@ -12,6 +12,7 @@ namespace AniWay
         Transform[] _ridges;
         FrameFx _frontArt;
         SpriteRenderer _crest;
+        Vector2 _crestSize;
         Transform _front;
         SpriteRenderer _frontRenderer;
         Vector2 _ridgeUnit;
@@ -28,7 +29,11 @@ namespace AniWay
             view._frontRenderer = view._front.GetComponent<SpriteRenderer>();
             view._frontArt = frontArt;
             if (frontArt != null)
+            {
                 view._crest = view.Piece("모래 파도 이펙트", Color.white, -1).GetComponent<SpriteRenderer>();
+                view._crest.sprite = frontArt.FrameAt(0f);
+                view._crest.drawMode = SpriteDrawMode.Tiled;
+            }
             else
             {
                 view._ridgeUnit = ridge.bounds.size;
@@ -63,8 +68,20 @@ namespace AniWay
             _span = span;
             _length = length;
             _thickness = thickness;
+            if (_crest != null) FitCrest();
             gameObject.SetActive(true);
             Draw(0f, 0f, true);
+        }
+
+        /// <summary>그림을 늘리지 않는다. 위아래 끝(그림의 테두리)은 그대로 두고, 가운데 물결만 길이에 맞는 수만큼 되풀이한다.</summary>
+        void FitCrest()
+        {
+            Sprite art = _frontArt.FrameAt(0f);
+            float ends = (art.border.y + art.border.w) / art.pixelsPerUnit;
+            float wave = art.rect.height / art.pixelsPerUnit - ends;
+            int repeats = Mathf.Max(1, Mathf.RoundToInt((_length - ends) / wave));
+            _crestSize = new Vector2(art.rect.width / art.pixelsPerUnit, ends + wave * repeats);
+            _crest.transform.localScale = new Vector3(1f, _length / _crestSize.y, 1f);
         }
 
         internal void Draw(float distance, float elapsed, bool warning)
@@ -80,7 +97,8 @@ namespace AniWay
                 if (!warning)
                 {
                     _crest.sprite = _frontArt.FrameAt(elapsed);
-                    Place(_crest.transform, distance, 0f, _thickness, _length, _crest.sprite.bounds.size);
+                    _crest.size = _crestSize;
+                    _crest.transform.localPosition = new Vector3(distance, 0f, 0f);
                 }
             }
             else DrawRidges(distance, width, elapsed);

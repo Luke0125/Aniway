@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 59.2
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -102,108 +102,177 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 318
-        height: 462
+        width: 200
+        height: 284
       alignment: 9
-      pivot: {x: 0.044025157, y: 0.500000000}
+      pivot: {x: 0.05, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27dee5b46e955faeae22dd3c6b63869b
-      internalID: 94657339
+      spriteID: 2af48b5f2bb9c9e8133d678466e3b83e
+      internalID: 764125359
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: ClawRight_01
       rect:
         serializedVersion: 2
-        x: 318
+        x: 200
         y: 0
-        width: 318
-        height: 462
+        width: 200
+        height: 284
       alignment: 9
-      pivot: {x: 0.044025157, y: 0.500000000}
+      pivot: {x: 0.05, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 23de9b7a4d295ccaac687fd6eb3b1282
-      internalID: 57010836
+      spriteID: dce50a3181d5d6507af293f0c3dbe54f
+      internalID: 205593038
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: ClawRight_02
       rect:
         serializedVersion: 2
-        x: 636
+        x: 400
         y: 0
-        width: 318
-        height: 462
+        width: 200
+        height: 284
       alignment: 9
-      pivot: {x: 0.044025157, y: 0.500000000}
+      pivot: {x: 0.05, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf9d4fcd6d825db89eee99026cd60001
-      internalID: 212852566
+      spriteID: 531a2df6c256ef8ce4f8785318ea9670
+      internalID: 930949749
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: ClawRight_03
       rect:
         serializedVersion: 2
-        x: 954
+        x: 600
         y: 0
-        width: 318
-        height: 462
+        width: 200
+        height: 284
       alignment: 9
-      pivot: {x: 0.044025157, y: 0.500000000}
+      pivot: {x: 0.05, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 78350cc2fbda5840866fef6884183498
-      internalID: 29202442
+      spriteID: 395def6f5c69f2085ef6ab0259b9c818
+      internalID: 254561705
       vertices: []
-      indices:
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClawRight_04
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 200
+        height: 284
+      alignment: 9
+      pivot: {x: 0.05, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fac5afe50a93dc8902919cf8ffffc8ca
+      internalID: 913960284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClawRight_05
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 0
+        width: 200
+        height: 284
+      alignment: 9
+      pivot: {x: 0.05, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92476e115275a37f2f8bd1f6d3913a3e
+      internalID: 551647533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClawRight_06
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 200
+        height: 284
+      alignment: 9
+      pivot: {x: 0.05, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db6006829275e298e591213d961528b0
+      internalID: 1364747598
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: e546256071ad53a08c168de0329669c0
+    spriteID: 970cfa830707b1836586a4578148098f
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ClawRight_00: 94657339
-      ClawRight_01: 57010836
-      ClawRight_02: 212852566
-      ClawRight_03: 29202442
-  mipmapLimitGroupName:
+      ClawRight_00: 764125359
+      ClawRight_01: 205593038
+      ClawRight_02: 930949749
+      ClawRight_03: 254561705
+      ClawRight_04: 913960284
+      ClawRight_05: 551647533
+      ClawRight_06: 1364747598
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

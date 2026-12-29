@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 216
+  spritePixelsToUnits: 115.2
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,86 +101,201 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 544
-        height: 544
+        y: 336
+        width: 336
+        height: 336
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2136b55526975183ad4845aa69a2e435
-      internalID: 10606944
+      spriteID: 831d3c8f5f69e02fe098ff5850e6eea9
+      internalID: 1759915945
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: TailStomp3_01
       rect:
         serializedVersion: 2
-        x: 544
-        y: 0
-        width: 544
-        height: 544
+        x: 336
+        y: 336
+        width: 336
+        height: 336
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a849288536df5871b57a79880b547247
-      internalID: 238131363
+      spriteID: 33d2630b086307adf622163cf780d524
+      internalID: 871844134
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: TailStomp3_02
       rect:
         serializedVersion: 2
-        x: 1088
-        y: 0
-        width: 544
-        height: 544
+        x: 672
+        y: 336
+        width: 336
+        height: 336
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: deb6e5acd72857cdaa7a46773923de05
-      internalID: 17379869
+      spriteID: d613f73dcde061e9624af91ecad51642
+      internalID: 1514796680
       vertices: []
-      indices:
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TailStomp3_03
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 336
+        width: 336
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1192a7c93a73d72c30f048ccf4056aec
+      internalID: 1809873614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TailStomp3_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 336
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ab8a8a04c3e7b13b585fd7cb90c5f28
+      internalID: 809117705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TailStomp3_05
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 336
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee7863b9b4fb4129a4177c7f45ef160
+      internalID: 362506734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TailStomp3_06
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 336
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f8ed50eb19f10209d9dd0b21f1c6663
+      internalID: 603988242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TailStomp3_07
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 336
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bac4372044e3614093de5b6d8c08c3e0
+      internalID: 1376727734
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: b4079e535b325369b1a85775274717aa
+    spriteID: ac5d48c65528a0f4eaacddbfb3c9cde8
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      TailStomp3_00: 10606944
-      TailStomp3_01: 238131363
-      TailStomp3_02: 17379869
-  mipmapLimitGroupName:
+      TailStomp3_00: 1759915945
+      TailStomp3_01: 871844134
+      TailStomp3_02: 1514796680
+      TailStomp3_03: 1809873614
+      TailStomp3_04: 809117705
+      TailStomp3_05: 362506734
+      TailStomp3_06: 603988242
+      TailStomp3_07: 1376727734
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

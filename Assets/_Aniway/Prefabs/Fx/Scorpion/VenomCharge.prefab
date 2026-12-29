@@ -80,9 +80,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: 11
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 28390196, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  m_Sprite: {fileID: 398886015, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -105,13 +105,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.FrameFx
   _frames:
-  - {fileID: 28390196, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
-  - {fileID: -1365868857, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
-  - {fileID: -1868711725, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
-  - {fileID: 1291214641, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
-  - {fileID: -1900980445, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
-  - {fileID: 161968735, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
-  - {fileID: 1741745507, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
-  _fps: 12
+  - {fileID: 398886015, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  - {fileID: 318641897, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  - {fileID: 1605606726, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  - {fileID: 581284210, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  - {fileID: 1921718625, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  - {fileID: 987450702, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  - {fileID: 677748850, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  - {fileID: 1815476671, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  - {fileID: 2055781242, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  - {fileID: 1734809521, guid: 9dcb48dcb30e4fd43b6fbc7f20377c00, type: 3}
+  _fps: 16
   _loop: 0
   _loopStartFrame: 0

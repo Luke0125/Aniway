@@ -64,8 +64,8 @@ namespace AniWay
             FxSlot art = Vector2.SignedAngle(cast.Dir, direction) > 0f ? LeftArt : RightArt;
             if (art?.Prefab != null)
             {
-                FrameFx effect = FrameFx.Spawn(art, cast.Origin, MathUtil.AngleOf(direction),
-                    speed: art.Prefab.Duration / Mathf.Max(0.01f, Active));
+                // 맞는 순간은 지금 한 번뿐이고, 휘두른 자국은 제 빠르기로 잠깐 남습니다.
+                FrameFx effect = FrameFx.Spawn(art, cast.Origin, MathUtil.AngleOf(direction));
                 // 원본 그림은 반경 3m, 중심 방향 양옆 47도로 맞춰 두었습니다.
                 float radiusScale = Radius / 3f;
                 float angleScale = Mathf.Sin(HalfAngle * Mathf.Deg2Rad) / Mathf.Sin(47f * Mathf.Deg2Rad);

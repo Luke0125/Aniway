@@ -21,6 +21,11 @@ namespace AniWay
 
         const float ShownStrikeSeconds = 0.25f;   // 첫 독침을 쏜 자세를 보이는 시간. 두 번째 예고 시간 안에서만 쓴다
 
+        // 꼬리를 치켜든 그림에서 침 끝이 있는 자리(발 기준, m). 독이 여기에 맺힙니다. 독침이 떠나는 자리와 예고 선은 그대로입니다.
+        static readonly Vector2 StingerFront = new Vector2(-0.20f, 0.86f);
+        static readonly Vector2 StingerBack = new Vector2(0.16f, 1.00f);
+        static readonly Vector2 StingerRight = new Vector2(-0.04f, 1.15f);
+
         public override bool CanUse(BossBrain boss) =>
             ShotPrefab != null && Vector2.Distance(boss.Position, boss.TargetPosition) >= MinimumDistance &&
             WallCheck.IsClear(boss.Position, boss.TargetPosition, ShotPrefab.Radius, 0f, boss.WallLayers);
@@ -59,7 +64,7 @@ namespace AniWay
 
         void Warn(BossBrain boss, BossCast cast, float rotation, float seconds)
         {
-            boss.SequencePose.Follow(WindupArt, boss.transform, cast.Origin, cast.Dir, seconds);
+            boss.SequencePose.Follow(WindupArt, boss.transform, boss.Position + Stinger(cast.Dir), cast.Dir, seconds);
             for (int i = 0; i < 4; i++)
             {
                 Vector2 dir = Direction(cast, i, rotation);
@@ -84,6 +89,12 @@ namespace AniWay
                 // 독침 그림의 폭은 0.36m인 기본 탄에 맞춰 두었습니다.
                 projectile.ApplyFlightArt(FlightArt, ShotPrefab.Radius * 2f / 0.36f);
             }
+        }
+
+        static Vector2 Stinger(Vector2 facing)
+        {
+            if (Mathf.Abs(facing.x) <= Mathf.Abs(facing.y)) return facing.y > 0f ? StingerBack : StingerFront;
+            return facing.x > 0f ? StingerRight : new Vector2(-StingerRight.x, StingerRight.y);
         }
 
         Vector2 Direction(BossCast cast, int lane, float rotation) =>

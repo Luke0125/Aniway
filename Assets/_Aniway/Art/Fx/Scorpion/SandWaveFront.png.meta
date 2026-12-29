@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -102,108 +102,200 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 176
-        height: 700
+        width: 88
+        height: 130
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.59090909, y: 0.5}
+      border: {x: 0, y: 36, z: 0, w: 36}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c83bf95825d550fb7814d63abbc3f7b
-      internalID: 110464895
+      spriteID: c10b893ce73cf6f42aea6d447b9ee916
+      internalID: 470719003
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SandWaveFront_01
       rect:
         serializedVersion: 2
-        x: 176
+        x: 88
         y: 0
-        width: 176
-        height: 700
+        width: 88
+        height: 130
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.59090909, y: 0.5}
+      border: {x: 0, y: 36, z: 0, w: 36}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 21398283469b5dfbb16e25e5e465e9ce
-      internalID: 144739470
+      spriteID: b6f9d1e78af3589f19f82dea49e4b722
+      internalID: 38708485
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SandWaveFront_02
       rect:
         serializedVersion: 2
-        x: 352
+        x: 176
         y: 0
-        width: 176
-        height: 700
+        width: 88
+        height: 130
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.59090909, y: 0.5}
+      border: {x: 0, y: 36, z: 0, w: 36}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e4f94c3b4e285b799d625e07b751e75b
-      internalID: 255973441
+      spriteID: eb85b3c41ea2c97fd76cec07140e4a86
+      internalID: 981342243
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SandWaveFront_03
       rect:
         serializedVersion: 2
-        x: 528
+        x: 264
         y: 0
-        width: 176
-        height: 700
+        width: 88
+        height: 130
       alignment: 9
-      pivot: {x: 0.500000000, y: 0.500000000}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.59090909, y: 0.5}
+      border: {x: 0, y: 36, z: 0, w: 36}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7adb1fb80bad59a5b7a281959882f710
-      internalID: 7254517
+      spriteID: 1a95c6fc4111692b97a14605b15d4efe
+      internalID: 648666415
       vertices: []
-      indices:
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SandWaveFront_04
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 88
+        height: 130
+      alignment: 9
+      pivot: {x: 0.59090909, y: 0.5}
+      border: {x: 0, y: 36, z: 0, w: 36}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81459267fa7d6f29500fa44ea5bc5d71
+      internalID: 1308942094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SandWaveFront_05
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 88
+        height: 130
+      alignment: 9
+      pivot: {x: 0.59090909, y: 0.5}
+      border: {x: 0, y: 36, z: 0, w: 36}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f727a2f8c1739e4e8b9834ebaa4d90b8
+      internalID: 1934529179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SandWaveFront_06
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 88
+        height: 130
+      alignment: 9
+      pivot: {x: 0.59090909, y: 0.5}
+      border: {x: 0, y: 36, z: 0, w: 36}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd85898834fcaedbcb8756408bc455cc
+      internalID: 1729603617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SandWaveFront_07
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 0
+        width: 88
+        height: 130
+      alignment: 9
+      pivot: {x: 0.59090909, y: 0.5}
+      border: {x: 0, y: 36, z: 0, w: 36}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0610eb51755c7040cad80c7c9da93786
+      internalID: 401159145
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: 101d54a77d695f8ea78452e91e830a5e
+    spriteID: 7026bbc4281d392cfa3f7b30027ce159
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SandWaveFront_00: 110464895
-      SandWaveFront_01: 144739470
-      SandWaveFront_02: 255973441
-      SandWaveFront_03: 7254517
-  mipmapLimitGroupName:
+      SandWaveFront_00: 470719003
+      SandWaveFront_01: 38708485
+      SandWaveFront_02: 981342243
+      SandWaveFront_03: 648666415
+      SandWaveFront_04: 1308942094
+      SandWaveFront_05: 1934529179
+      SandWaveFront_06: 1729603617
+      SandWaveFront_07: 401159145
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

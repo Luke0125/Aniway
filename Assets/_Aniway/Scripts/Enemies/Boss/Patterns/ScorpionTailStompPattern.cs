@@ -7,8 +7,6 @@ namespace AniWay
     [CreateAssetMenu(menuName = "AniWay/적/전갈 패턴/꼬리 세 번 찍기")]
     public sealed class ScorpionTailStompPattern : ScorpionSequencePattern
     {
-        const float HeavyImpactSeconds = 0.32f;
-
         public FxSlot ImpactArt;
         public FxSlot SecondImpactArt;
         public FxSlot HeavyImpactArt;
@@ -70,10 +68,8 @@ namespace AniWay
             Damage(boss, hits, heavy ? HeavyDamage : LightDamage);
             FxSlot art = heavy ? HeavyImpactArt : strike == 1 && SecondImpactArt?.Prefab != null ? SecondImpactArt : ImpactArt;
             if (art?.Prefab == null) return;
-            float seconds = heavy ? HeavyImpactSeconds : Active;
-            // 세 그림 모두 원형 테두리의 반경을 1m로 가져옵니다.
-            FrameFx.Spawn(art, cast.Aim, MathUtil.AngleOf(cast.Dir), scaleMultiplier: radius,
-                speed: art.Prefab.Duration / Mathf.Max(0.01f, seconds));
+            // 세 그림 모두 원형 테두리의 반경을 1m로 가져옵니다. 위로 솟는 모래가 있어 돌리지 않습니다.
+            FrameFx.Spawn(art, cast.Aim, scaleMultiplier: radius);
         }
     }
 }

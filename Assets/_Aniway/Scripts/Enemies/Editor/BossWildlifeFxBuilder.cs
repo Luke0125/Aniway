@@ -7,21 +7,21 @@ namespace AniWay
 {
     static class BossWildlifeFxBuilder
     {
-        const int Ground = -6, Strike = -2, Status = 16, Flight = 21;
+        const int Ground = -6, Strike = -2, Front = 11, Status = 16, Flight = 21;
 
         // 순서: 이펙트 칸, 프레임 수, 초당 프레임, 정렬, 반복 시작 프레임(-1은 1회).
         static readonly (string name, int frames, float fps, int order, int loopFrom)[] Crocodile =
         {
             ("MudFlight", 7, 12, Flight, 0), ("MudPuddle", 9, 12, Ground, 4), ("MudBurst", 7, 16, Strike, -1),
             ("AmbushDive", 5, 12, Strike, -1), ("AmbushTravel", 5, 12, Strike, 0), ("AmbushEmerge", 6, 16, Strike, -1),
-            ("BiteHit", 16, 24, Strike, -1), ("DeathRoll", 16, 24, Strike, -1), ("TailSwipe", 16, 32, Strike, -1),
+            ("BiteHit", 16, 24, Strike, -1), ("DeathRoll", 16, 24, Strike, -1), ("TailSwipe", 16, 32, Front, -1),
             ("Binding", 12, 12, Status, 8),
         };
 
         static readonly (string name, int frames, float fps, int order, int loopFrom)[] Scorpion =
         {
             ("PoisonPuddle", 8, 12, Ground, -1), ("SandBurst", 8, 16, Strike, -1), ("SilenceFan", 6, 16, Strike, -1),
-            ("SilenceIcon", 1, 1, Status, 0), ("VenomCharge", 7, 12, Strike, -1),
+            ("SilenceIcon", 1, 1, Status, 0), ("VenomCharge", 10, 16, Front, -1),
             ("SandSting", 8, 13, Flight, 0), ("HomingSting", 8, 13, Flight, 0), ("ChargedSting", 8, 16, Strike, -1),
             ("PoisonSplash", 8, 14, Strike, -1),
         };

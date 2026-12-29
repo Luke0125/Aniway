@@ -48,9 +48,9 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 295
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -101,201 +101,201 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 110
-        width: 366
-        height: 110
+        y: 0
+        width: 84
+        height: 36
       alignment: 9
-      pivot: {x: 0.819672131, y: 0.500000000}
+      pivot: {x: 0.71428571, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 721da3849ea4568594f64d3e1c926f8f
-      internalID: 193325473
+      spriteID: 8a3fada57ae10106ba01072bd7a8763b
+      internalID: 1286449681
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: StingSingle_01
       rect:
         serializedVersion: 2
-        x: 366
-        y: 110
-        width: 366
-        height: 110
+        x: 84
+        y: 0
+        width: 84
+        height: 36
       alignment: 9
-      pivot: {x: 0.819672131, y: 0.500000000}
+      pivot: {x: 0.71428571, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44beec01f9d15bf180ec7cf792fedb1c
-      internalID: 174825310
+      spriteID: 34c985febefcb8c499e6dcc619de26c6
+      internalID: 1442315978
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: StingSingle_02
       rect:
         serializedVersion: 2
-        x: 732
-        y: 110
-        width: 366
-        height: 110
+        x: 168
+        y: 0
+        width: 84
+        height: 36
       alignment: 9
-      pivot: {x: 0.819672131, y: 0.500000000}
+      pivot: {x: 0.71428571, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4156d80075ef56858b7534f718c83fe7
-      internalID: 24211060
+      spriteID: ae82890259f6f24f78ce44a576d5c60d
+      internalID: 368441507
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: StingSingle_03
       rect:
         serializedVersion: 2
-        x: 1098
-        y: 110
-        width: 366
-        height: 110
+        x: 252
+        y: 0
+        width: 84
+        height: 36
       alignment: 9
-      pivot: {x: 0.819672131, y: 0.500000000}
+      pivot: {x: 0.71428571, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de39e584bdbe5c8db5670b238ea7f16f
-      internalID: 27998266
+      spriteID: 87d7d3578592f932ff8685b7951acdf8
+      internalID: 1161544230
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: StingSingle_04
       rect:
         serializedVersion: 2
-        x: 0
+        x: 336
         y: 0
-        width: 366
-        height: 110
+        width: 84
+        height: 36
       alignment: 9
-      pivot: {x: 0.819672131, y: 0.500000000}
+      pivot: {x: 0.71428571, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe5ae48834ba55e7ab09e24e4aeadf11
-      internalID: 81243926
+      spriteID: a1a7057d2f8850edf95b26d7e1403403
+      internalID: 1441484877
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: StingSingle_05
       rect:
         serializedVersion: 2
-        x: 366
+        x: 420
         y: 0
-        width: 366
-        height: 110
+        width: 84
+        height: 36
       alignment: 9
-      pivot: {x: 0.819672131, y: 0.500000000}
+      pivot: {x: 0.71428571, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a0531faa7b3553ec9837ad6ec30cdcfe
-      internalID: 3411604
+      spriteID: 718d708df7c4694d69dc2c738614d660
+      internalID: 1549212746
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: StingSingle_06
       rect:
         serializedVersion: 2
-        x: 732
+        x: 504
         y: 0
-        width: 366
-        height: 110
+        width: 84
+        height: 36
       alignment: 9
-      pivot: {x: 0.819672131, y: 0.500000000}
+      pivot: {x: 0.71428571, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e1e1109618365dbe9ea512af75d0c644
-      internalID: 122343835
+      spriteID: 7b2d27a9b38a1fa285d3db3c7d03b22e
+      internalID: 1224757155
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: StingSingle_07
       rect:
         serializedVersion: 2
-        x: 1098
+        x: 588
         y: 0
-        width: 366
-        height: 110
+        width: 84
+        height: 36
       alignment: 9
-      pivot: {x: 0.819672131, y: 0.500000000}
+      pivot: {x: 0.71428571, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b6ca55d42a756ea93abcd3bd1c3de0a
-      internalID: 193296772
+      spriteID: d66f215e7214c6797d487893f1b9834f
+      internalID: 1673165732
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID: e5d4b0ea76eb521ab0198ccf16118299
+    spriteID: 18ec419358206f4e2956fe0dc488a3a5
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      StingSingle_00: 193325473
-      StingSingle_01: 174825310
-      StingSingle_02: 24211060
-      StingSingle_03: 27998266
-      StingSingle_04: 81243926
-      StingSingle_05: 3411604
-      StingSingle_06: 122343835
-      StingSingle_07: 193296772
-  mipmapLimitGroupName:
+      StingSingle_00: 1286449681
+      StingSingle_01: 1442315978
+      StingSingle_02: 368441507
+      StingSingle_03: 1161544230
+      StingSingle_04: 1441484877
+      StingSingle_05: 1549212746
+      StingSingle_06: 1224757155
+      StingSingle_07: 1673165732
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
