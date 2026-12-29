@@ -1,4 +1,3 @@
-using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -58,8 +57,6 @@ namespace AniWay
         private PlayerBlessings _blessingPool;
         private PlayerBuffs _buffs;
         private PlayerFarewellController _farewell;
-        private PlayerTraits _traits;
-        private RoadrunnerBasicAttack _roadrunner;
 
         private void Awake()
         {
@@ -73,8 +70,6 @@ namespace AniWay
             _blessingPool = _player.GetComponent<PlayerBlessings>();
             _buffs = _player.GetComponent<PlayerBuffs>();
             _farewell = _player.GetComponent<PlayerFarewellController>();
-            _traits = _player.GetComponent<PlayerTraits>();
-            _roadrunner = _player.GetComponent<RoadrunnerBasicAttack>();
             _status.gameObject.SetActive(false);
             BindTooltips();
             if (_player.GetComponent<DeathRollSwapHint>() == null) _player.AddComponent<DeathRollSwapHint>();   // 데스롤 때 머리 위 '교대로 탈출' 안내
@@ -264,21 +259,6 @@ namespace AniWay
             return null;
         }
 
-        private string TraitText()
-        {
-            var text = new StringBuilder();
-            if (_traits.HasTrait(PlayerTraitKind.FoxFire)) text.Append("여우불   ");
-            if (_traits.HasTrait(PlayerTraitKind.TurtlePurification))
-                text.Append($"정화 효율 +{_traits.PurificationSpeedMultiplier - 1f:0%}   ");
-            if (_traits.HasTrait(PlayerTraitKind.RhinoImpact)) text.Append("탄력 공격   ");
-            if (_traits.HasTrait(PlayerTraitKind.WindStep)) text.Append("대시 2연속   ");
-            if (_traits.HasTrait(PlayerTraitKind.PoisonFangs)) text.Append("맹독 송곳니   ");
-            if (_traits.HasTrait(PlayerTraitKind.PlatypusOpening)) text.Append("빈틈 감지   ");
-            if (_roadrunner != null && _roadrunner.isActiveAndEnabled)
-                text.Append(_roadrunner.NextAttackIsFinisher ? "강화타 준비" : $"적중 {_roadrunner.NormalHitCount}");
-            return text.ToString().TrimEnd();
-        }
-
         // 큰 스킬 원: 지금 고른 스킬 그림, 교대 직후 제한이면 자물쇠, 포만감이 모자라면 어둡게. 보조 원: 그다음 스킬들(SFR-011 순서)
         private void ShowSkills()
         {
@@ -338,7 +318,7 @@ namespace AniWay
             return card != null ? card.SkillRound : null;   // ScriptableObject라 ?. 대신 null 비교(팀 규칙)
         }
 
-        private AnimalCardData CardOfSkill(PlayerSkillBehaviour skill)
+        internal AnimalCardData CardOfSkill(PlayerSkillBehaviour skill)
         {
             if (skill == null || string.IsNullOrEmpty(skill.SkillId)) return null;
             foreach (AnimalCardData card in _animals)
@@ -353,21 +333,6 @@ namespace AniWay
                 if (card != null && card.Animal != null && card.Animal.AnimalId == animalId) return card;
             return null;
         }
-
-        public string Summary()
-        {
-            var text = new StringBuilder();
-            string traits = TraitText();
-            text.AppendLine("습성  " + (traits.Length > 0 ? traits : "없음"));
-            for (int i = 0; i < _skills.SkillCount; i++)
-            {
-                var skill = _skills.GetSkillAt(i);
-                text.AppendLine($"{(_skills.IsConsumedSkill(skill) ? "포식" : "고유")}  {SkillName(skill)} · {CooldownText(_skills.GetCooldownRemaining(skill.SkillId))}");
-            }
-            return text.ToString().TrimEnd();
-        }
-
-        private static string CooldownText(float seconds) => seconds > 0f ? $"{seconds:0.0}초" : "준비";
 
         internal static string SkillName(PlayerSkillBehaviour skill) => skill switch
         {

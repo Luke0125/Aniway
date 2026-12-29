@@ -9,7 +9,7 @@ namespace AniWay
         public const int RoomsPerStage = 4;
         private const float RoomSlideSeconds = 0.45f;   // 옆방으로 넘어갈 때 화면이 미끄러지는 시간
         private const float MaxRoomSlide = 30f;         // 이보다 멀리 옮기면(개발자 이동) 바로 바꾼다
-        private static readonly string[] StageNames = { "실험실", "늪", "사막" };
+        internal static readonly string[] StageNames = { "실험실", "늪", "사막" };
 
         [SerializeField] private StageLabRoom[] _rooms;
         [SerializeField] private Rigidbody2D _player;

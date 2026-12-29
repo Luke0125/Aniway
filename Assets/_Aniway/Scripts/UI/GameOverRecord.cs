@@ -34,9 +34,10 @@ namespace AniWay
         /// <summary>기록을 적고 버튼을 아래로 내린다. 게임 오버는 씬마다 한 번뿐이라 다시 그리는 일은 없다.</summary>
         public void Show(StageLabFlow flow, PlayerPartyController party, string cause, Button restart, Button title)
         {
-            AddLine($"{flow.StageNumber}스테이지 {flow.StageName}  ·  {flow.CurrentRoom.DisplayName}", PlaceY, 25f, PlaceColor);
-            if (cause.Length > 0) AddLine(cause, CauseY, 20f, LabelColor);
-            AddDivider();
+            AddText($"{flow.StageNumber}스테이지 {flow.StageName}  ·  {flow.CurrentRoom.DisplayName}", PlaceY, 25f, PlaceColor,
+                TextWidth, TextAlignmentOptions.Center);
+            if (cause.Length > 0) AddText(cause, CauseY, 20f, LabelColor, TextWidth, TextAlignmentOptions.Center);
+            UiLabels.Fill(_panel, new Vector2(0f, DividerY), new Vector2(RowWidth, 2f), DividerColor);
 
             List<(string Label, string Value, Color Color)> rows = Rows(flow, party);
             float height = Mathf.Min(MaxRowHeight, (RowsTop - RowsBottom) / rows.Count);
@@ -87,38 +88,9 @@ namespace AniWay
             return rows;
         }
 
-        private void AddLine(string content, float y, float size, Color color)
+        private void AddText(string content, float y, float size, Color color, float width, TextAlignmentOptions alignment)
         {
-            TMP_Text text = AddText(content, y, size, color, TextWidth, TextAlignmentOptions.Center);
-            text.enableAutoSizing = true;   // 방 이름·공격 이름이 길어도 판 밖으로 나가지 않는다
-            text.fontSizeMin = size * 0.7f;
-            text.fontSizeMax = size;
-        }
-
-        private TMP_Text AddText(string content, float y, float size, Color color, float width, TextAlignmentOptions alignment)
-        {
-            TMP_Text text = Object.Instantiate(_heading, _panel);
-            text.name = "Record";
-            text.text = content;
-            text.fontSize = size;
-            text.color = color;
-            text.alignment = alignment;
-            text.textWrappingMode = TextWrappingModes.NoWrap;
-            text.fontSharedMaterial = text.font.material;   // 제목의 테두리 없이
-            text.rectTransform.anchoredPosition = new Vector2(0f, y);
-            text.rectTransform.sizeDelta = new Vector2(width, size * 1.5f);
-            return text;
-        }
-
-        private void AddDivider()
-        {
-            var divider = new GameObject("Record divider", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-            divider.transform.SetParent(_panel, false);
-            var image = divider.GetComponent<Image>();
-            image.color = DividerColor;
-            image.raycastTarget = false;
-            image.rectTransform.anchoredPosition = new Vector2(0f, DividerY);
-            image.rectTransform.sizeDelta = new Vector2(RowWidth, 2f);
+            UiLabels.Copy(_heading, _panel, new Vector2(0f, y), new Vector2(width, size * 1.5f), size, color, alignment).text = content;
         }
     }
 }

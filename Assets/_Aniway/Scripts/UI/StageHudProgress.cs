@@ -43,6 +43,7 @@ namespace AniWay
         private PlayerPartyController _party;
         private PlayerFarewellController _farewell;
         private TMP_Text _contamination;
+        private RunSummaryPanel _summaryPanel;   // 처음 Tab을 누를 때 만든다
         private int _lastZoneCount = -1, _lastPenalty = -1;
         private bool _wasContaminated;
         public float ElapsedSeconds { get; private set; }
@@ -85,8 +86,9 @@ namespace AniWay
             bool show = _input.SummaryHeld && !_farewell.IsSelecting && !_flow.IsChoosingBuff;
             _summary.SetActive(show);
             DebugGui.Covered = show;   // 요약 창 위에 머리 위 글자·막대(IMGUI)가 겹쳐 그려지지 않게
-            if (show)
-                _summaryText.text = $"{_location.text}   ·   {time}\n시작 — 전투 1 — 전투 2 — 보스\n여정  씨앗 {SeedCount()} / 3\n\n{_partyHud.Summary()}";
+            if (!show) return;
+            _summaryPanel ??= new RunSummaryPanel(_summary, _summaryText, _skin, _flow, _partyHud, _player);
+            _summaryPanel.Refresh(_visited, ElapsedSeconds);
         }
 
         private void CreateContaminationLabel()
@@ -158,14 +160,6 @@ namespace AniWay
                 _journey[i].color = weak && current
                     ? Color.Lerp(Color.white, _pulseDim, Mathf.PingPong(Time.time * 2f, 1f)) : Color.white;
             }
-        }
-
-        private int SeedCount()
-        {
-            int seeds = 0;
-            for (int stage = 1; stage <= StageLabFlow.StageCount; stage++)
-                if (_flow.Outcome(stage) == true) seeds++;
-            return seeds;
         }
     }
 }
