@@ -34,8 +34,9 @@ namespace AniWay
             _captured = true;
             if (_pool == null && fx != null)
             {
-                _pool = MakeSurface("Burrow mud pool", fx.DiscSprite, body.sortingOrder - 2);
-                _ripple = MakeSurface("Burrow water ripple", fx.RingSprite, body.sortingOrder - 1);
+                BossMomentArt art = BossMomentArt.Load();
+                _pool = MakeSurface("Burrow mud pool", art != null && art.BurrowPool != null ? art.BurrowPool : fx.DiscSprite, body.sortingOrder - 2);
+                _ripple = MakeSurface("Burrow water ripple", art != null && art.BurrowRipple != null ? art.BurrowRipple : fx.RingSprite, body.sortingOrder - 1);
                 _poolColor = fx.BurrowPoolColor;
                 _rippleColor = fx.BurrowRippleColor;
             }
@@ -117,9 +118,11 @@ namespace AniWay
         void PaintSurface(SpriteRenderer surface, Color color, float scale, float alpha)
         {
             if (surface == null) return;
-            float unit = Mathf.Max(0.01f, surface.sprite.bounds.size.x);
+            Vector2 size = surface.sprite.rect.size / surface.sprite.pixelsPerUnit;
+            float wide = _width * scale / Mathf.Max(0.01f, size.x);
+            float flat = size.y < size.x * 0.6f ? 1f : 0.28f;   // 누운 타원으로 그려 둔 그림은 누르지 않는다
             surface.transform.position = _foot;
-            surface.transform.localScale = new Vector3(_width * scale / unit, _width * scale * 0.28f / unit, 1f);
+            surface.transform.localScale = new Vector3(wide, wide * flat, 1f);
             color.a = alpha;
             surface.color = color;
             surface.enabled = alpha > 0.001f;

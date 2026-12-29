@@ -145,8 +145,16 @@ namespace AniWay
                 _lockOutline.sortingOrder = _shape.sortingOrder + 2;   // 차오르는 안쪽(+1) 위에
                 _lockOutline.color = new Color(1f, 0.85f, 0.4f);
             }
+            float drawn = ring.bounds.size.x;
+            Sprite[] steps = BossMomentArt.StepsFor(ring);
+            if (steps != null)
+            {
+                // 이 반경에 가장 가까운 픽셀 고리를 고르고, 바깥 끝이 판정과 정확히 겹치게만 맞춘다
+                ring = BossMomentArt.Nearest(steps, _circleSprite.bounds.extents.x * _shape.transform.lossyScale.x);
+                drawn = BossMomentArt.RadiusOf(ring) * 2f;
+            }
             _lockOutline.sprite = ring;
-            _lockOutline.transform.localScale = Vector3.one * (_circleSprite.bounds.size.x / ring.bounds.size.x);
+            _lockOutline.transform.localScale = Vector3.one * (_circleSprite.bounds.size.x / drawn);
             _lockOutline.enabled = true;
         }
 

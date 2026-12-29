@@ -39,7 +39,8 @@ MonoBehaviour:
   WeakenColor: {r: 0.8, g: 0.45, b: 1, a: 1}
   WeakenRingRadius: 3
   WeakenText: "\uC57D\uD574\uC9D0!"
-  AuraColor: {r: 1, g: 0.42, b: 0.18, a: 0.6}
+  AuraColor: {r: 1, g: 0.34, b: 0.2, a: 0.6}
+  AuraEdgeColor: {r: 0.47, g: 0.06, b: 0.11, a: 1}
   DefenseBadge: {fileID: 21300000, guid: 989239eaddd84a31b92b9ff4f014c340, type: 3}
   AuraPulsePerSecond: 1
   AuraScaleMin: 1.15

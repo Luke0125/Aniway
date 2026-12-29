@@ -8,6 +8,7 @@ namespace AniWay
         const float StartSize = 0.2f;   // 처음 크기 = 끝 크기의 20%
 
         SpriteRenderer _sprite;
+        Sprite[] _steps;   // 반경마다 한 장씩 그려 둔 그림(BossMomentArt). 없으면 한 장을 늘린다
         Color _color;
         float _diameter;   // 끝 지름(m)
         float _unit;       // 그림 한 장의 가로(m) — 크기를 맞출 때 나눈다
@@ -23,6 +24,7 @@ namespace AniWay
             var fx = go.AddComponent<FxBurst>();
             fx._sprite = go.AddComponent<SpriteRenderer>();
             fx._sprite.sprite = sprite;
+            fx._steps = BossMomentArt.StepsFor(sprite);
             fx._sprite.sortingOrder = order;
             fx._color = color;
             fx._diameter = radius * 2f;
@@ -49,7 +51,9 @@ namespace AniWay
         void Paint(float t, bool hidden)
         {
             float eased = 1f - (1f - t) * (1f - t);
-            transform.localScale = Vector3.one * (_diameter * Mathf.Lerp(StartSize, 1f, eased) / _unit);
+            float diameter = _diameter * Mathf.Lerp(StartSize, 1f, eased);
+            if (_steps != null) _sprite.sprite = BossMomentArt.Nearest(_steps, diameter * 0.5f);
+            else transform.localScale = Vector3.one * (diameter / _unit);
             Color c = _color;
             c.a = hidden ? 0f : _color.a * (1f - t);
             _sprite.color = c;

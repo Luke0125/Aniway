@@ -14,7 +14,7 @@ namespace AniWay
         public Sprite RingSprite;
         [Tooltip("꽉 찬 원 그림(오라·덮개·처치 번쩍임)")]
         public Sprite DiscSprite;
-        [Tooltip("기절 별 그림(네모를 45° 돌려 마름모로 쓴다)")]
+        [Tooltip("기절 별 그림(네모를 45° 돌려 마름모로 쓴다). 보스 연출 그림(BossMomentArt)에 별이 있으면 그쪽을 쓴다")]
         public Sprite StarSprite;
         public TMP_FontAsset Font;
         [Tooltip("정화 키 이름을 읽어 올 입력 설정(PlayerControls)")]
@@ -55,13 +55,16 @@ namespace AniWay
         public float WeakenRingRadius = 3f;
         public string WeakenText = "약해짐!";
 
-        [Header("격앙 — 몸 뒤 오라와 방어 강화")]
+        [Header("격앙 — 붉은 몸 둘레와 방어 강화")]
         [Tooltip("격앙 중 보스 오른쪽 위에 표시하는 방어 강화 그림")]
         public Sprite DefenseBadge;
-        public Color AuraColor = new Color(1f, 0.42f, 0.18f, 0.6f);
+        [Tooltip("몸 둘레를 두르는 밝은 줄과 불티의 색")]
+        public Color AuraColor = new Color(1f, 0.34f, 0.2f, 0.6f);
+        [Tooltip("맥박이 커질 때 바깥에 더해지는 어두운 줄의 색")]
+        public Color AuraEdgeColor = new Color(0.47f, 0.06f, 0.11f);
         [Tooltip("1초에 몇 번 맥박치는지")]
         public float AuraPulsePerSecond = 1f;
-        [Tooltip("몸 크기에 곱하는 오라 크기(작을 때·클 때)")]
+        [Tooltip("몸 뒤 원의 크기(작을 때·클 때). 실루엣 재질(HitFxData)이 없어 둘레를 못 그릴 때만 쓴다")]
         public float AuraScaleMin = 1.15f;
         public float AuraScaleMax = 1.35f;
         [Tooltip("작아졌을 때의 진하기(커졌을 때를 1로 본 비율)")]

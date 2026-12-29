@@ -12,7 +12,7 @@ namespace AniWay
     [RequireComponent(typeof(BossBrain))]
     public class BossFeedback : MonoBehaviour
     {
-        [Tooltip("몸 뒤 오라(격앙)")]
+        [Tooltip("몸 뒤 오라(격앙). 몸 둘레를 그릴 수 없을 때만 쓴다")]
         [SerializeField] SpriteRenderer _aura;
         [Tooltip("몸 위 둥근 덮개(번쩍임·기절·정화 진행). 몸 모양 덮개를 쓸 수 없을 때만 쓴다")]
         [SerializeField] SpriteRenderer _overlay;
@@ -29,6 +29,10 @@ namespace AniWay
         BossFxData _fx;
         SpriteRenderer _defenseBadge;
         SpriteFlash _flash;   // 몸 모양 덮개. 없으면 둥근 원 덮개에 칠한다
+        BossRageOutline _rage;   // 격앙한 몸 둘레. 없으면 몸 뒤의 원(_aura)으로 보인다
+        BossMomentArt _art;
+        SpriteRenderer[] _stars;   // 그림 별을 쓸 때만
+        int _starOrder;
         Sprite[] _reveal;     // 본체를 정화하는 동안 오염이 걷히는 그림. 없으면 덮개 색으로만 알린다
         int _revealed;        // 지금까지 걷힌 그림 번호. 정화를 멈추면 처음부터
         Vector3 _stunHome;    // 별이 도는 자리(옮기기 전)
@@ -60,6 +64,8 @@ namespace AniWay
             HitFxData hitFx = HitFxData.Load();
             _flash = hitFx != null ? SpriteFlash.On(_boss.BodySprite, hitFx.FlashMaterial) : null;
             if (_flash != null) _overlay.gameObject.SetActive(false);   // 몸 모양 덮개를 쓰면 둥근 원은 늘 꺼 둔다
+            _rage = hitFx != null ? BossRageOutline.On(_boss.BodySprite, hitFx.FlashMaterial, _fx) : null;
+            DressStars();
             EnemyEndingData endings = EnemyEndingData.Load();
             EnemyEndingData.Art ending = endings != null ? endings.ArtOf(_boss.Data) : null;
             if (ending != null && ending.Reveal.Length > 0 && _boss.BodySprite != null) _reveal = ending.Reveal;
@@ -73,6 +79,23 @@ namespace AniWay
         }
 
         void RefreshPurifyKey() => _key = _fx.PurifyKeyName();
+
+        // 프리팹의 네모 별을 그림 별로 갈아입힌다
+        void DressStars()
+        {
+            _art = BossMomentArt.Load();
+            if (_art == null || _art.Stars.Length == 0) return;
+            _stars = new SpriteRenderer[_stunMark.childCount];
+            for (int i = 0; i < _stars.Length; i++)
+            {
+                if (!_stunMark.GetChild(i).TryGetComponent(out SpriteRenderer star)) continue;
+                _stars[i] = star;
+                _starOrder = star.sortingOrder;
+                star.color = Color.white;
+                star.transform.localRotation = Quaternion.identity;
+                star.transform.localScale = Vector3.one;
+            }
+        }
 
         void OnDestroy()
         {
@@ -159,6 +182,11 @@ namespace AniWay
         void UpdateAura(float now)
         {
             bool on = _boss.IsEnraged && !_boss.IsPermanentlyStunned && !_boss.IsBurrowed;
+            if (_rage != null)
+            {
+                _rage.Show(on);
+                return;
+            }
             _aura.gameObject.SetActive(on);
             if (!on) return;
             float pulse = 0.5f + 0.5f * Mathf.Sin(now * Mathf.PI * 2f * _fx.AuraPulsePerSecond);
@@ -218,6 +246,10 @@ namespace AniWay
             {
                 float angle = turn + i * Mathf.PI * 2f / count;
                 _stunMark.GetChild(i).localPosition = new Vector3(Mathf.Cos(angle) * _fx.StarOrbitRadius, Mathf.Sin(angle) * _fx.StarOrbitRadius * _fx.StarOrbitFlatten, 0f);
+                if (_stars == null || _stars[i] == null) continue;
+                _stars[i].sprite = _art.Stars[(int)(now * _art.StarFps + i * 1.4f) % _art.Stars.Length];
+                bool behind = Mathf.Sin(angle) > 0f && _boss.BodySprite != null;   // 뒤쪽 반 바퀴는 머리 뒤로 지나간다
+                _stars[i].sortingOrder = behind ? _boss.BodySprite.sortingOrder - 1 : _starOrder;
             }
         }
 
@@ -300,6 +332,7 @@ namespace AniWay
         {
             HideDefenseBadge();
             _aura.gameObject.SetActive(false);
+            if (_rage != null) _rage.Show(false);
             Paint(Color.clear);
             _stunMark.gameObject.SetActive(false);
             _prompt.gameObject.SetActive(false);

@@ -14,6 +14,7 @@ namespace AniWay
         private const float DamageInterval = .5f;
         private const float EffectInterval = .1f;
         private static readonly Color MudWarningColor = new Color(.92f, .53f, .22f, .85f);
+        private static readonly Color MudSplashColor = new Color(.86f, .70f, .46f, .85f);   // 터지는 순간 튀는 진흙의 밝은 색
 
         internal static event System.Action<BossGroundZone, BossAreaPattern> AnyStarted, AnyMudBurst;
 
@@ -54,8 +55,8 @@ namespace AniWay
             }
             var fx = _boss.Settings.Fx;
             Sprite ring = fx != null ? fx.RingSprite : _sprite.sprite;
-            FxBurst.Spawn(_sprite.sprite, transform.position, MudWarningColor, _data.ZoneRadius * .8f, .18f, order: _sprite.sortingOrder + 1);
-            FxBurst.Spawn(ring, transform.position, MudWarningColor, _data.ZoneRadius, .27f, order: _sprite.sortingOrder + 2);
+            FxBurst.Spawn(_sprite.sprite, transform.position, MudSplashColor, _data.ZoneRadius * .8f, .18f, order: _sprite.sortingOrder + 1);
+            FxBurst.Spawn(ring, transform.position, MudSplashColor, _data.ZoneRadius, .27f, order: _sprite.sortingOrder + 2);
             AnyMudBurst?.Invoke(this, _data);
             // 폭발하는 프레임부터 장판 감속을 해제합니다.
             gameObject.SetActive(false);
