@@ -7,6 +7,7 @@ namespace AniWay
     /// <summary>게임 안 ESC 일시정지 창(게임 메뉴): 계속하기 · 설정 · 다시하기 · 타이틀로. 열려 있을 때 ESC를 한 번 더 눌러도 계속한다.
     /// 여는 동안 게임 시간을 멈추고(적·재사용 대기·포만감 포함) 이동·공격 입력을 잠근다. 버프·작별 창과 같은 방식이다.
     /// 다른 창(버프·작별)이 떠 있거나, 게임 오버이거나, 화면 전환 중이면 ESC를 무시한다.
+    /// 다시하기·타이틀로는 진행이 사라지므로 확인 창(ConfirmWindow)에서 한 번 더 묻는다. 그때의 ESC는 '취소'다.
     /// 설정 창이 떠 있을 때의 ESC는 설정 창이 '취소'로 쓴다 → 이 창이 먼저 실행되게 해서(DefaultExecutionOrder) 같은 ESC로 일시정지까지 풀리지 않게 한다.
     /// PlayerBase의 PauseMenuHost가 씬이 시작될 때 만들고 Connect로 플레이어를 넘긴다.</summary>
     [DefaultExecutionOrder(-50)]
@@ -25,6 +26,7 @@ namespace AniWay
         private PlayerBuffs _buffs;
         private PlayerFarewellController _farewell;
         private FieldGuideWindow _guide;
+        private ConfirmWindow _confirm;
         private float _previousTimeScale = 1f;
 
         public bool IsOpen { get; private set; }
@@ -45,9 +47,11 @@ namespace AniWay
             _resume.onClick.AddListener(Close);
             if (_achievements != null) _achievements.onClick.AddListener(AchievementUi.Open);
             _settings.onClick.AddListener(() => _settingsWindow.Open());
-            _restart.onClick.AddListener(() => Leave(_data.FirstScene));   // 같은 파티(처음 고른 3마리)로 첫 스테이지부터
-            _title.onClick.AddListener(() => Leave(_data.TitleScene));
             _window.SetActive(false);
+            _confirm = new ConfirmWindow(_window, _restart, _title, BackToMenu);
+            // 다시하기 = 같은 파티(처음 고른 3마리)로 첫 스테이지부터
+            _restart.onClick.AddListener(() => Ask("다시 시작할까요?", "지금까지의 진행은 사라지고\n1스테이지부터 시작합니다", "다시 시작", _data.FirstScene));
+            _title.onClick.AddListener(() => Ask("타이틀로 나갈까요?", "지금까지의 진행은\n저장되지 않습니다", "나가기", _data.TitleScene));
         }
 
         private void OnEnable()
@@ -89,10 +93,11 @@ namespace AniWay
             {
                 if (CanOpen()) Open();
             }
+            else if (_confirm.IsOpen) BackToMenu();
             else if (!SubmenuIsOpen) Close();
         }
 
-        private bool SubmenuIsOpen => _settingsWindow.gameObject.activeSelf || AchievementUi.IsOpen;
+        private bool SubmenuIsOpen => _settingsWindow.gameObject.activeSelf || AchievementUi.IsOpen || _confirm.IsOpen;
 
         // 다른 창이 시간을 멈춰 두었거나(버프·작별), 게임 오버이거나, 화면 전환 중이면 열지 않는다
         private bool CanOpen() =>
@@ -115,12 +120,25 @@ namespace AniWay
             if (_guide != null) _guide.Close();
             if (!IsOpen) return;
             IsOpen = false;
+            _confirm.Close();
             _window.SetActive(false);
             if (Time.timeScale == 0f) Time.timeScale = _previousTimeScale;
             if (_input != null) _input.SetGameplayBlocked(this, false);
         }
 
-        // 다시하기·타이틀로: 창과 멈춤은 그대로 둔 채 화면 전환을 시작한다 → 어두워지는 동안 게임이 움직이지 않는다.
+        private void Ask(string title, string message, string confirm, string scene)
+        {
+            _window.SetActive(false);
+            _confirm.Open(title, message, confirm, () => Leave(scene));
+        }
+
+        private void BackToMenu()
+        {
+            _confirm.Close();
+            _window.SetActive(true);
+        }
+
+        // 다시하기·타이틀로: 확인 창과 멈춤은 그대로 둔 채 화면 전환을 시작한다 → 어두워지는 동안 게임이 움직이지 않는다.
         // 시간은 SceneFader가 새 씬을 부르기 직전에 1로 되돌린다
         private void Leave(string scene)
         {

@@ -65,7 +65,8 @@ namespace AniWay
         private void LateUpdate()
         {
             int room = _flow.RoomInStage;
-            if (!_flow.IsRunComplete && !_party.IsGameOver && (Time.timeScale > 0f || _farewell.IsSelecting || _flow.IsChoosingBuff))
+            // 버프·작별을 고르는 동안에는 세지 않는다: 오래 읽어도 오염 구역이 늘지 않게
+            if (!_flow.IsRunComplete && !_party.IsGameOver && Time.timeScale > 0f)
                 ElapsedSeconds += Mathf.Min(Time.unscaledDeltaTime, MaxFrameSeconds);
 
             int stage = _flow.StageNumber;

@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace AniWay
 {
-    /// <summary>시험 화면: 적 머리 위에 상태 머신의 지금 상태를 글자로 보여 준다. F8 또는 개발자 창(F11)의 버튼으로 켜고 끈다(Play마다 꺼진 채 시작 — 영상·시연에 켜진 채 나가지 않게. Mac은 fn+F8).
+    /// <summary>시험 화면: 적 머리 위에 상태 머신의 지금 상태를 글자로 보여 준다. F8 또는 개발자 창(F11)의 버튼으로 켜고 끈다(출시 빌드에는 없다. Play마다 꺼진 채 시작 — 영상·시연에 켜진 채 나가지 않게. Mac은 fn+F8).
     /// 예: 추격 → 예고 · 돌진 → 공격 · 돌진 → 멈춤(벽 박힘) → 추격. 적의 상태를 읽기만 하고 아무것도 바꾸지 않는다.</summary>
     public class EnemyStateLabels : MonoBehaviour
     {
@@ -36,11 +36,13 @@ namespace AniWay
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetShowing() => Showing = false;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         void Update()
         {
             var kb = Keyboard.current;
             if (kb != null && kb.f8Key.wasPressedThisFrame) Showing = !Showing;
         }
+#endif
 
         void OnGUI()
         {

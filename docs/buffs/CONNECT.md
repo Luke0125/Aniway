@@ -13,7 +13,7 @@
 | `Characters/PlayerMeleeAttack.cs` · `PlayerRangedAttack.cs` · `CobraBasicAttack.cs` · `RoadrunnerBasicAttack.cs` | 기본 공격 피해를 `CalculateBasicDamage`로(최종타는 증가분을 넘긴다) |
 | `Characters/FoxLeapSkill.cs` · `CobraShotSkill.cs` · `PlatypusPulseSkill.cs` · `WindGatherSkill.cs` · `RhinoChargeHits.cs` · `TurtleShieldBurst.cs` · `TurtleShieldSkill.cs` | 스킬 직접 피해·보호막량을 `CalculateSkillPower`로. `RhinoChargeHits`·`TurtleShieldBurst`·`TurtleShieldSkill`에 `RequireComponent(PlayerStatCalculator)`를 더했다 |
 | `Map/StageLabFlow.cs` | 회복 뒤 `PlayerBuffs.TryOpenSelection(1)` → 고르면 작별 창, `IsChoosingBuff`. 씬 칸은 더하지 않았다 |
-| `UI/StageHudProgress.cs` | 버프를 고르는 동안에도 플레이 시간을 세고, Tab 요약은 숨긴다(2줄) |
+| `UI/StageHudProgress.cs` | 버프를 고르는 동안에는 플레이 시간을 세지 않고, Tab 요약은 숨긴다 |
 
 - **약속:** `SetSkillMultipliers`와 `SetCombatMultipliers`는 이제 `PlayerBuffs`가 부른다(버프 목록으로 다시 계산한 값). 다른 곳에서 부르면 덮어쓰니 먼저 말해 주세요. `SetMovementMultipliers`는 건드리지 않았다.
 - **새 공격·스킬을 만들 때:** 기본 공격 피해는 `CalculateBasicDamage(피해, 다른 배율)`, 공격 간격은 `CalculateAttackInterval`, 스킬 피해·보호막은 `CalculateSkillPower(스킬 자체 값, 상황 배율)`을 거치면 버프가 저절로 붙는다.
