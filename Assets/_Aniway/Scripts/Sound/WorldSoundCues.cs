@@ -85,9 +85,9 @@ namespace AniWay
             PollNewEnemies();
             if (_flow == null) return;
             int stage = _flow.StageNumber;
-            if (stage != _stage)
+            if (stage != _stage && Time.timeScale > 0f && !SceneFader.IsBusy)
             {
-                Play(Data.StageStart);   // 씬의 첫 프레임(1스테이지 시작)과 늪·사막으로 넘어갈 때
+                Play(Data.StageStart);   // 스테이지 이름(StageTitle)이 뜰 때: 화면이 밝아지고 안내 창이 닫힌 뒤
                 _stage = stage;
             }
             StageLabRoom room = _flow.CurrentRoom;

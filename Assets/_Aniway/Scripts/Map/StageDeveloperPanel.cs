@@ -247,7 +247,7 @@ namespace AniWay
             for (int i = 0; i < StageLabFlow.RoomsPerStage; i++)
             {
                 StageLabRoom room = _rooms[offset + i];
-                AddButton(panel, room.DisplayName, 250f * (i - 1.5f), 132f, () => JumpTo(room));
+                AddButton(panel, StageHudProgress.RoomNames[i], 250f * (i - 1.5f), 132f, () => JumpTo(room));
             }
 
             Text(panel, "전투 생략 · 버프와 작별은 직접 선택", 75f, 38f, 25f);

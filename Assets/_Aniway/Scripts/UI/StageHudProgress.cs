@@ -35,7 +35,7 @@ namespace AniWay
         /// <summary>방 진행 아이콘 칸의 종류(스테이지마다 방 4개와 같은 순서). 칸 수는 프리팹의 Rooms 칸 수와 같아야 한다.</summary>
         public static readonly HudSkin.RoomKind[] RoomKinds =
             { HudSkin.RoomKind.Start, HudSkin.RoomKind.Battle, HudSkin.RoomKind.Battle, HudSkin.RoomKind.Boss };
-        static readonly string[] RoomNames = { "시작", "전투 1", "전투 2", "보스" };
+        internal static readonly string[] RoomNames = { "시작", "전투 1", "전투 2", "보스" };
         internal static string DescribeLocation(StageLabFlow flow) => $"{flow.StageNumber}·{flow.StageName}·{RoomNames[flow.RoomInStage]}";
 
         private readonly bool[,] _visited = new bool[StageLabFlow.StageCount, RoomKinds.Length];

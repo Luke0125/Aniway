@@ -48,7 +48,9 @@ namespace AniWay
         private PlayerPurification _purification;
         private HudPurifyMarks _purifyMarks;
         private HudHints _hints;
+        private StageTitle _stageTitle;
         private StageLabRoom _lastRoom;
+        private int _shownStage;
         private int _shownWave;
         private bool _shownClear;
         private float _bannerUntil;
@@ -57,6 +59,7 @@ namespace AniWay
         {
             _purification = _player.GetComponent<PlayerPurification>();
             _canvas = _banner.GetComponentInParent<Canvas>().rootCanvas;
+            _stageTitle = new StageTitle(_canvas.transform, _bannerText.font);
             if (_edgeMarks.Length == 0) return;
             // 화면 밖 표시와 같은 묶음, 같은 그리기 순서에 코드로 만든다
             var layer = (RectTransform)_edgeMarks[0].transform.parent;
@@ -74,14 +77,18 @@ namespace AniWay
             RoomWaves waves = room.Waves;
             if (_lastRoom != room)
             {
-                // 새 방: 앞 방의 띠는 지우고 방 이름부터 보인다
+                // 새 방: 앞 방의 띠는 지우고 방 이름부터 보인다. 새 스테이지의 첫 방은 큰 스테이지 이름과 함께 보인다
                 _lastRoom = room;
                 _shownWave = 0;
                 _shownClear = waves != null && waves.IsCleared;
                 _bannerQueue.Clear();
                 _bannerUntil = 0f;
-                Announce(room.DisplayName);
+                _stageTitle.Clear();
+                if (_flow.StageNumber != _shownStage) _stageTitle.Show(_flow.StageNumber, _flow.StageName, room.DisplayName);
+                else Announce(room.DisplayName);
+                _shownStage = _flow.StageNumber;
             }
+            _stageTitle.Tick(Time.timeScale > 0f && !SceneFader.IsBusy && _canvas.enabled);
 
             bool active = waves != null && waves.IsStarted && !waves.IsCleared;
             _wavePanel.SetActive(active);

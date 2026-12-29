@@ -21,13 +21,7 @@ namespace AniWay
         private const float Zoom = 1.5f;            // 1080p에서 그림 한 칸이 화면 2칸 → 3칸
         private const float NameAt = 0.4f;
         private const float BarHeight = 96f;
-        private const float NameSlide = 46f;
-        private const float LineWidth = 560f;
         private static readonly Vector2 LookOffset = new Vector2(-1.7f, 0.55f);   // 보스를 오른쪽에 두고 왼쪽에 이름을 쓴다
-        private static readonly Color32[] StageColors =
-        {
-            new Color32(126, 226, 232, 255), new Color32(188, 222, 142, 255), new Color32(240, 196, 122, 255)
-        };
 
         private readonly BossBrain _boss;
         private readonly MonoBehaviour _owner;
@@ -36,10 +30,9 @@ namespace AniWay
         private readonly Canvas _hud;
         private readonly bool _hudWasEnabled;
         private readonly GameObject _overlay;
-        private readonly RectTransform _topBar, _bottomBar, _card, _line;
-        private readonly CanvasGroup _cardGroup;
+        private readonly RectTransform _topBar, _bottomBar;
+        private readonly TitleCard _card;
         private readonly TextMeshProUGUI _skipHint;
-        private readonly Texture2D _shade;
         private float _elapsed;
         private float _leaveAt = LeaveAt;
         private float _panOut = PanOut;
@@ -68,8 +61,7 @@ namespace AniWay
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            _shade = Shade();
-            _card = CreateCard(stage, stageName, font, out _cardGroup, out _line);
+            _card = new TitleCard(_overlay.transform, false, -40f, stage, $"{stage}스테이지 · {stageName}", boss.Data.DisplayName, null, font);
             _topBar = Bar("Top bar", 1f);
             _bottomBar = Bar("Bottom bar", 0f);
             _skipHint = CutsceneScreen.CreateSkipHint(_overlay.transform, font);
@@ -108,8 +100,8 @@ namespace AniWay
             if (_boss != null) _boss.InEntranceScene = false;
             if (_input != null) _input.SetGameplayBlocked(_owner, false);
             if (_hud != null) _hud.enabled = _hudWasEnabled;
+            _card.Dispose();
             if (_overlay != null) Object.Destroy(_overlay);
-            if (_shade != null) Object.Destroy(_shade);
         }
 
         private bool CanSkip => _elapsed >= SkipDelay && _elapsed < _leaveAt;
@@ -117,56 +109,15 @@ namespace AniWay
         // 0 = 플레이어, 1 = 보스
         private float Weight => Ease(_elapsed / PanIn) * (1f - Ease((_elapsed - _leaveAt) / _panOut));
 
-        private static float Ease(float t) => Mathf.SmoothStep(0f, 1f, t);
+        private static float Ease(float t) => TitleCard.Ease(t);
 
         private void Draw()
         {
             float bars = BarHeight * Weight;
             _topBar.sizeDelta = _bottomBar.sizeDelta = new Vector2(0f, bars);
-            float shown = Ease((_elapsed - NameAt) / 0.22f) * (1f - Ease((_elapsed - _leaveAt) / (_panOut * 0.6f)));
-            _cardGroup.alpha = shown;
-            _card.anchoredPosition = new Vector2(-NameSlide * (1f - Ease((_elapsed - NameAt) / 0.3f)), _card.anchoredPosition.y);
-            _line.sizeDelta = new Vector2(LineWidth * Ease((_elapsed - NameAt - 0.1f) / 0.4f), _line.sizeDelta.y);
+            float since = _elapsed - NameAt;
+            _card.Draw(Ease(since / 0.22f) * (1f - Ease((_elapsed - _leaveAt) / (_panOut * 0.6f))), since);
             _skipHint.enabled = CanSkip;
-        }
-
-        // 왼쪽의 어두운 바탕 위에 스테이지 이름, 보스 이름, 자라나는 줄
-        private RectTransform CreateCard(int stage, string stageName, TMP_FontAsset font, out CanvasGroup group, out RectTransform line)
-        {
-            var card = new GameObject("Name", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
-            Place(card, _overlay.transform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, -40f), new Vector2(1240f, 380f));
-            group = card.GetComponent<CanvasGroup>();
-            group.blocksRaycasts = group.interactable = false;
-
-            var shade = new GameObject("Shade", typeof(RectTransform)).AddComponent<RawImage>();
-            Place(shade.rectTransform, card, Vector2.zero, Vector2.zero, new Vector2(-NameSlide, 0f), Vector2.zero);
-            shade.rectTransform.anchorMax = Vector2.one;
-            shade.rectTransform.sizeDelta = new Vector2(NameSlide, 0f);
-            shade.texture = _shade;
-            shade.raycastTarget = false;
-
-            Color accent = StageColors[Mathf.Clamp(stage - 1, 0, StageColors.Length - 1)];
-            Text(card, "Stage", font, 34f, $"{stage}스테이지 · {stageName}", new Vector2(150f, 96f)).color = accent;
-            Text(card, "Boss", font, 104f, _boss.Data.DisplayName, new Vector2(144f, 10f));
-
-            var bar = new GameObject("Line", typeof(RectTransform)).AddComponent<Image>();
-            bar.color = accent;
-            bar.raycastTarget = false;
-            line = bar.rectTransform;
-            Place(line, card, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(150f, -78f), new Vector2(0f, 6f));
-            return card;
-        }
-
-        private static TextMeshProUGUI Text(Transform parent, string name, TMP_FontAsset font, float size, string text, Vector2 position)
-        {
-            TextMeshProUGUI label = CutsceneScreen.Label(parent, name, font, size, new Vector2(0f, 0.5f),
-                size > 50f ? FontStyles.Bold : FontStyles.Normal);
-            label.rectTransform.pivot = new Vector2(0f, 0.5f);
-            label.rectTransform.anchoredPosition = position;
-            label.rectTransform.sizeDelta = new Vector2(1000f, size * 1.5f);
-            label.alignment = TextAlignmentOptions.MidlineLeft;
-            label.text = text;
-            return label;
         }
 
         private RectTransform Bar(string name, float edge)
@@ -174,34 +125,13 @@ namespace AniWay
             var bar = new GameObject(name, typeof(RectTransform)).AddComponent<Image>();
             bar.color = Color.black;
             bar.raycastTarget = false;
-            Place(bar.rectTransform, _overlay.transform, new Vector2(0f, edge), new Vector2(0.5f, edge), Vector2.zero, Vector2.zero);
-            bar.rectTransform.anchorMax = new Vector2(1f, edge);
-            return bar.rectTransform;
-        }
-
-        private static void Place(RectTransform rect, Transform parent, Vector2 anchor, Vector2 pivot, Vector2 position, Vector2 size)
-        {
-            rect.SetParent(parent, false);
-            rect.anchorMin = rect.anchorMax = anchor;
-            rect.pivot = pivot;
-            rect.anchoredPosition = position;
-            rect.sizeDelta = size;
-        }
-
-        // 왼쪽은 어둡고 오른쪽·위·아래로 갈수록 투명해지는 바탕(그림 파일 없이 만든다)
-        private static Texture2D Shade()
-        {
-            const int width = 64, height = 32;
-            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-            for (int y = 0; y < height; y++)
-                for (int x = 0; x < width; x++)
-                {
-                    float side = 1f - Ease(Mathf.InverseLerp(0.35f, 1f, x / (width - 1f)));
-                    float edge = Mathf.Sin((y + 0.5f) / height * Mathf.PI);
-                    texture.SetPixel(x, y, new Color(0f, 0f, 0f, 0.72f * side * Mathf.Clamp01(edge * 1.6f)));
-                }
-            texture.Apply();
-            return texture;
+            RectTransform rect = bar.rectTransform;
+            rect.SetParent(_overlay.transform, false);
+            rect.anchorMin = new Vector2(0f, edge);
+            rect.anchorMax = new Vector2(1f, edge);
+            rect.pivot = new Vector2(0.5f, edge);
+            rect.anchoredPosition = rect.sizeDelta = Vector2.zero;
+            return rect;
         }
     }
 }
