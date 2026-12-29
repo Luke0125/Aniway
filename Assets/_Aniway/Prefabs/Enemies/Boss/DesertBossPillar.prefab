@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: f8e7973de6f5480bae04d28463e93863, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 20808f153b674a0dc8f20646cf16f10f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -137,6 +137,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossPillar
   _sprite: {fileID: 1405275110309739304}
-  _purifiedSprite: {fileID: 21300000, guid: bfcc72b1e5db4794abb96e129e3b52d6, type: 3}
+  _purifiedSprite: {fileID: 21300000, guid: 3947baffd896e6f69a970ad7e9a3f640, type: 3}
   _dirtyColor: {r: 1, g: 1, b: 1, a: 1}
   _cleanColor: {r: 1, g: 1, b: 1, a: 1}
