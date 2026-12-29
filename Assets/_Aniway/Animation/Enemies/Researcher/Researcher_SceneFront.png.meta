@@ -1,0 +1,968 @@
+fileFormatVersion: 2
+guid: a4a3b3d9340f397e6a926ec360207abe
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Researcher_SceneFront_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb044efc3244679d7f2bbbc5a4e04f6f
+      internalID: 227995336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_01
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04b80ba93c9519da150c9aaa8888da8e
+      internalID: 1117734207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_02
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50676baced1ae2fdf7f5a6c10c0d3075
+      internalID: 1775584591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_03
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81518dc0d767255852411f27b94d1ed2
+      internalID: 1105550910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_04
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b730a36d82c69cb7f6676a5191bd3f09
+      internalID: 1457385641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_05
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b8908f625b0c8dcfd0996aef34adf61
+      internalID: 1564312447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_06
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04d565f30c8fa8880b7d68046ad96aaf
+      internalID: 726835035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_07
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36c18da18c7549f72cd606bddedb381f
+      internalID: 647316130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_08
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 300fd3ac788e3d1776aaffa48039247b
+      internalID: 137659361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_09
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a03bd72239ed62f85fdc262f23308da7
+      internalID: 533825308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_10
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c687d880aa5f06e9c836551790efb4b1
+      internalID: 1297811053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_11
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11ca7202a7afa6d41e6ebadc9aa57885
+      internalID: 1113317924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_12
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b95c48c53ea3344bb80063555dffd94
+      internalID: 2094510412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_13
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1115739491bda032bab2ba4cd88e2bd0
+      internalID: 771201183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_14
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 447a9c4c88dcc0b127a4504601849852
+      internalID: 2084988759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_15
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0543b66e9983d7a7f94fc0f53bf706c0
+      internalID: 1460144642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_16
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 226
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f099aadd0db8964fa311cf26420a9b7
+      internalID: 916293763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 653259bf9645fcf59a4d78e1f354e64d
+      internalID: 1668157780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_18
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2639baa65ac74a14d3a4c4781c363d52
+      internalID: 1911198133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_19
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7b0f1427380de133abf70a4c8ddc509
+      internalID: 863276016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_20
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5499fe84ffe7ed28ea8288b45940daff
+      internalID: 2118811673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_21
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd1172e5a4ecf44483855ce20d63ea76
+      internalID: 1089211447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_22
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79ef1f61f5d39232aed63e9814be4a9f
+      internalID: 724735811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_23
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4e5653969fc6814e4f2ad15ec4051eb
+      internalID: 1952661602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_24
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f50f3d1dd1361cceff6d37230f4e1073
+      internalID: 265389420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_25
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d60dfe0702804c2e8cd8450065c529f2
+      internalID: 1315474872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_26
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c58afa6f3d619bdfb1d4b85af3937936
+      internalID: 1448202448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_27
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c0ed5fc0d279316f2304539fa3fdc1
+      internalID: 641270079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_28
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46d9cdf199f067cbb493b6b7f68a85cb
+      internalID: 280761076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_29
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84398181e5123df59b4c3469069c69d7
+      internalID: 1390226539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_30
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddeacd8846ef5124f00e8ed77b5801bf
+      internalID: 2085582898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_31
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69620bbc1fa8410305aca2b5a72de873
+      internalID: 1162898801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_32
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6bfadba5300739896a69d335a778bcf
+      internalID: 1270087061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_33
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 113
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5cd1e7a9787cb0ed546b864d2b56799
+      internalID: 1911338047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02b1d6ff48c9df13935b56e60ebb2947
+      internalID: 1837164905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_35
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 026c47d09728df049f04f593c65017bd
+      internalID: 1206395480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_SceneFront_36
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 120
+        height: 113
+      alignment: 9
+      pivot: {x: 0.55833333, y: 0.2300885}
+      border: {x: 19, y: 0, z: 5, w: 17}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71468c2cea63c363225aeb1bc1fa2f89
+      internalID: 1054504098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5c2d031842f5ee1700ffb17e373fb011
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Researcher_SceneFront_00: 227995336
+      Researcher_SceneFront_01: 1117734207
+      Researcher_SceneFront_02: 1775584591
+      Researcher_SceneFront_03: 1105550910
+      Researcher_SceneFront_04: 1457385641
+      Researcher_SceneFront_05: 1564312447
+      Researcher_SceneFront_06: 726835035
+      Researcher_SceneFront_07: 647316130
+      Researcher_SceneFront_08: 137659361
+      Researcher_SceneFront_09: 533825308
+      Researcher_SceneFront_10: 1297811053
+      Researcher_SceneFront_11: 1113317924
+      Researcher_SceneFront_12: 2094510412
+      Researcher_SceneFront_13: 771201183
+      Researcher_SceneFront_14: 2084988759
+      Researcher_SceneFront_15: 1460144642
+      Researcher_SceneFront_16: 916293763
+      Researcher_SceneFront_17: 1668157780
+      Researcher_SceneFront_18: 1911198133
+      Researcher_SceneFront_19: 863276016
+      Researcher_SceneFront_20: 2118811673
+      Researcher_SceneFront_21: 1089211447
+      Researcher_SceneFront_22: 724735811
+      Researcher_SceneFront_23: 1952661602
+      Researcher_SceneFront_24: 265389420
+      Researcher_SceneFront_25: 1315474872
+      Researcher_SceneFront_26: 1448202448
+      Researcher_SceneFront_27: 641270079
+      Researcher_SceneFront_28: 280761076
+      Researcher_SceneFront_29: 1390226539
+      Researcher_SceneFront_30: 2085582898
+      Researcher_SceneFront_31: 1162898801
+      Researcher_SceneFront_32: 1270087061
+      Researcher_SceneFront_33: 1911338047
+      Researcher_SceneFront_34: 1837164905
+      Researcher_SceneFront_35: 1206395480
+      Researcher_SceneFront_36: 1054504098
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

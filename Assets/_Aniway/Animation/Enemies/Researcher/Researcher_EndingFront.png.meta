@@ -1,0 +1,899 @@
+fileFormatVersion: 2
+guid: 886930b6a401dfd3c15accfbe0248180
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Researcher_EndingFront_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db7a76f37ed220401996b23e6fae7466
+      internalID: 244637158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_01
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 462c247eba3c624f732de73eb8447b73
+      internalID: 241578055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_02
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec9c54d66c9d9b0412796080fe4b470f
+      internalID: 1727425300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_03
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be0da070c59ae051b545fbae156c3a94
+      internalID: 1049051021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_04
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd79bb439d4e95c1e807afecabbbb7f6
+      internalID: 94292212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_05
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c32613ea53ee0fd83f902f9d9292aecd
+      internalID: 951699837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_06
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd81207294b60bc25e25c6416fe6d869
+      internalID: 1883240559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_07
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba388d01be605fb3dad70ddf88a4c03c
+      internalID: 604748553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_08
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc158f672ac3a3c09429597a87d6c0b2
+      internalID: 560721785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_09
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13a54f9ee05ae4839108d0dfa48c1ad0
+      internalID: 2055820964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_10
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 674fb9343647c865e5e999243df38dc3
+      internalID: 1357724889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_11
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c69069565ca0708f06ae118f568c5f69
+      internalID: 1615830613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_12
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d29cbdff2052b1b5d356215848cc1fa2
+      internalID: 1301194297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_13
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30399d9bda43878e5b111274a7e584bf
+      internalID: 1471655447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_14
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c7103abde1eb27ce0d835c1a61a51b4
+      internalID: 1071939544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_15
+      rect:
+        serializedVersion: 2
+        x: 1455
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c85acfb3ecb4c10cb562b694dd94724b
+      internalID: 2103729230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_16
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59d30d654ba1ae750a6f20c8ac598f99
+      internalID: 849653726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_17
+      rect:
+        serializedVersion: 2
+        x: 1649
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ea4e38b631ec45f55c3579825db3323
+      internalID: 484131086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_18
+      rect:
+        serializedVersion: 2
+        x: 1746
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b8b426f77ff8fa3cd5ab24502409efb
+      internalID: 912745644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_19
+      rect:
+        serializedVersion: 2
+        x: 1843
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02f66f3431e56877f7f45a9f513fd5d7
+      internalID: 408007828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_20
+      rect:
+        serializedVersion: 2
+        x: 1940
+        y: 96
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf8fdd52a5361dd622e35890f80306a4
+      internalID: 1335830353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20a3dc4aabd1e8ab8ebc50aca94ebcb4
+      internalID: 237710451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_22
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b49975e2cfa630b006a48c3e804082e0
+      internalID: 893591366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_23
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5a2149322870509212032271a6ca8ce
+      internalID: 1455854387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_24
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 847d62e76b38c069a47fb8cd2dcc5dee
+      internalID: 356218795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_25
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c946228f7b88686b25ea95eeea68179
+      internalID: 1217938230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_26
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b733b062daf2b314051001fa0740bb
+      internalID: 1503508965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_27
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31285fcff2adcbb2575a9779a74ed05c
+      internalID: 2131561152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_28
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87a19a0151b7bb4ee4f6ae4c16b83dc3
+      internalID: 1750268534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_29
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 724d069358b29b227c4c74b697ac831f
+      internalID: 1375277591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_30
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 231e139218c37d992d73a8d9854cb000
+      internalID: 797208990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_31
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8ffbc1b2536f1b52bc313a812b7350d
+      internalID: 1561968402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_32
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8909a559b0fddf275b0b65dbef5219e4
+      internalID: 1497209966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Researcher_EndingFront_33
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 0
+        width: 97
+        height: 96
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.27083333}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91f59e50f53abfe76e0eeace97ba9270
+      internalID: 1632581610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 23bc234aac414e3589104fba382d32ed
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Researcher_EndingFront_00: 244637158
+      Researcher_EndingFront_01: 241578055
+      Researcher_EndingFront_02: 1727425300
+      Researcher_EndingFront_03: 1049051021
+      Researcher_EndingFront_04: 94292212
+      Researcher_EndingFront_05: 951699837
+      Researcher_EndingFront_06: 1883240559
+      Researcher_EndingFront_07: 604748553
+      Researcher_EndingFront_08: 560721785
+      Researcher_EndingFront_09: 2055820964
+      Researcher_EndingFront_10: 1357724889
+      Researcher_EndingFront_11: 1615830613
+      Researcher_EndingFront_12: 1301194297
+      Researcher_EndingFront_13: 1471655447
+      Researcher_EndingFront_14: 1071939544
+      Researcher_EndingFront_15: 2103729230
+      Researcher_EndingFront_16: 849653726
+      Researcher_EndingFront_17: 484131086
+      Researcher_EndingFront_18: 912745644
+      Researcher_EndingFront_19: 408007828
+      Researcher_EndingFront_20: 1335830353
+      Researcher_EndingFront_21: 237710451
+      Researcher_EndingFront_22: 893591366
+      Researcher_EndingFront_23: 1455854387
+      Researcher_EndingFront_24: 356218795
+      Researcher_EndingFront_25: 1217938230
+      Researcher_EndingFront_26: 1503508965
+      Researcher_EndingFront_27: 2131561152
+      Researcher_EndingFront_28: 1750268534
+      Researcher_EndingFront_29: 1375277591
+      Researcher_EndingFront_30: 797208990
+      Researcher_EndingFront_31: 1561968402
+      Researcher_EndingFront_32: 1497209966
+      Researcher_EndingFront_33: 1632581610
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
