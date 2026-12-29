@@ -97,17 +97,17 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_SpreadPull
+      name: Elite_Platypus_Windup_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -115,21 +115,21 @@ TextureImporter:
       spriteID: a78d2ffaf19052c0968ade44443e13f1
       internalID: 1745000000
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_SpreadBrace
+      name: Elite_Platypus_Windup_01
       rect:
         serializedVersion: 2
-        x: 64
+        x: 80
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -137,21 +137,21 @@ TextureImporter:
       spriteID: 402a442adcad568b8802be6ee19b18c1
       internalID: 1745000001
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_SpreadBack
+      name: Elite_Platypus_Windup_02
       rect:
         serializedVersion: 2
-        x: 128
+        x: 160
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -159,21 +159,21 @@ TextureImporter:
       spriteID: 867d7517a9a0548590d06474fc97acd6
       internalID: 1745000002
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_SpreadReady
+      name: Elite_Platypus_Windup_03
       rect:
         serializedVersion: 2
-        x: 192
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -181,21 +181,21 @@ TextureImporter:
       spriteID: 4ff62d8dd1ab54f2aaa2717df269548c
       internalID: 1745000003
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_BurstLower
+      name: Elite_Platypus_Windup_04
       rect:
         serializedVersion: 2
-        x: 256
+        x: 320
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -203,21 +203,21 @@ TextureImporter:
       spriteID: d24d5ae56647519686d18fc08f015388
       internalID: 1745000004
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_BurstCoil
+      name: Elite_Platypus_Windup_05
       rect:
         serializedVersion: 2
-        x: 320
+        x: 400
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -225,21 +225,21 @@ TextureImporter:
       spriteID: 1a298209e7ef580084d6c3244f30ba9b
       internalID: 1745000005
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_BurstSpark1
+      name: Elite_Platypus_Windup_06
       rect:
         serializedVersion: 2
-        x: 384
+        x: 480
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -247,21 +247,21 @@ TextureImporter:
       spriteID: 70b89db1cee55c63a42fbe8c08f8630c
       internalID: 1745000006
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_BurstSpark2
+      name: Elite_Platypus_Windup_07
       rect:
         serializedVersion: 2
-        x: 448
+        x: 560
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -269,21 +269,21 @@ TextureImporter:
       spriteID: 3608a5155ff8504c85d3cd4e73532d5f
       internalID: 1745000007
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_BurstReady
+      name: Elite_Platypus_Windup_08
       rect:
         serializedVersion: 2
-        x: 512
+        x: 640
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -291,21 +291,21 @@ TextureImporter:
       spriteID: fb684bad50b75e7fb3182bc4edea351b
       internalID: 1745000008
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_SpreadRelease
+      name: Elite_Platypus_Windup_09
       rect:
         serializedVersion: 2
-        x: 576
+        x: 720
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -313,21 +313,21 @@ TextureImporter:
       spriteID: 6d9144e21c2c5a6bb091b1146cd067a8
       internalID: 1745000009
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Platypus_Windup_BurstRelease
+      name: Elite_Platypus_Windup_10
       rect:
         serializedVersion: 2
-        x: 640
+        x: 800
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -335,7 +335,73 @@ TextureImporter:
       spriteID: cfc156e946cf542594c6c37bdd894aca
       internalID: 1745000010
       vertices: []
-      indices:
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Elite_Platypus_Windup_11
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fd8bcf67d2f2a88c60a08060abf297d
+      internalID: 1611747639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Elite_Platypus_Windup_12
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c5804b3c635da5f88925c54da9b92b3
+      internalID: 769659822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Elite_Platypus_Windup_13
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cf46938f4da02b4a379f2b118aabb5e
+      internalID: 294049425
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []
@@ -352,17 +418,20 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Elite_Platypus_Windup_SpreadPull: 1745000000
-      Elite_Platypus_Windup_SpreadBrace: 1745000001
-      Elite_Platypus_Windup_SpreadBack: 1745000002
-      Elite_Platypus_Windup_SpreadReady: 1745000003
-      Elite_Platypus_Windup_BurstLower: 1745000004
-      Elite_Platypus_Windup_BurstCoil: 1745000005
-      Elite_Platypus_Windup_BurstSpark1: 1745000006
-      Elite_Platypus_Windup_BurstSpark2: 1745000007
-      Elite_Platypus_Windup_BurstReady: 1745000008
-      Elite_Platypus_Windup_SpreadRelease: 1745000009
-      Elite_Platypus_Windup_BurstRelease: 1745000010
+      Elite_Platypus_Windup_00: 1745000000
+      Elite_Platypus_Windup_01: 1745000001
+      Elite_Platypus_Windup_02: 1745000002
+      Elite_Platypus_Windup_03: 1745000003
+      Elite_Platypus_Windup_04: 1745000004
+      Elite_Platypus_Windup_05: 1745000005
+      Elite_Platypus_Windup_06: 1745000006
+      Elite_Platypus_Windup_07: 1745000007
+      Elite_Platypus_Windup_08: 1745000008
+      Elite_Platypus_Windup_09: 1745000009
+      Elite_Platypus_Windup_10: 1745000010
+      Elite_Platypus_Windup_11: 1611747639
+      Elite_Platypus_Windup_12: 769659822
+      Elite_Platypus_Windup_13: 294049425
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

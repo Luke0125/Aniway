@@ -1,31 +1,7 @@
 fileFormatVersion: 2
 guid: 8f5a79b27ee101b41adf38d5f6602b64
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -7522784554335265919
-    second: Elite_Rhino_Idle_0
-  - first:
-      213: -3836948415547525338
-    second: Elite_Rhino_Idle_1
-  - first:
-      213: 2242909776328223283
-    second: Elite_Rhino_Idle_2
-  - first:
-      213: 6273600168886725897
-    second: Elite_Rhino_Idle_3
-  - first:
-      213: -8203002258199196197
-    second: Elite_Rhino_Idle_4
-  - first:
-      213: 6372123874171263784
-    second: Elite_Rhino_Idle_5
-  - first:
-      213: 592019854560709216
-    second: Elite_Rhino_Idle_6
-  - first:
-      213: 8288335318766904590
-    second: Elite_Rhino_Idle_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,11 +102,11 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -146,13 +122,13 @@ TextureImporter:
       name: Elite_Rhino_Idle_01
       rect:
         serializedVersion: 2
-        x: 48
+        x: 80
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -168,13 +144,13 @@ TextureImporter:
       name: Elite_Rhino_Idle_02
       rect:
         serializedVersion: 2
-        x: 96
+        x: 160
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -190,13 +166,13 @@ TextureImporter:
       name: Elite_Rhino_Idle_03
       rect:
         serializedVersion: 2
-        x: 144
+        x: 240
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -212,13 +188,13 @@ TextureImporter:
       name: Elite_Rhino_Idle_04
       rect:
         serializedVersion: 2
-        x: 192
+        x: 320
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -234,13 +210,13 @@ TextureImporter:
       name: Elite_Rhino_Idle_05
       rect:
         serializedVersion: 2
-        x: 240
+        x: 400
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -256,13 +232,13 @@ TextureImporter:
       name: Elite_Rhino_Idle_06
       rect:
         serializedVersion: 2
-        x: 288
+        x: 480
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -278,13 +254,13 @@ TextureImporter:
       name: Elite_Rhino_Idle_07
       rect:
         serializedVersion: 2
-        x: 336
+        x: 560
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []

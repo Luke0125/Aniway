@@ -102,12 +102,12 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -115,21 +115,21 @@ TextureImporter:
       spriteID: e2150558b3c9fd89155d77bb1635439e
       internalID: 1208461422
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Cobra_Attack_01
       rect:
         serializedVersion: 2
-        x: 48
+        x: 80
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -137,21 +137,21 @@ TextureImporter:
       spriteID: a4357c7750f9d7846faefeace3a61688
       internalID: -2098979591
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Cobra_Attack_02
       rect:
         serializedVersion: 2
-        x: 96
+        x: 160
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -159,21 +159,21 @@ TextureImporter:
       spriteID: 35db89f1910ac99d896f15920c99e548
       internalID: -138425661
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Cobra_Attack_03
       rect:
         serializedVersion: 2
-        x: 144
+        x: 240
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -181,21 +181,21 @@ TextureImporter:
       spriteID: 1d0b4d46b0ca644196d111a3ab912c8d
       internalID: -1755160833
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Cobra_Attack_04
       rect:
         serializedVersion: 2
-        x: 192
+        x: 320
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -203,29 +203,7 @@ TextureImporter:
       spriteID: 7407be6a835d1332002fa0999a38875a
       internalID: 134232154
       vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Elite_Cobra_Attack_05
-      rect:
-        serializedVersion: 2
-        x: 240
-        y: 0
-        width: 48
-        height: 48
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0492e30e34e049389fb198023284db1f
-      internalID: 180296962
-      vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
@@ -247,7 +225,6 @@ TextureImporter:
       Elite_Cobra_Attack_02: -138425661
       Elite_Cobra_Attack_03: -1755160833
       Elite_Cobra_Attack_04: 134232154
-      Elite_Cobra_Attack_05: 180296962
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

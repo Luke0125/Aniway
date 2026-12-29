@@ -102,12 +102,12 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -115,21 +115,21 @@ TextureImporter:
       spriteID: d52071b9ec275de7ab1b1d6288f985c1
       internalID: 1743000000
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Cobra_Windup_01
       rect:
         serializedVersion: 2
-        x: 48
+        x: 80
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -137,21 +137,21 @@ TextureImporter:
       spriteID: 56bac52cbf4a546fa0fd518cb2c805f3
       internalID: 1743000001
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Cobra_Windup_02
       rect:
         serializedVersion: 2
-        x: 96
+        x: 160
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -159,21 +159,21 @@ TextureImporter:
       spriteID: e9098002ec7853f09ad6dadbed307737
       internalID: 1743000002
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Cobra_Windup_03
       rect:
         serializedVersion: 2
-        x: 144
+        x: 240
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -181,21 +181,21 @@ TextureImporter:
       spriteID: d1937c329d9b59b793fe213c6be9e13c
       internalID: 1743000003
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Cobra_Windup_04
       rect:
         serializedVersion: 2
-        x: 192
+        x: 320
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -203,21 +203,21 @@ TextureImporter:
       spriteID: d5befd18feb859339dbfae8f866dc37d
       internalID: 1743000004
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Elite_Cobra_Windup_05
       rect:
         serializedVersion: 2
-        x: 240
+        x: 400
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -225,117 +225,7 @@ TextureImporter:
       spriteID: 4a9b0dcf66c250da9d1a245f08cf852d
       internalID: 1743000005
       vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Elite_Cobra_Windup_06
-      rect:
-        serializedVersion: 2
-        x: 288
-        y: 0
-        width: 48
-        height: 48
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: faa86ac2f92d566ba046f4be5d205e28
-      internalID: 1743000006
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Elite_Cobra_Windup_07
-      rect:
-        serializedVersion: 2
-        x: 336
-        y: 0
-        width: 48
-        height: 48
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 80344ed528475c72aaeef8af6c31f70d
-      internalID: 1743000007
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Elite_Cobra_Windup_08
-      rect:
-        serializedVersion: 2
-        x: 384
-        y: 0
-        width: 48
-        height: 48
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d09c69de644557998882b897b0cd5883
-      internalID: 1743000008
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Elite_Cobra_Windup_09
-      rect:
-        serializedVersion: 2
-        x: 432
-        y: 0
-        width: 48
-        height: 48
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d0a542f7211650de8a54745795595c29
-      internalID: 1743000009
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Elite_Cobra_Windup_10
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 0
-        width: 48
-        height: 48
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: da99be395f2d502e8160e9833b322f12
-      internalID: 1743000010
-      vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
@@ -358,11 +248,6 @@ TextureImporter:
       Elite_Cobra_Windup_03: 1743000003
       Elite_Cobra_Windup_04: 1743000004
       Elite_Cobra_Windup_05: 1743000005
-      Elite_Cobra_Windup_06: 1743000006
-      Elite_Cobra_Windup_07: 1743000007
-      Elite_Cobra_Windup_08: 1743000008
-      Elite_Cobra_Windup_09: 1743000009
-      Elite_Cobra_Windup_10: 1743000010
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

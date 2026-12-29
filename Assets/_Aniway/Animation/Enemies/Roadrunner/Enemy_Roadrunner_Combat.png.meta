@@ -97,17 +97,17 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Enemy_Roadrunner_Combat_PeckPull
+      name: Enemy_Roadrunner_Combat_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -115,21 +115,21 @@ TextureImporter:
       spriteID: 4658dcc2049d5f87b8a8c588e9763746
       internalID: 1744000000
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Roadrunner_Combat_PeckDraw
+      name: Enemy_Roadrunner_Combat_01
       rect:
         serializedVersion: 2
-        x: 64
+        x: 80
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -137,21 +137,21 @@ TextureImporter:
       spriteID: 043b4bff50875f1f9012387af505731b
       internalID: 1744000001
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Roadrunner_Combat_PeckReady
+      name: Enemy_Roadrunner_Combat_02
       rect:
         serializedVersion: 2
-        x: 128
+        x: 160
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -159,21 +159,21 @@ TextureImporter:
       spriteID: b176823b76895edab8e923e8e30c2131
       internalID: 1744000002
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Roadrunner_Combat_DashLower
+      name: Enemy_Roadrunner_Combat_03
       rect:
         serializedVersion: 2
-        x: 192
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -181,21 +181,21 @@ TextureImporter:
       spriteID: 65b29c76ff765817baeb30286bb2e17b
       internalID: 1744000003
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Roadrunner_Combat_DashCoil
+      name: Enemy_Roadrunner_Combat_04
       rect:
         serializedVersion: 2
-        x: 256
+        x: 320
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -203,21 +203,21 @@ TextureImporter:
       spriteID: bbd124c6d298576a9405907b7943c143
       internalID: 1744000004
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Roadrunner_Combat_DashReady
+      name: Enemy_Roadrunner_Combat_05
       rect:
         serializedVersion: 2
-        x: 320
+        x: 400
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -225,21 +225,21 @@ TextureImporter:
       spriteID: c320ba4f58295d70863e844cdcdf7580
       internalID: 1744000005
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Roadrunner_Combat_DashStart1
+      name: Enemy_Roadrunner_Combat_06
       rect:
         serializedVersion: 2
-        x: 384
+        x: 480
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -247,21 +247,21 @@ TextureImporter:
       spriteID: fcd75c6ce10552fa8a819bbd75fdcd57
       internalID: 1744000006
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Roadrunner_Combat_DashStart2
+      name: Enemy_Roadrunner_Combat_07
       rect:
         serializedVersion: 2
-        x: 448
+        x: 560
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -269,7 +269,7 @@ TextureImporter:
       spriteID: 32bfaabc97c559cab1e5816bf41ea069
       internalID: 1744000007
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
@@ -286,14 +286,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Enemy_Roadrunner_Combat_PeckPull: 1744000000
-      Enemy_Roadrunner_Combat_PeckDraw: 1744000001
-      Enemy_Roadrunner_Combat_PeckReady: 1744000002
-      Enemy_Roadrunner_Combat_DashLower: 1744000003
-      Enemy_Roadrunner_Combat_DashCoil: 1744000004
-      Enemy_Roadrunner_Combat_DashReady: 1744000005
-      Enemy_Roadrunner_Combat_DashStart1: 1744000006
-      Enemy_Roadrunner_Combat_DashStart2: 1744000007
+      Enemy_Roadrunner_Combat_00: 1744000000
+      Enemy_Roadrunner_Combat_01: 1744000001
+      Enemy_Roadrunner_Combat_02: 1744000002
+      Enemy_Roadrunner_Combat_03: 1744000003
+      Enemy_Roadrunner_Combat_04: 1744000004
+      Enemy_Roadrunner_Combat_05: 1744000005
+      Enemy_Roadrunner_Combat_06: 1744000006
+      Enemy_Roadrunner_Combat_07: 1744000007
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

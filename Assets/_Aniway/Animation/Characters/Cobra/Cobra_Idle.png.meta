@@ -1,31 +1,7 @@
 fileFormatVersion: 2
 guid: ef54b8b1cce269f44a71ea01b0d9975d
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -2787289146744148950
-    second: Cobra_Idle_0
-  - first:
-      213: 6790405608738418358
-    second: Cobra_Idle_1
-  - first:
-      213: 6977481308235418882
-    second: Cobra_Idle_2
-  - first:
-      213: -6287953645785116273
-    second: Cobra_Idle_3
-  - first:
-      213: -7351477183123487264
-    second: Cobra_Idle_4
-  - first:
-      213: -3399177707925116044
-    second: Cobra_Idle_5
-  - first:
-      213: 5467309096641487548
-    second: Cobra_Idle_6
-  - first:
-      213: -1526884104684396416
-    second: Cobra_Idle_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,11 +102,11 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -146,13 +122,13 @@ TextureImporter:
       name: Cobra_Idle_01
       rect:
         serializedVersion: 2
-        x: 48
+        x: 80
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -168,13 +144,13 @@ TextureImporter:
       name: Cobra_Idle_02
       rect:
         serializedVersion: 2
-        x: 96
+        x: 160
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -190,13 +166,13 @@ TextureImporter:
       name: Cobra_Idle_03
       rect:
         serializedVersion: 2
-        x: 144
+        x: 240
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -212,13 +188,13 @@ TextureImporter:
       name: Cobra_Idle_04
       rect:
         serializedVersion: 2
-        x: 192
+        x: 320
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -234,13 +210,13 @@ TextureImporter:
       name: Cobra_Idle_05
       rect:
         serializedVersion: 2
-        x: 240
+        x: 400
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -256,13 +232,13 @@ TextureImporter:
       name: Cobra_Idle_06
       rect:
         serializedVersion: 2
-        x: 288
+        x: 480
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -278,13 +254,13 @@ TextureImporter:
       name: Cobra_Idle_07
       rect:
         serializedVersion: 2
-        x: 336
+        x: 560
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -292,6 +268,182 @@ TextureImporter:
       bones: []
       spriteID: 55b2702c69814f84eb8ea31c809bd6ac
       internalID: 1391308521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cobra_Idle_08
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92a883757b5b85aa86e4ec9b9102316c
+      internalID: 1818645371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cobra_Idle_09
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee961170ec3d66d0fc4f05cc4d308a80
+      internalID: 784580971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cobra_Idle_10
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b91ebfc46c58efa171dfa7574b5152f
+      internalID: 726104726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cobra_Idle_11
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 496fdef98c79945f2cdf9948109799df
+      internalID: 1998127703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cobra_Idle_12
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa0c388aa8611afd1de28a8722ae0069
+      internalID: 1457451592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cobra_Idle_13
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a983ef0de049d659b9e492462720974e
+      internalID: 899041831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cobra_Idle_14
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce05c949b5ae1a259042c635b4c205b6
+      internalID: 1032143539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cobra_Idle_15
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f84ede405b3da55c6bb29a376e6a9892
+      internalID: 93630996
       vertices: []
       indices: 
       edges: []
@@ -318,6 +470,14 @@ TextureImporter:
       Cobra_Idle_05: -2124746370
       Cobra_Idle_06: -1938736052
       Cobra_Idle_07: 1391308521
+      Cobra_Idle_08: 1818645371
+      Cobra_Idle_09: 784580971
+      Cobra_Idle_10: 726104726
+      Cobra_Idle_11: 1998127703
+      Cobra_Idle_12: 1457451592
+      Cobra_Idle_13: 899041831
+      Cobra_Idle_14: 1032143539
+      Cobra_Idle_15: 93630996
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

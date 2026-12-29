@@ -1,31 +1,7 @@
 fileFormatVersion: 2
 guid: c8ecac504fcb47beab330487dc2e5353
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 7623114721447682743
-    second: Enemy_Roadrunner_Walk_0
-  - first:
-      213: -2927441390538785526
-    second: Enemy_Roadrunner_Walk_1
-  - first:
-      213: 7813436236593968040
-    second: Enemy_Roadrunner_Walk_2
-  - first:
-      213: 5188746440361118483
-    second: Enemy_Roadrunner_Walk_3
-  - first:
-      213: 4939728127870500384
-    second: Enemy_Roadrunner_Walk_4
-  - first:
-      213: -7138525180683587689
-    second: Enemy_Roadrunner_Walk_5
-  - first:
-      213: 430225938597105080
-    second: Enemy_Roadrunner_Walk_6
-  - first:
-      213: 4173437159609266051
-    second: Enemy_Roadrunner_Walk_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,11 +102,11 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -146,13 +122,13 @@ TextureImporter:
       name: Enemy_Roadrunner_Walk_01
       rect:
         serializedVersion: 2
-        x: 48
+        x: 80
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -168,13 +144,13 @@ TextureImporter:
       name: Enemy_Roadrunner_Walk_02
       rect:
         serializedVersion: 2
-        x: 96
+        x: 160
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -190,13 +166,13 @@ TextureImporter:
       name: Enemy_Roadrunner_Walk_03
       rect:
         serializedVersion: 2
-        x: 144
+        x: 240
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -212,13 +188,13 @@ TextureImporter:
       name: Enemy_Roadrunner_Walk_04
       rect:
         serializedVersion: 2
-        x: 192
+        x: 320
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -234,13 +210,13 @@ TextureImporter:
       name: Enemy_Roadrunner_Walk_05
       rect:
         serializedVersion: 2
-        x: 240
+        x: 400
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -256,13 +232,13 @@ TextureImporter:
       name: Enemy_Roadrunner_Walk_06
       rect:
         serializedVersion: 2
-        x: 288
+        x: 480
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
@@ -278,13 +254,13 @@ TextureImporter:
       name: Enemy_Roadrunner_Walk_07
       rect:
         serializedVersion: 2
-        x: 336
+        x: 560
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []

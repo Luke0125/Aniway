@@ -97,17 +97,17 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_LobReady1
+      name: Enemy_Turtle_Combat_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -115,21 +115,21 @@ TextureImporter:
       spriteID: de808b007e175f4495dc4a6f9b2068bf
       internalID: 1746000000
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_LobReady2
+      name: Enemy_Turtle_Combat_01
       rect:
         serializedVersion: 2
-        x: 64
+        x: 80
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -137,21 +137,21 @@ TextureImporter:
       spriteID: 5417b3a55c5957748c1926fa47b772e0
       internalID: 1746000001
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_LobReady3
+      name: Enemy_Turtle_Combat_02
       rect:
         serializedVersion: 2
-        x: 128
+        x: 160
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -159,21 +159,21 @@ TextureImporter:
       spriteID: eabb7efb315d5c2bb5f772d72596f6e5
       internalID: 1746000002
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_LobReady4
+      name: Enemy_Turtle_Combat_03
       rect:
         serializedVersion: 2
-        x: 192
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -181,21 +181,21 @@ TextureImporter:
       spriteID: 26e6b76b0b74573dbf2092c2c526fcd4
       internalID: 1746000003
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_ShellLower1
+      name: Enemy_Turtle_Combat_04
       rect:
         serializedVersion: 2
-        x: 256
+        x: 320
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -203,21 +203,21 @@ TextureImporter:
       spriteID: c8066a44e78155f8876b091340013c03
       internalID: 1746000004
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_ShellLower2
+      name: Enemy_Turtle_Combat_05
       rect:
         serializedVersion: 2
-        x: 320
+        x: 400
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -225,21 +225,21 @@ TextureImporter:
       spriteID: 016d297718d159249c603660e952b589
       internalID: 1746000005
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_ShellLower3
+      name: Enemy_Turtle_Combat_06
       rect:
         serializedVersion: 2
-        x: 384
+        x: 480
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -247,21 +247,21 @@ TextureImporter:
       spriteID: 96afb983bf725c35b6036071fd1bae0c
       internalID: 1746000006
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_ShellLower4
+      name: Enemy_Turtle_Combat_07
       rect:
         serializedVersion: 2
-        x: 448
+        x: 560
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -269,21 +269,21 @@ TextureImporter:
       spriteID: c54f3f2aa60c5ad990e8292d56ecf0d5
       internalID: 1746000007
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_ShellLower5
+      name: Enemy_Turtle_Combat_08
       rect:
         serializedVersion: 2
-        x: 512
+        x: 640
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -291,21 +291,21 @@ TextureImporter:
       spriteID: 3803e2a8fc8a58aead17f372d9f5fa31
       internalID: 1746000008
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_ShellLower6
+      name: Enemy_Turtle_Combat_09
       rect:
         serializedVersion: 2
-        x: 576
+        x: 720
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -313,21 +313,21 @@ TextureImporter:
       spriteID: db2ba1f4dac751a78eb22fd159e00e67
       internalID: 1746000009
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_LobRelease
+      name: Enemy_Turtle_Combat_10
       rect:
         serializedVersion: 2
-        x: 640
+        x: 800
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -335,21 +335,21 @@ TextureImporter:
       spriteID: 32cb8bb9171c5d52abf17ec166b8a90d
       internalID: 1746000010
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_ShellReady
+      name: Enemy_Turtle_Combat_11
       rect:
         serializedVersion: 2
-        x: 704
+        x: 880
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -357,21 +357,21 @@ TextureImporter:
       spriteID: a6764108988c5f95b32e29b53359fa6d
       internalID: 1746000011
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_ShellRise1
+      name: Enemy_Turtle_Combat_12
       rect:
         serializedVersion: 2
-        x: 768
+        x: 960
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -379,21 +379,21 @@ TextureImporter:
       spriteID: 706b49cf3989593dae23edd4b2e8836b
       internalID: 1746000012
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_ShellRise2
+      name: Enemy_Turtle_Combat_13
       rect:
         serializedVersion: 2
-        x: 832
+        x: 1040
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -401,21 +401,21 @@ TextureImporter:
       spriteID: cc0ab84fb0d55f0e9891680df5c0a7c3
       internalID: 1746000013
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Turtle_Combat_Idle
+      name: Enemy_Turtle_Combat_14
       rect:
         serializedVersion: 2
-        x: 896
+        x: 1120
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -423,7 +423,7 @@ TextureImporter:
       spriteID: 6e26c52b7ae453b58b4df709e67aca9d
       internalID: 1746000014
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
@@ -440,21 +440,21 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Enemy_Turtle_Combat_LobReady1: 1746000000
-      Enemy_Turtle_Combat_LobReady2: 1746000001
-      Enemy_Turtle_Combat_LobReady3: 1746000002
-      Enemy_Turtle_Combat_LobReady4: 1746000003
-      Enemy_Turtle_Combat_ShellLower1: 1746000004
-      Enemy_Turtle_Combat_ShellLower2: 1746000005
-      Enemy_Turtle_Combat_ShellLower3: 1746000006
-      Enemy_Turtle_Combat_ShellLower4: 1746000007
-      Enemy_Turtle_Combat_ShellLower5: 1746000008
-      Enemy_Turtle_Combat_ShellLower6: 1746000009
-      Enemy_Turtle_Combat_LobRelease: 1746000010
-      Enemy_Turtle_Combat_ShellReady: 1746000011
-      Enemy_Turtle_Combat_ShellRise1: 1746000012
-      Enemy_Turtle_Combat_ShellRise2: 1746000013
-      Enemy_Turtle_Combat_Idle: 1746000014
+      Enemy_Turtle_Combat_00: 1746000000
+      Enemy_Turtle_Combat_01: 1746000001
+      Enemy_Turtle_Combat_02: 1746000002
+      Enemy_Turtle_Combat_03: 1746000003
+      Enemy_Turtle_Combat_04: 1746000004
+      Enemy_Turtle_Combat_05: 1746000005
+      Enemy_Turtle_Combat_06: 1746000006
+      Enemy_Turtle_Combat_07: 1746000007
+      Enemy_Turtle_Combat_08: 1746000008
+      Enemy_Turtle_Combat_09: 1746000009
+      Enemy_Turtle_Combat_10: 1746000010
+      Enemy_Turtle_Combat_11: 1746000011
+      Enemy_Turtle_Combat_12: 1746000012
+      Enemy_Turtle_Combat_13: 1746000013
+      Enemy_Turtle_Combat_14: 1746000014
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

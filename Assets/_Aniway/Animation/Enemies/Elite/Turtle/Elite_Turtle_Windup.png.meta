@@ -97,17 +97,17 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_LobReady1
+      name: Elite_Turtle_Windup_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -115,21 +115,21 @@ TextureImporter:
       spriteID: 4412e9d2ef035dd9b806271207d3a723
       internalID: 1746000000
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_LobReady2
+      name: Elite_Turtle_Windup_01
       rect:
         serializedVersion: 2
-        x: 64
+        x: 80
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -137,21 +137,21 @@ TextureImporter:
       spriteID: 07a3603922335ff68bbd418901fa5d91
       internalID: 1746000001
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_LobReady3
+      name: Elite_Turtle_Windup_02
       rect:
         serializedVersion: 2
-        x: 128
+        x: 160
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -159,21 +159,21 @@ TextureImporter:
       spriteID: af5edd6369695468b036b2a62e93cfa9
       internalID: 1746000002
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_LobReady4
+      name: Elite_Turtle_Windup_03
       rect:
         serializedVersion: 2
-        x: 192
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -181,21 +181,21 @@ TextureImporter:
       spriteID: c6315623a66855e2917ba0191c25b2a0
       internalID: 1746000003
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_ShellLower1
+      name: Elite_Turtle_Windup_04
       rect:
         serializedVersion: 2
-        x: 256
+        x: 320
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -203,21 +203,21 @@ TextureImporter:
       spriteID: 31625b28a69c506886bd6aa7627172e5
       internalID: 1746000004
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_ShellLower2
+      name: Elite_Turtle_Windup_05
       rect:
         serializedVersion: 2
-        x: 320
+        x: 400
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -225,21 +225,21 @@ TextureImporter:
       spriteID: c5f9169d15165688a6c8ad9d5dd721f0
       internalID: 1746000005
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_ShellLower3
+      name: Elite_Turtle_Windup_06
       rect:
         serializedVersion: 2
-        x: 384
+        x: 480
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -247,21 +247,21 @@ TextureImporter:
       spriteID: 2d1409cc1830500394a4c2702105bd43
       internalID: 1746000006
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_ShellLower4
+      name: Elite_Turtle_Windup_07
       rect:
         serializedVersion: 2
-        x: 448
+        x: 560
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -269,21 +269,21 @@ TextureImporter:
       spriteID: 41df53ce45355b7f93130e73a9544c50
       internalID: 1746000007
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_ShellLower5
+      name: Elite_Turtle_Windup_08
       rect:
         serializedVersion: 2
-        x: 512
+        x: 640
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -291,21 +291,21 @@ TextureImporter:
       spriteID: cfd4c89387495a4eb87112cb952885d3
       internalID: 1746000008
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_ShellLower6
+      name: Elite_Turtle_Windup_09
       rect:
         serializedVersion: 2
-        x: 576
+        x: 720
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -313,21 +313,21 @@ TextureImporter:
       spriteID: e5d690760c51523297e1841529d20a4e
       internalID: 1746000009
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_LobRelease
+      name: Elite_Turtle_Windup_10
       rect:
         serializedVersion: 2
-        x: 640
+        x: 800
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -335,21 +335,21 @@ TextureImporter:
       spriteID: 6171b0bf702f51038f061b5657f2b0fd
       internalID: 1746000010
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_ShellReady
+      name: Elite_Turtle_Windup_11
       rect:
         serializedVersion: 2
-        x: 704
+        x: 880
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -357,21 +357,21 @@ TextureImporter:
       spriteID: 60352d4debfc561a857abd8eeff9b07e
       internalID: 1746000011
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_ShellRise1
+      name: Elite_Turtle_Windup_12
       rect:
         serializedVersion: 2
-        x: 768
+        x: 960
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -379,21 +379,21 @@ TextureImporter:
       spriteID: 3d93f43f544259b3b65c923f68ef4d98
       internalID: 1746000012
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_ShellRise2
+      name: Elite_Turtle_Windup_13
       rect:
         serializedVersion: 2
-        x: 832
+        x: 1040
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -401,21 +401,21 @@ TextureImporter:
       spriteID: 91ea0779ec775e5d9df8906eae905185
       internalID: 1746000013
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Turtle_Windup_Idle
+      name: Elite_Turtle_Windup_14
       rect:
         serializedVersion: 2
-        x: 896
+        x: 1120
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -423,7 +423,7 @@ TextureImporter:
       spriteID: 83b093b63db450f4bcc6e9d34f30bb52
       internalID: 1746000014
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
@@ -440,21 +440,21 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Elite_Turtle_Windup_LobReady1: 1746000000
-      Elite_Turtle_Windup_LobReady2: 1746000001
-      Elite_Turtle_Windup_LobReady3: 1746000002
-      Elite_Turtle_Windup_LobReady4: 1746000003
-      Elite_Turtle_Windup_ShellLower1: 1746000004
-      Elite_Turtle_Windup_ShellLower2: 1746000005
-      Elite_Turtle_Windup_ShellLower3: 1746000006
-      Elite_Turtle_Windup_ShellLower4: 1746000007
-      Elite_Turtle_Windup_ShellLower5: 1746000008
-      Elite_Turtle_Windup_ShellLower6: 1746000009
-      Elite_Turtle_Windup_LobRelease: 1746000010
-      Elite_Turtle_Windup_ShellReady: 1746000011
-      Elite_Turtle_Windup_ShellRise1: 1746000012
-      Elite_Turtle_Windup_ShellRise2: 1746000013
-      Elite_Turtle_Windup_Idle: 1746000014
+      Elite_Turtle_Windup_00: 1746000000
+      Elite_Turtle_Windup_01: 1746000001
+      Elite_Turtle_Windup_02: 1746000002
+      Elite_Turtle_Windup_03: 1746000003
+      Elite_Turtle_Windup_04: 1746000004
+      Elite_Turtle_Windup_05: 1746000005
+      Elite_Turtle_Windup_06: 1746000006
+      Elite_Turtle_Windup_07: 1746000007
+      Elite_Turtle_Windup_08: 1746000008
+      Elite_Turtle_Windup_09: 1746000009
+      Elite_Turtle_Windup_10: 1746000010
+      Elite_Turtle_Windup_11: 1746000011
+      Elite_Turtle_Windup_12: 1746000012
+      Elite_Turtle_Windup_13: 1746000013
+      Elite_Turtle_Windup_14: 1746000014
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

@@ -1,43 +1,7 @@
 fileFormatVersion: 2
 guid: de3acadb80b0ca54e82174dff1fd667c
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 5162988582049218296
-    second: Cobra_Walk_0
-  - first:
-      213: 77724034037355624
-    second: Cobra_Walk_1
-  - first:
-      213: 835891939652762309
-    second: Cobra_Walk_2
-  - first:
-      213: -2445838564499055563
-    second: Cobra_Walk_3
-  - first:
-      213: 8840417677870935619
-    second: Cobra_Walk_4
-  - first:
-      213: -9180259512994624486
-    second: Cobra_Walk_5
-  - first:
-      213: -5168600461574392552
-    second: Cobra_Walk_6
-  - first:
-      213: -5717759162954698406
-    second: Cobra_Walk_7
-  - first:
-      213: 8124108320482658024
-    second: Cobra_Walk_8
-  - first:
-      213: 5932565236831943257
-    second: Cobra_Walk_9
-  - first:
-      213: 2634101993212864768
-    second: Cobra_Walk_10
-  - first:
-      213: -202510530688915399
-    second: Cobra_Walk_11
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -133,66 +97,22 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cobra_Walk_10
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 0
-        width: 48
-        height: 48
-      alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 009e9978ec53e8420800000000000000
-      internalID: 2634101993212864768
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cobra_Walk_11
-      rect:
-        serializedVersion: 2
-        x: 528
-        y: 0
-        width: 48
-        height: 48
-      alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 938e20bceb9803df0800000000000000
-      internalID: -202510530688915399
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Cobra_Walk_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0bc59211b7f1b094599a169090cb1f99
+      spriteID: 009e9978ec53e8420800000000000000
       internalID: 1704185691
       vertices: []
       indices: 
@@ -202,19 +122,19 @@ TextureImporter:
       name: Cobra_Walk_01
       rect:
         serializedVersion: 2
-        x: 48
+        x: 80
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b03ee6341acaa94ca431c3b9512c306
+      spriteID: 938e20bceb9803df0800000000000000
       internalID: -2035142533
       vertices: []
       indices: 
@@ -224,19 +144,19 @@ TextureImporter:
       name: Cobra_Walk_02
       rect:
         serializedVersion: 2
-        x: 96
+        x: 160
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab3425ccdbc49864389478eb768007b5
+      spriteID: 0bc59211b7f1b094599a169090cb1f99
       internalID: 752960487
       vertices: []
       indices: 
@@ -246,19 +166,19 @@ TextureImporter:
       name: Cobra_Walk_03
       rect:
         serializedVersion: 2
-        x: 144
+        x: 240
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 991a372d73d20c945a4f7c67352e5cd8
+      spriteID: 2b03ee6341acaa94ca431c3b9512c306
       internalID: -708735632
       vertices: []
       indices: 
@@ -268,19 +188,19 @@ TextureImporter:
       name: Cobra_Walk_04
       rect:
         serializedVersion: 2
-        x: 192
+        x: 320
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 45b7b19861e24e44c95d862bb6335e28
+      spriteID: ab3425ccdbc49864389478eb768007b5
       internalID: -1307404715
       vertices: []
       indices: 
@@ -290,19 +210,19 @@ TextureImporter:
       name: Cobra_Walk_05
       rect:
         serializedVersion: 2
-        x: 240
+        x: 400
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50968fb85c888e542a16a7d01f8bd680
+      spriteID: 991a372d73d20c945a4f7c67352e5cd8
       internalID: -540266641
       vertices: []
       indices: 
@@ -312,19 +232,19 @@ TextureImporter:
       name: Cobra_Walk_06
       rect:
         serializedVersion: 2
-        x: 288
+        x: 480
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b12f24236e3a6214bb5adaceed781d59
+      spriteID: 45b7b19861e24e44c95d862bb6335e28
       internalID: -771144040
       vertices: []
       indices: 
@@ -334,19 +254,19 @@ TextureImporter:
       name: Cobra_Walk_07
       rect:
         serializedVersion: 2
-        x: 336
+        x: 560
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 118ee51595a2ebc4895a4a43967dbcf7
+      spriteID: 50968fb85c888e542a16a7d01f8bd680
       internalID: -377073963
       vertices: []
       indices: 
@@ -356,19 +276,19 @@ TextureImporter:
       name: Cobra_Walk_08
       rect:
         serializedVersion: 2
-        x: 384
+        x: 640
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91e7aae73bdc1024c815603d287ddb77
+      spriteID: b12f24236e3a6214bb5adaceed781d59
       internalID: -1920692920
       vertices: []
       indices: 
@@ -378,20 +298,64 @@ TextureImporter:
       name: Cobra_Walk_09
       rect:
         serializedVersion: 2
-        x: 432
+        x: 720
         y: 0
-        width: 48
-        height: 48
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 118ee51595a2ebc4895a4a43967dbcf7
+      internalID: -118861412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cobra_Walk_10
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91e7aae73bdc1024c815603d287ddb77
+      internalID: 2634101993212864768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cobra_Walk_11
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 16, y: 0, z: 16, w: 12}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 009e6312c60e24548ba208ab868a94c0
-      internalID: -118861412
+      internalID: -202510530688915399
       vertices: []
       indices: 
       edges: []

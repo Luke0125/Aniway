@@ -26,10 +26,15 @@ namespace AniWay
         [MenuItem("Tools/AniWay/Import Player Motions")]
         public static void Run()
         {
-            // 여우는 넣지 않는다: 새로 그린 여우는 칸 크기(80×60)와 동작(스킬·맞음·쓰러짐)이 달라, 이 메뉴로 만들면 예전 규칙으로 덮인다.
-            foreach (string animal in new[] { "Turtle", "Platypus", "Cobra", "Rhino", "Roadrunner" })
+            foreach (string animal in new[] { "Turtle", "Fox", "Platypus", "Cobra", "Rhino", "Roadrunner" })
             {
                 string prefix = $"{Root}/{animal}/{animal}";
+                // 새로 그린 동물은 건너뛴다: 칸 크기(80×60)와 동작(스킬·맞음·쓰러짐)이 달라, 이 메뉴로 만들면 예전 규칙으로 덮인다.
+                if (!UsesOldCells(prefix + "_Idle.png"))
+                {
+                    Debug.Log($"Skipped (redrawn sheet): {animal}");
+                    continue;
+                }
                 AnimationClip idle = CreateClip(prefix + "_Idle", 8, 8);
                 string walkPath = prefix + "_Walk";
                 AnimationClip walk = File.Exists(walkPath + ".png")
@@ -81,6 +86,12 @@ namespace AniWay
                 Debug.Log($"Motion verified: {animal}, idle {idle.length:F3}s, walk {(walk != null ? walk.length : 0):F3}s");
             }
             AssetDatabase.SaveAssets();
+        }
+
+        private static bool UsesOldCells(string path)
+        {
+            ((TextureImporter)AssetImporter.GetAtPath(path)).GetSourceTextureWidthAndHeight(out _, out int height);
+            return height == PixelsPerUnit;
         }
 
         private static void AddAction(AnimatorStateMachine machine, string prefix, string name, int fps, float y)

@@ -97,17 +97,17 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Elite_Roadrunner_Windup_PeckPull
+      name: Elite_Roadrunner_Windup_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -115,21 +115,21 @@ TextureImporter:
       spriteID: 7ee5afa97e9059d78fe14aa8208659d3
       internalID: 1744000000
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Roadrunner_Windup_PeckDraw
+      name: Elite_Roadrunner_Windup_01
       rect:
         serializedVersion: 2
-        x: 64
+        x: 80
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -137,21 +137,21 @@ TextureImporter:
       spriteID: 36ada3799ad751e08c62484b2cdec3b7
       internalID: 1744000001
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Roadrunner_Windup_PeckReady
+      name: Elite_Roadrunner_Windup_02
       rect:
         serializedVersion: 2
-        x: 128
+        x: 160
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -159,21 +159,21 @@ TextureImporter:
       spriteID: 4dadcad95bfd562fb22434edc961f204
       internalID: 1744000002
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Roadrunner_Windup_DashLower
+      name: Elite_Roadrunner_Windup_03
       rect:
         serializedVersion: 2
-        x: 192
+        x: 240
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -181,21 +181,21 @@ TextureImporter:
       spriteID: d38497a048325fc8bb303d98cf4d44b8
       internalID: 1744000003
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Roadrunner_Windup_DashCoil
+      name: Elite_Roadrunner_Windup_04
       rect:
         serializedVersion: 2
-        x: 256
+        x: 320
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -203,21 +203,21 @@ TextureImporter:
       spriteID: 3def6317c46153d3a01a9c46b99dd645
       internalID: 1744000004
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Roadrunner_Windup_DashReady
+      name: Elite_Roadrunner_Windup_05
       rect:
         serializedVersion: 2
-        x: 320
+        x: 400
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -225,21 +225,21 @@ TextureImporter:
       spriteID: 549866bc705c5f228d30680f4d7f4dd7
       internalID: 1744000005
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Roadrunner_Windup_DashStart1
+      name: Elite_Roadrunner_Windup_06
       rect:
         serializedVersion: 2
-        x: 384
+        x: 480
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -247,21 +247,21 @@ TextureImporter:
       spriteID: fa673e3c964b5203ad4a43bbd758bb1d
       internalID: 1744000006
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elite_Roadrunner_Windup_DashStart2
+      name: Elite_Roadrunner_Windup_07
       rect:
         serializedVersion: 2
-        x: 448
+        x: 560
         y: 0
-        width: 64
-        height: 64
+        width: 80
+        height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 16, y: 0, z: 16, w: 12}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -269,7 +269,7 @@ TextureImporter:
       spriteID: 40535ecdb82255a88f2bff6b20d9efd8
       internalID: 1744000007
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
@@ -286,14 +286,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Elite_Roadrunner_Windup_PeckPull: 1744000000
-      Elite_Roadrunner_Windup_PeckDraw: 1744000001
-      Elite_Roadrunner_Windup_PeckReady: 1744000002
-      Elite_Roadrunner_Windup_DashLower: 1744000003
-      Elite_Roadrunner_Windup_DashCoil: 1744000004
-      Elite_Roadrunner_Windup_DashReady: 1744000005
-      Elite_Roadrunner_Windup_DashStart1: 1744000006
-      Elite_Roadrunner_Windup_DashStart2: 1744000007
+      Elite_Roadrunner_Windup_00: 1744000000
+      Elite_Roadrunner_Windup_01: 1744000001
+      Elite_Roadrunner_Windup_02: 1744000002
+      Elite_Roadrunner_Windup_03: 1744000003
+      Elite_Roadrunner_Windup_04: 1744000004
+      Elite_Roadrunner_Windup_05: 1744000005
+      Elite_Roadrunner_Windup_06: 1744000006
+      Elite_Roadrunner_Windup_07: 1744000007
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

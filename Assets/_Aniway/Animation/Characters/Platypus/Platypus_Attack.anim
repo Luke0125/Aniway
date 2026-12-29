@@ -22,7 +22,7 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 1208461422, guid: 4a64a95f49464eb99ef6a552a1137c40, type: 3}
-    - time: 0.0666666667
+    - time: 0.066666667
       value: {fileID: -2098979591, guid: 4a64a95f49464eb99ef6a552a1137c40, type: 3}
     - time: 0.133333333
       value: {fileID: -138425661, guid: 4a64a95f49464eb99ef6a552a1137c40, type: 3}
@@ -33,7 +33,7 @@ AnimationClip:
     - time: 0.333333333
       value: {fileID: 180296962, guid: 4a64a95f49464eb99ef6a552a1137c40, type: 3}
     attribute: m_Sprite
-    path:
+    path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
