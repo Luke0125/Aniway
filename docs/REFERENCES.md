@@ -272,3 +272,4 @@
 
 - 전투 방 1의 바닥, 북쪽·남쪽 벽, Console_A/B 그림을 새로 그렸다. Anthropic Claude Code가 pixelcore 0.4.0(MIT, https://github.com/xikhar/pixelcore)으로 장면을 코드로 그려 48 PPU 픽셀 그림으로 뽑았다. 외부 그림 파일은 쓰지 않았고, 타일 배치와 색은 기존 전투 방 1 그림에 맞췄다. 옆 방 벽과 겹치는 북쪽·남쪽 벽 양 끝 1m는 기존 그림 그대로다.
 - 그림 교체는 이름과 크기가 같아 충돌 상자·씬·코드를 바꾸지 않는다. Unity 실기 확인은 아직 하지 않았다.
+- 북쪽 벽에 붙는 배양 탱크 그림 2장(culture-tank-fox·culture-tank-turtle)을 같은 방법으로 더하고, Stage01_Lab 씬에 CultureTank_A·B로 놓았다. Console_A를 복사해 이름·자리·그림만 바꿨다. 통로 폭, 생성 지점과의 거리, 적 6종의 길찾기는 Unity 없이 계산으로 확인했다.
