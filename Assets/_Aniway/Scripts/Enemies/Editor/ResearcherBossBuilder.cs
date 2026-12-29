@@ -17,12 +17,15 @@ namespace AniWay
         const string WaveRulesPath = Folder + "/WaveRules.asset";
         const string RingPath = PrefabFolder + "/SpawnRing.prefab";
         const string DroneArtPath = "Assets/_Aniway/Art/Fx/Drone/DroneMove.png";
+        const string PillarArt = "Assets/_Aniway/Art/Map/Stage01Lab/BossProps/lab-pillar-";   // + contaminated · purified · steps
+        const string PillarLightPath = "Assets/_Aniway/Art/Enemies/PurificationPillarLight.png";
         const int TelegraphCount = 3;   // 주사기 3줄을 한꺼번에 그린다
 
         /// <summary>필요한 기존 파일을 확인한다. 없으면 아무것도 바꾸기 전에 멈춘다.</summary>
         public static void CheckRequirements()
         {
-            foreach (string path in new[] { PurificationPath, WaveRulesPath, RingPath })
+            foreach (string path in new[] { PurificationPath, WaveRulesPath, RingPath,
+                PillarArt + "contaminated.png", PillarArt + "purified.png", PillarArt + "steps.png", PillarLightPath })
                 if (AssetDatabase.LoadMainAssetAtPath(path) == null) throw new System.InvalidOperationException("찾지 못했다: " + path);
             BossFxBuilder.CheckRequirements();
         }
@@ -41,7 +44,7 @@ namespace AniWay
                 BuildSyringePattern(circle), BuildDevicePattern(circle), BuildGasPattern(circle, square), BuildSummonPattern(drone),
             };
             var fx = BossFxBuilder.LoadOrCreateData(BossDataFolder, circle, square);
-            var settings = BuildSettings(patterns, BuildPillarPrefab(circle), fx);
+            var settings = BuildSettings(patterns, BuildPillarPrefab(), fx);
             var data = LoadOrCreate<EnemyData>(Folder, "Enemy_Researcher", d =>
             {
                 ResetToDefaults(d);
@@ -214,24 +217,35 @@ namespace AniWay
             return EnemyTestPrefabBuilder.Save(holder, BossPrefabFolder + "/GasZone.prefab").GetComponent<GasZone>();
         }
 
-        // 기둥은 몸을 막지 않으므로 콜라이더가 없다. 그림은 지름 1m로 만들고 크기는 코드가 맞춘다
-        static BossPillar BuildPillarPrefab(Sprite circle)
+        // 기둥은 몸을 막지 않으므로 콜라이더가 없다. 그림의 PPU는 43.2라서, 코드가 지름(0.9m)만큼 줄이면 배경(48)과 점 크기가 같아진다
+        static BossPillar BuildPillarPrefab()
         {
             var holder = new GameObject("BossPillar");
-            var art = EnemyTestPrefabBuilder.Child(holder, "Art", 0);
-            var pillarArt = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aniway/Art/Enemies/PurificationPillar.png");
-            Color dirty = pillarArt != null ? new Color(0.82f, 0.65f, 0.95f) : new Color(0.62f, 0.3f, 0.85f);
-            var sprite = EnemyTestPrefabBuilder.AddSprite(art, pillarArt != null ? pillarArt : circle, dirty, 0);
-            if (pillarArt == null) art.transform.localScale = Vector3.one / circle.bounds.size.x;
+            var sprite = EnemyTestPrefabBuilder.AddSprite(EnemyTestPrefabBuilder.Child(holder, "Art", 0),
+                AssetDatabase.LoadAssetAtPath<Sprite>(PillarArt + "contaminated.png"), Color.white, 0);
+            var light = EnemyTestPrefabBuilder.AddSprite(EnemyTestPrefabBuilder.Child(holder, "Light", 0), null, Color.white, 1);
             var so = new SerializedObject(holder.AddComponent<BossPillar>());
             so.FindProperty("_sprite").objectReferenceValue = sprite;
-            if (pillarArt != null)
-            {
-                so.FindProperty("_dirtyColor").colorValue = dirty;
-                so.FindProperty("_cleanColor").colorValue = Color.white;
-            }
+            so.FindProperty("_purifiedSprite").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(PillarArt + "purified.png");
+            so.FindProperty("_dirtyColor").colorValue = Color.white;
+            so.FindProperty("_cleanColor").colorValue = Color.white;
+            FillFrames(so, "_purifySteps", PillarArt + "steps.png", "purify");
+            FillFrames(so, "_decaySteps", PillarArt + "steps.png", "decay");
+            so.FindProperty("_light").objectReferenceValue = light;
+            FillFrames(so, "_lightFrames", PillarLightPath, "light");
+            FillFrames(so, "_doneFrames", PillarLightPath, "done");
             so.ApplyModifiedPropertiesWithoutUndo();
             return EnemyTestPrefabBuilder.Save(holder, BossPrefabFolder + "/BossPillar.prefab").GetComponent<BossPillar>();
+        }
+
+        // 그림띠에서 이름에 key가 든 칸을 이름 차례로 넣는다
+        static void FillFrames(SerializedObject so, string field, string sheet, string key)
+        {
+            Sprite[] frames = AssetDatabase.LoadAllAssetsAtPath(sheet).OfType<Sprite>()
+                .Where(sprite => sprite.name.Contains(key)).OrderBy(sprite => sprite.name, System.StringComparer.Ordinal).ToArray();
+            SerializedProperty list = so.FindProperty(field);
+            list.arraySize = frames.Length;
+            for (int i = 0; i < frames.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
         }
 
         static BossBrain BuildBossPrefab(EnemyData data, BossData settings, StatusRules statusRules, Sprite circle, Sprite square)

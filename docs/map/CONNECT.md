@@ -34,7 +34,7 @@ RoomWaves의 Roster는 두 방 모두 EnemyRoster를 사용합니다. 방마다 
 - 이웃한 방의 벽 그림은 x 235.5~236.5, 260.5~261.5, 285.5~286.5에서 겹치고 서로 같아야 합니다. 한 방의 벽만 바꾸지 않습니다.
 - `Wall_West`는 늪에서 들어오는 벽, `Wall_Rim_*`는 보스 방에서 화면이 흔들릴 때만 보이는 바깥 테두리입니다. 둘 다 충돌 상자가 없습니다.
 - 모래 폭포, 풀, 등불처럼 움직이는 부분은 실험실처럼 방 루트의 `Ambient` 아래에 있습니다. `DesertDepthSorting`은 이름을 보고 바닥과 벽을 가려내므로, 그림을 더할 때 바닥은 이름에 `SandFloor`를 넣고 벽은 `Wall_`로 시작합니다. 다른 이름을 쓰면 바위처럼 앞으로 올라옵니다.
-- 사막 문은 `Desert/Doors/door-closed`·`door-open`, 보스 방의 기둥은 `Desert/BossProps/desert-pillar-contaminated`·`desert-pillar-purified`를 씁니다. 기둥은 게임이 0.9배로 세우므로 PPU가 43.2입니다.
+- 사막 문은 `Desert/Doors/door-closed`·`door-open`, 보스 방의 기둥은 `Desert/BossProps/desert-pillar-contaminated`·`desert-pillar-purified`를 씁니다. 기둥은 게임이 0.9배로 세우므로 PPU가 43.2입니다. 정화하는 동안 바뀌는 단계 그림은 `docs/enemy/HOW_IT_WORKS.md` 28장에 있습니다.
 
 ## 늪 배경 그림
 
