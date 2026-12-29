@@ -7,6 +7,8 @@ namespace AniWay
     {
         public const int StageCount = 3;
         public const int RoomsPerStage = 4;
+        private const float RoomSlideSeconds = 0.45f;   // 옆방으로 넘어갈 때 화면이 미끄러지는 시간
+        private const float MaxRoomSlide = 30f;         // 이보다 멀리 옮기면(개발자 이동) 바로 바꾼다
         private static readonly string[] StageNames = { "실험실", "늪", "사막" };
 
         [SerializeField] private StageLabRoom[] _rooms;
@@ -22,6 +24,10 @@ namespace AniWay
         private PlayerFarewellController _farewell;
         private StageFarewellCutscene _farewellCutscene;
         private BossEntranceScene _bossEntrance;
+        private int _cameraRoom = -1;
+        private Vector2 _view, _slideFrom;
+        private float _viewHeight, _slideFromHeight;
+        private float _slideStartedAt = float.NegativeInfinity;
         private PlayerBuffs _buffs;
         private AchievementRun _achievements;
         private StageContamination _contamination;
@@ -307,9 +313,35 @@ namespace AniWay
             float height = Mathf.Min(_viewHalfHeight, verticalHalf, (right - left) * 0.5f / _camera.aspect);
             Rect area = Rect.MinMaxRect(left, center.y - verticalHalf, right, center.y + verticalHalf);
             Vector2 view = ClampView(area, position, height, _camera.aspect);
+            SlideToRoom(cameraRoomIndex, ref view, ref height);
             if (_bossEntrance != null) _bossEntrance.Frame(area, _camera.aspect, ref view, ref height);
             _camera.orthographicSize = height;
             _camera.transform.position = new Vector3(view.x, view.y, _camera.transform.position.z);
+        }
+
+        // 옆방으로 넘어가면 화면이 한 번에 바뀌지 않고, 앞 방을 비추던 자리에서 새 자리로 미끄러집니다.
+        // 안내 창이 떠서 게임이 멈춰도 두 방 사이에 걸려 있지 않게 실제 시간으로 잽니다.
+        // 설정의 '화면 흔들림'이 0%면 화면이 크게 움직이는 것도 싫다는 뜻으로 보고 바로 바꿉니다.
+        private void SlideToRoom(int room, ref Vector2 view, ref float height)
+        {
+            if (room != _cameraRoom)
+            {
+                bool walked = _cameraRoom >= 0 && GameSettings.ShakeStrength > 0f &&
+                    (view - _view).sqrMagnitude < MaxRoomSlide * MaxRoomSlide;
+                _slideStartedAt = walked ? Time.unscaledTime : float.NegativeInfinity;
+                _slideFrom = _view;
+                _slideFromHeight = _viewHeight;
+                _cameraRoom = room;
+            }
+            // 문을 대시로 지나도 몸이 화면 밖에 남지 않게 처음에 가장 빠르고, 끝에서 부드럽게 멈춥니다.
+            float arrived = Mathf.Sin(Mathf.Clamp01((Time.unscaledTime - _slideStartedAt) / RoomSlideSeconds) * Mathf.PI * 0.5f);
+            if (arrived < 1f)
+            {
+                view = Vector2.Lerp(_slideFrom, view, arrived);
+                height = Mathf.Lerp(_slideFromHeight, height, arrived);
+            }
+            _view = view;
+            _viewHeight = height;
         }
 
         // 화면이 area 밖을 비추지 않게 카메라 자리를 옮깁니다. height는 화면 높이의 절반입니다.
