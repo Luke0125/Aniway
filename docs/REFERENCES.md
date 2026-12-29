@@ -397,3 +397,8 @@
 - 범위까지 퍼지는 그림 5장(`Art/Fx/Fox/LandingRing.png`, `Art/Fx/Rhino`의 `HornSweep.png`·`SlamRing.png`·`SlamRingWall.png`, `Art/Fx/Turtle/SplashRing.png`)은 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그린 것이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
 - `Resources/PurificationLink.shader`는 기존 파일의 그리는 식만 새로 썼다. 외부 셰이더 코드는 가져오지 않았다.
 - Unity 실기 확인은 아직 하지 않았다.
+
+## 보스 상태 그림 (2026-12-30)
+
+- 퍼지는 고리와 번쩍임, 기절 별, 땅속으로 숨는 웅덩이(`Art/Fx/Boss`의 `BurstRing.png`·`BurstFlash.png`·`StunStar.png`·`BurrowSurface.png`)는 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그린 것이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- Unity 실기 확인은 아직 하지 않았다.
