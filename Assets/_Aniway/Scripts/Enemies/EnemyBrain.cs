@@ -14,6 +14,7 @@ namespace AniWay
         /// <summary>멈춘(Stunned) 이유: 마비 · 약해짐 비틀거림(D17) · 보스 경직 · 돌진 벽 박힘.</summary>
         public enum StunReason { Paralyze, WeakenStagger, BossStagger, WallHit }
         const float TargetSearchInterval = 0.5f;
+        const float HurtPoseSeconds = 0.18f;                  // 맞고 움찔하는 그림을 보여 주는 시간
         static readonly int Moving = Animator.StringToHash("Moving");
         [SerializeField] EnemyData _data;
         [SerializeField] AttackTelegraph _telegraph;
@@ -338,7 +339,18 @@ namespace AniWay
             float until = Time.time + seconds;   // 이미 멈춰 있으면 긴 쪽을 따르고, 그 정지의 이유를 기록한다
             if (Current != State.Stunned || until >= _stateUntil) { _stateUntil = until; LastStunReason = reason; }
             Current = State.Stunned;
+            if (reason == StunReason.WeakenStagger) _attackMotion?.PlayPose("Stagger", seconds);
         }
+
+        /// <summary>맞은 순간 움찔하는 그림(EnemyHealth가 부른다). 하던 행동은 그대로이고, 예고·공격·비틀거림 중에는 그 자세를 지킨다.</summary>
+        internal void ShowHit()
+        {
+            if (_currentAttack == null && Current != State.Stunned && Current != State.Dead)
+                _attackMotion?.PlayPose("Hurt", HurtPoseSeconds);
+        }
+
+        /// <summary>처치된 몸이 쓰러지는 그림(OnDied 다음에 EnemyHealth가 부른다). 걸리는 시간(초), 그림이 없는 동물은 0.</summary>
+        internal float PlayDown() => _attackMotion != null ? _attackMotion.PlayDown() : 0f;
 
         /// <summary>쓰러짐·정화 완료(EnemyHealth가 부른다, D5): 모든 행동을 멈추고 몸 충돌을 끈다. 흐려지며 사라지는 것은 EnemyHealth가 한다.</summary>
         public void OnDied()

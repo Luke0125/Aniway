@@ -34,6 +34,8 @@ namespace AniWay
             new[] { new Vector2(0, 0), new Vector2(0, -1), new Vector2(0, 0), new Vector2(-1, 1), new Vector2(0, 0), new Vector2(0, 0) },
             new[] { new Vector2(0, 0), new Vector2(0, -1), new Vector2(-1, -1), new Vector2(-2, 0), new Vector2(-1, 0), new Vector2(0, 0) }
         };
+        private const float HurtMotionSeconds = 0.2f;       // 맞고 움찔하는 시간
+        private const float AttackRecoverySeconds = 0.15f;  // 공격 자세가 이만큼 남으면 이미 휘두른 뒤다
         private PlayerDash _dash;
         private Sprite _defaultBodySprite;
         private Vector3 _defaultBodyScale;
@@ -164,6 +166,7 @@ namespace AniWay
         private void OnEnable()
         {
             if (_skills != null) _skills.SkillUsed += OnSkillUsed;
+            if (_health != null) _health.HpDamaged += OnHpDamaged;
             if (_dash == null) return;
             _dash.DashStarted += OnDashStarted;
             _dash.DashEnded += OnDashEnded;
@@ -172,6 +175,7 @@ namespace AniWay
         private void OnDisable()
         {
             if (_skills != null) _skills.SkillUsed -= OnSkillUsed;
+            if (_health != null) _health.HpDamaged -= OnHpDamaged;
             if (_dash != null)
             {
                 _dash.DashStarted -= OnDashStarted;
@@ -276,6 +280,16 @@ namespace AniWay
         private void OnDashEnded()
         {
             if (_bodyAction == "Dash") EndBodyAction();
+        }
+
+        // 맞으면 잠깐 움찔합니다. 대시·스킬과, 공격을 휘두르는 순간의 자세는 지킵니다(공격은 맞아도 끊기지 않으므로).
+        // 맞는 그림이 없는 동물은 PlayBodyAction이 아무것도 바꾸지 않습니다.
+        private void OnHpDamaged(int lost)
+        {
+            if (!isActiveAndEnabled || IsGameOver || SwappedThisFrame) return;
+            bool free = _bodyAction == null || _bodyAction == "Hurt" ||
+                        (_bodyAction.Contains("Attack") && _bodyActionEndsAt - Time.time < AttackRecoverySeconds);
+            if (free) PlayBodyAction("Hurt", HurtMotionSeconds, fitDuration: true);
         }
 
         private void UpdateSkillMotion()
@@ -602,6 +616,7 @@ namespace AniWay
             _movement.enabled = false;
             if (_bodyAnimator != null && _bodyAnimator.runtimeAnimatorController != null)
                 _bodyAnimator.SetBool(Moving, false);
+            PlayBodyAction("Down", float.PositiveInfinity);   // 쓰러진 마지막 그림에서 멈춘 채 게임 오버 창을 기다립니다.
             var body = GetComponent<Rigidbody2D>();
             if (body != null)
             {

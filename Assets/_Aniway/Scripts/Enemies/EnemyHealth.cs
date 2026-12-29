@@ -221,7 +221,12 @@ namespace AniWay
                 Leave(OnDied, false);
                 return;
             }
-            if (_weakenedOnce || !IsWeakened) return;
+            if (_weakenedOnce || !IsWeakened)
+            {
+                // 직접 맞아 HP가 줄었을 때만 움찔한다. 화상·중독 틱과 껍질로 막은 것은 빼야 계속 움찔거리지 않는다
+                if (report.Type == EnemyDamageReport.Kind.Direct && report.Amount > 0 && _brain is EnemyBrain hit) hit.ShowHit();
+                return;
+            }
             _weakenedOnce = true;
             if (!_brain.Data.IsBoss) _brain.Stun(_brain.Data.WeakenStaggerSeconds, EnemyBrain.StunReason.WeakenStagger);   // 비틀거림 = 행동 정지(하던 공격 취소)
         }
@@ -236,12 +241,15 @@ namespace AniWay
             AnyResolved?.Invoke(this, purified);
             if (_brain.Data.DropsFood) Resolved?.Invoke(this, purified);   // 음식은 이 신호 한 번에 1개 떨어진다
             notice.Invoke();
-            StartCoroutine(FadeOut());
+            // 처치되면 쓰러지는 그림을 다 보여 준 뒤 흐려진다. 정화된 동물은 쓰러지지 않는다
+            float fall = !purified && _brain is EnemyBrain fallen ? fallen.PlayDown() : 0f;
+            StartCoroutine(FadeOut(fall));
         }
 
-        // 몸의 그림들을 LeaveFadeSeconds 동안 투명하게 만든 뒤 오브젝트를 지운다
-        IEnumerator FadeOut()
+        // delay초를 기다렸다가 몸의 그림들을 LeaveFadeSeconds 동안 투명하게 만든 뒤 오브젝트를 지운다
+        IEnumerator FadeOut(float delay)
         {
+            if (delay > 0f) yield return new WaitForSeconds(delay);
             var sprites = GetComponentsInChildren<SpriteRenderer>();
             float start = Time.time;
             while (Time.time < start + LeaveFadeSeconds)

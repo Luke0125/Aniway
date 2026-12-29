@@ -3,7 +3,8 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>플레이어와 같은 공격 자세를 적의 예고 이후 재생하고, 끝나거나 취소되면 걷기·대기로 돌린다.</summary>
+    /// <summary>플레이어와 같은 공격 자세를 적의 예고 이후 재생하고, 끝나거나 취소되면 걷기·대기로 돌린다.
+    /// 맞음(Hurt)·비틀거림(Stagger)·쓰러짐(Down)도 여기서 재생한다. 그 그림이 없는 동물은 지금 자세 그대로 둔다.</summary>
     internal sealed class EnemyAttackMotion
     {
         readonly Animator _animator;
@@ -69,6 +70,30 @@ namespace AniWay
                 _ => clip.length,
             };
             PlayClip(action, clip, duration, Time.time + Mathf.Max(0.01f, duration));
+        }
+
+        /// <summary>맞음·비틀거림처럼 공격이 아닌 짧은 동작을 duration초 동안 보여 준다.</summary>
+        internal void PlayPose(string action, float duration)
+        {
+            if (_animator == null || !_animator.isActiveAndEnabled || duration <= 0f) return;
+            AnimationClip clip = ClipFor(action);
+            if (clip != null) PlayClip(action, clip, duration, Time.time + duration);
+        }
+
+        /// <summary>쓰러지는 동작. 마지막 그림에서 멈춰 사라질 때까지 둔다. 걸리는 시간(초)을 돌려주고, 그림이 없으면 0이다.</summary>
+        internal float PlayDown()
+        {
+            if (_animator == null) return 0f;
+            _animator.enabled = true;   // 행동이 끝날 때 멈춰 둔 것을 잠깐 다시 켠다(EnemyBrain.OnDied)
+            AnimationClip clip = _animator.isActiveAndEnabled ? ClipFor("Down") : null;
+            if (clip == null)
+            {
+                _animator.enabled = false;
+                return 0f;
+            }
+            PlayClip("Down", clip, clip.length, float.PositiveInfinity);
+            _playing = false;           // 뒤에 Stop이 불려도 일어선 그림으로 돌아가지 않는다
+            return clip.length;
         }
 
         void PlayClip(string action, AnimationClip clip, float duration, float endsAt)
