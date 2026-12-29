@@ -8,6 +8,7 @@ namespace AniWay
     /// 여는 동안 게임 시간을 멈추고(적·재사용 대기·포만감 포함) 이동·공격 입력을 잠근다. 버프·작별 창과 같은 방식이다.
     /// 다른 창(버프·작별)이 떠 있거나, 게임 오버이거나, 화면 전환 중이면 ESC를 무시한다.
     /// 다시하기·타이틀로는 진행이 사라지므로 확인 창(ConfirmWindow)에서 한 번 더 묻는다. 그때의 ESC는 '취소'다.
+    /// 게임 창을 떠났다 돌아오면(다른 프로그램으로 넘어감) 이 창이 열려 있다 → 돌아오자마자 맞지 않는다.
     /// 설정 창이 떠 있을 때의 ESC는 설정 창이 '취소'로 쓴다 → 이 창이 먼저 실행되게 해서(DefaultExecutionOrder) 같은 ESC로 일시정지까지 풀리지 않게 한다.
     /// PlayerBase의 PauseMenuHost가 씬이 시작될 때 만들고 Connect로 플레이어를 넘긴다.</summary>
     [DefaultExecutionOrder(-50)]
@@ -28,6 +29,7 @@ namespace AniWay
         private FieldGuideWindow _guide;
         private ConfirmWindow _confirm;
         private float _previousTimeScale = 1f;
+        private bool _leftGame;   // 게임 창을 떠났고, 아직 일시정지 창을 열지 않았다
 
         public bool IsOpen { get; private set; }
 
@@ -66,9 +68,21 @@ namespace AniWay
             Close();
         }
 
+        // 게임은 창을 떠나면 저절로 멈추지만, 돌아오면 바로 이어진다 → 떠난 것을 기억했다가 Update에서 창을 연다.
+        // 에디터에서는 Inspector를 누를 때마다 열리게 되므로 하지 않는다
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused && !Application.isEditor) _leftGame = true;
+        }
+
         private void Update()
         {
             if (SceneFader.IsBusy) return;
+            if (_leftGame)
+            {
+                _leftGame = false;
+                if (!IsOpen && CanOpen()) Open();
+            }
             bool pausePressed = _pauseAction != null && _pauseAction.action?.WasPressedThisFrame() == true;
             bool guideOpen = _guide != null && _guide.IsOpen;
             bool helpPressed = _input != null && _input.HelpShortcutTriggered(allowPrimaryClick: !IsOpen && !guideOpen);
