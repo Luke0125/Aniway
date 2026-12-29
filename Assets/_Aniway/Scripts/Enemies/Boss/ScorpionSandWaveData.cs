@@ -8,6 +8,10 @@ namespace AniWay
         public Sprite GrainSprite;
         public Sprite RidgeSprite;
         public FrameFx FrontArt;
+        [Tooltip("파도가 지나갈 길에 흐르는 화살표. 오른쪽을 보게 그린다")]
+        public Sprite PathArrow;
+        [Tooltip("길의 위아래 가장자리를 따라 흐르는 줄")]
+        public Sprite PathEdge;
         [Min(0f)] public float FirstDelay = 5f;
         [Min(0.1f)] public float WarningSeconds = 1.2f;
         [Min(0.1f)] public float Speed = 4f;

@@ -1,14 +1,26 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace AniWay
 {
-    // 진한 모래 능선이 피격 범위입니다. 옅은 알갱이는 파도가 도착할 방향만 알려 줍니다.
+    // 진한 모래 능선이 피격 범위입니다. 붉은 띠와 흐르는 화살표는 파도가 지나갈 길과 방향을 미리 알려 줍니다.
     public sealed class ScorpionSandWaveView : MonoBehaviour
     {
         const int CrestPieces = 9;
-        const int GrainRows = 5;
-        const int GrainColumns = 8;
-        readonly Transform[] _grains = new Transform[GrainRows * GrainColumns];
+        const float ArrowGap = 2f;         // 앞뒤 화살표 사이(m)
+        const float ArrowRowHeight = 5f;   // 길의 폭이 이만큼 늘 때마다 화살표를 한 줄 더 놓는다(m)
+        const float EdgeGap = 1f;          // 가장자리 줄 사이(m). ArrowGap을 나누어떨어지게 하는 값이어야 흐름이 끊기지 않는다
+        const float FlowSpeed = 2.1f;      // 화살표와 줄이 흐르는 빠르기(m/s)
+        const float MarkFade = 0.6f;       // 파도 앞과 반대편 벽 앞에서 옅어지는 거리(m)
+        const float FadeInSeconds = 0.15f;
+        const float MarkAlpha = 0.85f;
+        static readonly Color PathColor = new(1f, 0.3f, 0.2f, 0.13f);       // 다른 공격 예고(AttackTelegraph)와 같은 붉은색
+        const float WholeRoomAlpha = 0.07f;                                // 방 전체를 쓸 때는 화면이 붉게 덮이지 않게 옅게
+        readonly List<SpriteRenderer> _marks = new();
+        ScorpionSandWaveData _data;
+        SpriteRenderer _path;
+        int _arrowRows, _arrowColumns, _edgeColumns;
+        float _flow;
         Transform[] _ridges;
         FrameFx _frontArt;
         SpriteRenderer _crest;
@@ -19,12 +31,16 @@ namespace AniWay
         Sprite _sprite;
         float _span, _length, _thickness;
 
-        internal static ScorpionSandWaveView Create(Transform room, Sprite sprite, Sprite ridge, FrameFx frontArt)
+        internal static ScorpionSandWaveView Create(Transform room, ScorpionSandWaveData data)
         {
+            Sprite ridge = data.RidgeSprite;
+            FrameFx frontArt = data.FrontArt;
             var root = new GameObject("모래 파도");
             root.transform.SetParent(room, false);
             var view = root.AddComponent<ScorpionSandWaveView>();
-            view._sprite = sprite;
+            view._data = data;
+            view._sprite = data.GrainSprite;
+            view._path = view.Piece("지나갈 길", PathColor, -2).GetComponent<SpriteRenderer>();
             view._front = view.Piece("파면", new Color(0.69f, 0.40f, 0.14f, 0.60f), -2);
             view._frontRenderer = view._front.GetComponent<SpriteRenderer>();
             view._frontArt = frontArt;
@@ -45,8 +61,6 @@ namespace AniWay
                     view._ridges[i].localRotation = Quaternion.Euler(0, 0, -90f);
                 }
             }
-            for (int i = 0; i < view._grains.Length; i++)
-                view._grains[i] = view.Piece("흐르는 모래", new Color(1f, 0.85f, 0.55f, 0.72f), -2);
             root.SetActive(false);
             return view;
         }
@@ -68,6 +82,8 @@ namespace AniWay
             _span = span;
             _length = length;
             _thickness = thickness;
+            _flow = 0f;
+            PrepareMarks();
             if (_crest != null) FitCrest();
             gameObject.SetActive(true);
             Draw(0f, 0f, true);
@@ -82,6 +98,53 @@ namespace AniWay
             int repeats = Mathf.Max(1, Mathf.RoundToInt((_length - ends) / wave));
             _crestSize = new Vector2(art.rect.width / art.pixelsPerUnit, ends + wave * repeats);
             _crest.transform.localScale = new Vector3(1f, _length / _crestSize.y, 1f);
+        }
+
+        /// <summary>길의 크기에 맞는 수만큼 화살표와 가장자리 줄을 준비한다. 한 번 만든 것은 다음 파도에서 다시 쓴다.</summary>
+        void PrepareMarks()
+        {
+            _arrowRows = _data.PathArrow != null ? Mathf.Max(1, Mathf.FloorToInt(_length / ArrowRowHeight)) : 0;
+            _arrowColumns = Mathf.CeilToInt(_span / ArrowGap);
+            _edgeColumns = _data.PathEdge != null ? Mathf.CeilToInt(_span / EdgeGap) : 0;
+            int arrows = _arrowRows * _arrowColumns, count = arrows + _edgeColumns * 2;
+            while (_marks.Count < count) _marks.Add(Piece("길 표시", Color.white, -1).GetComponent<SpriteRenderer>());
+            for (int i = 0; i < _marks.Count; i++)
+            {
+                _marks[i].enabled = i < count;
+                _marks[i].sprite = i < arrows ? _data.PathArrow : _data.PathEdge;
+            }
+        }
+
+        /// <summary>파도 앞에 남은 길. 파도가 나아가면 그만큼 줄어든다.</summary>
+        void DrawPath(float distance, float show)
+        {
+            float from = distance + _thickness * 0.5f, left = Mathf.Max(0f, _span - from);
+            Place(_path.transform, from + left * 0.5f, 0f, left, _length, _sprite.bounds.size);
+            Color band = PathColor;
+            band.a = (_length < ArrowRowHeight * 2f ? PathColor.a : WholeRoomAlpha) * show;
+            _path.color = band;
+            _flow = Mathf.Repeat(_flow + Time.deltaTime * FlowSpeed, ArrowGap);
+            int next = 0;
+            for (int row = 0; row < _arrowRows; row++)
+                for (int i = 0; i < _arrowColumns; i++)
+                    PlaceMark(_marks[next++], i * ArrowGap + _flow, ((row + 0.5f) / _arrowRows - 0.5f) * _length, from, show);
+            float edge = _length * 0.5f - 0.06f;   // 줄이 띠의 바깥으로 나가지 않게 줄 두께의 절반만큼 안쪽
+            float edgeFlow = Mathf.Repeat(_flow, EdgeGap);
+            for (int i = 0; i < _edgeColumns; i++)
+            {
+                PlaceMark(_marks[next++], i * EdgeGap + edgeFlow, edge, from, show);
+                PlaceMark(_marks[next++], i * EdgeGap + edgeFlow, -edge, from, show);
+            }
+        }
+
+        // 그림은 늘리지 않고 자리만 옮긴다. 능선 그림(앞으로 0.75m)에 닿기 전에 사라진다.
+        void PlaceMark(SpriteRenderer mark, float x, float y, float from, float show)
+        {
+            float ahead = Mathf.Min(x - from - 0.7f, _span - 0.3f - x) / MarkFade;
+            mark.enabled = ahead > 0f;
+            if (ahead <= 0f) return;
+            mark.color = new Color(1f, 1f, 1f, Mathf.Clamp01(ahead) * MarkAlpha * show);
+            mark.transform.localPosition = new Vector3(x, y, 0f);
         }
 
         internal void Draw(float distance, float elapsed, bool warning)
@@ -102,16 +165,7 @@ namespace AniWay
                 }
             }
             else DrawRidges(distance, width, elapsed);
-            for (int i = 0; i < _grains.Length; i++)
-            {
-                int row = i % GrainRows, column = i / GrainRows;
-                float x = Mathf.Repeat((column + row * 0.37f) * _span / GrainColumns + elapsed * 2.1f, _span);
-                var grain = _grains[i];
-                bool ahead = x > distance + _thickness;
-                if (grain.gameObject.activeSelf != ahead) grain.gameObject.SetActive(ahead);
-                if (ahead) Place(grain, x, (row / (GrainRows - 1f) - 0.5f) * (_length - 0.12f),
-                    0.18f + (i % 3) * 0.08f, 0.055f, _sprite.bounds.size);
-            }
+            DrawPath(distance, warning ? Mathf.Clamp01(elapsed / FadeInSeconds) : 1f);
         }
 
         void DrawRidges(float distance, float width, float elapsed)

@@ -50,7 +50,7 @@ namespace AniWay
             }
 
             _random = new System.Random(_boss.Settings.Seed + 137);
-            _view = ScorpionSandWaveView.Create(_boss.Room.transform, _settings.GrainSprite, _settings.RidgeSprite, _settings.FrontArt);
+            _view = ScorpionSandWaveView.Create(_boss.Room.transform, _settings);
         }
 
         void OnDisable()
