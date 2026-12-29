@@ -1863,7 +1863,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.PlayerOverflowShieldFx
   _shieldFx:
     Prefab: {fileID: 609674189242570780, guid: 4f4941f1450f5b67bc80898d317bc323, type: 3}
-    Scale: 0.45
+    Scale: 1
 --- !u!1 &4018473628385039843
 GameObject:
   m_ObjectHideFlags: 0
