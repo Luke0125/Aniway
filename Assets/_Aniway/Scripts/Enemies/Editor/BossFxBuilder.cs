@@ -88,6 +88,7 @@ namespace AniWay
             go.transform.SetParent(root.transform, false);
             var text = go.AddComponent<TextMeshPro>();
             text.font = fx.Font;
+            text.fontSharedMaterial = UiAssetBuilder.LoadOrCreateOutlineMaterial(fx.Font);   // 밝은 바닥과 기둥 위에서도 읽히게 어두운 테두리
             text.fontSize = fx.TextSize;
             text.fontStyle = FontStyles.Bold;
             text.alignment = TextAlignmentOptions.Center;

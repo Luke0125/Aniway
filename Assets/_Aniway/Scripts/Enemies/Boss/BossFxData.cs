@@ -54,8 +54,10 @@ namespace AniWay
         public float PillarRingRadius = 1.5f;
         [Tooltip("{0} 자리에 정화 키 이름이 들어간다")]
         public string PillarPrompt = "[{0}] 정화";
-        [Tooltip("기둥 가운데에서 안내 글자까지의 높이(m)")]
-        public float PillarPromptHeight = 0.9f;
+        [Tooltip("기둥 밑둥에서 안내 글자까지의 높이(m). 유리관 바로 아래에 두어 깨끗해지는 모습을 가리지 않는다")]
+        public float PillarPromptHeight = 0.45f;
+        [Tooltip("기둥 안내 글자 크기(TextMeshPro 크기 — 10이면 약 1m)")]
+        public float PillarPromptSize = 3.2f;
 
         [Header("영구 기절")]
         [Tooltip("기절한 몸 위의 회색 덮개")]

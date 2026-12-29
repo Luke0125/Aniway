@@ -36,7 +36,8 @@ MonoBehaviour:
   PillarDoneColor: {r: 0.6, g: 0.9, b: 1, a: 1}
   PillarRingRadius: 1.5
   PillarPrompt: "[{0}] \uC815\uD654"
-  PillarPromptHeight: 0.9
+  PillarPromptHeight: 0.45
+  PillarPromptSize: 3.2
   StunTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.5}
   StarColor: {r: 1, g: 0.88, b: 0.3, a: 1}
   StarCount: 3

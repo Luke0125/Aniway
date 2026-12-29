@@ -181,14 +181,14 @@ namespace AniWay
             if (_boss.IsPermanentlyStunned)
             {
                 string line = IsPurifyingBody ? Percent(_channel.Progress) : string.Format(_fx.BodyPrompt, _key);
-                ShowPrompt(_boss.Position + Vector2.up * (_boss.Data.BodyRadius + _fx.TextHeight), _stunLabel + line);
+                ShowPrompt(_boss.Position + Vector2.up * (_boss.Data.BodyRadius + _fx.TextHeight), _stunLabel + line, _fx.TextSize);
                 return;
             }
             BossPillar pillar = _channel != null ? _channel.PillarInReach : null;
             if (pillar != null)
             {
                 string line = _channel.IsChanneling ? Percent(pillar.Progress) : string.Format(_fx.PillarPrompt, _key);
-                ShowPrompt((Vector2)pillar.transform.position + Vector2.up * _fx.PillarPromptHeight, line);
+                ShowPrompt((Vector2)pillar.transform.position + Vector2.up * _fx.PillarPromptHeight, line, _fx.PillarPromptSize);
                 return;
             }
             _prompt.gameObject.SetActive(false);
@@ -198,10 +198,11 @@ namespace AniWay
 
         string Percent(float progress) => string.Format(_fx.PurifyingText, Mathf.FloorToInt(progress * 100f));
 
-        void ShowPrompt(Vector2 at, string text)
+        void ShowPrompt(Vector2 at, string text, float size)
         {
             _prompt.gameObject.SetActive(true);
             _prompt.transform.position = at;
+            _prompt.fontSize = size;
             _prompt.text = text;
         }
 
