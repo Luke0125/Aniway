@@ -308,3 +308,10 @@
 - 플레이어·오염된 적·엘리트 동물 6종(여우·거북이·코뿔소·오리너구리·코브라·로드러너)의 동작 그림을 새로 그렸다. Anthropic Claude Code가 팀이 만든 서 있는 그림(`<동물>_Idle.png`)에서 머리와 몸, 등딱지, 꼬리 같은 조각을 가져오고, 다리·목·날개·결정은 직접 쓴 Python 코드(NumPy·Pillow)로 그려 동작마다 움직였다. 코브라의 납작한 머리는 팀의 대시 그림(`Cobra_Dash.png`)에서 가져왔다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
 - 선택 화면의 오염된 동물 그림 6장(`corrupted_<동물>.png`)과 도감의 적·엘리트 큰 그림(`Enemies.png`·`Elites.png`의 왼쪽 칸)도 이 적 그림으로 다시 만들었다. 큰 그림의 숲 바닥은 팀이 넣은 기존 그림의 것이다.
 - 공격 예고 시간과 판정, 속도, 발 위치는 그대로다. Unity 실기 확인은 아직 하지 않았다.
+
+## 타격감과 이펙트 그림 (2026-12-29)
+
+- 맞은 자리의 불꽃 10종(`Art/Fx/Hit`), 정화와 처치의 마지막 장면 24장(`Enemy_*_Purified.png`·`_Ash.png`와 엘리트), 전투 표시 그림(`combat_display.png`)을 새로 만들었다. Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그렸다. 마지막 장면은 이 저장소의 동물 그림에서 뽑았다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 늘려 쓰던 이펙트 11종도 같은 방법으로 게임 픽셀 크기로 새로 그렸다. 9종은 새 파일이고(`PlatypusPulse`, `TurtleSwap`, `CobraSwap`, `WindSwap`, `PlatypusSwap`, `EnemyVenomSpray`, `EnemyWaterBurst`, `EnemyDischarge`, `EnemyGust`), `WindGather.png`와 `BarrageBullet.png`는 팀이 제공받은 예전 그림을 바꾼 것이다.
+- 예전 막대 그림(`enemy_hp_frame.png`·`enemy_hp_fill.png`)은 더 쓰지 않아 지웠다.
+- 피해, 예고 시간, 판정은 그대로다. Unity 실기 확인은 아직 하지 않았다.

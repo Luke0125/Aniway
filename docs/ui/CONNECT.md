@@ -81,7 +81,7 @@
 - **키 글자(11/9, 플레이어 담당 파일을 꼭 필요한 줄만 고침):** 팀 키 변경(정화 Space·대시 왼쪽 Shift)에 맞춰, 화면 안내의 키 이름을 글자로 박지 않고 입력 설정에서 읽게 했다. 키를 또 바꿔도 안내가 따라간다.
   - `PlayerInputReader.KeyName("Player/Dash")` 함수를 더함(→ 'Shift'). 짧은 이름 규칙은 HUD 배지와 같다(`HudKeyLabel.ShortName`, 'Left Shift' → 'Shift').
   - 이 함수를 쓰게 고친 글자: `PlayerPurificationDisplay`('정화 (Space 유지)'), `PlayerHealthDisplay`('대시 준비(Shift)'), `RemainingSkillTestDisplay`('… / Shift 취소'), `PlayerFarewellTestDisplay`('Shift로 대시하세요'). 각 파일은 `_input` 칸 하나와 그 글자 줄만 바뀌었다.
-- **`DebugGui.Covered`(공용):** 시간은 흐르는데 화면을 덮는 판을 만들면 이 값을 켜 두는 동안 머리 위 막대·피해 숫자·안내 글자(IMGUI)가 숨는다. 지금은 Tab 요약이 쓴다. 시간을 멈추는 창은 지금처럼 저절로 숨는다.
+- **`DebugGui.Covered`(공용):** 시간은 흐르는데 화면을 덮는 판을 만들면 이 값을 켜 두는 동안 머리 위 막대·피해 숫자·안내 글자가 숨는다. 지금은 Tab 요약이 쓴다. 시간을 멈추는 창은 지금처럼 저절로 숨는다.
 - **`StageHudPartySlot`:** 새 HUD는 쓰지 않지만 작별 창의 예전 방식 코드(`StageFarewellPanel`의 `_cards`)가 쓰므로 남겨 두었다. `StageHudParty.SkillName`·`ElementName`도 그대로다.
 - **개발자 모드(`StageDeveloperPanel`):** `StageHudParty`를 찾아 글꼴만 가져오므로 그대로 돈다.
 - **알림(고치지 않음):** Play 중에 스크립트가 다시 컴파일되면 `PlayerInputReader.cs:53`·`PlayerAttackPreview.cs:42`(OnEnable)·`:95`(OnDisable)에서 NullReferenceException이 한 번 난다. 다시 불러올 때 `Awake`는 안 불리고 `OnEnable`만 다시 불려서다. 막으려면 `OnEnable`에서 `Awake` 값이 비었는지 확인하면 된다(플레이어 담당 판단).

@@ -119,6 +119,7 @@
 - **내 결정:** 이것들은 모두 `DebugGui`(공통 시험 표시 도구)로 그리는 IMGUI라서 모든 캔버스 위에 그려진다. `DebugGui`가 **시간이 멈춘 동안(=창이 떠 있는 동안) 그리지 않게** 한 곳만 고친다.
 - **누구 파일인가:** 우리 파일 — `DebugGui`(공통), 적 머리 위 HP 막대·피해 숫자(`EnemyHpBars`), 적 상태 글자(`EnemyStateLabels`). 개발 팀원 파일 — `PlayerBase`의 `PlayerHealthDisplay`(머리 위 HP)·`PlayerPurificationDisplay`('정화 (R 유지)'·음식 안내)·`PlayerPartyDisplay`·`PlayerSkillTestDisplay`·`RemainingSkillTestDisplay`·`PlayerTraitTestDisplay`. 개발 팀원 파일도 모두 `DebugGui`로만 그려서 **고치지 않고** 같이 숨는다.
 - **이유:** 이 게임에서 시간을 멈추는 것은 일시정지·버프·작별 창뿐이라, 창마다 따로 알리지 않아도 된다.
+- **바뀐 점(12/29):** 적 머리 위 막대와 피해 숫자, 데스롤 교대 안내는 HUD 아래의 캔버스로 옮겼다(`docs/enemy/HOW_IT_WORKS.md` 31절). 시간이 멈추면 숨는 것은 그대로다. 나머지 안내 글자는 아직 IMGUI다.
 
 ### P6. 게임 오버 때는?
 - **내 결정:** ESC 일시정지는 막고, 파티가 모두 쓰러지면 1초 뒤(시험값, `MenuData`의 Game Over Delay) 게임 오버 창을 띄운다. 일시정지와 같은 판에 제목 '게임 오버', 버튼은 다시하기·타이틀로 두 개. 뜨면 시간을 멈춘다. 게임 오버인지는 개발 팀원 코드의 알림(`PlayerPartyController.GameOver`)을 듣기만 한다. (11/8)
