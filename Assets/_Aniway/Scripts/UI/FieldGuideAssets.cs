@@ -14,7 +14,7 @@ namespace AniWay
         public ElementPalette Palette;
         public AnimalCardData[] Animals;
         public EnemyData[] Enemies;
-        public Sprite Food, Healing, Pillar, Defense;
+        public Sprite Food, PurifiedFood, Healing, Pillar, Defense;
         [Tooltip("키 이름을 읽어 올 조작 설정. 타이틀에서 연 도감에는 플레이어가 없어서 여기서 직접 읽는다")]
         public InputActionAsset Controls;
 

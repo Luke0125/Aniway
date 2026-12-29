@@ -293,7 +293,7 @@ namespace AniWay
             RewardHeader("잡몹", new Rect(979, 450, 133, 208), Cream);
             RewardHeader("보스", new Rect(979, 673, 133, 208), Cream);
             RewardCell(new Rect(1118, 450, 304, 208), "음식 획득", null, _art.Food, Gold);
-            RewardCell(new Rect(1434, 450, 304, 208), "HP 회복 및 음식", null, _art.Healing, Mint, _art.Food);
+            RewardCell(new Rect(1434, 450, 304, 208), "HP 회복 및 음식", null, _art.Healing, Mint, _art.PurifiedFood);
             RewardCell(new Rect(1118, 673, 304, 208), $"오염 효과 −{StageContamination.PenaltyRemovedPerKill}%p",
                 $"최저 {StageContamination.MinimumPenaltyPercent}%", _art.Defense, Gold);
             DrawContaminationReward();
@@ -355,7 +355,7 @@ namespace AniWay
         {
             Transform cell = Plate(_body, text, area).transform;
             Art(cell, "Reward Icon", new Rect(second == null ? 116 : 85, 36, 72, 65), icon, true);
-            if (second != null) Art(cell, "Additional Reward", new Rect(151, 36, 66, 65), second, true);
+            if (second != null) Art(cell, "Additional Reward", new Rect(153, 34, 66, 66), second, true);
             Label(cell, text, new Rect(9, 106, 286, 54), 31, color, TextAlignmentOptions.Center);
             if (detail != null)
                 Label(cell, detail, new Rect(9, 154, 286, 34), 23, Soft, TextAlignmentOptions.Center, false);
