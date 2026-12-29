@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 namespace AniWay
 {
+    [RequireComponent(typeof(CanvasRenderer))]   // 없으면 에디터에서 오류 없이 아무것도 안 그린다
     internal sealed class HudHealSparkles : MaskableGraphic
     {
         private static readonly Vector2[] Positions =

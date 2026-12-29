@@ -4,6 +4,7 @@ using UnityEngine.UI;
 namespace AniWay
 {
     /// <summary>전투 화면 가장자리에만 빛을 얹고 HUD와 입력은 가리지 않습니다.</summary>
+    [RequireComponent(typeof(CanvasRenderer))]   // 없으면 에디터에서 오류 없이 아무것도 안 그린다
     internal sealed class BlessingScreenFx : MaskableGraphic
     {
         private const int Segments = 32;

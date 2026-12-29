@@ -10,6 +10,7 @@ namespace AniWay
     /// 쓰는 법: 매 프레임 LateUpdate에서 Get()을 받아 Frame·Fill·Number·Word를 부른다. 부른 프레임에만 보이고, 부르지 않으면 사라진다.
     /// 그림은 한 장의 시트에서 잘라 메시 하나로 모아 한 번에 그리고, 낱말(TextMeshPro)은 만들어 둔 것을 다시 쓴다.
     /// 좌표는 화면 픽셀(왼쪽 아래가 0). 그림은 정수배로만 키우고 자리도 픽셀에 맞춰서 흐려지지 않는다.</summary>
+    [RequireComponent(typeof(CanvasRenderer))]   // 직접 만든 Graphic에는 저절로 붙지 않는다. 없으면 에디터에서 오류 없이 아무것도 안 그린다
     [DefaultExecutionOrder(2000)]   // 그리는 쪽(EnemyHpBars 1100 등)의 LateUpdate가 모두 끝난 뒤에 모은다
     internal sealed class CombatOverlay : MaskableGraphic
     {
