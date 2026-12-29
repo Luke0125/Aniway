@@ -59,6 +59,7 @@ namespace AniWay
         internal void UseDash() => _dashPressedAt = float.NegativeInfinity;
         internal void UseSkill() => _skillPressedAt = float.NegativeInfinity;
         internal void UseSwap() => _swapPressedAt = float.NegativeInfinity;
+        internal float EarlyPressSeconds => _earlyPressSeconds;
         private bool IsFresh(float pressedAt) => Time.time - pressedAt <= _earlyPressSeconds;
 
         // 화면 안내용 키 이름(예: "Player/Dash" → "Shift"). 입력 설정의 바인딩을 읽어서 키를 바꾸면 안내 글자도 따라간다.

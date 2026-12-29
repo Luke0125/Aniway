@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>플레이어 쪽 소리: 기본 공격 6종 · 대시 · 교대 · 맞음 · 게임 오버 · 고유 스킬 · 보호막 · 취소(감지 파동)·봉쇄(속박) ·
+    /// <summary>플레이어 쪽 소리: 기본 공격 6종 · 대시 · 교대·교대 공격 · 맞음·회복 · 게임 오버 · 고유 스킬 · 스킬 바꾸기·못 쓰는 스킬 · 보호막 · 취소(감지 파동)·봉쇄(속박) ·
     /// 작별(포식·귀향)·축복 · 정화(시작·똑딱·끊김) · 음식(줍기·먹기). 알림이 있는 것은 알림을 듣고, 알림이 없는 정화·음식은 매 프레임 상태를 본다.</summary>
     public sealed class PlayerSoundCues : SoundCuePart
     {
@@ -13,6 +13,10 @@ namespace AniWay
         TurtleShieldSkill _turtle;
         PlayerFoodPouch _pouch;
         int _food;
+        PlayerPartyController _party;
+        PlayerSkillController _skills;
+        PlayerSkillBehaviour _selected;
+        int _slot;
         PlayerPurification _purify;
         EnemyHealth _purifyTarget;
         bool _purifying;
@@ -26,6 +30,7 @@ namespace AniWay
             HookSkills(player);
             HookShield(player);
             HookFarewell(player);
+            HookState(player);
             _pouch = player.GetComponent<PlayerFoodPouch>();
             _food = _pouch != null ? _pouch.Count : 0;
             _purify = player.GetComponent<PlayerPurification>();
@@ -35,6 +40,9 @@ namespace AniWay
         protected override void OnUnwatch()
         {
             _traits = null;
+            _party = null;
+            _skills = null;
+            _selected = null;
             _shield = null;
             _turtle = null;
             _pouch = null;
@@ -97,6 +105,60 @@ namespace AniWay
                 health.HitAccepted += hurt;
                 UndoLater(() => health.HitAccepted -= hurt);
             }
+        }
+
+        // 교대 공격(들어온 동물의 스킬 소리를 작게) · 회복 · 못 쓰는 스킬을 누름. 스킬 바꾸기는 아래에서 매 프레임 본다
+        void HookState(GameObject player)
+        {
+            _party = player.GetComponent<PlayerPartyController>();
+            _skills = player.GetComponent<PlayerSkillController>();
+            _slot = -1;
+            if (_party != null)
+            {
+                PlayerPartyController party = _party;
+                System.Action<int, int> healed = (slot, before) => Play(Data.Heal);
+                party.HpRestored += healed;
+                UndoLater(() => party.HpRestored -= healed);
+            }
+            if (_skills != null)
+            {
+                PlayerSkillController skills = _skills;
+                System.Action refused = () => Play(Data.Deny);
+                skills.SkillRefused += refused;
+                UndoLater(() => skills.SkillRefused -= refused);
+            }
+            var swap = player.GetComponent<PlayerSwapAttack>();
+            if (swap != null)
+            {
+                System.Action hit = () => PlayAt(SwapSlot(), swap.LastAttackPosition, Data.SwapAttackVolume);
+                swap.AttackPerformed += hit;
+                UndoLater(() => swap.AttackPerformed -= hit);
+            }
+        }
+
+        SoundSlot SwapSlot()
+        {
+            PlayerAnimalState animal = _party != null ? _party.CurrentState : null;
+            if (animal == null) return null;
+            switch (animal.Data.Element)
+            {
+                case Element.Fire: return Data.FoxLand;
+                case Element.Earth: return Data.RhinoSlam;
+                case Element.Poison: return Data.CobraPop;
+                case Element.Water: return Data.EnemySplash;
+                case Element.Wind: return Data.WindStepDash;
+                default: return Data.PlatypusZap;
+            }
+        }
+
+        // 같은 동물로 있으면서 고른 스킬이 바뀌었을 때만(교대하면 스킬 목록이 새로 만들어진다)
+        void PollSkill()
+        {
+            if (_skills == null || _party == null) return;
+            PlayerSkillBehaviour now = _skills.SelectedSkill;
+            if (now != _selected && _slot == _party.CurrentSlotIndex && _selected != null) Play(Data.SkillSelect);
+            _selected = now;
+            _slot = _party.CurrentSlotIndex;
         }
 
         // 큰길달리기새 습성(대시 2연속·대시 피해)이 있으면 다른 대시 소리
@@ -198,6 +260,7 @@ namespace AniWay
         void LateUpdate()
         {
             if (!Watching) return;
+            PollSkill();
             if (_pouch != null)
             {
                 int now = _pouch.Count;

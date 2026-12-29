@@ -84,6 +84,7 @@ namespace AniWay
         {
             _session = new SettingsSession(GameSettings.Load(_data), SettingsValues.Defaults(_data));
             gameObject.SetActive(true);
+            UiSounds.Open();
             _keys?.BeginEdit();
             _tabs.Show(0);
             ShowValues();
@@ -134,6 +135,7 @@ namespace AniWay
             _keys?.EndEdit();
             _session = null;
             gameObject.SetActive(false);
+            UiSounds.Back();
         }
 
         void ShowValues()

@@ -38,6 +38,7 @@ namespace AniWay
         float _spawnedAt;
         float _pendingStagger;
         bool _enraged;
+        int _strikes;   // 지금 패턴에서 나간 타격 수(이어지는 공격 알림에 쓴다)
         BossBurrowEffect _burrowEffect;
         Vector2 _burrowOrigin;
         MotionDirection _motionDirection;
@@ -118,6 +119,8 @@ namespace AniWay
         public event Action WeakenStarted;
         internal static event Action<BossBrain, BossPatternData, BossCast, float> AnyTelegraphed;
         internal static event Action<BossBrain, BossPatternData, BossCast> AnyAttackPerformed;
+        /// <summary>한 패턴 안에서 이어지는 공격이 나간 순간(엇갈린 집게의 두 번째, 꼬리 찍기의 두 번째·세 번째…). 숫자는 몇 번째 타격인지(2부터).</summary>
+        internal static event Action<BossBrain, BossPatternData, int> AnyFollowUpPerformed;
         internal static event Action<BossBrain, BossAreaPattern> AnyBurrowTravelStarted;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -125,6 +128,7 @@ namespace AniWay
         {
             AnyTelegraphed = null;
             AnyAttackPerformed = null;
+            AnyFollowUpPerformed = null;
             AnyBurrowTravelStarted = null;
         }
 
@@ -383,6 +387,7 @@ namespace AniWay
             Current = State.Attack;
             _tailPhaseStartedAt = Time.time;
             pattern.Perform(this, cast);
+            _strikes = 1;
             AnyAttackPerformed?.Invoke(this, pattern, cast);
             if (pattern is ScorpionSequencePattern sequence)
             {
@@ -403,6 +408,7 @@ namespace AniWay
         {
             HideTelegraphs();
             Current = State.Attack;
+            AnyFollowUpPerformed?.Invoke(this, CurrentPattern, ++_strikes);
         }
 
         internal void MoveSequenceBody(Vector2 position)

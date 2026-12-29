@@ -84,6 +84,7 @@ namespace AniWay
             Resize();
             EventSystem.current?.SetSelectedGameObject(null);
             Show(Page.Run);
+            UiSounds.Open();
 
             if (pauseGameplay)
             {
@@ -99,6 +100,7 @@ namespace AniWay
             if (!IsOpen) return;
             EventSystem.current?.SetSelectedGameObject(null);
             gameObject.SetActive(false);
+            UiSounds.Back();
         }
 
         private void OnDisable()

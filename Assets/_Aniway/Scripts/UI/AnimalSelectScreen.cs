@@ -103,6 +103,7 @@ namespace AniWay
             var foes = new List<PlayerAnimalData>();
             foreach (int i in _selection.Unpicked()) foes.Add(_animals[i].Animal);
             RunSetup.Set(party, foes);
+            UiSounds.Confirm();
             SceneFader.Load(_data.FirstScene);
         }
 

@@ -36,7 +36,12 @@ namespace AniWay
             if (_button.targetGraphic != null) _button.targetGraphic.color = interactable ? Color.white : _disabledTint;
         }
 
-        public void OnPointerEnter(PointerEventData eventData) => ShowBorder(_button.interactable);
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            ShowBorder(_button.interactable);
+            if (_button.IsInteractable()) UiSounds.Hover();
+        }
+
         public void OnPointerExit(PointerEventData eventData) => ShowBorder(false);
 
         // 누르면 EventSystem이 이 버튼을 '선택됨'으로 남겨 두는데, 마우스로만 조작하므로 바로 지운다

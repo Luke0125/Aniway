@@ -3,7 +3,7 @@ using UnityEngine.Audio;
 
 namespace AniWay
 {
-    /// <summary>소리 데이터 한 곳: 순간(칸)마다 파일·음량·높이 흔들기, 배경 음악 6곡, 믹서 그룹. 모두 시험값이라 Inspector에서 바꾼다.
+    /// <summary>소리 데이터 한 곳: 순간(칸)마다 파일 몇 가지·음량·높이 흔들기·중요도, 보스 공격과 목소리, 배경 음악 6곡, 믹서 그룹. 모두 시험값이라 Inspector에서 바꾼다.
     /// Resources 폴더에 두어 이름으로 읽는다(SfxPlayer·MusicPlayer·SoundCues). 파일은 메뉴 AniWay → 소리 데이터 만들기가 이름으로 채운다.</summary>
     [CreateAssetMenu(menuName = "AniWay/소리 데이터", fileName = ResourceName)]
     public class SoundData : ScriptableObject
@@ -31,6 +31,13 @@ namespace AniWay
         [Min(1)] public int HeavyHitDamage = 20;
         [Tooltip("정화하는 동안 '똑딱' 소리 간격(초)")]
         [Min(0.05f)] public float PurifyPulseInterval = 0.25f;
+
+        [Tooltip("지금 동물의 HP가 이 비율 아래면 싸우는 동안 심장 소리를 낸다. 0이면 끈다")]
+        [Range(0f, 1f)] public float LowHpRatio = 0.25f;
+        [Tooltip("심장 소리 간격(초)")]
+        [Min(0.3f)] public float LowHpInterval = 1.1f;
+        [Tooltip("교대 공격: 들어온 동물의 스킬 소리를 이만큼 작게 낸다")]
+        [Range(0f, 1f)] public float SwapAttackVolume = 0.55f;
 
         [Header("기본 공격")]
         public SoundSlot AttackFox = Jittered(), AttackRhino = Jittered(), AttackCobra = Jittered();
@@ -78,6 +85,15 @@ namespace AniWay
         public SoundSlot CobraPop = new SoundSlot();
         public SoundSlot TurtleShield = new SoundSlot(), ShieldHit = new SoundSlot(), ShieldBreak = new SoundSlot();
 
+        [Header("플레이어 상태·조작")]
+        public SoundSlot Heal = new SoundSlot { MinGap = 0.25f };
+        [Tooltip("HP가 적을 때의 심장 소리(LowHpRatio·LowHpInterval)")]
+        public SoundSlot LowHp = new SoundSlot();
+        [Tooltip("Q·E로 스킬을 바꿀 때")]
+        public SoundSlot SkillSelect = new SoundSlot();
+        [Tooltip("스킬을 눌렀지만 아직 쓸 수 없을 때(재사용 대기·포만감 부족)")]
+        public SoundSlot Deny = new SoundSlot { MinGap = 0.2f };
+
         [Header("정화·음식")]
         public SoundSlot PurifyStart = new SoundSlot(), PurifyPulse = new SoundSlot(), PurifyCancel = new SoundSlot();
         [Tooltip("잡몹 정화 완료·기둥 하나 정화 완료")]
@@ -85,9 +101,15 @@ namespace AniWay
         public SoundSlot Eat = new SoundSlot(), Pickup = new SoundSlot();
 
         [Header("방·보스·드론")]
-        [Tooltip("보스 방 문이 닫힐 때·열릴 때")]
+        [Tooltip("전투 방·보스 방 문이 닫힐 때 / 나가는 문이 열릴 때")]
         public SoundSlot DoorLock = new SoundSlot(), DoorOpen = new SoundSlot();
         public SoundSlot StageStart = new SoundSlot();
+        [Tooltip("웨이브가 시작될 때마다")]
+        public SoundSlot WaveStart = new SoundSlot();
+        [Tooltip("전투 방의 적을 모두 처리했을 때")]
+        public SoundSlot RoomClear = new SoundSlot();
+        [Tooltip("잡몹이 나타날 때(여럿이 한꺼번에 나와도 짧은 간격으로 몇 번만)")]
+        public SoundSlot EnemyAppear = new SoundSlot { MinGap = 0.09f };
         public SoundSlot BossIntro = new SoundSlot();
         [Tooltip("보스 약해짐(35%)")]
         public SoundSlot BossBreak = new SoundSlot();
@@ -97,9 +119,52 @@ namespace AniWay
         [Tooltip("드론 파괴(쓰러뜨림·보스가 치움)")]
         public SoundSlot Explosion = new SoundSlot();
 
+        [Header("잡몹 공격이 나가는 순간 — 예고 소리와 짝")]
+        [Tooltip("할퀴기·뿔 휘두르기·쪼기")]
+        public SoundSlot EnemySwing = new SoundSlot();
+        [Tooltip("돌진")]
+        public SoundSlot EnemyCharge = new SoundSlot();
+        [Tooltip("독니·전기 산탄 같은 날아가는 탄")]
+        public SoundSlot EnemyShot = new SoundSlot();
+        [Tooltip("독액 뿜기")]
+        public SoundSlot EnemySpit = new SoundSlot();
+        [Tooltip("물방울 던지기")]
+        public SoundSlot EnemyThrow = new SoundSlot();
+        [Tooltip("범위 공격이 터지는 순간: 불 / 물 / 전기")]
+        public SoundSlot EnemyFire = new SoundSlot(), EnemySplash = new SoundSlot(), EnemyZap = new SoundSlot();
+        public SoundSlot DroneLaser = new SoundSlot();
+
+        [Header("보스 공격 — 패턴마다 한 칸")]
+        public BossAttackSounds[] BossAttacks = new BossAttackSounds[0];
+        [Tooltip("보스의 목소리: 싸움이 시작될 때, 약해질 때, 기절할 때")]
+        public BossVoiceSounds[] BossVoices = new BossVoiceSounds[0];
+
+        [Header("메뉴")]
+        public SoundSlot UiHover = new SoundSlot();
+        public SoundSlot UiOpen = new SoundSlot(), UiBack = new SoundSlot();
+        [Tooltip("버프·작별·출발처럼 되돌릴 수 없는 선택을 마쳤을 때")]
+        public SoundSlot UiConfirm = new SoundSlot();
+        public SoundSlot Achievement = new SoundSlot();
+
         [Header("작별·게임 오버")]
         public SoundSlot Devour = new SoundSlot(), Homecoming = new SoundSlot(), Blessing = new SoundSlot();
         public SoundSlot GameOver = new SoundSlot();
+
+        /// <summary>그 패턴의 소리 묶음. 없으면 null(조용하다).</summary>
+        internal BossAttackSounds SoundsOf(BossPatternData pattern)
+        {
+            if (pattern == null) return null;
+            foreach (BossAttackSounds sounds in BossAttacks)
+                if (sounds.Pattern == pattern) return sounds;
+            return null;
+        }
+
+        internal SoundSlot VoiceOf(EnemyData boss)
+        {
+            foreach (BossVoiceSounds voice in BossVoices)
+                if (voice.Boss == boss && boss != null) return voice.Voice;
+            return null;
+        }
 
         // 자주 나는 소리(기본 공격·맞음)는 높이를 조금씩 흔든다(0.92~1.08)
         static SoundSlot Jittered() => new SoundSlot { PitchJitter = 0.08f };

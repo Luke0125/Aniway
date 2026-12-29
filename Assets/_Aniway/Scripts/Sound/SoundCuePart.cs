@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>소리 연결 담당(PlayerSoundCues·WorldSoundCues)의 공통 틀. SoundCues가 씬마다 Watch로 플레이어(없으면 null)를 넘긴다.
+    /// <summary>소리 연결 담당(PlayerSoundCues·WorldSoundCues·AttackSoundCues)의 공통 틀. SoundCues가 씬마다 Watch로 플레이어(없으면 null)를 넘긴다.
     /// 담당은 게임의 알림만 듣고 소리 칸을 낸다(관찰자 — 게임 규칙은 그대로). 알림에 걸 때 '뗄 방법'을 같이 적어 두면 Unwatch가 한꺼번에 뗀다.</summary>
     public abstract class SoundCuePart : MonoBehaviour
     {
@@ -39,7 +39,10 @@ namespace AniWay
         /// <summary>알림에서 뗄 방법을 적어 둔다(예: () => dash.DashStarted -= OnDash).</summary>
         protected void UndoLater(System.Action undo) => _undo.Add(undo);
 
-        protected static void Play(SoundSlot slot) => SfxPlayer.Play(slot);
+        protected static void Play(SoundSlot slot, float volume = 1f, float delay = 0f) => SfxPlayer.Play(slot, volume, delay);
+
+        /// <summary>월드의 그 자리에서 난 소리(왼쪽·오른쪽, 화면 밖이면 작게).</summary>
+        protected static void PlayAt(SoundSlot slot, Vector2 at, float volume = 1f) => SfxPlayer.PlayAt(slot, at, volume);
 
         /// <summary>정화 소리: 시작 → 간격마다 '똑딱' → 끝났는데 대상이 남아 있으면 '끊김'(다 끝낸 정화는 '정화 완료'가 따로 난다).</summary>
         protected void PurifySounds(bool on, ref bool wasOn, ref float nextPulse, bool targetStillThere)

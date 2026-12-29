@@ -91,6 +91,7 @@ namespace AniWay
                 }
             }
             _window.SetActive(true);
+            UiSounds.Open();
             Select(0);
             Canvas.ForceUpdateCanvases();
             _scroll.verticalNormalizedPosition = 1f;
@@ -122,6 +123,7 @@ namespace AniWay
         {
             if (!_window.activeSelf) return;
             _window.SetActive(false);
+            UiSounds.Back();
             if (EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(_previousSelection != null && _previousSelection.activeInHierarchy
                     ? _previousSelection : null);
@@ -165,6 +167,7 @@ namespace AniWay
             _toastName.text = entry.Title;
             _toastRemaining = 2.5f;
             _toast.SetActive(true);
+            UiSounds.Achievement();
         }
     }
 }

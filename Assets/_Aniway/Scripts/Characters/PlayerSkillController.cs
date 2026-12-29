@@ -39,6 +39,8 @@ namespace AniWay
         public float CooldownRemaining => _skillBehaviour != null
             ? GetCooldownRemaining(_skillBehaviour.SkillId) : 0f;
         public event Action<PlayerSkillBehaviour> SkillUsed;
+        /// <summary>스킬을 눌렀지만 재사용 대기가 남았거나 포만감이 모자라 나가지 않았다(화면·소리로 알려 줄 때 쓴다).</summary>
+        internal event Action SkillRefused;
 
         internal void RearmGallerySkill()
         {
@@ -80,11 +82,22 @@ namespace AniWay
                 TryCycleSkill(_input.PreviousSkillPressedThisFrame) && !_input.SkillPressedThisFrame)
                 _input.UseSkill();
             // 쓰는 중인 스킬을 다시 누르는 조작(대지 돌진 멈추기)은 누른 순간에만 받습니다.
-            if (!_input.SkillRequested || (IsBusy && !_input.SkillPressedThisFrame) || !TryUseSelectedSkill()) return;
+            if (!_input.SkillRequested || (IsBusy && !_input.SkillPressedThisFrame)) return;
+            bool refused = _input.SkillPressedThisFrame && IsRefused();   // 쓰기 전에 본다(쓰고 나면 대기가 시작된다)
+            if (!TryUseSelectedSkill())
+            {
+                if (refused) SkillRefused?.Invoke();
+                return;
+            }
             _input.UseSkill();
             // 스킬보다 먼저 눌러 둔 대시가 방금 시작한 돌진을 취소하지 않게 합니다.
             _input.UseDash();
         }
+
+        // 지금은 물론이고 일찍 누른 입력을 기억하는 시간 안에도 나갈 수 없는가
+        private bool IsRefused() =>
+            !_input.GameplayBlocked && !IsBusy && _skillBehaviour != null && (_party == null || !_party.IsGameOver) &&
+            (CooldownRemaining > _input.EarlyPressSeconds || !_satiety.CanSpend(GetSatietyCost(_skillBehaviour)));
 
         public float GetCooldownRemaining(string skillId)
         {

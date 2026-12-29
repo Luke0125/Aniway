@@ -11,12 +11,15 @@ namespace AniWay
         const string ObjectName = "MusicPlayer (배경 음악 · 자동 생성)";
         const string TitleScene = "Title";
         const int LastStage = 3;
+        const float DuckInSeconds = 0.08f, DuckOutSeconds = 0.9f;   // 끝까지 줄이는 데 / 되돌리는 데 걸리는 시간
 
         static MusicPlayer _instance;
 
         SoundData _data;
         AudioSource _current, _previous;   // 지금 커지는 곡 / 줄어드는 곡
         float _fade = 1f, _fadeSeconds = 1f, _previousStart;
+        float _currentLevel, _previousLevel;            // 줄이기 전의 크기(엇갈려 바꾸기만 반영)
+        float _duck = 1f, _duckTo = 1f, _duckUntil;     // 큰 소리가 나는 동안 곱하는 값. 설정 창의 음량(믹서)과는 따로다
         AudioClip _playing;
         bool _started;
 
@@ -73,6 +76,26 @@ namespace AniWay
                 StartFade(want, gameOver ? _data.GameOverFadeSeconds : _data.CrossfadeSeconds);
             }
             AdvanceFade(Time.unscaledDeltaTime);   // 일시정지(시간 0) 중에도 바뀐다
+            AdvanceDuck(Time.unscaledDeltaTime);
+            _current.volume = _currentLevel * _duck;
+            _previous.volume = _previousLevel * _duck;
+        }
+
+        /// <summary>큰 소리(보스 등장·약해짐·쓰러짐 등)가 잘 들리게 seconds초 동안 음악을 줄인다. depth 0.6 = 40%만 남긴다.</summary>
+        internal static void Duck(float depth, float seconds)
+        {
+            if (_instance == null) return;
+            float now = Time.unscaledTime;
+            float to = 1f - Mathf.Clamp01(depth);
+            _instance._duckTo = now < _instance._duckUntil ? Mathf.Min(_instance._duckTo, to) : to;
+            _instance._duckUntil = Mathf.Max(_instance._duckUntil, now + seconds);
+        }
+
+        // 줄일 때는 빠르게, 돌아올 때는 천천히
+        void AdvanceDuck(float dt)
+        {
+            bool on = Time.unscaledTime < _duckUntil;
+            _duck = Mathf.MoveTowards(_duck, on ? _duckTo : 1f, dt / (on ? DuckInSeconds : DuckOutSeconds));
         }
 
         AudioClip ChooseTrack()
@@ -124,9 +147,11 @@ namespace AniWay
             _started = true;
             _playing = next;
             (_current, _previous) = (_previous, _current);
-            _previousStart = _previous.volume;
+            _previousStart = _currentLevel;
             _current.Stop();
             _current.clip = next;
+            _currentLevel = 0f;
+            _previousLevel = _previousStart;
             _current.volume = 0f;
             if (next != null) _current.Play();
             _fadeSeconds = Mathf.Max(0.01f, seconds);
@@ -137,12 +162,12 @@ namespace AniWay
         {
             if (_fade >= 1f)
             {
-                if (_playing != null) _current.volume = _data.MusicVolume;   // 플레이 중에 Inspector에서 음량을 바꿔도 바로 들리게
+                if (_playing != null) _currentLevel = _data.MusicVolume;   // 플레이 중에 Inspector에서 음량을 바꿔도 바로 들리게
                 return;
             }
             _fade = Mathf.Min(1f, _fade + dt / _fadeSeconds);
-            _current.volume = _playing != null ? _data.MusicVolume * _fade : 0f;
-            _previous.volume = _previousStart * (1f - _fade);
+            _currentLevel = _playing != null ? _data.MusicVolume * _fade : 0f;
+            _previousLevel = _previousStart * (1f - _fade);
             if (_fade >= 1f) _previous.Stop();
         }
     }

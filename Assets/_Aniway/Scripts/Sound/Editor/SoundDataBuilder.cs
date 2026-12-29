@@ -7,17 +7,20 @@ using static AniWay.EnemyTestDataBuilder;
 namespace AniWay
 {
     /// <summary>메뉴 'AniWay → 소리 데이터 만들기'(에디터 전용). 다시 눌러도 같은 결과다 — 빈 칸만 채워서 Inspector에서 바꾼 파일·음량은 그대로 둔다.
-    /// ① Audio/Sfx(*.wav)·Audio/Music(*.ogg) 가져오기 설정(효과음 Decompress On Load, 배경 음악 Streaming)
-    /// → ② Resources의 SoundData를 만들고 빈 칸을 파일 이름으로 채운다 → ③ 믹서 그룹(SFX·BGM) → ④ 메뉴 데이터의 클릭 소리를 click.wav로.</summary>
+    /// ① Audio/Sfx·Audio/Music(*.ogg) 가져오기 설정(효과음 Decompress On Load, 배경 음악 Streaming)
+    /// → ② Resources의 SoundData를 만들고 빈 칸을 파일 이름으로 채운다 → ③ 믹서 그룹(SFX·BGM) → ④ 메뉴 데이터의 클릭 소리를 click으로.
+    /// 같은 순간의 다른 소리는 이름 뒤에 _2, _3을 붙여 두면 함께 들어간다(예: hit, hit_2, hit_3).</summary>
     static class SoundDataBuilder
     {
         const string Title = "소리 데이터 만들기";
         const string SfxFolder = "Assets/_Aniway/Audio/Sfx";
         const string MusicFolder = "Assets/_Aniway/Audio/Music";
-        const string DataFolder = "Assets/_Aniway/ScriptableObjects/Sound/Resources";
+        const string DataFolder = "Assets/_Aniway/Scenes/ScriptableObjects/Sound/Resources";
+        const string EnemyFolder = "Assets/_Aniway/Scenes/ScriptableObjects/Enemies";
+        const int MaxVariations = 6;
         const string OldClick = "Click_Temp";
 
-        // 칸(SoundData의 이름) → 파일(Audio/Sfx/이름.wav). 더 좋은 소리로 바꿀 때는 같은 이름으로 파일만 갈아 끼운다
+        // 칸(SoundData의 이름) → 파일(Audio/Sfx/이름.ogg 또는 .wav). 더 좋은 소리로 바꿀 때는 같은 이름으로 파일만 갈아 끼운다
         static readonly (string slot, string file)[] Slots =
         {
             ("AttackFox", "atk_fox"), ("AttackRhino", "atk_rhino"), ("AttackCobra", "atk_cobra"),
@@ -36,6 +39,35 @@ namespace AniWay
             ("BossIntro", "boss_intro"), ("BossBreak", "boss_break"), ("BossDown", "boss_down"),
             ("DroneSpawn", "drone_spawn"), ("Explosion", "explosion"),
             ("Devour", "devour"), ("Homecoming", "homecoming"), ("Blessing", "blessing"), ("GameOver", "game_over"),
+            ("Heal", "heal"), ("LowHp", "low_hp"), ("SkillSelect", "skill_select"), ("Deny", "deny"),
+            ("WaveStart", "wave_start"), ("RoomClear", "room_clear"), ("EnemyAppear", "enemy_appear"),
+            ("EnemySwing", "enemy_swing"), ("EnemyCharge", "enemy_charge"), ("EnemyShot", "enemy_shot"), ("EnemySpit", "enemy_spit"),
+            ("EnemyThrow", "enemy_throw"), ("EnemyFire", "enemy_fire"), ("EnemySplash", "enemy_splash"), ("EnemyZap", "enemy_zap"),
+            ("DroneLaser", "drone_laser"),
+            ("UiHover", "ui_hover"), ("UiOpen", "ui_open"), ("UiBack", "ui_back"), ("UiConfirm", "ui_confirm"), ("Achievement", "achievement"),
+        };
+
+        // 보스 패턴(Enemies/Boss/이름.asset) → 순간(BossAttackSounds의 칸)과 파일
+        static readonly (string pattern, (string moment, string file)[] sounds)[] BossAttacks =
+        {
+            ("Pattern_Syringe", new[] { ("Strike", "researcher_shot") }),
+            ("Pattern_Barrage", new[] { ("Strike", "researcher_device"), ("EachShot", "researcher_bullet") }),
+            ("Pattern_GasCan", new[] { ("Strike", "enemy_throw"), ("Landed", "gas_can") }),
+            ("Pattern_Crocodile_Mud", new[] { ("Strike", "croc_mud"), ("Second", "mud_burst"), ("Landed", "enemy_splash") }),
+            ("Pattern_Crocodile_Ambush", new[] { ("Warn", "croc_dive"), ("Strike", "croc_emerge") }),
+            ("Pattern_Crocodile_Roll", new[] { ("Strike", "croc_roll") }),
+            ("Pattern_Crocodile_Bite", new[] { ("Strike", "croc_bite") }),
+            ("Pattern_Crocodile_Tail", new[] { ("Strike", "croc_tail") }),
+            ("Pattern_Scorpion_Claws", new[] { ("Strike", "scorp_claw"), ("Second", "scorp_claw") }),
+            ("Pattern_Scorpion_StingFan", new[] { ("Strike", "scorp_sting"), ("Second", "scorp_sting") }),
+            ("Pattern_Scorpion_SandRidge", new[] { ("Strike", "scorp_dig"), ("Second", "scorp_erupt") }),
+            ("Pattern_Scorpion_TailStomp", new[] { ("Strike", "scorp_stomp"), ("Second", "scorp_stomp"), ("Third", "scorp_stomp_heavy") }),
+        };
+
+        // 보스(Enemies/이름.asset) → 목소리 파일
+        static readonly (string boss, string file)[] BossVoices =
+        {
+            ("Enemy_Researcher", "researcher_alarm"), ("Enemy_Crocodile", "croc_roar"), ("Enemy_Scorpion", "scorp_hiss"),
         };
 
         // 배경 음악 칸 → 파일(Audio/Music/이름.ogg)
@@ -60,7 +92,8 @@ namespace AniWay
                 SoundData data = LoadOrCreate<SoundData>(DataFolder, SoundData.ResourceName, d => { });
                 var so = new SerializedObject(data);
                 int linked = 0;
-                foreach (var (slot, file) in Slots) linked += Link(so.FindProperty(slot + ".Clip"), $"{SfxFolder}/{file}.wav", slot);
+                foreach (var (slot, file) in Slots) linked += LinkSlot(so.FindProperty(slot), file, slot);
+                linked += LinkBossAttacks(so.FindProperty("BossAttacks")) + LinkBossVoices(so.FindProperty("BossVoices"));
                 foreach (var (field, file) in Music) linked += Link(so.FindProperty(field), $"{MusicFolder}/{file}.ogg", field);
                 var mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>(UiAssetBuilder.MixerPath);
                 if (mixer == null) throw new System.InvalidOperationException("믹서가 없다: " + UiAssetBuilder.MixerPath);
@@ -70,7 +103,7 @@ namespace AniWay
                 EditorUtility.SetDirty(data);
                 AssetDatabase.SaveAssetIfDirty(data);
                 bool click = SetClickSound();
-                Debug.Log($"[{Title}] 완료 — 칸 {Slots.Length}개·음악 {Music.Length}곡 · 빈 칸 {linked}개 채움 · 클릭 소리 {(click ? "click.wav로 바꿈" : "그대로")} · 데이터 {AssetDatabase.GetAssetPath(data)}", data);
+                Debug.Log($"[{Title}] 완료 — 칸 {Slots.Length}개·음악 {Music.Length}곡 · 빈 칸 {linked}개 채움 · 클릭 소리 {(click ? "click으로 바꿈" : "그대로")} · 데이터 {AssetDatabase.GetAssetPath(data)}", data);
             }
             catch (System.Exception e)
             {
@@ -97,6 +130,69 @@ namespace AniWay
             }
         }
 
+        // 칸의 파일이 비어 있을 때만 이름.ogg와 이름_2, 이름_3 …을 채운다(채웠으면 1)
+        static int LinkSlot(SerializedProperty slot, string file, string name)
+        {
+            if (slot == null) throw new System.InvalidOperationException("SoundData에 칸이 없다: " + name);
+            if (Link(slot.FindPropertyRelative("Clip"), FindSfx(file), name, file) == 0) return 0;
+            SerializedProperty more = slot.FindPropertyRelative("Variations");
+            more.ClearArray();
+            for (int i = 2; i <= MaxVariations; i++)
+            {
+                AudioClip clip = FindSfx(file + "_" + i);
+                if (clip == null) break;
+                more.InsertArrayElementAtIndex(more.arraySize);
+                more.GetArrayElementAtIndex(more.arraySize - 1).objectReferenceValue = clip;
+            }
+            return 1;
+        }
+
+        static AudioClip FindSfx(string file)
+        {
+            var clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{SfxFolder}/{file}.ogg");
+            return clip != null ? clip : AssetDatabase.LoadAssetAtPath<AudioClip>($"{SfxFolder}/{file}.wav");
+        }
+
+        static int LinkBossAttacks(SerializedProperty attacks)
+        {
+            int linked = 0;
+            foreach (var (pattern, sounds) in BossAttacks)
+            {
+                SerializedProperty item = FindOrAdd(attacks, "Pattern", $"{EnemyFolder}/Boss/{pattern}.asset", "Warn", "Strike", "Second", "Third", "EachShot", "Landed");
+                foreach (var (moment, file) in sounds) linked += LinkSlot(item.FindPropertyRelative(moment), file, pattern + "." + moment);
+            }
+            return linked;
+        }
+
+        static int LinkBossVoices(SerializedProperty voices)
+        {
+            int linked = 0;
+            foreach (var (boss, file) in BossVoices)
+                linked += LinkSlot(FindOrAdd(voices, "Boss", $"{EnemyFolder}/{boss}.asset", "Voice").FindPropertyRelative("Voice"), file, boss);
+            return linked;
+        }
+
+        // 목록에서 그 데이터의 줄을 찾고, 없으면 빈 줄을 하나 늘린다. 늘린 줄은 앞줄을 그대로 베끼므로 소리 칸을 비우고 기본값을 넣는다
+        static SerializedProperty FindOrAdd(SerializedProperty list, string key, string assetPath, params string[] slots)
+        {
+            var target = AssetDatabase.LoadAssetAtPath<ScriptableObject>(assetPath);
+            if (target == null) throw new System.InvalidOperationException("찾지 못했다: " + assetPath);
+            for (int i = 0; i < list.arraySize; i++)
+                if (list.GetArrayElementAtIndex(i).FindPropertyRelative(key).objectReferenceValue == target) return list.GetArrayElementAtIndex(i);
+            list.InsertArrayElementAtIndex(list.arraySize);
+            SerializedProperty added = list.GetArrayElementAtIndex(list.arraySize - 1);
+            foreach (string name in slots)
+            {
+                SerializedProperty slot = added.FindPropertyRelative(name);
+                slot.FindPropertyRelative("Clip").objectReferenceValue = null;
+                slot.FindPropertyRelative("Variations").ClearArray();
+                slot.FindPropertyRelative("Volume").floatValue = 1f;
+                slot.FindPropertyRelative("MinGap").floatValue = 0.03f;
+            }
+            added.FindPropertyRelative(key).objectReferenceValue = target;
+            return added;
+        }
+
         // 칸이 비어 있을 때만 채운다(채웠으면 1)
         static int Link(SerializedProperty property, string clipPath, string name) =>
             Link(property, AssetDatabase.LoadAssetAtPath<AudioClip>(clipPath), name, clipPath);
@@ -110,11 +206,11 @@ namespace AniWay
             return 1;
         }
 
-        // 메뉴 데이터의 클릭 소리: 비었거나 예전 임시 소리(Click_Temp)일 때만 click.wav로 바꾼다(Inspector에서 고른 다른 소리는 그대로)
+        // 메뉴 데이터의 클릭 소리: 비었거나 예전 임시 소리(Click_Temp)일 때만 click으로 바꾼다(Inspector에서 고른 다른 소리는 그대로)
         static bool SetClickSound()
         {
             MenuData menu = UiAssetBuilder.LoadOrCreateMenuData();
-            var click = AssetDatabase.LoadAssetAtPath<AudioClip>($"{SfxFolder}/click.wav");
+            AudioClip click = FindSfx("click");
             if (click == null || menu.ClickSound == click) return false;
             if (menu.ClickSound != null && menu.ClickSound.name != OldClick) return false;
             var so = new SerializedObject(menu);

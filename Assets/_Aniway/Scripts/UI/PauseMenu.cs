@@ -113,6 +113,7 @@ namespace AniWay
             if (_input != null) _input.SetGameplayBlocked(this, true);
             IsOpen = true;
             _window.SetActive(true);
+            UiSounds.Open();
         }
 
         private void Close()
@@ -120,6 +121,7 @@ namespace AniWay
             if (_guide != null) _guide.Close();
             if (!IsOpen) return;
             IsOpen = false;
+            if (isActiveAndEnabled) UiSounds.Back();   // 씬이 바뀌어 꺼질 때는 조용히
             _confirm.Close();
             _window.SetActive(false);
             if (Time.timeScale == 0f) Time.timeScale = _previousTimeScale;

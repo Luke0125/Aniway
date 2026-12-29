@@ -61,6 +61,7 @@ namespace AniWay
             IsOpen = true;
             _window.SetActive(true);
             Refresh();
+            UiSounds.Open();
             return true;
         }
 
@@ -119,6 +120,7 @@ namespace AniWay
             BuffData buff = _offer[_selected];
             Action chosen = _chosen;
             Close();
+            UiSounds.Confirm();
             _buffs.Add(buff);
             chosen?.Invoke();
         }

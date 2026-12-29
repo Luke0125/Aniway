@@ -57,6 +57,7 @@ namespace AniWay
             _confirmLabel.text = confirm;
             _confirmed = confirmed;
             _window.SetActive(true);
+            UiSounds.Open();
         }
 
         public void Close() => _window.SetActive(false);

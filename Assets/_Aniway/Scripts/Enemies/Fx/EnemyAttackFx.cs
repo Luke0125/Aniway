@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace AniWay
 {
+    /// <summary>잡몹 공격이 나간 순간의 종류(소리가 듣는다): 휘두름 · 돌진 · 뿜기 · 던지기 · 범위가 터짐.</summary>
+    internal enum EnemyStrike { Swing, Charge, Spit, Throw, Burst }
+
     /// <summary>잡몹 공격 이펙트. 플레이어 동물 그림을 같이 쓰거나 적 전용 그림을 쓰고, 전용 재질로 오염 색만 바꾼다.
     /// 그림은 공격 크기에 맞춰 게임 픽셀 크기로 그려 두었다 → 늘리지 않는다(FxSlot.ScaleTo).</summary>
     internal static class EnemyAttackFx
@@ -14,7 +17,10 @@ namespace AniWay
             ? _material : _material = Resources.Load<Material>("EnemyAttackFx");
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset() { _fx = null; _material = null; }
+        static void Reset() { _fx = null; _material = null; AnyStruck = null; }
+
+        /// <summary>공격 그림이 나오는 바로 그 순간(던진 것은 던질 때와 떨어질 때). 소리는 이 알림만 듣는다.</summary>
+        internal static event System.Action<EnemyStrike, Element, Vector2> AnyStruck;
 
         internal static bool CanShow(EnemyBrain owner) =>
             owner != null && owner.Data != null && !owner.Data.IsBoss;
@@ -52,7 +58,14 @@ namespace AniWay
 
         internal static void Melee(EnemyBrain owner, Vector2 direction, float range)
         {
-            if (!CanShow(owner) || !Ready()) return;
+            if (!CanShow(owner)) return;
+            AnyStruck?.Invoke(EnemyStrike.Swing, owner.Data.Element, owner.Position);
+            Slash(owner, direction, range);
+        }
+
+        static void Slash(EnemyBrain owner, Vector2 direction, float range)
+        {
+            if (!Ready()) return;
             FxSlot slot = MeleeSlot(owner.Data.Element, range);
             Vector2 at = owner.Position + direction * (range * _fx.SlashReach);
             Spawn(slot, at, direction);
@@ -60,7 +73,9 @@ namespace AniWay
 
         internal static void Line(EnemyBrain owner, Vector2 direction, float length)
         {
-            if (!CanShow(owner) || !Ready()) return;
+            if (!CanShow(owner)) return;
+            AnyStruck?.Invoke(EnemyStrike.Spit, owner.Data.Element, owner.Position);
+            if (!Ready()) return;
             FxSlot slot = LineSlot;
             if (slot.Prefab == null) return;
             Spawn(slot, owner.Position + direction * (length * 0.5f), direction, scale: slot.ScaleTo(length));
@@ -68,12 +83,13 @@ namespace AniWay
 
         internal static void Area(EnemyBrain owner, Vector2 at, float radius)
         {
-            if (!CanShow(owner) || !Ready()) return;
-            Area(owner.Data.Element, at, radius);
+            if (CanShow(owner)) Area(owner.Data.Element, at, radius);
         }
 
         static void Area(Element element, Vector2 at, float radius)
         {
+            AnyStruck?.Invoke(EnemyStrike.Burst, element, at);
+            if (!Ready()) return;
             FxSlot slot = AreaSlot(element, radius);
             if (slot.Prefab == null) return;
             Spawn(slot, at, Vector2.right, scale: slot.ScaleTo(radius * 2f));
@@ -81,8 +97,10 @@ namespace AniWay
 
         internal static void Charge(EnemyBrain owner, Vector2 direction, float duration)
         {
-            if (!CanShow(owner) || !Ready()) return;
-            Melee(owner, direction, owner.Data.BodyRadius * 2f);
+            if (!CanShow(owner)) return;
+            AnyStruck?.Invoke(EnemyStrike.Charge, owner.Data.Element, owner.Position);
+            if (!Ready()) return;
+            Slash(owner, direction, owner.Data.BodyRadius * 2f);
             owner.StartCoroutine(ChargeTrail(owner, direction, duration));
         }
 
@@ -166,6 +184,7 @@ namespace AniWay
         {
             if (!CanShow(owner) || !Ready() || lob.Drop == null) return;
             Element element = owner.Data.Element;
+            AnyStruck?.Invoke(EnemyStrike.Throw, element, owner.Position);
             FrameFx flight = Spawn(FlightSlot(element), lob.Drop.position, Vector2.right, lob.Drop, hold: true);
             if (flight == null) return;
             var placeholder = lob.Drop.GetComponent<SpriteRenderer>();
@@ -173,7 +192,7 @@ namespace AniWay
             lob.Landed += at =>
             {
                 if (flight != null && flight.IsFollowing(lob.Drop)) flight.Stop();
-                if (Ready()) Area(element, at, radius);
+                Area(element, at, radius);
             };
         }
     }

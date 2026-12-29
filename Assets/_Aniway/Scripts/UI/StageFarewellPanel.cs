@@ -61,6 +61,7 @@ namespace AniWay
             _method = null;
             _panel.SetActive(_farewell.IsSelecting);
             if (!_farewell.IsSelecting) return;
+            UiSounds.Open();
 
             for (int i = 0; i < _animalButtons.Length; i++)
             {
