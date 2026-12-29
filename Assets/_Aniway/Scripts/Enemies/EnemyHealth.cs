@@ -6,10 +6,10 @@ namespace AniWay
 {
     /// <summary>적의 HP. 플레이어 공격은 IDamageable로 이 컴포넌트를 때린다. 상태 효과 피해(화상·중독·넉백 벽 충돌)는 LoseHp로 직접 뺀다.
     /// 수치는 EnemyBrain이 가진 EnemyData에서 읽는다(한 곳에만 둔다). 최대 HP에는 난이도 HP 배율을 곱한다.
-    /// 쓰러짐(HP 0)과 정화 완료는 같은 순서로 끝난다(D5): 몸 충돌을 바로 끄고 → 알림을 보내고 → 0.3초 흐려지며 사라진다.</summary>
+    /// 쓰러짐(HP 0)과 정화 완료는 같은 순서로 끝난다(D5): 몸 충돌을 바로 끄고 → 알림을 보내고 → 마지막 장면(EnemyEnding)을 보이고 사라진다.</summary>
     public class EnemyHealth : MonoBehaviour, IDamageable
     {
-        const float LeaveFadeSeconds = 0.3f;   // 쓰러짐·정화 뒤 흐려지며 사라지는 시간(D5 — 모든 적 공통)
+        const float LeaveFadeSeconds = 0.3f;   // 쓰러짐·정화 뒤 흐려지며 사라지는 시간(D5 — 마지막 장면 그림이 없는 드론·보스)
 
         [Tooltip("피해를 받을 때(HP 바·피격 연출 연결용). 상태 효과 피해에도 불린다")]
         public UnityEvent OnDamaged;
@@ -235,7 +235,7 @@ namespace AniWay
             if (!_brain.Data.IsBoss) _brain.Stun(_brain.Data.WeakenStaggerSeconds, EnemyBrain.StunReason.WeakenStagger);   // 비틀거림 = 행동 정지(하던 공격 취소)
         }
 
-        // 쓰러짐·정화의 공통 마무리(D5): 행동 정지 + 몸 충돌 끄기 → 알림 → 흐려지며 사라짐
+        // 쓰러짐·정화의 공통 마무리(D5): 행동 정지 + 몸 충돌 끄기 → 알림 → 마지막 장면을 보이고 사라짐
         void Leave(UnityEvent notice, bool purified)
         {
             if (_leaving) return;
@@ -245,15 +245,14 @@ namespace AniWay
             AnyResolved?.Invoke(this, purified);
             if (_brain.Data.DropsFood) Resolved?.Invoke(this, purified);   // 음식은 이 신호 한 번에 1개 떨어진다
             notice.Invoke();
-            // 처치되면 쓰러지는 그림을 다 보여 준 뒤 흐려진다. 정화된 동물은 쓰러지지 않는다
-            float fall = !purified && _brain is EnemyBrain fallen ? fallen.PlayDown() : 0f;
-            StartCoroutine(FadeOut(fall));
+            // 여섯 동물은 정화되면 원래 모습으로 돌아와 빛으로, 처치되면 재로 사라진다. 그 그림이 없는 적(드론·보스)은 흐려지며 사라진다
+            if (_brain is EnemyBrain enemy && EnemyEnding.Play(enemy, purified)) return;
+            StartCoroutine(FadeOut());
         }
 
-        // delay초를 기다렸다가 몸의 그림들을 LeaveFadeSeconds 동안 투명하게 만든 뒤 오브젝트를 지운다
-        IEnumerator FadeOut(float delay)
+        // 몸의 그림들을 LeaveFadeSeconds 동안 투명하게 만든 뒤 오브젝트를 지운다
+        IEnumerator FadeOut()
         {
-            if (delay > 0f) yield return new WaitForSeconds(delay);
             var sprites = GetComponentsInChildren<SpriteRenderer>();
             float start = Time.time;
             while (Time.time < start + LeaveFadeSeconds)
