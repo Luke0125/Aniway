@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,7 +7,7 @@ namespace AniWay
 {
     /// <summary>게임 오버 창: 파티가 모두 전투 불능이 되면(PlayerPartyController의 GameOver 알림을 듣기만 한다) 잠깐 뒤에 뜬다. 다시하기 · 타이틀로.
     /// 뜨면 시간을 멈춘다 → 적이 멈추고, 머리 위 시험 표시(왼쪽 위 '전원 전투 불능' 안내 포함)가 DebugGui 규칙으로 숨는다.
-    /// 일시정지 창과 같은 판·같은 캔버스를 쓴다. 나중에 명세서의 결과 화면(플레이 시간·작별 기록·처치·정화 수)으로 키운다.</summary>
+    /// 일시정지 창과 같은 판·같은 캔버스를 쓴다. 이번 판의 기록(GameOverRecord)은 스테이지가 있는 씬에서만 나온다(시험 씬은 버튼만).</summary>
     public sealed class GameOverWindow : MonoBehaviour
     {
         [SerializeField] private MenuData _data;
@@ -15,6 +16,8 @@ namespace AniWay
         [SerializeField] private Button _restart, _title;
 
         private PlayerPartyController _party;
+        private PlayerHealth _health;
+        private string _cause = "";
 
         public bool IsOpen { get; private set; }
 
@@ -22,6 +25,7 @@ namespace AniWay
         public void Connect(GameObject player)
         {
             _party = player.GetComponent<PlayerPartyController>();
+            _health = player.GetComponent<PlayerHealth>();
             if (_party != null) _party.GameOver += OnGameOver;
         }
 
@@ -45,7 +49,11 @@ namespace AniWay
         }
 
         // 마지막 동물이 쓰러지는 모습을 잠깐 보여 준 뒤에 연다(게임 시간 기준)
-        private void OnGameOver() => StartCoroutine(OpenAfterDelay());
+        private void OnGameOver()
+        {
+            if (_health != null) _cause = GameOverRecord.Cause(_health.LastDamage);   // 창이 뜰 때는 때린 적이 이미 사라졌을 수 있다
+            StartCoroutine(OpenAfterDelay());
+        }
 
         private IEnumerator OpenAfterDelay()
         {
@@ -54,6 +62,18 @@ namespace AniWay
             IsOpen = true;
             Time.timeScale = 0f;
             _window.SetActive(true);
+            var flow = FindFirstObjectByType<StageLabFlow>();
+            TMP_Text heading = Heading();
+            if (flow != null && flow.Result != null && heading != null)
+                new GameOverRecord(heading).Show(flow, _party, _cause, _restart, _title);
+        }
+
+        // 판의 글자 중 버튼 글자가 아닌 것이 제목이다
+        private TMP_Text Heading()
+        {
+            foreach (Transform child in _restart.transform.parent)
+                if (child.TryGetComponent(out TMP_Text text)) return text;
+            return null;
         }
 
         // 창과 멈춤은 그대로 둔 채 화면 전환을 시작한다. 시간은 SceneFader가 새 씬을 부르기 직전에 1로 되돌린다

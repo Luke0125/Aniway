@@ -32,6 +32,8 @@ namespace AniWay
         public event Action<int> HpDamaged;
         // 틱 피해(중독·가스·독 장판)로 잃은 HP입니다. 맞음이 아니므로 HitAccepted·HpDamaged 대신 이 알림만 보냅니다 → 정화가 끊기지 않습니다.
         public event Action<int> TickDamaged;
+        /// <summary>HP를 마지막으로 깎은 피해. 게임 오버 창이 무엇에 쓰러졌는지 적을 때 읽습니다.</summary>
+        internal DamageInfo LastDamage { get; private set; }
 
         private void Awake()
         {
@@ -78,6 +80,7 @@ namespace AniWay
             // 피해 숫자와 같은 표시는 실제 HP 감소량을 읽습니다. 틱은 따로 알립니다.
             if (lost > 0)
             {
+                LastDamage = info;
                 if (tick) TickDamaged?.Invoke(lost);
                 else HpDamaged?.Invoke(lost);
             }
