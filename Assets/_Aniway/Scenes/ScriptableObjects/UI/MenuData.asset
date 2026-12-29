@@ -20,6 +20,8 @@ MonoBehaviour:
   - {x: 1280, y: 720}
   - {x: 1600, y: 900}
   - {x: 1920, y: 1080}
+  - {x: 2560, y: 1440}
+  - {x: 3840, y: 2160}
   DefaultResolution: 2
   DefaultFullscreen: 1
   Mixer: {fileID: 24100000, guid: 9c32bd78462fc4a5ea558583aaf0e2f9, type: 2}

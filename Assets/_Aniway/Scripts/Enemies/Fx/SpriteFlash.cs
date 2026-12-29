@@ -6,6 +6,7 @@ namespace AniWay
     /// 덮개는 흰 실루엣 재질(그림의 모양만 쓰고 색은 덮개 색 하나)로 그린다 → 몸 모양 그대로 하얗게 빛난다.
     /// 몸 그림의 색(상태 효과 색·오염 색)은 건드리지 않는다 → 번쩍임이 끝나면 덮개만 투명해지고 몸 색은 그대로다.
     /// 덮개 색의 우선순위: 계속 칠하는 색(SetTint — 보스 약해짐 깜빡임·기절·정화) → 잠깐 번쩍임(Flash) → 없음.
+    /// 잠깐 번쩍임의 진하기에는 설정의 '번쩍임 줄이기'를 곱한다.
     /// 그래서 보스가 약해짐·기절 색을 칠하는 동안에는 맞음 번쩍임이 겹쳐 보이지 않는다.
     /// 몸 그림이 꺼지면(보스가 땅속에 숨음) 덮개도 같이 꺼진다 → 숨은 동안 덮개만 허공에 보이지 않는다.</summary>
     [DefaultExecutionOrder(1000)]   // 몸 그림을 바꾸는 코드(애니메이션·좌우 뒤집기·숨기)가 끝난 뒤에 따라 그린다
@@ -72,7 +73,7 @@ namespace AniWay
         {
             if (Time.time >= _flashUntil) return Color.clear;
             Color c = _flashColor;
-            c.a *= (_flashUntil - Time.time) / (_flashUntil - _flashStart);
+            c.a *= (_flashUntil - Time.time) / (_flashUntil - _flashStart) * GameSettings.FlashStrength;
             return c;
         }
     }

@@ -8,6 +8,7 @@ namespace AniWay
     /// 카메라를 옮기는 코드(StageLabFlow·RoomCamera의 LateUpdate)가 이번 자리를 정한다 →
     /// 맨 마지막 LateUpdate(실행 순서 1000)에서 그 자리를 제자리로 기억하고 흔들림만큼 더해 화면에 그린다.
     /// 그래서 끝나면 정확히 제자리이고, 방이 바뀌어도 카메라 코드의 자리를 그대로 따른다.
+    /// 세기에는 설정의 '화면 흔들림'(0~100%)을 곱한다.
     /// 시간은 실제 시간으로 잰다 → 때리는 순간의 멈춤(HitStop) 동안에도 흔들린다. 창이 떠서 시간이 멈추면(0) 그 프레임에 끝낸다.</summary>
     [DefaultExecutionOrder(1000)]
     public class ScreenShake : MonoBehaviour
@@ -26,6 +27,7 @@ namespace AniWay
         /// <summary>지금 카메라를 seconds 동안 amplitude(m)만큼 떤다. 더 센 떨림이 돌고 있으면 그대로 둔다.</summary>
         public static void Play(float seconds, float amplitude)
         {
+            amplitude *= GameSettings.ShakeStrength;
             if (seconds <= 0f || amplitude <= 0f) return;
             ScreenShake shake = OnMainCamera();
             if (shake != null) shake.Begin(seconds, amplitude);
@@ -34,6 +36,7 @@ namespace AniWay
         /// <summary>direction 쪽으로 amplitude(m)만큼 툭 밀렸다가 seconds 동안 돌아온다. 더 크게 밀린 중이면 그대로 둔다.</summary>
         public static void Kick(Vector2 direction, float seconds, float amplitude)
         {
+            amplitude *= GameSettings.ShakeStrength;
             if (seconds <= 0f || amplitude <= 0f || direction.sqrMagnitude < 0.0001f) return;
             ScreenShake shake = OnMainCamera();
             if (shake != null) shake.BeginKick(direction.normalized * amplitude, seconds);

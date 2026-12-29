@@ -1,5 +1,4 @@
 using System;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -8,9 +7,11 @@ namespace AniWay
 {
     /// <summary>설정 창(소리·화면·조작키 탭). 타이틀에서 열고, 나중에 일시정지 화면에서도 같은 창(프리팹)을 연다.
     /// 열 때 지금 값을 기억 → 바꾸면 바로 반영(소리·화면) → 취소(ESC도 같다)는 연 직전 값으로 되돌림, 확인은 저장(PlayerPrefs) → 초기화는 기본값.
-    /// 음량은 −/+를 누를 때마다 MenuData.VolumeStep만큼, 해상도는 세 버튼 중 하나를 누른다. 플레이 시간 표시를 켜고 끌 수 있다.</summary>
+    /// 음량은 −/+를 누를 때마다 MenuData.VolumeStep만큼, 화면 흔들림은 반씩, 해상도는 ◀ ▶로 한 칸씩 바뀐다. 플레이 시간 표시와 번쩍임 줄이기는 켜고 끈다.</summary>
     public class SettingsWindow : MonoBehaviour
     {
+        const float ShakeStep = 0.5f;   // 100% → 50% → 0%
+
         [SerializeField] MenuData _data;
         [SerializeField] SettingsTabs _tabs;
 
@@ -20,15 +21,12 @@ namespace AniWay
         [SerializeField] VolumeStepper _bgm;
 
         [Header("화면")]
-        [Tooltip("MenuData.Resolutions와 같은 순서")]
-        [SerializeField] Button[] _resolutionButtons;
-        [Tooltip("지금 고른 해상도 버튼의 글자색")]
-        [SerializeField] Color _chosenText = new Color(1f, 0.84f, 0.3f);
-        [SerializeField] Color _otherText = new Color(0.78f, 0.75f, 0.7f);
-        [Tooltip("고르지 않은 해상도 버튼 그림에 곱하는 색(살짝 어둡게)")]
-        [SerializeField] Color _otherTint = new Color(0.6f, 0.6f, 0.6f);
+        [Tooltip("MenuData.Resolutions를 차례로 고른다")]
+        [SerializeField] VolumeStepper _resolution;
         [SerializeField] OnOffButton _fullscreen;
         [SerializeField] OnOffButton _playTime;
+        [SerializeField] VolumeStepper _shake;
+        [SerializeField] OnOffButton _reduceFlash;
 
         [Header("아래 버튼")]
         [SerializeField] Button _resetButton;
@@ -50,15 +48,13 @@ namespace AniWay
             _sfx.Plus.onClick.AddListener(() => Edit(s => { s.Sfx = Step(s.Sfx, +1); return s; }));
             _bgm.Minus.onClick.AddListener(() => Edit(s => { s.Bgm = Step(s.Bgm, -1); return s; }));
             _bgm.Plus.onClick.AddListener(() => Edit(s => { s.Bgm = Step(s.Bgm, +1); return s; }));
-            for (int i = 0; i < _resolutionButtons.Length; i++)
-            {
-                int index = i;   // 람다가 바뀌는 i 대신 이 칸의 번호를 기억하게
-                _resolutionButtons[i].onClick.AddListener(() => Edit(s => { s.Resolution = index; return s; }));
-                Vector2Int size = _data.Resolutions[GameSettings.ClampResolution(i, _data)];
-                _resolutionButtons[i].GetComponentInChildren<TMP_Text>().text = $"{size.x}×{size.y}";
-            }
+            _resolution.Minus.onClick.AddListener(() => Edit(s => { s.Resolution--; return s; }));   // 끝을 넘는 칸은 Edit이 막는다
+            _resolution.Plus.onClick.AddListener(() => Edit(s => { s.Resolution++; return s; }));
             _fullscreen.Button.onClick.AddListener(() => Edit(s => { s.Fullscreen = !s.Fullscreen; return s; }));
             _playTime.Button.onClick.AddListener(() => Edit(s => { s.ShowPlayTime = !s.ShowPlayTime; return s; }));
+            _shake.Minus.onClick.AddListener(() => Edit(s => { s.Shake = Mathf.Clamp01(s.Shake - ShakeStep); return s; }));
+            _shake.Plus.onClick.AddListener(() => Edit(s => { s.Shake = Mathf.Clamp01(s.Shake + ShakeStep); return s; }));
+            _reduceFlash.Button.onClick.AddListener(() => Edit(s => { s.ReduceFlash = !s.ReduceFlash; return s; }));
             _resetButton.onClick.AddListener(ResetValues);
             _cancelButton.onClick.AddListener(Cancel);
             _confirmButton.onClick.AddListener(Confirm);
@@ -144,16 +140,12 @@ namespace AniWay
             _master.Show(v.Master);
             _sfx.Show(v.Sfx);
             _bgm.Show(v.Bgm);
-            for (int i = 0; i < _resolutionButtons.Length; i++) ShowResolution(_resolutionButtons[i], i == v.Resolution);
+            Vector2Int size = _data.Resolutions[v.Resolution];
+            _resolution.Show($"{size.x}×{size.y}", v.Resolution > 0, v.Resolution < GameSettings.LastResolution(_data));
             _fullscreen.Show(v.Fullscreen);
             _playTime.Show(v.ShowPlayTime);
-        }
-
-        // 지금 해상도 버튼은 원래 그림 + 금색 글자, 나머지는 그림을 살짝 어둡게 + 흐린 글자(그림이 없는 임시 상자는 글자색만)
-        void ShowResolution(Button button, bool chosen)
-        {
-            if (button.targetGraphic is Image face && face.sprite != null) face.color = chosen ? Color.white : _otherTint;
-            button.GetComponentInChildren<TMP_Text>().color = chosen ? _chosenText : _otherText;
+            _shake.Show(v.Shake);
+            _reduceFlash.Show(v.ReduceFlash);
         }
     }
 }

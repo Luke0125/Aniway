@@ -9,6 +9,8 @@ namespace AniWay
         public int Resolution;     // MenuData.Resolutions의 몇 번째 칸
         public bool Fullscreen;
         public bool ShowPlayTime;
+        public float Shake;        // 화면 흔들림 0~1
+        public bool ReduceFlash;   // 번쩍임 줄이기
 
         public static SettingsValues Defaults(MenuData data) => new SettingsValues
         {
@@ -17,6 +19,7 @@ namespace AniWay
             Bgm = data.DefaultBgm,
             Resolution = data.DefaultResolution,
             Fullscreen = data.DefaultFullscreen,
+            Shake = 1f,
         };
     }
 }

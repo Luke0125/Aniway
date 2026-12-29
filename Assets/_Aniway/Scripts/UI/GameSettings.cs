@@ -6,13 +6,28 @@ namespace AniWay
     public static class GameSettings
     {
         const string Prefix = "AniWay.Settings.";
-        const float MinDecibels = -80f;   // 믹서에서 소리가 안 들리는 값
+        const float MinDecibels = -80f;     // 믹서에서 소리가 안 들리는 값
+        const float ReducedFlash = 0.35f;   // '번쩍임 줄이기'를 켰을 때의 진하기
 
         private static bool? _appliedShowPlayTime;
+        private static float? _shakeStrength;
+        private static bool? _reduceFlash;
         public static bool ShowPlayTime => _appliedShowPlayTime ?? PlayerPrefs.GetInt(Prefix + "ShowPlayTime", 0) == 1;
 
+        /// <summary>화면 흔들림의 세기 0~1. ScreenShake가 곱한다.</summary>
+        public static float ShakeStrength => _shakeStrength ??= PlayerPrefs.GetFloat(Prefix + "Shake", 1f);
+        /// <summary>'번쩍임 줄이기'를 켰는가. 보스는 깜빡이는 대신 옅은 색을 칠해 둔다.</summary>
+        public static bool ReduceFlash => _reduceFlash ??= PlayerPrefs.GetInt(Prefix + "ReduceFlash", 0) == 1;
+        /// <summary>번쩍임의 진하기 0~1. 번쩍이는 색의 투명도에 곱한다.</summary>
+        public static float FlashStrength => ReduceFlash ? ReducedFlash : 1f;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetRuntime() => _appliedShowPlayTime = null;
+        private static void ResetRuntime()
+        {
+            _appliedShowPlayTime = null;
+            _shakeStrength = null;
+            _reduceFlash = null;
+        }
 
         public static SettingsValues Load(MenuData data)
         {
@@ -25,6 +40,8 @@ namespace AniWay
                 Resolution = ClampResolution(PlayerPrefs.GetInt(Prefix + "Resolution", defaults.Resolution), data),
                 Fullscreen = PlayerPrefs.GetInt(Prefix + "Fullscreen", defaults.Fullscreen ? 1 : 0) == 1,
                 ShowPlayTime = PlayerPrefs.GetInt(Prefix + "ShowPlayTime", 0) == 1,
+                Shake = PlayerPrefs.GetFloat(Prefix + "Shake", defaults.Shake),
+                ReduceFlash = PlayerPrefs.GetInt(Prefix + "ReduceFlash", 0) == 1,
             };
         }
 
@@ -36,7 +53,9 @@ namespace AniWay
             PlayerPrefs.SetInt(Prefix + "Resolution", values.Resolution);
             PlayerPrefs.SetInt(Prefix + "Fullscreen", values.Fullscreen ? 1 : 0);
             PlayerPrefs.SetInt(Prefix + "ShowPlayTime", values.ShowPlayTime ? 1 : 0);
-            _appliedShowPlayTime = values.ShowPlayTime;
+            PlayerPrefs.SetFloat(Prefix + "Shake", values.Shake);
+            PlayerPrefs.SetInt(Prefix + "ReduceFlash", values.ReduceFlash ? 1 : 0);
+            ApplyComfort(values);
             PlayerPrefs.Save();
         }
 
@@ -44,7 +63,7 @@ namespace AniWay
         /// 전체 화면은 테두리 없는 전체 화면(FullScreenWindow)이라, 화면 비율이 16:9가 아니면 Unity가 검은 띠를 붙인다.</summary>
         public static void Apply(SettingsValues values, MenuData data)
         {
-            _appliedShowPlayTime = values.ShowPlayTime;
+            ApplyComfort(values);
             if (data.Mixer != null)
             {
                 data.Mixer.SetFloat(data.MasterParameter, ToDecibels(values.Master));
@@ -56,7 +75,26 @@ namespace AniWay
             SceneFader.ApplyDisplay(size, mode);
         }
 
-        public static int ClampResolution(int index, MenuData data) => Mathf.Clamp(index, 0, data.Resolutions.Length - 1);
+        // 게임 코드가 매 프레임 읽는 값(플레이 시간 표시·흔들림·번쩍임)
+        static void ApplyComfort(SettingsValues values)
+        {
+            _appliedShowPlayTime = values.ShowPlayTime;
+            _shakeStrength = values.Shake;
+            _reduceFlash = values.ReduceFlash;
+        }
+
+        public static int ClampResolution(int index, MenuData data) => Mathf.Clamp(index, 0, LastResolution(data));
+
+        /// <summary>고를 수 있는 가장 큰 해상도의 칸. 처음 해상도보다 큰 것은 모니터에 들어갈 때만 고를 수 있다
+        /// (창 모드에서 창이 모니터보다 커지면 설정 창의 버튼까지 화면 밖으로 나간다).</summary>
+        public static int LastResolution(MenuData data)
+        {
+            int last = Mathf.Clamp(data.DefaultResolution, 0, data.Resolutions.Length - 1);
+            while (last + 1 < data.Resolutions.Length && FitsMonitor(data.Resolutions[last + 1])) last++;
+            return last;
+        }
+
+        static bool FitsMonitor(Vector2Int size) => size.x <= Display.main.systemWidth && size.y <= Display.main.systemHeight;
 
         // 막대 값(0~1)을 믹서의 데시벨로. 소리 크기는 로그로 느끼므로 20 × log10을 쓴다. 예: 0.5 → 약 −6dB
         static float ToDecibels(float volume) => volume <= 0.0001f ? MinDecibels : Mathf.Max(MinDecibels, 20f * Mathf.Log10(volume));

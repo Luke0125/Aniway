@@ -7,17 +7,16 @@ using UnityEngine.UI;
 namespace AniWay
 {
     /// <summary>설정 창 내용 판 세 개(소리·화면·조작키)를 만든다. 에디터 전용.
-    /// 소리·화면 탭은 내용 그림 위에 버튼을 놓고, 조작키 탭은 글자와 버튼을 스크롤 목록에 넣는다.
+    /// 소리 탭은 내용 그림 위에 버튼을, 화면 탭은 판·◆·선만 있는 그림 위에 글자와 버튼을 놓고, 조작키 탭은 글자와 버튼을 스크롤 목록에 넣는다.
     /// 자리는 그림에서 잰 값이고 내용 판 가운데가 (0, 0)이다. 그림이 없으면 상자에 줄 이름·◆·선을 임시로 그린다.
     /// 그림은 1080p에서 정수 픽셀에 오게 놓는다(ArtImage) → 그래서 판·줄은 그림 없는 빈 칸으로 정수 자리에 두고, 그림은 그 자식으로 둔다.</summary>
     static class SettingsPageLayout
     {
-        static readonly float[] RowY = { 154f, 59f, -38f };   // 소리·화면 그림의 세 줄(◆ 높이, 정수 칸으로)
+        static readonly float[] RowY = { 154f, 59f, -38f };                  // 소리 그림의 세 줄(◆ 높이, 정수 칸으로)
+        static readonly float[] ScreenRowY = { 192f, 96f, 0f, -96f, -192f };   // 화면 그림의 다섯 줄
 
         const float MinusX = 117f, ValueX = 239.5f, PlusX = 358f;          // 소리: − 값 +
         static readonly Vector2 SmallBox = new Vector2(58f, 37f);
-        static readonly Vector2 ResolutionSize = new Vector2(170f, 42f);   // 화면: 해상도 버튼(key_button 그림을 이 크기로 조금 늘인다)
-        const float ResolutionRight = 389f, ResolutionGap = 8f;            // 마지막 버튼 오른쪽 끝 = + 버튼 오른쪽 끝
         const float ToggleX = 339f;
         static readonly Vector2 ToggleBox = new Vector2(85f, 56f);
         const float KeyRowHeight = 56f, KeyX = 286f, KeyFontSize = 26f;
@@ -61,46 +60,62 @@ namespace AniWay
             bool inArt = skin.ContentSound != null;
             string[] names = { "Master", "Sfx", "Bgm" };
             string[] labels = { "전체 음량", "효과음", "배경음" };
-            Vector2 small = SizeOf(skin.SmallButton, SmallBox);
             var steppers = new VolumeStepper[names.Length];
             for (int i = 0; i < names.Length; i++)
             {
-                RectTransform row = Row(page, names[i], RowY[i], 96f, inArt, labels[i], LabelSize, font);
-                Button minus = ArtButton(row, "Minus", new Vector2(MinusX, 0f), small, skin.SmallButton, "−", font, 28f);
-                TextMeshProUGUI value = UiFactory.Label(row, "Value", "80%", font, 28f, new Vector2(ValueX, 0f), new Vector2(130f, 40f), TextAlignmentOptions.Center, UiFactory.Text, true);
-                Button plus = ArtButton(row, "Plus", new Vector2(PlusX, 0f), small, skin.SmallButton, "+", font, 28f);
-                steppers[i] = row.gameObject.AddComponent<VolumeStepper>();
-                var so = new SerializedObject(steppers[i]);
-                UiPrefabBuilder.Set(so, "_minus", minus);
-                UiPrefabBuilder.Set(so, "_plus", plus);
-                UiPrefabBuilder.Set(so, "_value", value);
-                so.ApplyModifiedPropertiesWithoutUndo();
+                steppers[i] = Stepper(Row(page, names[i], RowY[i], 96f, inArt, labels[i], LabelSize, font), "−", "+", "80%", 130f, font, skin);
             }
             return steppers;
         }
 
-        /// <summary>화면: 해상도 버튼들(오른쪽 끝 맞춤), 전체 화면 on/off, 플레이 시간 표시 on/off.</summary>
-        public static (Button[] Resolutions, OnOffButton Fullscreen, OnOffButton PlayTime) Screen(Transform page, TMP_FontAsset font, MenuSkin skin, Vector2Int[] resolutions)
+        // 줄 하나에 − 값 + 를 놓는다
+        static VolumeStepper Stepper(RectTransform row, string lower, string raise, string first, float valueWidth, TMP_FontAsset font, MenuSkin skin)
         {
-            bool inArt = skin.ContentScreen != null;
-            RectTransform resolutionRow = Row(page, "Resolution", RowY[0], 96f, inArt, "해상도(16:9)", LabelSize, font);
-            var buttons = new Button[resolutions.Length];
-            for (int i = 0; i < resolutions.Length; i++)
+            Vector2 small = SizeOf(skin.SmallButton, SmallBox);
+            Button minus = ArtButton(row, "Minus", new Vector2(MinusX, 0f), small, skin.SmallButton, lower, font, 28f);
+            TextMeshProUGUI value = UiFactory.Label(row, "Value", first, font, 28f, new Vector2(ValueX, 0f), new Vector2(valueWidth, 40f), TextAlignmentOptions.Center, UiFactory.Text, true);
+            Button plus = ArtButton(row, "Plus", new Vector2(PlusX, 0f), small, skin.SmallButton, raise, font, 28f);
+            var stepper = row.gameObject.AddComponent<VolumeStepper>();
+            var so = new SerializedObject(stepper);
+            UiPrefabBuilder.Set(so, "_minus", minus);
+            UiPrefabBuilder.Set(so, "_plus", plus);
+            UiPrefabBuilder.Set(so, "_value", value);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return stepper;
+        }
+
+        /// <summary>화면 탭의 조절 부품. 위에서부터 줄 순서다.</summary>
+        internal struct ScreenRows
+        {
+            public VolumeStepper Resolution, Shake;
+            public OnOffButton Fullscreen, PlayTime, ReduceFlash;
+        }
+
+        /// <summary>화면: 해상도 ◀ ▶, 전체 화면 on/off, 플레이 시간 표시 on/off, 화면 흔들림 − +, 번쩍임 줄이기 on/off.</summary>
+        internal static ScreenRows Screen(Transform page, TMP_FontAsset font, MenuSkin skin)
+        {
+            return new ScreenRows
             {
-                int fromRight = resolutions.Length - 1 - i;
-                float x = ResolutionRight - ResolutionSize.x / 2f - fromRight * (ResolutionSize.x + ResolutionGap);
-                buttons[i] = ArtButton(resolutionRow, "Resolution" + i, new Vector2(x, 0f), ResolutionSize, skin.KeyButton, $"{resolutions[i].x}×{resolutions[i].y}", font, 22f);
-                buttons[i].GetComponentInChildren<TMP_Text>().fontStyle = FontStyles.Normal;
-            }
-            OnOffButton fullscreen = OnOff(Row(page, "Fullscreen", RowY[1], 96f, inArt, "전체 화면", LabelSize, font), font, skin);
-            RectTransform playTimeRow = Row(page, "PlayTime", RowY[2], 96f, inArt, "플레이 시간 표시", LabelSize, font);
-            if (!inArt)
-            {
-                ((RectTransform)playTimeRow.Find("Label")).anchoredPosition += new Vector2(0f, 12f);   // 이름을 조금 올리고 아래에 설명
-                UiFactory.Label(playTimeRow, "Description", "게임 화면 오른쪽 위에 이번 판의 플레이 시간(분:초)을 표시합니다.", font, 17f,
-                    new Vector2(LabelLeft + 310f, -22f), new Vector2(620f, 24f), TextAlignmentOptions.Left, UiFactory.SubText);
-            }
-            return (buttons, fullscreen, OnOff(playTimeRow, font, skin));
+                Resolution = Stepper(ScreenRow(page, "Resolution", 0, "해상도(16:9)", null, font, skin), "◀", "▶", "1920×1080", 176f, font, skin),
+                Fullscreen = OnOff(ScreenRow(page, "Fullscreen", 1, "전체 화면", null, font, skin), font, skin),
+                PlayTime = OnOff(ScreenRow(page, "PlayTime", 2, "플레이 시간 표시", "이번 판의 플레이 시간을 게임 화면에 표시합니다.", font, skin), font, skin),
+                Shake = Stepper(ScreenRow(page, "Shake", 3, "화면 흔들림", "때리거나 맞을 때 화면이 흔들리는 세기입니다.", font, skin), "−", "+", "100%", 130f, font, skin),
+                ReduceFlash = OnOff(ScreenRow(page, "ReduceFlash", 4, "번쩍임 줄이기", "맞을 때와 보스가 약해질 때의 번쩍임이 옅어집니다.", font, skin), font, skin),
+            };
+        }
+
+        // 화면 탭의 줄: 그림(판·◆·선) 위에 이름을 쓰고, 설명이 있으면 이름을 조금 올리고 아래에 쓴다
+        static RectTransform ScreenRow(Transform page, string name, int index, string text, string description, TMP_FontAsset font, MenuSkin skin)
+        {
+            RectTransform row = Row(page, name, ScreenRowY[index], 96f, skin.ContentScreen != null, text, LabelSize, font);
+            Transform label = row.Find("Label");
+            if (label == null)
+                label = UiFactory.Label(row, "Label", text, font, LabelSize, new Vector2(LabelLeft + 200f, 0f), new Vector2(400f, 96f), TextAlignmentOptions.Left, UiFactory.Text, true).transform;
+            if (description == null) return row;
+            ((RectTransform)label).anchoredPosition += new Vector2(0f, 12f);
+            UiFactory.Label(row, "Description", description, font, 17f,
+                new Vector2(LabelLeft + 220f, -20f), new Vector2(440f, 24f), TextAlignmentOptions.Left, UiFactory.SubText);
+            return row;
         }
 
         /// <summary>조작키: 가려진 줄은 마우스 휠 또는 오른쪽 스크롤 막대로 볼 수 있다.</summary>

@@ -18,8 +18,11 @@ namespace AniWay
         [Min(0f)] public float GameOverDelay = 1f;
 
         [Header("화면 설정 (INR-002)")]
-        [Tooltip("고를 수 있는 해상도. 모두 16:9")]
-        public Vector2Int[] Resolutions = { new Vector2Int(1280, 720), new Vector2Int(1600, 900), new Vector2Int(1920, 1080) };
+        [Tooltip("고를 수 있는 해상도(작은 것부터). 모두 16:9. 처음 해상도보다 큰 것은 모니터에 들어갈 때만 고를 수 있다")]
+        public Vector2Int[] Resolutions =
+        {
+            new Vector2Int(1280, 720), new Vector2Int(1600, 900), new Vector2Int(1920, 1080), new Vector2Int(2560, 1440), new Vector2Int(3840, 2160),
+        };
         [Tooltip("처음 해상도 = Resolutions의 몇 번째 칸인가")]
         [Min(0)] public int DefaultResolution = 2;
         public bool DefaultFullscreen = true;

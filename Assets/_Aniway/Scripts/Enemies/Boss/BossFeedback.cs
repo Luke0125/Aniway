@@ -175,7 +175,8 @@ namespace AniWay
             if (now < _flashUntil)
             {
                 bool lit = Mathf.FloorToInt((_flashUntil - now) / Mathf.Max(0.01f, _fx.FlashBlinkSeconds)) % 2 == 0;
-                if (lit) c = _fx.FlashColor;
+                if (GameSettings.ReduceFlash) c = Softened(_fx.FlashColor);   // 깜빡이지 않고 옅게 칠해 둔다
+                else if (lit) c = _fx.FlashColor;
             }
             else if (_boss.IsPermanentlyStunned)
             {
@@ -184,6 +185,13 @@ namespace AniWay
                 c = _reveal != null ? Color.Lerp(_fx.StunTint, Color.clear, progress * 4f) : Color.Lerp(_fx.StunTint, _fx.CleanColor, progress);
             }
             Paint(c);
+        }
+
+        // 설정의 '번쩍임 줄이기'를 켰으면 옅어진 색
+        static Color Softened(Color c)
+        {
+            c.a *= GameSettings.FlashStrength;
+            return c;
         }
 
         // 몸 모양 덮개가 있으면 그쪽에 '계속 칠하는 색'으로 준다 → 그동안은 맞음 번쩍임이 겹치지 않고, 몸 그림이 꺼지면 저절로 숨는다.
@@ -266,7 +274,7 @@ namespace AniWay
 
         void OnKilled()
         {
-            FxBurst.Spawn(_fx.DiscSprite, _boss.Position, _fx.KilledFlashColor, _boss.Data.BodyRadius * _fx.KilledFlashScale, _fx.KilledFlashSeconds);
+            FxBurst.Spawn(_fx.DiscSprite, _boss.Position, Softened(_fx.KilledFlashColor), _boss.Data.BodyRadius * _fx.KilledFlashScale, _fx.KilledFlashSeconds);
             Finish(_fx.KilledColor, _fx.KilledText, _fx.KilledShakeSeconds, _fx.KilledShakeAmplitude);
         }
 

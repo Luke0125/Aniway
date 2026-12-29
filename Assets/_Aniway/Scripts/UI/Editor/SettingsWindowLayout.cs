@@ -8,7 +8,7 @@ namespace AniWay
 {
     /// <summary>설정 창의 배치를 만든다(프리팹으로 저장하는 것은 UiPrefabBuilder). 에디터 전용.
     /// 바깥 창(제목 포함) → 탭마다 내용 판 하나(SettingsPageLayout) → 위쪽 탭 3개(소리·화면·조작키) → 아래 버튼 3개(세팅 초기화·확인·취소).
-    /// 탭·내용 그림에는 글자가 들어 있어서 글자를 따로 올리지 않는다. 자리는 피그마 설정 창(1139×997 — 창 그림과 같은 크기)과 그림에서 잰 값이고,
+    /// 탭과 소리·조작키 그림에는 글자가 들어 있어서 글자를 따로 올리지 않는다(화면 탭만 글자를 올린다). 자리는 피그마 설정 창(1139×997 — 창 그림과 같은 크기)과 그림에서 잰 값이고,
     /// 창 가운데가 (0, 0)이다. 그림(MenuSkin)이 없는 칸은 임시 상자 + 글자로 그린다.</summary>
     static class SettingsWindowLayout
     {
@@ -47,7 +47,7 @@ namespace AniWay
             Transform screenPage = SettingsPageLayout.Page(window, "ScreenPage", ScreenCenter, skin.ContentScreen, PageBox);
             Transform keysPage = SettingsPageLayout.Page(window, "KeysPage", KeysCenter, skin.ContentKeys, KeysPageBox);
             VolumeStepper[] volumes = SettingsPageLayout.Sound(soundPage, font, skin);
-            var screen = SettingsPageLayout.Screen(screenPage, font, skin, data.Resolutions);
+            SettingsPageLayout.ScreenRows screen = SettingsPageLayout.Screen(screenPage, font, skin);
             SettingsPageLayout.Keys(keysPage, font, skin, AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath));
             SettingsTabs tabs = Tabs(window, font, skin, new[] { soundPage.gameObject, screenPage.gameObject, keysPage.gameObject });
 
@@ -61,9 +61,11 @@ namespace AniWay
             UiPrefabBuilder.Set(so, "_master", volumes[0]);
             UiPrefabBuilder.Set(so, "_sfx", volumes[1]);
             UiPrefabBuilder.Set(so, "_bgm", volumes[2]);
-            SetArray(so.FindProperty("_resolutionButtons"), screen.Resolutions);
+            UiPrefabBuilder.Set(so, "_resolution", screen.Resolution);
             UiPrefabBuilder.Set(so, "_fullscreen", screen.Fullscreen);
             UiPrefabBuilder.Set(so, "_playTime", screen.PlayTime);
+            UiPrefabBuilder.Set(so, "_shake", screen.Shake);
+            UiPrefabBuilder.Set(so, "_reduceFlash", screen.ReduceFlash);
             UiPrefabBuilder.Set(so, "_resetButton", reset);
             UiPrefabBuilder.Set(so, "_cancelButton", cancel);
             UiPrefabBuilder.Set(so, "_confirmButton", confirm);
@@ -77,6 +79,8 @@ namespace AniWay
             volumes[2].Show(data.DefaultBgm);
             screen.Fullscreen.Show(data.DefaultFullscreen);
             screen.PlayTime.Show(false);
+            screen.Shake.Show(1f);
+            screen.ReduceFlash.Show(false);
             return root;
         }
 
