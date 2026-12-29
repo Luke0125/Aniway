@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace AniWay
 {
     /// <summary>HUD 가운데의 전투 정보: 위쪽 웨이브 판 · 보스 체력·경직 막대(이름·상태, 격앙 전 35% 선) · 오염 기둥 3개, 화면 가운데 방 이름 띠,
-    /// 정화 게이지, 화면 밖 적 화살표(네 방향, 그쪽 적 수).
+    /// 정화 게이지, 화면 밖 적 화살표(네 방향, 그쪽 적 수), 화면 밖의 정화할 곳(HudPurifyMarks).
     /// 띠는 줄 세우기(큐): 방에 들어가면 방 이름 → 웨이브가 시작되면 '웨이브 n' → 다 깨면 '방 클리어'를 차례로 1.5초씩 보인다.
     /// 띠가 떠 있는 동안은 띠 자리를 DebugGui에 알린다 → 띠와 겹치는 적 머리 위 표시(IMGUI — 캔버스보다 위에 그려진다)는 그리지 않는다.</summary>
     [DefaultExecutionOrder(220)]
@@ -45,6 +45,7 @@ namespace AniWay
         private readonly Vector3[] _bannerCorners = new Vector3[4];
         private Canvas _canvas;
         private PlayerPurification _purification;
+        private HudPurifyMarks _purifyMarks;
         private StageLabRoom _lastRoom;
         private int _shownWave;
         private bool _shownClear;
@@ -54,6 +55,8 @@ namespace AniWay
         {
             _purification = _player.GetComponent<PlayerPurification>();
             _canvas = _banner.GetComponentInParent<Canvas>().rootCanvas;
+            if (_edgeMarks.Length > 0)
+                _purifyMarks = new HudPurifyMarks((RectTransform)_edgeMarks[0].transform.parent, _edgeMarks[0].transform.GetSiblingIndex(), _skin);
         }
 
         private void OnDisable() => DebugGui.CoveredArea = Rect.zero;
@@ -87,6 +90,7 @@ namespace AniWay
             ShowBoss(boss);
             ShowPurify(boss);
             ShowEdges(room, active);
+            _purifyMarks?.Show(boss, _camera);
         }
 
         private void ShowWave(RoomWaves waves)

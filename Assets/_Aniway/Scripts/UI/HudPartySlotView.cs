@@ -31,6 +31,8 @@ namespace AniWay
         [SerializeField] private Color _hungerTextOnBar = new Color(0.16f, 0.08f, 0.02f);
         [SerializeField] private Color _hungerTextOnEmpty = new Color(0.95f, 0.95f, 0.97f);
         [SerializeField] private Color _starvedText = new Color(1f, 0.35f, 0.3f);
+        [Tooltip("교대할 수 없을 때 누르면 칸이 잠깐 물드는 색")]
+        [SerializeField] private Color _refusedFrame = new Color(1f, 0.5f, 0.45f);
 
         private const float RecoverySeconds = .65f;
         private const float FillSeconds = .25f;
@@ -41,6 +43,7 @@ namespace AniWay
         private int _recoveredHp;
         private bool _blessing;
         private HudHealSparkles _healSparkles;
+        private HudNudge _nudge;
 
         Element _tooltipElement;
         ElementPalette _tooltipPalette;
@@ -48,6 +51,10 @@ namespace AniWay
         int _tooltipPoisonStacks = 1;
 
         public RectTransform Rect => (RectTransform)transform;
+
+        /// <summary>교대할 수 없는 칸을 눌렀다: 칸이 좌우로 짧게 떨리고 붉어진다. 자리는 StageHudParty가 정하므로 벗어난 거리만 알려 준다.</summary>
+        internal void Refuse() => _nudge.Start();
+        internal float RefuseShift => _nudge.Shift;
 
         void Awake() => EffectTooltip.Bind(_element, _name.font,
             () => EffectTooltip.PartyElementInfo(_tooltipElement, _tooltipPalette, _tooltipDevour, _tooltipPoisonStacks));
@@ -80,6 +87,7 @@ namespace AniWay
         {
             Rect.sizeDelta = current ? _activeSize : _normalSize;
             _frame.sprite = current ? _skin.SlotActive : _skin.SlotNormal;
+            _frame.color = Color.Lerp(Color.white, _refusedFrame, _nudge.Strength);
             float bodyScale = current ? 1f : _normalSize.x / _activeSize.x;
             _body.localScale = new Vector3(bodyScale, bodyScale, 1f);
             // 막대 숫자만은 줄이지 않는다: 작게 줄이면 어두운 외곽선이 가는 획을 덮어 흰 글자가 어둡게 보인다 → 묶음 배율을 되돌려 조작 중 칸과 같은 크기로

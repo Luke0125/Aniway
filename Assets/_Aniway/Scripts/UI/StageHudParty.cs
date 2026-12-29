@@ -158,18 +158,29 @@ namespace AniWay
         {
             if (_party != null) _party.HpRestored += OnHpRestored;
             if (_blessingPool != null) _blessingPool.Triggered += OnBlessingTriggered;
+            if (_party != null) _party.SwapRefused += OnSwapRefused;
+            if (_skills != null) _skills.SkillRefused += _mainSkill.Refuse;
+            if (_dash != null) _dash.DashRefused += _dashSlot.Refuse;
         }
 
         private void OnDisable()
         {
             if (_party != null) _party.HpRestored -= OnHpRestored;
             if (_blessingPool != null) _blessingPool.Triggered -= OnBlessingTriggered;
+            if (_party != null) _party.SwapRefused -= OnSwapRefused;
+            if (_skills != null) _skills.SkillRefused -= _mainSkill.Refuse;
+            if (_dash != null) _dash.DashRefused -= _dashSlot.Refuse;
         }
 
         private void OnHpRestored(int slot, int previousHp)
         {
             if (slot < _slots.Length && _slots[slot] != null)
                 _slots[slot].PlayRecovery(_party.GetState(slot), previousHp);
+        }
+
+        private void OnSwapRefused(int slot)
+        {
+            if (slot < _slots.Length && _slots[slot] != null) _slots[slot].Refuse();
         }
 
         private void OnBlessingTriggered()
@@ -209,7 +220,7 @@ namespace AniWay
                 _slots[i].Show(i, state, CardOf(state != null ? state.Data : null), current, current ? 0f : swapWait);
                 bool departed = state != null && (state.Status == PlayerAnimalStatus.Consumed || state.Status == PlayerAnimalStatus.Returned);
                 _slots[i].SetTooltipElement(state?.Data.Element ?? Element.None, _palette, state != null && !departed, _skills.ConsumedPoisonStacks);
-                _slots[i].Rect.anchoredPosition = new Vector2(x, _rowCorner.y);
+                _slots[i].Rect.anchoredPosition = new Vector2(x + _slots[i].RefuseShift, _rowCorner.y);
                 x += _slots[i].Rect.sizeDelta.x + _slotGap;
             }
             _blessingPlate.anchoredPosition = new Vector2(x, _rowCorner.y);

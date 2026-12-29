@@ -22,6 +22,14 @@ namespace AniWay
         [SerializeField] private Color _lowSatietyIcon = new Color(0.45f, 0.45f, 0.45f, 1f);
         [SerializeField] private Color _lowSatietyText = new Color(1f, 0.42f, 0.36f);
         [SerializeField] private Color _secondsText = new Color(0.97f, 0.95f, 0.9f);
+        [Tooltip("못 쓸 때 누르면 잠깐 물드는 색")]
+        [SerializeField] private Color _refusedIcon = new Color(1f, 0.45f, 0.4f);
+
+        private HudNudge _nudge;
+        private float _shift;
+
+        /// <summary>눌렀지만 나가지 않았다: 원이 좌우로 짧게 떨리고 그림이 붉어진다.</summary>
+        internal void Refuse() => _nudge.Start();
 
         /// <summary>icon: 원 안 그림(없으면 빈 원). cooldown: 남은 재사용 대기(초). locked: 교대 직후 사용 제한. lowSatiety: 포만감이 모자라 못 쓴다.</summary>
         public void Show(Sprite icon, float cooldown, bool locked, bool lowSatiety, Sprite ringArt = null,
@@ -44,6 +52,11 @@ namespace AniWay
             _seconds.text = locked ? "" : readyLabel.Length == 0 ? seconds :
                 seconds.Length == 0 ? readyLabel : $"{readyLabel}\n{seconds}초";
             _seconds.color = dim ? _lowSatietyText : _secondsText;
+
+            _icon.color = Color.Lerp(_icon.color, _refusedIcon, _nudge.Strength * 0.7f);
+            float shift = _nudge.Shift;
+            ((RectTransform)transform).anchoredPosition += new Vector2(shift - _shift, 0f);
+            _shift = shift;
         }
     }
 }

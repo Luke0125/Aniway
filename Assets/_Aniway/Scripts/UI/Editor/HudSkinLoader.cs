@@ -51,7 +51,7 @@ namespace AniWay
             c |= Fill(ref s.PillarPanel, "hud_pillar_panel") | Fill(ref s.PillarOff, "hud_pillar_panel_off");
             c |= Fill(ref s.Pillar25, "hud_pillar_panel_25") | Fill(ref s.Pillar50, "hud_pillar_panel_50") | Fill(ref s.Pillar75, "hud_pillar_panel_75");
             c |= Fill(ref s.PillarOn, "hud_pillar_on");
-            c |= Fill(ref s.Banner, "hud_banner") | Fill(ref s.Arrow, "hud_arrow");
+            c |= Fill(ref s.Banner, "hud_banner") | Fill(ref s.Arrow, "hud_arrow") | Fill(ref s.ArrowPurify, "hud_arrow_purify") | Fill(ref s.MarkPlate, "hud_mark_plate");
             return c;
         }
 

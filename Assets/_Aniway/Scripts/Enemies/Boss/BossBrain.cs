@@ -110,6 +110,7 @@ namespace AniWay
         public bool IsPermanentlyStunned => Current == State.Stunned;
         public int PillarCount => _pillars.Count;
         public float PillarProgress(int index) => _pillars.ProgressOf(index);
+        internal Vector2 PillarPosition(int index) => _pillars.PositionOf(index);
 
         // 다른 담당이 듣는 알림. 방(BossRoom)이 Inspector용 이벤트로 넘긴다
         public event Action Weakened, Staggered, PermanentlyStunned, Killed, Purified, MinionKilled;

@@ -64,6 +64,8 @@ namespace AniWay
         public Vector2 LastDashDirection { get; private set; }
         public event Action DashStarted;
         public event Action DashEnded;
+        /// <summary>대시를 눌렀지만 대기가 남아 나가지 않았다(화면으로 알려 줄 때 쓴다).</summary>
+        internal event Action DashRefused;
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         internal void ResetDeveloperCooldown()
@@ -106,6 +108,7 @@ namespace AniWay
                 _movement.CancelMotion(this);
                 return;
             }
+            if (_input.DashPressedThisFrame && !_input.GameplayBlocked && CooldownRemaining > _input.EarlyPressSeconds) DashRefused?.Invoke();
             if (_input.DashRequested && TryDash()) _input.UseDash();
         }
 

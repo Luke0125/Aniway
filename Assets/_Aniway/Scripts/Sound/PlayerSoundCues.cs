@@ -107,7 +107,7 @@ namespace AniWay
             }
         }
 
-        // 교대 공격(들어온 동물의 스킬 소리를 작게) · 회복 · 못 쓰는 스킬을 누름. 스킬 바꾸기는 아래에서 매 프레임 본다
+        // 교대 공격(들어온 동물의 스킬 소리를 작게) · 회복 · 못 쓰는 스킬이나 교대할 수 없는 칸을 누름. 스킬 바꾸기는 아래에서 매 프레임 본다
         void HookState(GameObject player)
         {
             _party = player.GetComponent<PlayerPartyController>();
@@ -117,8 +117,10 @@ namespace AniWay
             {
                 PlayerPartyController party = _party;
                 System.Action<int, int> healed = (slot, before) => Play(Data.Heal);
+                System.Action<int> refused = slot => Play(Data.Deny);
                 party.HpRestored += healed;
-                UndoLater(() => party.HpRestored -= healed);
+                party.SwapRefused += refused;
+                UndoLater(() => { party.HpRestored -= healed; party.SwapRefused -= refused; });
             }
             if (_skills != null)
             {

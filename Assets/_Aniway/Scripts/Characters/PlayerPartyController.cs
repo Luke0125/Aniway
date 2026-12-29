@@ -67,6 +67,8 @@ namespace AniWay
         public float ManualCooldownRemaining => Mathf.Max(0f, _nextManualSwapTime - Time.time);
         public SpriteRenderer BodyRenderer => _bodyRenderer;   // 연출(번쩍임·찌그러뜨림)이 몸 그림을 찾을 때 씁니다.
         public event Action<int, int, bool> Swapped;
+        /// <summary>교대 키를 눌렀지만 대기가 남았거나 싸울 수 없는 동물이라 바뀌지 않았다(칸 번호). 화면·소리로 알려 줄 때 쓴다.</summary>
+        internal event Action<int> SwapRefused;
         public event Action StateChanged;
         internal event Action<int, int> HpRestored;  // 회복한 슬롯과 회복 직전 HP
         public event Action GameOver;
@@ -200,6 +202,8 @@ namespace AniWay
         private void LateUpdate()
         {
             if (!IsReady || IsGameOver) return;
+            int pressed = _input.SwapSlotRequested;
+            if (pressed >= 0 && IsSwapRefused(pressed)) SwapRefused?.Invoke(pressed);   // 교대하기 전에 본다(교대하면 대기가 시작된다)
             int requested = _input.SwapRequested;
             if (!SwappedThisFrame && _input.isActiveAndEnabled && requested >= 0 && TryManualSwap(requested))
                 _input.UseSwap();
@@ -459,6 +463,12 @@ namespace AniWay
             if (_health != null) _health.NotifyAnimalChanged();
             StateChanged?.Invoke();
         }
+
+        // 지금은 물론이고 일찍 누른 입력을 기억하는 시간 안에도 바뀔 수 없는가. 이미 조작 중인 칸은 거절로 치지 않는다
+        private bool IsSwapRefused(int index) =>
+            _input.isActiveAndEnabled && !_input.GameplayBlocked && !_switching && !SwappedThisFrame &&
+            index != CurrentSlotIndex && GetState(index) != null &&
+            (!IsPlayable(index) || ManualCooldownRemaining > _input.EarlyPressSeconds);
 
         public bool TryManualSwap(int index)
         {

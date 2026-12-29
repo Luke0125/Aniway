@@ -27,9 +27,13 @@ namespace AniWay
         public Sprite PillarPanel;
         public Sprite PillarOff, Pillar25, Pillar50, Pillar75, PillarOn;
 
-        [Header("가운데 — 방 이름 띠·화면 밖 적")]
+        [Header("가운데 — 방 이름 띠·화면 밖 적·정화할 곳")]
         public Sprite Banner;
         public Sprite Arrow;
+        [Tooltip("화면 밖의 정화할 곳(오염 기둥·기절한 보스)을 가리키는 화살표. 오른쪽을 보는 그림")]
+        public Sprite ArrowPurify;
+        [Tooltip("화면 밖의 오염 기둥 표시 뒤에 까는 판")]
+        public Sprite MarkPlate;
 
         [Header("아래 왼쪽 — 파티 칸")]
         public Sprite SlotActive, SlotNormal;

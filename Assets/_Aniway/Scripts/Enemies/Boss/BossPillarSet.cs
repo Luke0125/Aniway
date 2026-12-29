@@ -13,6 +13,7 @@ namespace AniWay
         public event Action AllDone;
 
         public float ProgressOf(int index) => _pillars[index].Progress;
+        internal Vector2 PositionOf(int index) => _pillars[index].transform.position;
 
         public void Spawn(BossPillar prefab, Vector2[] spots, BossData settings)
         {
