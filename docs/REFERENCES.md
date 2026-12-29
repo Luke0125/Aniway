@@ -401,4 +401,5 @@
 ## 보스 상태 그림 (2026-12-30)
 
 - 퍼지는 고리와 번쩍임, 기절 별, 땅속으로 숨는 웅덩이(`Art/Fx/Boss`의 `BurstRing.png`·`BurstFlash.png`·`StunStar.png`·`BurrowSurface.png`)는 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그린 것이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 모래 파도가 지나갈 길의 화살표와 줄(`Art/Fx/Scorpion/SandWavePath.png`)도 같은 방법으로 그렸다.
 - Unity 실기 확인은 아직 하지 않았다.
