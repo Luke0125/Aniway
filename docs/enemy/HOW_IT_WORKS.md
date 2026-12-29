@@ -309,7 +309,7 @@ Intro(1.6초 무적) → Move → Telegraph → Attack → Recover → Move …
 
 **등장 장면** (`Map/BossEntranceScene`, `StageLabFlow`가 `BossRoom.OnBossStarted`를 듣고 만든다)
 보스 방은 화면보다 넓어서 문에 들어선 자리에서는 보스가 보이지 않는다. 그래서 카메라가 보스에게 갔다가 돌아온다.
-- 0~0.5초 카메라가 다가가고(화면 1.5배 확대), 0.4초부터 스테이지와 보스 이름, 1.65초에 돌아가기 시작해 2.1초에 끝난다. 0.6초부터 Space·Enter·클릭으로 건너뛸 수 있다.
+- 0~0.5초 카메라가 다가가고(화면 1.5배 확대), 0.4초부터 스테이지와 방 이름, 보스 이름, 1.65초에 돌아가기 시작해 2.1초에 끝난다. 0.6초부터 Space·Enter·클릭으로 건너뛸 수 있다.
 - 동작은 `BossBrain.EntranceMotion`이 낸다. `BossFx_*`의 `RisesFromGround`가 켜져 있으면(악어·전갈) 땅속에 숨어 있다가 `EntranceRiseAt`(0.45초)에 솟고, 꺼져 있으면(연구원) 등을 보이고 있다가 돌아선다. `EntranceRoarAt`(0.8초, 연구원 0.6초)부터 `Intro`가 끝날 때까지 포효한다.
 - 장면 동안 `InEntranceScene`이 켜져 `Intro`가 끝나지 않는다. 더 쓴 시간은 나온 뒤의 시간에서 빼므로 "나온 뒤 N초부터 쓰는 공격"의 때는 장면이 없을 때와 같다.
 - 장면 동안 조작이 막히고(`SetGameplayBlocked`), 공격을 받지 않고, 포만감이 줄지 않고, HUD가 꺼진다. 도중에 보스가 사라지거나 게임이 끝나면 장면도 바로 끝난다.

@@ -313,7 +313,8 @@ namespace AniWay
         /// <summary>타격 동작. 실제로 맞는 순간에 부른다.</summary>
         internal void PlayStrike(string motion)
         {
-            if (_motion == null) return;
+            // 때린 순간 쓰러진 동물 대신 나온 동물의 공격에 약해지거나 쓰러졌으면, 이미 시작한 그 동작을 덮지 않는다
+            if (_motion == null || Current != State.Attack) return;
             _motionDirection = FacingOf(_attackFacing);
             _motion.Strike(motion, _motionDirection, LooksLeft);
         }

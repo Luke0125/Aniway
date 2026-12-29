@@ -128,8 +128,8 @@ namespace AniWay
             if (_card.gameObject.activeSelf != alpha > 0f) _card.gameObject.SetActive(alpha > 0f);
         }
 
-        // 고르는 창·결과 창이 떠 있거나 판이 끝났으면 띄우지 않는다
-        bool CanShow() => _party != null && _party.IsReady && !_party.IsGameOver && !_flow.IsRunComplete && !_flow.IsChoosingBuff &&
+        // 고르는 창·결과 창이 떠 있거나, HUD가 숨는 보스 등장 장면이거나, 판이 끝났으면 띄우지 않는다
+        bool CanShow() => _party != null && _party.IsReady && !_party.IsGameOver && !_flow.IsRunComplete && !_flow.IsChoosingBuff && !_flow.IsShowingBoss &&
             Time.timeScale > 0f && !SceneFader.IsBusy;
 
         void Check()

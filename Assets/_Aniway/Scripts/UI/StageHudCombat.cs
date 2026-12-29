@@ -77,7 +77,8 @@ namespace AniWay
             RoomWaves waves = room.Waves;
             if (_lastRoom != room)
             {
-                // 새 방: 앞 방의 띠는 지우고 방 이름부터 보인다. 새 스테이지의 첫 방은 큰 스테이지 이름과 함께 보인다
+                // 새 방: 앞 방의 띠는 지우고 방 이름부터 보인다. 새 스테이지의 첫 방은 큰 스테이지 이름과 함께,
+                // 보스 방은 곧바로 시작하는 등장 장면의 카드에 보인다
                 _lastRoom = room;
                 _shownWave = 0;
                 _shownClear = waves != null && waves.IsCleared;
@@ -85,7 +86,7 @@ namespace AniWay
                 _bannerUntil = 0f;
                 _stageTitle.Clear();
                 if (_flow.StageNumber != _shownStage) _stageTitle.Show(_flow.StageNumber, _flow.StageName, room.DisplayName);
-                else Announce(room.DisplayName);
+                else if (room.Boss == null) Announce(room.DisplayName);
                 _shownStage = _flow.StageNumber;
             }
             _stageTitle.Tick(Time.timeScale > 0f && !SceneFader.IsBusy && _canvas.enabled);
