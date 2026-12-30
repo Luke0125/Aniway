@@ -10,6 +10,7 @@
 | `RunSetup.HasSelection` | 동물 선택을 거쳐 왔는가. false면 씬을 바로 플레이한 것이라 Inspector 값을 쓴다 |
 | `RunSetup.Party` | 고른 순서의 `PlayerAnimalData` 3개. 0번이 번호키 1이다(SFR-001) |
 | `RunSetup.Foes` | 안 고른 3개. 이번 판의 적 버전이 된다(SFR-019) |
+| `RunSetup.Mode`·`IsEndless` | 고른 모드. 규칙이나 글이 모드마다 다르면 `IsEndless`만 본다. `Clear()`는 모드를 지우지 않는다 |
 | `RunSetup.Clear()` | 타이틀 화면이 켜질 때 부른다. 출발한 뒤에는 '다시 시작하기'를 위해 남아 있다 |
 
 ## 2. 플레이어 담당

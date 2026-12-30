@@ -41,7 +41,7 @@ Assets/
       Map/         맵·방
       UI/          HUD·창
       Common/      팀 공용 약속 (IDamageable·DamageInfo·Element) — 10/31 더함. 바꿀 때 팀에 먼저 말한다
-      Buffs/       보스 클리어 버프: 데이터·후보군·플레이어에 적용 — 11/7 더함
+      Buffs/       보스 보상 버프(무한 모드는 전투 방에서도): 데이터·후보군·플레이어에 적용 — 11/7 더함
     ScriptableObjects/<영역>/   수치 에셋 (ScriptableObject) — 예: ScriptableObjects/Enemies/
     Prefabs/<영역>/
     Scenes/                     공용 씬 (담당 1명)

@@ -28,7 +28,8 @@
   3. 시험 씬 `Scenes/Test/Buffs/Test_Buffs`를 만든다.
 - `Stage01_Lab`은 고치지 않는다. 씬의 PlayerBase가 프리팹 그대로라 `PlayerBuffs`가 저절로 들어간다.
 - 버프 창은 처음 고를 때 `PlayerBuffs`가 프리팹에서 만든다. 자기 캔버스가 있어 HUD(정렬 20)보다 위(500)에 그려진다. 씬에 `EventSystem`만 있으면 된다(Stage01_Lab에는 있다).
-- 2스테이지: 후보군 에셋(Stage = 2)을 만들어 PlayerBase의 **Pools**에 더하고, 2스테이지 흐름에서 `TryOpenSelection(2, …)`를 부르면 된다. 씬마다 연결할 것은 없다.
+- 후보군은 스테이지마다 하나(Stage 번호)이고 PlayerBase의 **Pools**에 있다. 버프 창을 여는 곳은 `StageLabFlow` 하나다: 무한 모드의 전투 방은 `TryOpenRoomReward(스테이지, 방)`, 보스는 `TryOpenSelection(스테이지, …)`. 씬마다 연결할 것은 없다.
+- 투사체를 쏘는 기본 공격을 새로 만들면 `PlayerAttackBehaviour.FiresProjectile`을 true로 덮어쓴다 → 투사체 버프가 후보로 나온다. 특정 동물이나 스킬이 있어야 하는 버프를 새로 만들면 `PlayerBuffs.PartyCanUse`에 조건을 더한다.
 - 창 프리팹이나 그 스테이지 후보군이 비어 있으면 Console에 경고 한 줄을 남기고 바로 작별 창이 열린다.
 
 ## 3. 디자인 담당

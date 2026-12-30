@@ -1,12 +1,17 @@
-# 1·2스테이지 버프
+# 버프 — 보스 보상과 무한 모드의 전투 방 보상
 
-> 범위: 보스 클리어 → 버프 선택 → 작별(SFR-042·043·046·047). 명세서 v1.4(11/7) 기준.
+> 범위: 보스 클리어 → 버프 선택 → 작별(SFR-042·043·046·047), 무한 모드의 전투 방 클리어 → 버프 선택. 명세서 v1.4(11/7) 기준이고, 무한 모드는 12/30에 더했다(`DECISIONS.md` B15~B19).
+> 기본 모드는 한 판에 버프 2개(1·2스테이지 보스), 무한 모드는 한 바퀴에 9개(전투 방 6 + 보스 3)를 받는다. 모드의 흐름 전체는 `docs/map/CONNECT.md` "기본 모드와 무한 모드"에 있다.
 > 버프 창은 피그마 '버프 선택창'(1920×1080 완성 화면) 디자인이다. 그림은 메뉴 **AniWay → 게임 안 창 디자인 입히기**가 입힌다(아래 6장).
 > 결정과 이유는 `DECISIONS.md`, 다른 담당과 이어지는 곳은 `CONNECT.md`에 있다.
 
 ## 1. 한눈에
 
 ```
+[무한 모드] 전투 방의 마지막 웨이브를 모두 처치·정화 → 0.8초 뒤
+  StageLabFlow
+   └ 버프 창 '전투 방 보상': 하나 고르면 멈춘 자리에서 그대로 이어진다
+
 보스 처치 또는 정화 → 음식 줍기 → 보스 방 출구 앞
   StageLabFlow
    ├ ① 회복: 전투 불능 복귀 + HP 완전 회복 (PlayerFarewellController)
@@ -24,8 +29,9 @@
 |---|---|
 | `Buffs/BuffStat.cs` | 1스테이지 11종·2스테이지 15종 버프의 식별자 |
 | `Buffs/BuffData.cs` · `BuffCategory.cs` | 버프 하나: 이름·효과·대상·그림·분류·추천 동물·수치 종류·크기(0.2 = 20%). 카드 설명(효과 + 수치)도 여기서 만든다 |
-| `Buffs/StageBuffPool.cs` | 스테이지별 후보군과 제시 수(2). 무작위로 서로 다른 2개를 뽑는다 |
-| `Buffs/PlayerBuffs.cs` | PlayerBase 몸체에 붙는다. 얻은 버프 목록 → 합계 → 계산기. 창 프리팹·스테이지별 후보군을 가지고 버프 창을 연다 |
+| `Buffs/StageBuffPool.cs` | 스테이지별 후보군과 제시 수(2). 낼 수 있는 후보만 모으고(`AddTo`) 무작위로 서로 다른 2개를 남긴다(`KeepRandom`) |
+| `Buffs/PlayerBuffs.cs` | PlayerBase 몸체에 붙는다. 얻은 버프 목록 → 합계 → 계산기. 창 프리팹·스테이지별 후보군을 가지고, 낼 후보를 뽑아 버프 창을 연다 |
+| `Common/RunSeed.cs` | 이번 판의 시드. 후보를 뽑는 난수가 여기서 나온다 |
 | `Characters/PlayerStatCalculator.cs` | 플레이어 수치 한 곳. 버프용 칸 4개를 더했다 |
 | `UI/BuffSelectPanel.cs` · `UI/BuffCard.cs` | 버프 창(제목·부제·살아 있는 추천 동물 고르기)과 카드 한 장 |
 | `Buffs/Dev/BuffTestKeys.cs` | 시험 키 7·8·9·0·−와 화면 글자 |
@@ -34,11 +40,16 @@
 
 ## 2. 원리
 
-**무작위 2개 — 부분 피셔–예이츠 섞기.** `StageBuffPool.Draw`
+**무작위 2개 — 부분 피셔–예이츠 섞기.** `PlayerBuffs.DrawOffer` → `StageBuffPool.AddTo`·`KeepRandom`
 - 후보를 한 줄로 놓고, 각 자리에서 남은 카드 중 아무거나 하나를 뽑아 그 자리로 옮긴다. 앞의 2장만 쓴다.
 - 한 번 뽑힌 카드는 앞으로 빠지므로 **늘 서로 다른 2개**가 나온다. 같은 스테이지의 각 후보가 뽑힐 확률은 같다.
 - 전부 섞지 않고 필요한 2칸만 섞어서 '부분'이다. 확률은 명세서에서 미정이라 지금은 균등(시험값)이다.
-- 뽑기 전에 **적용 코드가 연결된 종류만** 남긴다(`PlayerBuffs.IsConnected`). 그래서 보이기만 하고 적용 안 되는 버프는 나오지 않는다(SFR-043).
+- 뽑기 전에 **낼 수 있는 버프만** 남긴다(`PlayerBuffs.CanOffer`).
+  - 적용 코드가 연결된 종류(`IsConnected`, SFR-043)
+  - 아직 갖지 않은 버프
+  - 지금 파티가 쓸 수 있는 버프(`PartyCanUse`). 예: 원거리 동물이 남아 있지 않으면 갈라지는 탄환·도탄·먼 거리의 위협을 내지 않는다. 쓰러진 동물은 돌아올 수 있으므로 있는 것으로 센다. 코브라의 중독처럼 떠난 뒤에도 습성이나 스킬로 남는 것은 계속 낸다.
+- 그 스테이지의 후보군에서 먼저 뽑는다. 3스테이지처럼 후보군이 없거나 낼 수 있는 후보가 2개보다 적으면 모든 후보군을 섞어 뽑는다. 하나만 남았으면 하나만 보여 준다.
+- 난수는 `RunSeed.For(번호)`에서 나온다. 방과 보스마다 번호가 달라서, 같은 시드로 같은 버프를 골라 온 판이면 같은 후보가 다시 나온다. 시험 씬(시드 0)에서는 누를 때마다 다르다.
 
 **목록 → 처음부터 다시 계산.** `PlayerBuffs.Apply`
 - 버프를 얻을 때마다 '지금까지 얻은 목록 전체'로 합계를 다시 낸다. 예: 튼튼한 체질 20%를 두 번 얻으면 0.2 + 0.2 = 0.4 → 최대 HP ×1.4.
@@ -61,18 +72,29 @@
 - 전투 불능(0)인 동물은 최대치만 바뀌고, 스테이지 회복으로 돌아올 때 늘어난 최대치까지 찬다.
 - 버프는 파티 효과라 세 동물 모두에 걸리고, 작별 뒤에도 남은 동물에 그대로 남는다.
 
+**전투 방 보상이 열리는 때(무한 모드).** `StageLabFlow.OnBattleRoomCleared` → `OpenRoomReward`
+- 방을 비우고 0.8초(`RoomRewardDelay`) 뒤에 연다. 마지막 적이 사라지고 문이 열리는 것을 먼저 보여 준다.
+- 그사이 다음 방으로 넘어갔으면 바로 연다 → 다음 싸움이 시작되기 전에 고른다.
+- 시간이 제 빠르기(1)로 흐를 때만 연다. 일시정지(0)나 타격의 짧은 멈춤(0.05) 중에 열면, 닫을 때 그 값을 '이전 값'으로 되돌려 게임이 멈추거나 느려진 채 남는다. 화면 전환 중에도 기다리고, 게임 오버면 열지 않는다.
+- 낼 버프가 하나도 없으면 창 대신 남은 동물의 HP를 30 회복한다(`EndlessRules`의 Heal Without Buff).
+- 개발자 창으로 스테이지를 건너뛰면 지나친 전투 방의 버프를 창 없이 하나씩 무작위로 받는다(`TakeRoomReward`). 뒤 스테이지의 적에 맞는 세기로 시험하게 하려는 것이다.
+
 **시간 멈춤과 순서.** `BuffSelectPanel.Open`·`Confirm`
 - 열 때 `Time.timeScale = 0`(포만감 소모·적·투사체 모두 멈춤) + `PlayerInputReader.SetGameplayBlocked`(이동·공격 입력 잠금). 작별 창과 같은 방식이다.
-- '선택'을 누르면 **먼저 닫고(시간·입력 되돌림)** 버프를 준 뒤 작별 창을 연다. 순서를 거꾸로 하면 작별 창이 멈춘 시간(0)을 '이전 값'으로 기억해서 작별 뒤에도 게임이 멈춘다.
+- '선택'을 누르면 **먼저 닫고(시간·입력 되돌림)** 버프를 준 뒤, 보스 보상이면 작별 창을 연다. 순서를 거꾸로 하면 작별 창이 멈춘 시간(0)을 '이전 값'으로 기억해서 작별 뒤에도 게임이 멈춘다.
 - 먼저 닫기 때문에 같은 창에서 '선택'을 여러 번 눌러도 버프는 한 번만 들어온다.
 - 고르는 동안에는 HUD의 플레이 시간도 멈춘다(`StageHudProgress`). 플레이 시간으로 늘어나는 오염 구역이 카드를 읽는 동안 늘지 않게 하려는 것이다. 작별 창도 같다.
 
 ## 3. 데이터가 흐르는 순서
 
+**전투 방(무한 모드):** `RoomWaves.OnRoomCleared` → `StageLabFlow.OnBattleRoomCleared` → (0.8초 뒤) `OpenRoomReward` → `PlayerBuffs.TryOpenRoomReward(스테이지, 방)` → 아래 3의 `DrawOffer`부터 4까지 같다. 작별로 이어지지 않는다.
+
+**보스(기본 모드는 1·2스테이지, 무한 모드는 세 스테이지 모두):**
+
 1. `StageLabExit.Approached` → `StageLabFlow.OnBossExitApproached`
 2. → `PlayerFarewellController.TryPrepareStageRecovery(1)`
 3. → `PlayerBuffs.TryOpenSelection(1, OnBuffChosen)` → `FindPool(1)`(Stage 번호로 후보군 찾기) → 처음이면 `Instantiate(창 프리팹)`
-   → `BuffSelectPanel.Open(PlayerBuffs, 후보군, OnBuffChosen)` → `StageBuffPool.Draw` → `BuffCard.Show` ×2
+   → `DrawOffer`(후보 2개) → `BuffSelectPanel.Open(PlayerBuffs, 후보, 제목, OnBuffChosen)` → `BuffCard.Show` ×2
 4. 카드 클릭 `Select` → '선택' `Confirm` → `Close` → `PlayerBuffs.Add` → `Apply`
    → `PlayerStatCalculator.SetSkillMultipliers`·`SetCombatMultipliers` → `PlayerPartyController.SetMaxHpMultiplier` → `PlayerAnimalState.SetMaxHpMultiplier`
 5. → `StageLabFlow.OnBuffChosen` → `TryOpenFarewellSelection(1)` → 작별 창
@@ -84,7 +106,10 @@
 |---|---|---|
 | 버프 6개의 이름·효과·크기 | `ScriptableObjects/Buffs/Buff_*.asset` | 현재값(SFR-047): 튼튼한 체질 20%·날카로운 공격 20%·빠른 손놀림 20%·강한 능력 20%·빠른 재사용 15%·효율적인 소모 20% |
 | 후보군·제시 수 | `ScriptableObjects/Buffs/BuffPool_Stage1.asset` | 위 6개(초기값, SFR-047), 2개(초기값, SFR-042) |
-| 추첨 확률 | `StageBuffPool.Draw` | 균등(시험값 — 명세서 미정) |
+| 추첨 확률 | `StageBuffPool.KeepRandom` | 균등(시험값 — 명세서 미정) |
+| 버프를 받는 때 | `StageLabFlow`의 `OnBattleRoomCleared`·`OpenStageRewards` | 기본 모드: 1·2스테이지 보스 뒤 / 무한 모드: 전투 방과 모든 보스 뒤 |
+| 전투 방을 비운 뒤 창이 열릴 때까지 | `StageLabFlow.RoomRewardDelay` | 0.8초 |
+| 무한 모드의 적 세기, 낼 버프가 없을 때의 회복 | `ScriptableObjects/Map/Resources/EndlessRules.asset` | `docs/enemy/BALANCE.md` 2-4장 |
 | 카드 아이콘·분류·추천 동물 | 각 `Buff_*.asset`의 Icon·Category·Recommended | 메뉴가 빈 칸만 채운다. 추천은 초안(팀 확인 필요, DECISIONS B14) |
 | 창·카드 배치 | `Buffs/Editor/BuffPanelBuilder.cs`·`BuffCardLayout.cs` 맨 위 | 피그마 완성 화면에서 잰 값, 카드 1.45배·제목판 1.5배 |
 | 창 뒤 어둡기 | `BuffPanelBuilder`의 Dim | 검정 90%(시험값) |
@@ -103,6 +128,8 @@
 3. 8로 날카로운 공격을 얻은 뒤 적을 치면 Console의 피해가 여우 10 → 12로 바뀐다.
 4. 강한 능력 뒤 거북이 보호막 10 → 12, 빠른 재사용 뒤 스킬 대기 표시가 짧아진다.
 5. 정식 흐름(`Stage01_Lab`): 보스 처리 → 출구 앞 → 버프 창 → 작별 창 → 작별 뒤 출구가 열리고, 게임이 멈춘 채로 남지 않는다.
+6. 무한 모드의 전투 방: 마지막 적을 처리하고 잠시 뒤 '전투 방 보상' 창이 뜬다. 고르면 멈춘 자리에서 이어지고, 이미 가진 버프는 다시 나오지 않는다. 버프가 다섯 개째부터 HUD의 버프 칸이 옆에 한 줄 더 생기고, 아홉 개째부터 마지막 칸에 '+2'처럼 남은 수가 적힌다.
+7. 기본 모드의 전투 방: 비워도 창이 뜨지 않는다.
 
 **Unity 없이 한 시험(가짜 엔진, 46개 통과):** 추첨(3만 번: 늘 서로 다른 2개, 각 33%, 짝 15가지), 연결 안 된 종류 빠짐, 덧셈 규칙(16·51·60), 간격 ÷1.15, 최대 HP(70/100 → 90/120, 전투 불능 0 유지 → 회복 시 96/96), 다시 계산해도 안 쌓임, 작별 뒤 유지, 지우면 기본값, 칸이 비면 경고하고 바로 작별, Stage 번호로 후보군 찾기, 창은 한 번만 만들고 다시 씀.
 
@@ -134,7 +161,7 @@
 | 보호막 방출 | 스킬로 보호막을 실제 얻을 때 파동 1회 | 물 속성 피해 10, 반경 3m |
 | 맹독 파열 | 적중 직전 이미 중독된 적에 대해 공격 1회당 최대 1회 | 독 속성 피해 8, 반경 1.5m, 파티 공용 재사용 3초 |
 
-추가 공격은 기본 공격 적중 기록을 만들지 않습니다. 다중 탄환과 대상에 같은 공격의 기록을 공유해 충전과 폭발이 중복 발동하지 않게 합니다. 3스테이지 보상은 최종 결과로 이어집니다.
+추가 공격은 기본 공격 적중 기록을 만들지 않습니다. 다중 탄환과 대상에 같은 공격의 기록을 공유해 충전과 폭발이 중복 발동하지 않게 합니다. 기본 모드의 3스테이지 보스 뒤에는 버프를 고르지 않고 최종 결과로 이어집니다. 무한 모드에서는 버프를 하나 고르고 다음 바퀴로 이어집니다.
 
 ## 추가 후보의 시험값
 
