@@ -13,8 +13,8 @@ namespace AniWay
         // DroneBody 시트의 칸 순서: 한 줄 = 한 방향(아래 → 위), 한 줄 안에 동작이 차례로
         const int Looks = 5, Moves = 8, Charges = 6, Fires = 3, Hurts = 2, Stuns = 2;
         const int ChargeAt = Moves, FireAt = ChargeAt + Charges, HurtAt = FireAt + Fires, StunAt = HurtAt + Hurts;
-        /// <summary>한 방향의 그림 수 × 방향 수.</summary>
-        internal const int FrameCount = Looks * (StunAt + Stuns);
+        /// <summary>한 방향의 그림 수 × 방향 수. Editor 폴더의 스크립트는 따로 컴파일되므로 public이어야 보인다.</summary>
+        public const int FrameCount = Looks * (StunAt + Stuns);
 
         const float MoveFps = 10f, StunFps = 4f;
         const float FireFlash = 0.05f, FireKick = 0.11f, FireSeconds = 0.2f;   // 번쩍 → 밀림 → 제자리
