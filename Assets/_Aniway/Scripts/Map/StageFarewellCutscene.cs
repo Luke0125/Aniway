@@ -11,7 +11,7 @@ namespace AniWay
     /// 포식: 누워서 눈을 감는다 → 몸이 제 속성의 빛으로 바뀌어 남은 동물에게 → 남은 동물이 빈자리에 고개를 숙인다.
     /// 작별의 결과(스킬·습성·축복·포만감)는 장면 전에 이미 정해져 있고 여기서는 보여 주기만 한다.
     /// 게임 시간이 멈춘 동안 나오므로 모두 실제 시간으로 잰다. 처음 1초가 지나면 건너뛸 수 있고, 건너뛰어도 같은 화면 전환으로 끝난다.
-    /// 그림과 문장은 FarewellSceneData, 동물 하나는 FarewellActor, 띠와 글은 FarewellScreen이 맡는다.</summary>
+    /// 그림과 인사의 순서는 FarewellSceneData, 동물 하나는 FarewellActor, 띠와 받은 것의 표시는 FarewellScreen이 맡는다.</summary>
     internal sealed class StageFarewellCutscene : IDisposable
     {
         // ── 화면
@@ -118,9 +118,8 @@ namespace AniWay
             _size = Mathf.Min(_sizeStart / Zoom, roomView.height * 0.5f, roomView.width * 0.5f / aspect);
             float halfWidth = _size * aspect;
             float centerX = Mathf.Clamp(door.x - _outward.x * (halfWidth - DoorInset), roomView.xMin + halfWidth, roomView.xMax - halfWidth);
-            // 아래 띠가 위 띠보다 두꺼운 만큼 내려다보아, 띠 사이의 가운데에 동물이 오게 한다
-            float barShift = (FarewellScreen.BottomBar - FarewellScreen.TopBar) / 1080f * _size;
-            _view = new Vector2(centerX, door.y + 0.40f - barShift);
+            // 발이 아니라 몸의 가운데가 화면 가운데에 오게 조금 위를 본다
+            _view = new Vector2(centerX, door.y + 0.40f);
 
             _root = new GameObject("Stage Farewell Cutscene");
             HitFxData hitFx = HitFxData.Load();
@@ -173,12 +172,10 @@ namespace AniWay
             _bowAt = lastArrival + BowAfter;
             _end = _returning ? _leaveAt + _firstWalk + LookBack + _lastWalk + AfterLeaving : _bowAt + BowSeconds;
 
-            FarewellSceneData.AnimalArt art = _leaving.Art;
-            AnimalCardData card = art.Card;
+            AnimalCardData card = _leaving.Art.Card;
             CutsceneData cutscene = CutsceneData.Load();
             _skipDelay = cutscene != null ? cutscene.SkipDelay : 1f;
             _screen = new FarewellScreen($"{chosen.DisplayName}  ·  {(_returning ? "귀향" : "포식")}", Accent(_returning),
-                _returning ? art.ReturnLine : art.DevourLine, _returning ? art.LeaveLine : art.InheritLine,
                 cutscene != null ? cutscene.Font : null,
                 _returning ? (card != null ? card.TraitIcon : null, card != null ? "습성 · " + card.TraitName : "습성")
                     : (card != null ? card.SkillIcon : null, card != null ? "스킬 · " + card.SkillName : "스킬"),
@@ -225,11 +222,7 @@ namespace AniWay
             dim.a = (_returning ? ReturnDim : DevourDim) * Ease((now - 0.2f) / 1.0f);
             _dim.color = dim;
             _screen.SetCurtain(1f - Ease(now / Reveal));
-            float firstLine = Ease((now - (_returning ? GreetAt : RestAt) + 0.1f) / 0.4f);
-            float secondLineAt = _returning ? _leaveAt : _arriveAt[0] + 0.25f;
-            float secondLine = Ease((now - secondLineAt - 0.25f) / 0.4f);
-            _screen.Draw(Ease((now - 0.3f) / 0.4f), firstLine * (1f - Ease((now - secondLineAt) / 0.25f)), secondLine,
-                Ease((now - _arriveAt[0] - 0.2f) / 0.35f));
+            _screen.Draw(Ease((now - 0.3f) / 0.4f), Ease((now - _arriveAt[0] - 0.2f) / 0.35f));
 
             // 아래에 선 동물이 앞에 그려진다. 한 마리가 기운 · 몸 · 왕관의 세 칸을 쓴다
             _depth.Sort((a, b) => b.Ground.y.CompareTo(a.Ground.y));

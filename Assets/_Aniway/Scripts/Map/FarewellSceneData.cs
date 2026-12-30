@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>작별 장면의 그림과 글. 동물마다 인사하는 순서와 문장이 다르고, 빛은 떠나는 동물의 속성을 따른다.
+    /// <summary>작별 장면의 그림. 동물마다 인사하는 순서가 다르고, 빛은 떠나는 동물의 속성을 따른다.
     /// Resources 폴더(ScriptableObjects/Map/Resources)에 두고 장면이 이름으로 읽는다. 무엇이 언제 나오는지는 StageFarewellCutscene이 정한다.
     /// 빈 칸이 있어도 장면은 나온다(그 동작이나 빛만 빠지고 평소 그림이 보인다).</summary>
     [CreateAssetMenu(menuName = "AniWay/맵/작별 장면 데이터", fileName = ResourceName)]
@@ -24,20 +24,12 @@ namespace AniWay
             public float Thump;
         }
 
-        /// <summary>동물 하나의 동작 그림과 글.</summary>
+        /// <summary>동물 하나의 동작 그림.</summary>
         [Serializable]
         public sealed class AnimalArt
         {
             [Tooltip("이 동물의 카드. 스킬·습성의 이름과 아이콘을 여기서 읽는다")]
             public AnimalCardData Card;
-            [Tooltip("귀향: 인사하는 동안의 문장")]
-            [TextArea] public string ReturnLine = "";
-            [Tooltip("귀향: 문으로 떠날 때의 문장")]
-            [TextArea] public string LeaveLine = "";
-            [Tooltip("포식: 자리에 누울 때의 문장")]
-            [TextArea] public string DevourLine = "";
-            [Tooltip("포식: 빛이 남은 동물에게 닿은 뒤의 문장")]
-            [TextArea] public string InheritLine = "";
 
             [Header("귀향의 인사")]
             [Tooltip("인사하기 전에 남은 동물들의 둘레를 한 바퀴 달리는 시간(초). 0이면 달리지 않는다")]

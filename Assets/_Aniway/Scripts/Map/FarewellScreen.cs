@@ -6,21 +6,19 @@ using Object = UnityEngine.Object;
 
 namespace AniWay
 {
-    /// <summary>작별 장면의 화면 틀: 위아래 검은 띠, 가장자리의 어둠, 글, 건너뛰기 안내, 장면을 여닫는 검은 막.
+    /// <summary>작별 장면의 화면 틀: 위아래 검은 띠, 가장자리의 어둠, 제목과 받은 것, 건너뛰기 안내, 장면을 여닫는 검은 막.
     /// 그림 파일 없이 코드로 만든다. 언제 얼마나 보일지는 장면이 정한다.</summary>
     internal sealed class FarewellScreen : IDisposable
     {
-        internal const float TopBar = 96f, BottomBar = 156f;     // 1080p 기준 px
-        private const float LineY = 104f, GiftY = 46f;           // 아래 띠의 바닥에서 글 가운데까지
+        private const float BarHeight = 96f;           // 1080p 기준 px
         private const float IconSize = 48f, IconGap = 12f, GiftGap = 52f;
 
         private readonly GameObject _overlay;
         private readonly CanvasGroup _curtain, _gifts;
         private readonly Texture2D _shade;
-        private readonly TextMeshProUGUI _title, _first, _second, _skipHint;
+        private readonly TextMeshProUGUI _title, _skipHint;
 
-        internal FarewellScreen(string title, Color accent, string first, string second, TMP_FontAsset font,
-            params (Sprite Icon, string Text)[] gifts)
+        internal FarewellScreen(string title, Color accent, TMP_FontAsset font, params (Sprite Icon, string Text)[] gifts)
         {
             _overlay = new GameObject("Farewell overlay", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
             var canvas = _overlay.GetComponent<Canvas>();
@@ -35,22 +33,26 @@ namespace AniWay
             _shade = Shade();
             var shade = Cover(new GameObject("Shade", typeof(RectTransform)).AddComponent<RawImage>(), root);
             shade.texture = _shade;
-            CutsceneScreen.Bar(root, "Top bar", 1f).sizeDelta = new Vector2(0f, TopBar);
-            CutsceneScreen.Bar(root, "Bottom bar", 0f).sizeDelta = new Vector2(0f, BottomBar);
+            CutsceneScreen.Bar(root, "Top bar", 1f).sizeDelta = new Vector2(0f, BarHeight);
+            CutsceneScreen.Bar(root, "Bottom bar", 0f).sizeDelta = new Vector2(0f, BarHeight);
 
-            _title = Line(root, "Title", font, 28f, 1f, -TopBar * 0.5f, title);
+            _title = CutsceneScreen.Label(root, "Title", font, 28f, new Vector2(0.5f, 1f), FontStyles.Normal);
+            _title.rectTransform.anchoredPosition = new Vector2(0f, -BarHeight * 0.5f);
             _title.color = accent;
-            _first = Line(root, "First line", font, 32f, 0f, LineY, first);
-            _second = Line(root, "Second line", font, 32f, 0f, LineY, second);
+            _title.text = title;
             _gifts = Gifts(root, font, accent, gifts);
             _skipHint = CutsceneScreen.CreateSkipHint(root, font);
+            _skipHint.alignment = TextAlignmentOptions.MidlineRight;       // 받은 것과 같은 높이에
+            _skipHint.rectTransform.anchorMin = _skipHint.rectTransform.anchorMax = new Vector2(0.97f, 0f);
+            _skipHint.rectTransform.pivot = new Vector2(1f, 0.5f);
+            _skipHint.rectTransform.anchoredPosition = new Vector2(0f, BarHeight * 0.5f);
             _skipHint.enabled = false;
 
             var black = Cover(new GameObject("Black", typeof(RectTransform)).AddComponent<Image>(), root);
             black.color = Color.black;
             _curtain = black.gameObject.AddComponent<CanvasGroup>();
             _curtain.blocksRaycasts = false;
-            Draw(0f, 0f, 0f, 0f);
+            Draw(0f, 0f);
         }
 
         /// <summary>검은 막의 진하기(0 = 장면이 보인다, 1 = 온통 검다).</summary>
@@ -58,12 +60,10 @@ namespace AniWay
 
         internal void ShowSkipHint(bool on) => _skipHint.enabled = on;
 
-        /// <summary>글마다 보이는 정도(0~1): 위의 제목, 첫 문장, 둘째 문장, 받은 것.</summary>
-        internal void Draw(float title, float first, float second, float gifts)
+        /// <summary>위의 제목과 아래의 받은 것이 보이는 정도(0~1).</summary>
+        internal void Draw(float title, float gifts)
         {
             _title.alpha = title;
-            _first.alpha = first;
-            _second.alpha = second;
             _gifts.alpha = gifts;
         }
 
@@ -81,7 +81,7 @@ namespace AniWay
         private static CanvasGroup Gifts(Transform root, TMP_FontAsset font, Color accent, (Sprite Icon, string Text)[] gifts)
         {
             var row = new GameObject("Gifts", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
-            Place(row, root, 0f, new Vector2(0f, GiftY), new Vector2(0f, IconSize));
+            Place(row, root, 0f, new Vector2(0f, BarHeight * 0.5f), new Vector2(0f, IconSize));
             var labels = new TextMeshProUGUI[gifts.Length];
             var widths = new float[gifts.Length];
             float total = GiftGap * (gifts.Length - 1);
@@ -112,14 +112,6 @@ namespace AniWay
                 x += widths[i] + GiftGap;
             }
             return row.GetComponent<CanvasGroup>();
-        }
-
-        private static TextMeshProUGUI Line(Transform root, string name, TMP_FontAsset font, float size, float edge, float y, string text)
-        {
-            TextMeshProUGUI label = CutsceneScreen.Label(root, name, font, size, new Vector2(0.5f, edge), FontStyles.Normal);
-            label.rectTransform.anchoredPosition = new Vector2(0f, y);
-            label.text = text;
-            return label;
         }
 
         private static void Place(RectTransform rect, Transform parent, float edge, Vector2 position, Vector2 size)
