@@ -61,7 +61,8 @@ namespace AniWay
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            _card = new TitleCard(_overlay.transform, false, -40f, stage, $"{stage}스테이지 · {roomName}", boss.Data.DisplayName, null, font);
+            _card = new TitleCard(_overlay.transform, false, -40f, stage, Words.Of("{0}스테이지 · {1}", stage, roomName),
+                Words.Of(boss.Data.DisplayName), null, font);
             _topBar = CutsceneScreen.Bar(_overlay.transform, "Top bar", 1f);
             _bottomBar = CutsceneScreen.Bar(_overlay.transform, "Bottom bar", 0f);
             _skipHint = CutsceneScreen.CreateSkipHint(_overlay.transform, font);

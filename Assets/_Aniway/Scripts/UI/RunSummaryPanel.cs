@@ -84,11 +84,13 @@ namespace AniWay
             Line(HeadLineY);
             BuildRooms();
             Line(RoomLineY);
-            Text(-Side, TitleY, 440f, 20f, GoldColor).text = "스킬 · 습성 · 축복";
-            Text(ColumnGap, TitleY, 440f, 20f, GoldColor).text = "버프";
+            Text(-Side, TitleY, 440f, 20f, GoldColor).text = Words.Of("스킬 · 습성 · 축복");
+            Text(ColumnGap, TitleY, 440f, 20f, GoldColor).text = Words.Of("버프");
             _divider = UiLabels.Fill(_content, Vector2.zero, Vector2.zero, LineColor);
             _noBuff = Text(ColumnGap, FirstRowY, 440f, 18f, SoftColor, bold: false);
-            _noBuff.text = RunSetup.IsEndless ? "전투 방을 비우거나 보스를 넘으면 하나씩 고릅니다" : "1·2스테이지의 보스 방을 나갈 때 하나씩 고릅니다";
+            _noBuff.text = Words.Of(RunSetup.IsEndless
+                ? "전투 방을 비우거나 보스를 넘으면 하나씩 고릅니다"
+                : "1·2스테이지의 보스 방을 나갈 때 하나씩 고릅니다");
             _growthRows = BuildRows(-Side, GrowthRows);
             _buffRows = BuildRows(ColumnGap, BuffRows);
         }
@@ -97,10 +99,10 @@ namespace AniWay
         public void Refresh(bool[,] visited, float seconds)
         {
             int whole = Mathf.FloorToInt(seconds);
-            string round = RunSetup.IsEndless ? $"{EndlessRun.Round}바퀴  ·  " : $"{_flow.StageNumber}스테이지 ";
-            string cleared = RunSetup.IsEndless ? $"비운 방 {_flow.ClearedRooms}   ·   " : "";
-            _place.text = $"{round}{_flow.StageName}  ·  {_flow.CurrentRoom.DisplayName}";
-            _record.text = $"{cleared}{whole / 60:00}:{whole % 60:00}   ·   처치 {_flow.Result.Killed}   ·   정화 {_flow.Result.Purified}";
+            string cleared = RunSetup.IsEndless ? Words.Of("비운 방 {0}", _flow.ClearedRooms) + "   ·   " : "";
+            _place.text = $"{_flow.StagePlace}  ·  {_flow.CurrentRoom.DisplayName}";
+            _record.text = $"{cleared}{whole / 60:00}:{whole % 60:00}   ·   " +
+                $"{Words.Of("처치 {0}", _flow.Result.Killed)}   ·   {Words.Of("정화 {0}", _flow.Result.Purified)}";
             ShowRooms(visited);
             FitHeight(Mathf.Max(LeastRows, Mathf.Max(ShowGrowth(), ShowBuffs())));
         }
@@ -128,7 +130,7 @@ namespace AniWay
                 }
                 _stageNames[stage] = UiLabels.Copy(_source, _content, new Vector2(center, StageNameY), new Vector2(240f, 28f), 19f,
                     SoftColor, TextAlignmentOptions.Center);
-                _stageNames[stage].text = $"{stage + 1}스테이지 {StageLabFlow.StageNames[stage]}";
+                _stageNames[stage].text = Words.Of("{0}스테이지 {1}", stage + 1, Words.Of(StageLabFlow.StageNames[stage]));
             }
         }
 
@@ -161,7 +163,7 @@ namespace AniWay
             {
                 bool on = !many && i < count;
                 _buffRows[i].Root.SetActive(on);
-                if (on) Fill(_buffRows[i], _buffs.Owned[i].Icon, _buffs.Owned[i].DisplayName, "", _buffs.Owned[i].Description);
+                if (on) Fill(_buffRows[i], _buffs.Owned[i].Icon, Words.Of(_buffs.Owned[i].DisplayName), "", _buffs.Owned[i].Description);
             }
             _noBuff.gameObject.SetActive(count == 0);
             return many ? ShowBuffCells(count) : count;
@@ -181,7 +183,7 @@ namespace AniWay
                     ColumnGap + (CellWidth + 18f) * (i / perColumn), top - CellHeight * (i % perColumn));
                 cell.Icon.sprite = buff.Icon;
                 cell.Icon.enabled = buff.Icon != null;
-                cell.Name.text = buff.DisplayName;
+                cell.Name.text = Words.Of(buff.DisplayName);
                 cell.Note.text = buff.AmountText;
             }
             return Mathf.CeilToInt(perColumn * CellHeight / RowHeight);
@@ -197,18 +199,21 @@ namespace AniWay
                 AnimalCardData card = _partyHud.CardOfSkill(skill);
                 if (card == null) continue;
                 float wait = _skills.GetCooldownRemaining(skill.SkillId);
-                Fill(_growthRows[row++], card.SkillIcon, _skills.IsConsumedSkill(skill) ? $"{card.SkillName}  (포식)" : card.SkillName,
-                    $"포만감 {_skills.GetSatietyCost(skill):0.#}  ·  {(wait > 0f ? $"{wait:0.0}초 뒤" : "준비됨")}", card.SkillLine);
+                string skillName = Words.Of(card.SkillName);
+                Fill(_growthRows[row++], card.SkillIcon, _skills.IsConsumedSkill(skill) ? Words.Of("{0}  (포식)", skillName) : skillName,
+                    $"{Words.Of("포만감 {0:0.#}", _skills.GetSatietyCost(skill))}  ·  {(wait > 0f ? Words.Of("{0:0.0}초 뒤", wait) : Words.Of("준비됨"))}",
+                    Words.Of(card.SkillLine));
             }
             foreach (PlayerFarewellRecord record in _farewell.History)
             {
                 if (record.Method != PlayerAnimalStatus.Returned || row >= GrowthRows) continue;
                 AnimalCardData card = _partyHud.CardById(record.AnimalId);
-                if (card != null) Fill(_growthRows[row++], card.TraitIcon, $"{card.TraitName}  (귀향)", "습성", card.TraitLine);
+                if (card != null) Fill(_growthRows[row++], card.TraitIcon, Words.Of("{0}  (귀향)", Words.Of(card.TraitName)),
+                    Words.Of("습성"), Words.Of(card.TraitLine));
             }
             if (_blessings != null && _blessings.Count > 0 && row < GrowthRows)
-                Fill(_growthRows[row++], _skin.BlessingOn, "축복", $"{_blessings.Count} / {_blessings.Maximum}",
-                    $"쓰러질 피해를 한 번 막고 HP {_blessings.RecoveryHp}로 버팁니다");
+                Fill(_growthRows[row++], _skin.BlessingOn, Words.Of("축복"), $"{_blessings.Count} / {_blessings.Maximum}",
+                    Words.Of("쓰러질 피해를 한 번 막고 HP {0}로 버팁니다", _blessings.RecoveryHp));
             for (int i = row; i < GrowthRows; i++) _growthRows[i].Root.SetActive(false);
             return row;
         }

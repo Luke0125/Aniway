@@ -38,7 +38,7 @@ namespace AniWay
         internal static readonly string[] RoomNames = { "시작", "전투 1", "전투 2", "보스" };
         // 무한 모드에서는 스테이지 번호 대신 바퀴 수를 앞에 적는다
         internal static string DescribeLocation(StageLabFlow flow) =>
-            $"{(RunSetup.IsEndless ? $"{EndlessRun.Round}바퀴" : $"{flow.StageNumber}")}·{flow.StageName}·{RoomNames[flow.RoomInStage]}";
+            $"{(RunSetup.IsEndless ? Words.Of("{0}바퀴", EndlessRun.Round) : $"{flow.StageNumber}")}·{flow.StageName}·{Words.Of(RoomNames[flow.RoomInStage])}";
 
         private readonly bool[,] _visited = new bool[StageLabFlow.StageCount, RoomKinds.Length];
         private PlayerInputReader _input;
@@ -70,7 +70,7 @@ namespace AniWay
             _contamination.transform.parent.gameObject.SetActive(false);
             var journey = (RectTransform)_time.transform.parent.parent;
             TMP_Text saved = CreatePlate("Saved", journey, 1f, new Vector2(-4f, -7f), new Vector2(124f, 55.2f));   // 시간 판의 오른쪽
-            saved.text = "저장됨";
+            saved.text = Words.Of("저장됨");
             _savedMark = saved.transform.parent.gameObject.AddComponent<CanvasGroup>();
             _savedMark.alpha = 0f;
         }
@@ -154,7 +154,7 @@ namespace AniWay
             _lastZoneCount = count;
             _lastPenalty = penalty;
             _wasContaminated = affected;
-            _contamination.text = $"오염도 {count}구역  ·  -{penalty}%";
+            _contamination.text = Words.Of("오염도 {0}구역  ·  -{1}%", count, penalty);
             _contamination.color = affected ? new Color(1f, 0.61f, 0.97f) : Color.white;
         }
 

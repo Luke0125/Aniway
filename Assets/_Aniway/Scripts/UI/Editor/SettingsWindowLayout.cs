@@ -66,6 +66,7 @@ namespace AniWay
             UiPrefabBuilder.Set(so, "_playTime", screen.PlayTime);
             UiPrefabBuilder.Set(so, "_shake", screen.Shake);
             UiPrefabBuilder.Set(so, "_reduceFlash", screen.ReduceFlash);
+            UiPrefabBuilder.Set(so, "_language", screen.Language);
             UiPrefabBuilder.Set(so, "_resetButton", reset);
             UiPrefabBuilder.Set(so, "_cancelButton", cancel);
             UiPrefabBuilder.Set(so, "_confirmButton", confirm);

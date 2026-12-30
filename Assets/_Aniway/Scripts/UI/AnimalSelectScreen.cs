@@ -89,8 +89,8 @@ namespace AniWay
                 _cards[i].SetCorrupted(_animals[i], _palette, i + 1, _selection.IsFull && order == 0, _fieldGuide);
             }
             if (_selectionCount != null)
-                _selectionCount.text = (RunSetup.IsEndless ? "무한 모드 · " : "") + $"{_selection.Picked.Count} / {RunSetup.PartySize} · " +
-                    (_selection.IsFull ? "고르지 않은 동물은 이번 판의 적" : "카드를 눌러 선택하세요");
+                _selectionCount.text = (RunSetup.IsEndless ? Words.Of("무한 모드") + " · " : "") + $"{_selection.Picked.Count} / {RunSetup.PartySize} · " +
+                    Words.Of(_selection.IsFull ? "고르지 않은 동물은 이번 판의 적" : "카드를 눌러 선택하세요");
             _departButton.interactable = _selection.IsFull;
         }
 

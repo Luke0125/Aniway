@@ -26,6 +26,7 @@ namespace AniWay
         readonly Queue<AchievementCatalog.Entry> _queued = new();
         readonly List<AchievementRow> _rows = new();
         GameObject _previousSelection;
+        GameLanguage _language;   // 이 창의 글을 어느 언어로 만들었는가
         float _toastRemaining;
         int _selected;
         internal static bool IsOpen => _instance != null && _instance._window.activeSelf;
@@ -40,6 +41,8 @@ namespace AniWay
             var prefab = Resources.Load<AchievementUi>(ResourceName);
             if (prefab == null) return;
             _instance = Instantiate(prefab);
+            _instance._language = Words.Language;
+            ScreenWords.Apply(_instance.gameObject);
             DontDestroyOnLoad(_instance.gameObject);
         }
 
@@ -107,14 +110,14 @@ namespace AniWay
 
             bool complete = AchievementProgress.IsUnlocked(entry);
             _detailIcon.sprite = complete ? entry.ColorIcon : entry.LockedIcon;
-            _detailTitle.text = entry.Title;
-            _detailCondition.text = entry.Condition;
-            _detailStatus.text = complete ? "달성 완료" : entry.Goal == 0 ? "조건 확정 대기" : "미달성";
+            _detailTitle.text = Words.Of(entry.Title);
+            _detailCondition.text = Words.Of(entry.Condition);
+            _detailStatus.text = Words.Of(complete ? "달성 완료" : entry.Goal == 0 ? "조건 확정 대기" : "미달성");
             _statusBadge.sprite = complete ? _completedBadge : _lockedBadge;
             _progress.SetActive(entry.Goal > 1);
             if (entry.Goal <= 1) return;
             int score = Mathf.Min(entry.Goal, AchievementProgress.Get(entry.Id));
-            string prefix = entry.Id == AchievementId.PurificationDay ? "한 판 최고 기록" : "진행도";
+            string prefix = Words.Of(entry.Id == AchievementId.PurificationDay ? "한 판 최고 기록" : "진행도");
             _progressText.text = $"{prefix}  {score} / {entry.Goal}";
             _progressFill.fillAmount = score / (float)entry.Goal;
         }
@@ -130,7 +133,19 @@ namespace AniWay
             _previousSelection = null;
         }
 
-        void OnSceneChanged(Scene before, Scene after) => Close();
+        void OnSceneChanged(Scene before, Scene after)
+        {
+            Close();
+            if (_language == Words.Language) return;
+
+            // 언어를 바꾸고 처음 여는 씬: 이 창은 씬이 바뀌어도 남으므로 새 언어로 다시 만들고, 아직 못 보여 준 알림을 넘긴다
+            _instance = null;
+            Install();
+            if (_instance != null)
+                foreach (var entry in _queued) _instance._queued.Enqueue(entry);
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+        }
 
         void OnUnlocked(AchievementCatalog.Entry entry)
         {
@@ -164,7 +179,7 @@ namespace AniWay
                 (_run != null && !_run.CanShowToast)) return;
             var entry = _queued.Dequeue();
             _toastIcon.sprite = entry.ColorIcon;
-            _toastName.text = entry.Title;
+            _toastName.text = Words.Of(entry.Title);
             _toastRemaining = 2.5f;
             _toast.SetActive(true);
             UiSounds.Achievement();

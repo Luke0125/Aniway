@@ -77,7 +77,7 @@ namespace AniWay
             Image fill = HudArt.Filled(HudArt.Child(boss.transform, "Fill", skin.BossFill, BossFillAt, BossFillSize), square, new Color(0.85f, 0.15f, 0.15f));
             fill.rectTransform.sizeDelta = BossFillSize;   // 막대 그림(906px)을 틀의 홈 너비까지 늘린다
             Image marker = HudArt.Art(fill.transform, "WeakMarker", skin.BossMarker, new Vector2(0.35f, 0.5f), Vector2.zero, new Vector2(4f, 50f));
-            TMP_Text bossName = HudArt.Text(boss.transform, "Name", "보스 이름", font, 28f, new Vector2(0f, BossNameY), new Vector2(360f, 40f), true);
+            TMP_Text bossName = HudArt.Text(boss.transform, "Name", "보스 이름", font, 28f, new Vector2(0f, BossNameY), new Vector2(300f, 40f), true);
             Image pillarPanel = HudArt.Child(boss.transform, "Pillars", skin.PillarPanel, PillarsAt, new Vector2(160f, 66f));
             Image staggerFill = AddStaggerGauge(boss.transform, square);
             var pillars = new Image[PillarX.Length];

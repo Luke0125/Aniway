@@ -13,8 +13,8 @@ namespace AniWay
 
         internal void Bind(AchievementCatalog.Entry entry, System.Action select)
         {
-            _title.text = entry.Title;
-            _condition.text = entry.Condition;
+            _title.text = Words.Of(entry.Title);
+            _condition.text = Words.Of(entry.Condition);
             _button.onClick.AddListener(() => select());
         }
 

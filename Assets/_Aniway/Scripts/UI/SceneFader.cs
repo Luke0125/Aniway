@@ -111,6 +111,7 @@ namespace AniWay
             if (_instance == null)
             {
                 Time.timeScale = 1f;   // 멈춘 채(일시정지 창 등)로 새 씬이 시작되지 않게
+                Words.Use(GameSettings.Language);
                 SceneManager.LoadScene(sceneName);
                 return;
             }
@@ -138,6 +139,7 @@ namespace AniWay
         IEnumerator LoadScene(string sceneName)
         {
             float started = Time.realtimeSinceStartup;
+            Words.Use(GameSettings.Language);   // 글은 화면을 만들 때 정해진다 → 언어는 새 씬이 만들어지기 직전에만 바꾼다
             AsyncOperation loading = SceneManager.LoadSceneAsync(sceneName);
             while (!loading.isDone) yield return null;
             Debug.Log($"[전환] {sceneName} 불러오기 {Time.realtimeSinceStartup - started:0.00}초");

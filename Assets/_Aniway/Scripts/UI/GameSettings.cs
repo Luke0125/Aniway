@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace AniWay
@@ -20,6 +21,8 @@ namespace AniWay
         public static bool ReduceFlash => _reduceFlash ??= PlayerPrefs.GetInt(Prefix + "ReduceFlash", 0) == 1;
         /// <summary>번쩍임의 진하기 0~1. 번쩍이는 색의 투명도에 곱한다.</summary>
         public static float FlashStrength => ReduceFlash ? ReducedFlash : 1f;
+        /// <summary>저장된 언어. 고른 적이 없으면 컴퓨터의 언어를 따른다. 화면에는 다음에 여는 씬부터 쓴다(SceneFader).</summary>
+        public static GameLanguage Language => ClampLanguage((GameLanguage)PlayerPrefs.GetInt(Prefix + "Language", (int)Words.Preferred));
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetRuntime()
@@ -28,6 +31,10 @@ namespace AniWay
             _shakeStrength = null;
             _reduceFlash = null;
         }
+
+        // 첫 씬의 글이 만들어지기 전에
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void StartLanguage() => Words.Use(Language);
 
         public static SettingsValues Load(MenuData data)
         {
@@ -42,6 +49,7 @@ namespace AniWay
                 ShowPlayTime = PlayerPrefs.GetInt(Prefix + "ShowPlayTime", 0) == 1,
                 Shake = PlayerPrefs.GetFloat(Prefix + "Shake", defaults.Shake),
                 ReduceFlash = PlayerPrefs.GetInt(Prefix + "ReduceFlash", 0) == 1,
+                Language = Language,
             };
         }
 
@@ -55,6 +63,7 @@ namespace AniWay
             PlayerPrefs.SetInt(Prefix + "ShowPlayTime", values.ShowPlayTime ? 1 : 0);
             PlayerPrefs.SetFloat(Prefix + "Shake", values.Shake);
             PlayerPrefs.SetInt(Prefix + "ReduceFlash", values.ReduceFlash ? 1 : 0);
+            PlayerPrefs.SetInt(Prefix + "Language", (int)values.Language);
             ApplyComfort(values);
             PlayerPrefs.Save();
         }
@@ -82,6 +91,12 @@ namespace AniWay
             _shakeStrength = values.Shake;
             _reduceFlash = values.ReduceFlash;
         }
+
+        public static GameLanguage ClampLanguage(GameLanguage language) =>
+            (GameLanguage)Mathf.Clamp((int)language, 0, (int)LastLanguage);
+
+        /// <summary>언어 목록의 마지막 칸.</summary>
+        public static GameLanguage LastLanguage => (GameLanguage)(Enum.GetValues(typeof(GameLanguage)).Length - 1);
 
         public static int ClampResolution(int index, MenuData data) => Mathf.Clamp(index, 0, LastResolution(data));
 

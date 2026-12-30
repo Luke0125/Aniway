@@ -101,7 +101,7 @@ namespace AniWay
                 return;
             }
 
-            _name.text = state.Data.DisplayName;
+            _name.text = Words.Of(state.Data.DisplayName);
             ShowPortrait(card != null ? card.Portrait : null, (current ? _portraitScaleActive : _portraitScaleNormal) / bodyScale);
             Sprite element = _skin.ElementIcon(state.Data.Element);
             _element.sprite = element;
@@ -111,7 +111,7 @@ namespace AniWay
             bool waiting = status.Length == 0 && swapWait > 0f;
             _status.text = status;
             _status.color = state.Status == PlayerAnimalStatus.Defeated ? _defeatedText : _farewellText;
-            _wait.text = waiting ? $"{swapWait:0.0}초" : "";
+            _wait.text = waiting ? Words.Of("{0}초", $"{swapWait:0.0}") : "";
             _shade.color = state.Status == PlayerAnimalStatus.Defeated ? _defeatedShade
                 : status.Length > 0 ? _farewellShade
                 : waiting ? _waitShade : Color.clear;
@@ -133,7 +133,7 @@ namespace AniWay
             float hunger = state.MaximumSatiety > 0f ? state.Satiety / state.MaximumSatiety : 0f;
             _hungerFill.fillAmount = hunger;
             bool starved = state.Satiety <= 0f;
-            _hungerText.text = starved ? "0 · 고갈" : $"{state.Satiety:0}";
+            _hungerText.text = starved ? Words.Of("0 · 고갈") : $"{state.Satiety:0}";
             float pulse = current ? .5f + .5f * Mathf.Sin(Time.unscaledTime * 4.5f) : .35f;
             _hungerText.color = starved
                 ? Color.Lerp(_starvedText, new Color(1f, .85f, .51f), pulse)
@@ -146,7 +146,7 @@ namespace AniWay
 
         private void ShowEmpty()
         {
-            _name.text = "빈 칸";
+            _name.text = Words.Of("빈 칸");
             ShowPortrait(null, 1f);
             _element.enabled = false;
             _status.text = _wait.text = "";
@@ -166,9 +166,9 @@ namespace AniWay
 
         private static string StatusText(PlayerAnimalStatus status) => status switch
         {
-            PlayerAnimalStatus.Defeated => "전투 불능",
-            PlayerAnimalStatus.Consumed => "포식",
-            PlayerAnimalStatus.Returned => "귀향",
+            PlayerAnimalStatus.Defeated => Words.Of("전투 불능"),
+            PlayerAnimalStatus.Consumed => Words.Of("포식|떠난 동물"),
+            PlayerAnimalStatus.Returned => Words.Of("귀향|떠난 동물"),
             _ => "",
         };
     }

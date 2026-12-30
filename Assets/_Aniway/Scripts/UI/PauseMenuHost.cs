@@ -18,6 +18,7 @@ namespace AniWay
                 return;
             }
             PauseMenu menu = Instantiate(_menuPrefab);
+            ScreenWords.Apply(menu.gameObject);
             menu.Connect(gameObject);
             var gameOver = menu.GetComponent<GameOverWindow>();
             if (gameOver != null) gameOver.Connect(gameObject);

@@ -22,6 +22,7 @@ namespace AniWay
         {
             { "card_normal", new Vector4(46f, 44f, 46f, 44f) },   // '이번 판의 적' 판이 카드 틀을 늘려 쓴다
             { "farewell_slot_normal", new Vector4(34f, 46f, 34f, 42f) },   // 작별 창 툴팁이 칸 그림을 늘려 쓴다(투명 여백 + 모서리 장식 약 30px)
+            { "hud_blessing_plate", new Vector4(20f, 20f, 20f, 20f) },   // 번역한 '축복'이 길면 판을 넓힌다
         };
 
         // 규칙을 바꾸면 이 숫자를 올린다 → 폴더의 그림을 Unity가 다시 가져온다

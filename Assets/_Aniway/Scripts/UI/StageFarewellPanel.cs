@@ -81,14 +81,14 @@ namespace AniWay
             // 작별을 확정하기 전이라 완료 횟수는 현재 스테이지보다 하나 작습니다.
             var (art, boss, terrain) = _farewell.CompletedStage switch
             {
-                0 => (_swampPreview, "오염된 악어", "늪"),
-                1 => (_desertPreview, "오염된 전갈", "사막"),
+                0 => (_swampPreview, Words.Of("오염된 악어"), Words.Of("늪")),
+                1 => (_desertPreview, Words.Of("오염된 전갈"), Words.Of("사막")),
                 _ => (null, "", ""),
             };
             _nextRegionCard.sprite = art;
             _nextRegionCard.gameObject.SetActive(art != null);
             _nextRegionBoss.text = boss;
-            _nextRegionTerrain.text = $"다음 지형 · {terrain}";
+            _nextRegionTerrain.text = Words.Of("다음 지형 · {0}", terrain);
         }
 
         private void SelectAnimal(int slot)
@@ -111,7 +111,7 @@ namespace AniWay
             {
                 PlayerAnimalState state = _party.GetState(i);
                 if (i < _slotViews.Length) _slotViews[i].Show(i, state, CardOf(state != null ? state.Data : null), i == _slot);
-                else _cards[i].Show(i, state, i == _slot, "선택");
+                else _cards[i].Show(i, state, i == _slot, Words.Of("선택"));
                 _animalButtons[i].interactable = _party.IsPlayable(i);
             }
 
@@ -120,15 +120,15 @@ namespace AniWay
             AnimalCardData card = CardOf(animal);
 
             if (_skillPreview != null)
-                _skillPreview.text = card != null ? $"{card.SkillName}\n{card.SkillLine}"
-                    : hasAnimal ? StageHudParty.SkillName(_party.GetSlot(_slot).Skill) : "동물을 선택하세요";
+                _skillPreview.text = card != null ? $"{Words.Of(card.SkillName)}\n{Words.Of(card.SkillLine)}"
+                    : hasAnimal ? StageHudParty.SkillName(_party.GetSlot(_slot).Skill) : Words.Of("동물을 선택하세요");
             if (_traitPreview != null)
-                _traitPreview.text = card != null ? $"{card.TraitName}\n{card.TraitLine}"
-                    : hasAnimal ? "선택한 동물의 고유 습성" : "동물을 선택하세요";
+                _traitPreview.text = card != null ? $"{Words.Of(card.TraitName)}\n{Words.Of(card.TraitLine)}"
+                    : Words.Of(hasAnimal ? "선택한 동물의 고유 습성" : "동물을 선택하세요");
             ShowMethod(_consume, PlayerAnimalStatus.Consumed, hasAnimal, card);
             ShowMethod(_homecoming, PlayerAnimalStatus.Returned, hasAnimal, card);
             _confirm.interactable = hasAnimal && _method.HasValue;
-            ShowMessage(_confirm.interactable ? "떠난 동물은 이번 여정에 돌아오지 않습니다" : "");
+            ShowMessage(_confirm.interactable ? Words.Of("떠난 동물은 이번 여정에 돌아오지 않습니다") : "");
         }
 
         // 최종 확인 위의 한 줄. 글 길이에 맞춰 앞의 아이콘과 한 덩어리로 가운데에 놓는다. 빈 글이면 끈다
@@ -173,7 +173,7 @@ namespace AniWay
                 ? _farewell.TryConfirmConsumption(_slot)
                 : _farewell.TryConfirmHomecoming(_slot);
             if (!confirmed)
-                ShowMessage("작별을 완료할 수 없습니다. 동물과 방식을 다시 확인하세요.");
+                ShowMessage(Words.Of("작별을 완료할 수 없습니다. 동물과 방식을 다시 확인하세요."));
         }
     }
 }

@@ -80,6 +80,13 @@ namespace AniWay
             if (_player.GetComponent<DeathRollSwapHint>() == null) _player.AddComponent<DeathRollSwapHint>();   // 데스롤 때 머리 위 '교대로 탈출' 안내
         }
 
+        // 화면의 글이 번역된 뒤(ScreenWords)에 잰다. 번역한 '축복'이 작은 판보다 길면 판을 넓힌다
+        private void Start()
+        {
+            if (_blessingPlate != null)
+                UiLabels.WidenPlate(_blessingPlate.GetComponentInChildren<TMP_Text>(true), _blessingPlate, 10f);
+        }
+
         // 무한 모드는 버프를 많이 얻습니다. 프리팹의 칸(6개)이 모자란 만큼 첫 칸을 복사해 채우고, 네 칸씩 두 줄로 세웁니다.
         // 한 줄로 쌓으면 왼쪽 가장자리의 '화면 밖 적' 화살표를 가립니다.
         private void ArrangeBuffSlots(int count)
@@ -125,9 +132,10 @@ namespace AniWay
                 {
                     if (_buffs == null || slot >= _buffs.Owned.Count) return default;
                     if (HiddenBuffs > 0 && slot == _buffIcons.Length - 1)
-                        return ($"버프 {HiddenBuffs}개 더", $"{HudKeyLabel.SpokenName(_input.KeyName("Player/Summary"))} 키를 누르고 있으면 모두 보입니다.");
+                        return (Words.Of("버프 {0}개 더", HiddenBuffs),
+                            Words.Of("{0} 키를 누르고 있으면 모두 보입니다.", HudKeyLabel.SpokenName(_input.KeyName("Player/Summary"))));
                     BuffData buff = _buffs.Owned[slot];
-                    return (buff.DisplayName, buff.Description);
+                    return (Words.Of(buff.DisplayName), buff.Description);
                 });
             }
             for (int i = 0; i < _habitIcons.Length; i++)
@@ -139,7 +147,7 @@ namespace AniWay
             EffectTooltip.Bind(_statusIcon, font, () =>
             {
                 AnimalCardData card = CardOf(_party.CurrentState?.Data);
-                return card == null ? default : (card.TraitName, card.TraitLine);
+                return card == null ? default : (Words.Of(card.TraitName), Words.Of(card.TraitLine));
             });
             EffectTooltip.Bind(_skillElement, font, SkillElementInfo);
             EffectTooltip.BindArea((RectTransform)_mainSkill.transform, font, () => SkillInfo(_skills.SelectedSkill));
@@ -172,7 +180,7 @@ namespace AniWay
                 if (record.Method != PlayerAnimalStatus.Returned) continue;
                 if (slot-- != 0) continue;
                 AnimalCardData card = CardById(record.AnimalId);
-                return card == null ? default : (card.TraitName, card.TraitLine);
+                return card == null ? default : (Words.Of(card.TraitName), Words.Of(card.TraitLine));
             }
             return default;
         }
@@ -184,7 +192,8 @@ namespace AniWay
             // 지금 쓰면 걸리는 재사용 대기 — 스킬을 쓸 때(PlayerSkillController.TryUseSelectedSkill)와 같은 계산(버프 반영).
             // GetCooldownDuration은 마지막으로 쓴 때 기록한 값이라 한 번도 안 쓴 스킬은 0이 나왔다.
             float cooldown = _stats != null ? _stats.CalculateSkillCooldown(skill.Cooldown) : skill.Cooldown;
-            return (card.SkillName, $"{card.SkillLine}\n포만감 {_skills.GetSatietyCost(skill):0.#} · 재사용 {cooldown:0.#}초");
+            return (Words.Of(card.SkillName),
+                $"{Words.Of(card.SkillLine)}\n{Words.Of("포만감 {0:0.#} · 재사용 {1:0.#}초", _skills.GetSatietyCost(skill), cooldown)}");
         }
 
         private void OnEnable()
@@ -227,7 +236,7 @@ namespace AniWay
         {
             if (!_party.IsReady) return;
             ShowSlots();
-            _food.text = $"음식 {_pouch.Count}/{_pouch.Capacity}";
+            _food.text = Words.Of("음식 {0}/{1}", _pouch.Count, _pouch.Capacity);
             ShowBlessings();
             ShowBuffs();
             AnimalCardData card = CardOf(_party.CurrentState != null ? _party.CurrentState.Data : null);
@@ -385,19 +394,19 @@ namespace AniWay
 
         internal static string SkillName(PlayerSkillBehaviour skill) => skill switch
         {
-            FoxLeapSkill => "도약",
-            WindGatherSkill => "돌풍 모으기",
-            CobraShotSkill => "독니 사격",
-            TurtleShieldSkill => "자기보호",
-            RhinoChargeSkill => "대지 돌진",
-            PlatypusPulseSkill => "감지 파동",
+            FoxLeapSkill => Words.Of("도약"),
+            WindGatherSkill => Words.Of("돌풍 모으기"),
+            CobraShotSkill => Words.Of("독니 사격"),
+            TurtleShieldSkill => Words.Of("자기보호"),
+            RhinoChargeSkill => Words.Of("대지 돌진"),
+            PlatypusPulseSkill => Words.Of("감지 파동"),
             _ => skill.SkillId
         };
 
-        public static string ElementName(Element element) => element switch
+        public static string ElementName(Element element) => Words.Of(element switch
         {
             Element.Fire => "불", Element.Water => "물", Element.Earth => "땅",
             Element.Wind => "바람", Element.Electric => "전기", Element.Poison => "독", _ => "무속성"
-        };
+        });
     }
 }

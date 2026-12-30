@@ -59,8 +59,8 @@ namespace AniWay
         private void Caption(Transform parent, string text, float x, float width)
         {
             var tag = new Rect(x, 10, width, 32);
-            Art(parent, "Caption", tag, null, tint: new Color(0f, 0f, 0f, .55f));
-            Label(parent, text, tag, 21, Cream, TextAlignmentOptions.Center, false);
+            Image plate = Art(parent, "Caption", tag, null, tint: new Color(0f, 0f, 0f, .55f));
+            UiLabels.WidenPlate(Label(parent, text, tag, 21, Cream, TextAlignmentOptions.Center, false), plate.rectTransform, 24f);
         }
 
         private static void UnframedIcon(Transform parent, Rect bounds, Sprite icon)
@@ -277,7 +277,7 @@ namespace AniWay
             Panel(new Rect(147, 249, 784, 718));
             Panel(new Rect(953, 249, 820, 718));
             IllustrationCard(new Rect(177, 408, 276, 348), "전투", "Fight", "공격 예고", Gold);
-            IllustrationCard(new Rect(536, 296, 362, 247), "처치", "Defeat", null, Gold);
+            IllustrationCard(new Rect(536, 296, 362, 247), "처치|행동", "Defeat", null, Gold);
             DrawPurificationCard();
             Rule(_body, 453, 583, 35);
             Art(_body, "Branch", new Rect(487, 419, 2, 321), null, tint: Gold);
@@ -288,14 +288,14 @@ namespace AniWay
 
             Label(_body, "보상", new Rect(979, 272, 767, 71), 46, Cream, TextAlignmentOptions.Center);
             Rule(_body, 979, 349, 767);
-            RewardHeader("처치", new Rect(1118, 370, 304, 65), Gold);
+            RewardHeader("처치|행동", new Rect(1118, 370, 304, 65), Gold);
             RewardHeader("정화", new Rect(1434, 370, 304, 65), Mint);
             RewardHeader("잡몹", new Rect(979, 450, 133, 208), Cream);
             RewardHeader("보스", new Rect(979, 673, 133, 208), Cream);
             RewardCell(new Rect(1118, 450, 304, 208), "음식 획득", null, _art.Food, Gold);
             RewardCell(new Rect(1434, 450, 304, 208), "HP 회복 및 음식", null, _art.Healing, Mint, _art.PurifiedFood);
-            RewardCell(new Rect(1118, 673, 304, 208), $"오염 효과 −{StageContamination.PenaltyRemovedPerKill}%p",
-                $"최저 {StageContamination.MinimumPenaltyPercent}%", _art.Defense, Gold);
+            RewardCell(new Rect(1118, 673, 304, 208), Words.Of("오염 효과 −{0}%p", StageContamination.PenaltyRemovedPerKill),
+                Words.Of("최저 {0}%", StageContamination.MinimumPenaltyPercent), _art.Defense, Gold);
             DrawContaminationReward();
         }
 
@@ -319,7 +319,7 @@ namespace AniWay
         private void DrawContaminationReward()
         {
             const int removed = StageContamination.ZonesRemovedPerPurification;
-            string title = $"오염 구역 −{removed}칸";
+            string title = Words.Of("오염 구역 −{0}칸", removed);
             Transform cell = Plate(_body, title, new Rect(1434, 673, 304, 208)).transform;
             Sprite tile = Resources.Load<Sprite>("ContaminationSwamp");
             const float size = 45;

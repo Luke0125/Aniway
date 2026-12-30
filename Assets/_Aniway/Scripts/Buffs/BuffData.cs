@@ -37,36 +37,38 @@ namespace AniWay
         public string AmountText => Stat switch
         {
             BuffStat.SplitShot or BuffStat.FollowThrough or BuffStat.Ricochet or BuffStat.OverflowShield => $"{Amount:0%}",
-            BuffStat.ReserveDash => "2회",
-            BuffStat.HuntingFlow => "초기화",
+            BuffStat.ReserveDash => Words.Of("2회"),
+            BuffStat.HuntingFlow => Words.Of("초기화"),
             BuffStat.ShieldPulse or BuffStat.VenomBurst or BuffStat.PurificationReward => $"{BonusDamage}",
             _ => PercentText,
         };
 
-        public string Description => Stat switch
+        public string Description => Describe(Words.Of(Effect));
+
+        private string Describe(string effect) => Stat switch
         {
-            BuffStat.SplitShot => $"{Effect} · 탄 피해 {AmountText}",
-            BuffStat.FollowThrough => $"{Effect} · 피해 {AmountText} · 범위 {Radius:0.#}m",
-            BuffStat.HuntingFlow => Effect,
+            BuffStat.SplitShot => Words.Of("{0} · 탄 피해 {1}", effect, AmountText),
+            BuffStat.FollowThrough => Words.Of("{0} · 피해 {1} · 범위 {2:0.#}m", effect, AmountText, Radius),
+            BuffStat.HuntingFlow => effect,
             // 큰길달리기새 습성(대시 2연속)과 같이 있으면 연속 3번(PlayerDash.ChainMax)
-            BuffStat.ReserveDash => $"{Effect} · 최대 {AmountText} · 큰길달리기새 습성과 함께면 3회",
-            BuffStat.ShieldPulse => $"{Effect} · 피해 {AmountText} · 반경 {Radius:0.#}m",
-            BuffStat.VenomBurst => $"{Effect} · 피해 {AmountText} · 재사용 {Cooldown:0.#}초",
-            BuffStat.PurificationReward => $"{Effect} · HP +{AmountText}",
-            BuffStat.Ricochet => $"{Effect} · 피해 {AmountText} · {Radius:0.#}m",
-            BuffStat.FocusedHunt => $"{Effect} · 적중당 {AmountText} · 최대 +{Amount * BonusDamage:0%}",
-            BuffStat.LongThreat => $"{Effect} · {Radius:0.#}m 이상 · 피해 {AmountText}",
-            BuffStat.ClosePressure => $"{Effect} · {Radius:0.#}m · 피해 {AmountText}",
-            BuffStat.OverflowShield => $"{Effect} · {AmountText} · 최대 {BonusDamage} · {Cooldown:0.#}초",
-            _ => $"{Effect} {AmountText}",
+            BuffStat.ReserveDash => Words.Of("{0} · 최대 {1} · 큰길달리기새 습성과 함께면 3회", effect, AmountText),
+            BuffStat.ShieldPulse => Words.Of("{0} · 피해 {1} · 반경 {2:0.#}m", effect, AmountText, Radius),
+            BuffStat.VenomBurst => Words.Of("{0} · 피해 {1} · 재사용 {2:0.#}초", effect, AmountText, Cooldown),
+            BuffStat.PurificationReward => $"{effect} · HP +{AmountText}",
+            BuffStat.Ricochet => Words.Of("{0} · 피해 {1} · {2:0.#}m", effect, AmountText, Radius),
+            BuffStat.FocusedHunt => Words.Of("{0} · 적중당 {1} · 최대 +{2:0%}", effect, AmountText, Amount * BonusDamage),
+            BuffStat.LongThreat => Words.Of("{0} · {1:0.#}m 이상 · 피해 {2}", effect, Radius, AmountText),
+            BuffStat.ClosePressure => Words.Of("{0} · {1:0.#}m · 피해 {2}", effect, Radius, AmountText),
+            BuffStat.OverflowShield => Words.Of("{0} · {1} · 최대 {2} · {3:0.#}초", effect, AmountText, BonusDamage, Cooldown),
+            _ => $"{effect} {AmountText}",
         };
 
         /// <summary>카드 분류 알약 안의 글자</summary>
         public string CategoryName => Category switch
         {
-            BuffCategory.BasicAttack => "기본공격",
-            BuffCategory.Skill => "스킬",
-            BuffCategory.Survival => "생존",
+            BuffCategory.BasicAttack => Words.Of("기본공격"),
+            BuffCategory.Skill => Words.Of("스킬"),
+            BuffCategory.Survival => Words.Of("생존"),
             _ => "",
         };
     }

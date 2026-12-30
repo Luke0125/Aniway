@@ -52,7 +52,9 @@ namespace AniWay
             _input = buffs.GetComponent<PlayerInputReader>();
             _party = buffs.GetComponent<PlayerPartyController>();
             _title.text = title;
-            _subtitle.text = _offer.Count > 1 ? $"{_offer.Count}개의 버프 중 1개를 선택하세요." : "남은 버프가 하나입니다. 카드를 눌러 선택하세요.";
+            _subtitle.text = _offer.Count > 1
+                ? Words.Of("{0}개의 버프 중 1개를 선택하세요.", _offer.Count)
+                : Words.Of("남은 버프가 하나입니다. 카드를 눌러 선택하세요.");
             _chosen = chosen;
             _selected = -1;
             _previousTimeScale = Time.timeScale;

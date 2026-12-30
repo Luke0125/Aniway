@@ -13,7 +13,7 @@ namespace AniWay
         static readonly Color DimColor = new Color(0f, 0f, 0f, 0.6f);
         static readonly Color PanelColor = new Color(0.08f, 0.055f, 0.04f, 0.95f);   // 조작키 입력 대기 판과 같은 색
         static readonly Color FrameColor = new Color(0.84f, 0.66f, 0.36f);
-        const string CloseHint = "\n<align=center><size=28><color=#B8A890>Space 또는 클릭으로 닫기</color></size></align>";
+        static string CloseHint => $"\n<align=center><size=28><color=#B8A890>{Words.Of("Space 또는 클릭으로 닫기")}</color></size></align>";
 
         PlayerInputReader _input;
         float _previousTimeScale = 1f;
@@ -76,19 +76,21 @@ namespace AniWay
         // 키 이름은 지금 설정된 키로 쓴다(조작키를 바꿨으면 바뀐 키가 나온다)
         string ControlsBody()
         {
-            return Heading("조작 안내") +
-                Line("정화", $"{Key("Player/Purify")} 길게 누르기 — 약해진 적 가까이에서") +
-                Line("대시", $"{Key("Player/Dash")} — 잠깐 무적") +
-                Line("교대", $"{Key("Player/Swap1")} · {Key("Player/Swap2")} · {Key("Player/Swap3")}") +
-                Line("스킬", $"{Key("Player/Skill")} · {Key("Player/CycleSkill")}로 바꾸기") +
-                Line("음식", Key("Player/EatFood")) +
-                Line("도움말", Key(PlayerInputReader.HelpAction)) +
+            return Heading(Words.Of("조작 안내")) +
+                Line(Words.Of("정화"), Words.Of("{0} 길게 누르기 — 약해진 적 가까이에서", Key("Player/Purify"))) +
+                Line(Words.Of("대시"), Words.Of("{0} — 잠깐 무적", Key("Player/Dash"))) +
+                Line(Words.Of("교대"), $"{Key("Player/Swap1")} · {Key("Player/Swap2")} · {Key("Player/Swap3")}") +
+                Line(Words.Of("스킬"), Words.Of("{0} · {1}로 바꾸기", Key("Player/Skill"), Key("Player/CycleSkill"))) +
+                Line(Words.Of("음식"), Key("Player/EatFood")) +
+                Line(Words.Of("도움말"), Key(PlayerInputReader.HelpAction)) +
                 CloseHint;
         }
 
         static string SwampTipBody() => Heading("Tip") +
-            "<color=#FFD27A>오염 구역 생성</color> — 구역 안에서 공격력과 이동 속도 저하\n" +
-            "<color=#FFD27A>엘리트 잡몹 등장</color> — 강화된 체력과 공격 패턴으로 공격\n" + CloseHint;
+            Tip(Words.Of("오염 구역 생성"), Words.Of("구역 안에서 공격력과 이동 속도 저하")) +
+            Tip(Words.Of("엘리트 잡몹 등장"), Words.Of("강화된 체력과 공격 패턴으로 공격")) + CloseHint;
+
+        static string Tip(string what, string effect) => $"<color=#FFD27A>{what}</color> — {effect}\n";
 
         static string Heading(string title) => $"<align=center><size=54><b>{title}</b></size></align>\n\n";
 

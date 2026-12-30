@@ -111,7 +111,7 @@ namespace AniWay
                 _eventSystem.sendNavigationEvents = false;
                 _eventSystem.SetSelectedGameObject(null);
             }
-            _prompt.text = CaptureMessage;
+            _prompt.text = Words.Of(CaptureMessage);
             _capturePanel.SetActive(true);
         }
 
@@ -132,7 +132,7 @@ namespace AniWay
             if (path == null) return;
             if (IsReserved(path))
             {
-                _prompt.text = "다른 기능에서 사용하는 키입니다.\n" + CaptureMessage;
+                _prompt.text = Words.Of("다른 기능에서 사용하는 키입니다.") + "\n" + Words.Of(CaptureMessage);
                 return;
             }
 
@@ -208,17 +208,17 @@ namespace AniWay
                 Sprite mouse = path == MouseLeftPath ? _mouseLeft : path == MouseRightPath ? _mouseRight : null;
                 row.Mouse.sprite = mouse;
                 row.Mouse.enabled = mouse != null;
-                row.Key.text = mouse != null ? "" : string.IsNullOrEmpty(path) ? "미지정" : KeyName(path);
+                row.Key.text = mouse != null ? "" : string.IsNullOrEmpty(path) ? Words.Of("미지정") : KeyName(path);
             }
         }
 
         static string KeyName(string path) => path switch
         {
-            MouseLeftPath => "좌클릭",
-            MouseRightPath => "우클릭",
-            "<Mouse>/middleButton" => "휠 클릭",
-            "<Mouse>/backButton" => "마우스 뒤로",
-            "<Mouse>/forwardButton" => "마우스 앞으로",
+            MouseLeftPath => Words.Of("좌클릭"),
+            MouseRightPath => Words.Of("우클릭"),
+            "<Mouse>/middleButton" => Words.Of("휠 클릭"),
+            "<Mouse>/backButton" => Words.Of("마우스 뒤로"),
+            "<Mouse>/forwardButton" => Words.Of("마우스 앞으로"),
             _ => InputControlPath.ToHumanReadableString(path, InputControlPath.HumanReadableStringOptions.OmitDevice),
         };
 

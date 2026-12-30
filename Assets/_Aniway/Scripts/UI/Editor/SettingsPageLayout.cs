@@ -13,7 +13,8 @@ namespace AniWay
     static class SettingsPageLayout
     {
         static readonly float[] RowY = { 154f, 59f, -38f };                  // 소리 그림의 세 줄(◆ 높이, 정수 칸으로)
-        static readonly float[] ScreenRowY = { 192f, 96f, 0f, -96f, -192f };   // 화면 그림의 다섯 줄
+        static readonly float[] ScreenRowY = { 200f, 120f, 40f, -40f, -120f, -200f };   // 화면 그림의 여섯 줄
+        const float ScreenRowHeight = 80f;
 
         const float MinusX = 117f, ValueX = 239.5f, PlusX = 358f;          // 소리: − 값 +
         static readonly Vector2 SmallBox = new Vector2(58f, 37f);
@@ -87,11 +88,11 @@ namespace AniWay
         /// <summary>화면 탭의 조절 부품. 위에서부터 줄 순서다.</summary>
         internal struct ScreenRows
         {
-            public VolumeStepper Resolution, Shake;
+            public VolumeStepper Resolution, Shake, Language;
             public OnOffButton Fullscreen, PlayTime, ReduceFlash;
         }
 
-        /// <summary>화면: 해상도 ◀ ▶, 전체 화면 on/off, 플레이 시간 표시 on/off, 화면 흔들림 − +, 번쩍임 줄이기 on/off.</summary>
+        /// <summary>화면: 해상도 ◀ ▶, 전체 화면 on/off, 플레이 시간 표시 on/off, 화면 흔들림 − +, 번쩍임 줄이기 on/off, 언어 ◀ ▶.</summary>
         internal static ScreenRows Screen(Transform page, TMP_FontAsset font, MenuSkin skin)
         {
             return new ScreenRows
@@ -101,16 +102,17 @@ namespace AniWay
                 PlayTime = OnOff(ScreenRow(page, "PlayTime", 2, "플레이 시간 표시", "이번 판의 플레이 시간을 게임 화면에 표시합니다.", font, skin), font, skin),
                 Shake = Stepper(ScreenRow(page, "Shake", 3, "화면 흔들림", "때리거나 맞을 때 화면이 흔들리는 세기입니다.", font, skin), "−", "+", "100%", 130f, font, skin),
                 ReduceFlash = OnOff(ScreenRow(page, "ReduceFlash", 4, "번쩍임 줄이기", "맞을 때와 보스가 약해질 때의 번쩍임이 옅어집니다.", font, skin), font, skin),
+                Language = Stepper(ScreenRow(page, "Language", 5, "언어 (Language)", "게임 중에 바꾸면 다음 판이나 타이틀부터 바뀝니다.", font, skin), "◀", "▶", "한국어", 176f, font, skin),
             };
         }
 
         // 화면 탭의 줄: 그림(판·◆·선) 위에 이름을 쓰고, 설명이 있으면 이름을 조금 올리고 아래에 쓴다
         static RectTransform ScreenRow(Transform page, string name, int index, string text, string description, TMP_FontAsset font, MenuSkin skin)
         {
-            RectTransform row = Row(page, name, ScreenRowY[index], 96f, skin.ContentScreen != null, text, LabelSize, font);
+            RectTransform row = Row(page, name, ScreenRowY[index], ScreenRowHeight, skin.ContentScreen != null, text, LabelSize, font);
             Transform label = row.Find("Label");
             if (label == null)
-                label = UiFactory.Label(row, "Label", text, font, LabelSize, new Vector2(LabelLeft + 200f, 0f), new Vector2(400f, 96f), TextAlignmentOptions.Left, UiFactory.Text, true).transform;
+                label = UiFactory.Label(row, "Label", text, font, LabelSize, new Vector2(LabelLeft + 200f, 0f), new Vector2(400f, ScreenRowHeight), TextAlignmentOptions.Left, UiFactory.Text, true).transform;
             if (description == null) return row;
             ((RectTransform)label).anchoredPosition += new Vector2(0f, 12f);
             UiFactory.Label(row, "Description", description, font, 17f,

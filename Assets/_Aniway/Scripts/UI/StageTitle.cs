@@ -48,7 +48,9 @@ namespace AniWay
             {
                 _waiting = false;
                 _startedAt = Time.time;
-                string small = RunSetup.IsEndless ? $"무한 모드  ·  {EndlessRun.Round}바퀴" : $"{_stage}스테이지";
+                string small = RunSetup.IsEndless
+                    ? $"{Words.Of("무한 모드")}  ·  {Words.Of("{0}바퀴", EndlessRun.Round)}"
+                    : Words.Of("{0}스테이지", _stage);
                 _card = new TitleCard(_hud, true, Height, _stage, small, _name, _room, _font);
             }
             if (_card == null) return;

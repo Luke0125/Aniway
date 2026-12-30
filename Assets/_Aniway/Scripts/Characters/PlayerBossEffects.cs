@@ -207,19 +207,19 @@ namespace AniWay
         public void AppendStatus(StringBuilder text)
         {
             var mud = MudAtFeet();
-            Append(text, "진흙", mud != null ? Mathf.Max(mud.EndsAt, _mudUntil) : _mudUntil);
-            Append(text, "데스롤 · 교대로 해제", _rollUntil);
-            if (_rollBleedDamage > 0) Append(text, "출혈 · 교대로 해제", _rollUntil);
-            Append(text, "띄워 올림", _launchUntil);
-            Append(text, "스킬 봉인 · 교대로 해제", _silenceUntil);
-            Append(text, "속박", _rootUntil);
+            Append(text, Words.Of("진흙"), mud != null ? Mathf.Max(mud.EndsAt, _mudUntil) : _mudUntil);
+            Append(text, Words.Of("데스롤 · 교대로 해제"), _rollUntil);
+            if (_rollBleedDamage > 0) Append(text, Words.Of("출혈 · 교대로 해제"), _rollUntil);
+            Append(text, Words.Of("띄워 올림"), _launchUntil);
+            Append(text, Words.Of("스킬 봉인 · 교대로 해제"), _silenceUntil);
+            Append(text, Words.Of("속박"), _rootUntil);
             int slot = _party.CurrentSlotIndex;
-            if (slot >= 0 && _poisonStacks[slot] > 0) Append(text, "중독", _poisonUntil[slot]);
+            if (slot >= 0 && _poisonStacks[slot] > 0) Append(text, Words.Of("중독"), _poisonUntil[slot]);
         }
 
         private static void Append(StringBuilder text, string name, float until)
         {
-            if (Time.time < until) text.Append($"{name} {until - Time.time:0.0}초   ");
+            if (Time.time < until) text.Append(Words.Of("{0} {1:0.0}초", name, until - Time.time)).Append("   ");
         }
     }
 }

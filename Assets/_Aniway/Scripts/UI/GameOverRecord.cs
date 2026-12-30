@@ -35,8 +35,7 @@ namespace AniWay
         /// <summary>기록을 적고 버튼을 아래로 내린다. 게임 오버는 씬마다 한 번뿐이라 다시 그리는 일은 없다.</summary>
         public void Show(StageLabFlow flow, PlayerPartyController party, string cause, Button restart, Button title)
         {
-            string round = RunSetup.IsEndless ? $"{EndlessRun.Round}바퀴  ·  " : $"{flow.StageNumber}스테이지 ";
-            AddText($"{round}{flow.StageName}  ·  {flow.CurrentRoom.DisplayName}", PlaceY, 25f, PlaceColor,
+            AddText($"{flow.StagePlace}  ·  {flow.CurrentRoom.DisplayName}", PlaceY, 25f, PlaceColor,
                 TextWidth, TextAlignmentOptions.Center);
             if (cause.Length > 0) AddText(cause, CauseY, 20f, LabelColor, TextWidth, TextAlignmentOptions.Center);
             UiLabels.Fill(_panel, new Vector2(0f, DividerY), new Vector2(RowWidth, 2f), DividerColor);
@@ -60,40 +59,41 @@ namespace AniWay
         {
             if (string.IsNullOrEmpty(damage.AttackName)) return "";
             string owner = OwnerName(damage.Source);
-            return owner.Length > 0 ? $"{owner}의 {damage.AttackName}에 쓰러졌습니다" : $"{damage.AttackName}에 쓰러졌습니다";
+            string attack = Words.Of(damage.AttackName);
+            return owner.Length > 0 ? Words.Of("{0}의 {1}에 쓰러졌습니다", owner, attack) : Words.Of("{0}에 쓰러졌습니다", attack);
         }
 
         private static string OwnerName(GameObject source)
         {
             if (source == null) return "";
-            if (source.TryGetComponent(out BossBrain boss)) return boss.Data.DisplayName;
-            return source.TryGetComponent(out EnemyBrain enemy) ? enemy.Data.DisplayName : "";
+            if (source.TryGetComponent(out BossBrain boss)) return Words.Of(boss.Data.DisplayName);
+            return source.TryGetComponent(out EnemyBrain enemy) ? Words.Of(enemy.Data.DisplayName) : "";
         }
 
         private static List<(string, string, Color)> Rows(StageLabFlow flow, PlayerPartyController party)
         {
             StageRunResult result = flow.Result;
             int seconds = Mathf.FloorToInt(result.ElapsedSeconds ?? 0f);
-            var rows = new List<(string, string, Color)> { ("플레이 시간", $"{seconds / 60:00}:{seconds % 60:00}", ValueColor) };
+            var rows = new List<(string, string, Color)> { (Words.Of("플레이 시간"), $"{seconds / 60:00}:{seconds % 60:00}", ValueColor) };
             if (RunSetup.IsEndless)
             {
                 // 줄이 여섯을 넘으면 글자가 서로 닿으므로 처치와 정화는 한 줄에 적는다
                 bool record = !flow.DeveloperUsed && flow.ClearedRooms > EndlessRun.BestBefore;
-                rows.Insert(0, ("비운 방", record ? $"{flow.ClearedRooms}  새 기록!" : flow.ClearedRooms.ToString(), record ? RecordColor : ValueColor));
-                rows.Insert(1, ("최고 기록", EndlessRun.BestRooms.ToString(), ValueColor));
-                rows.Add(("처치 · 정화", $"{result.Killed}  ·  {result.Purified}", ValueColor));
+                rows.Insert(0, (Words.Of("비운 방"), record ? Words.Of("{0}  새 기록!", flow.ClearedRooms) : flow.ClearedRooms.ToString(), record ? RecordColor : ValueColor));
+                rows.Insert(1, (Words.Of("최고 기록"), EndlessRun.BestRooms.ToString(), ValueColor));
+                rows.Add((Words.Of("처치 · 정화"), $"{result.Killed}  ·  {result.Purified}", ValueColor));
             }
             else
             {
-                rows.Add(("처치한 적", result.Killed.ToString(), ValueColor));
-                rows.Add(("정화한 적", result.Purified.ToString(), ValueColor));
+                rows.Add((Words.Of("처치한 적"), result.Killed.ToString(), ValueColor));
+                rows.Add((Words.Of("정화한 적"), result.Purified.ToString(), ValueColor));
             }
             if (party.TryGetComponent(out PlayerFarewellController farewell))
                 foreach (PlayerFarewellRecord entry in farewell.History)
                 {
                     bool returned = entry.Method == PlayerAnimalStatus.Returned;
-                    string animal = party.GetState(entry.SlotIndex).Data.DisplayName;
-                    rows.Add(($"작별 · {animal}", returned ? "귀향" : "포식", returned ? ReturnedColor : ConsumedColor));
+                    string animal = Words.Of(party.GetState(entry.SlotIndex).Data.DisplayName);
+                    rows.Add((Words.Of("작별 · {0}", animal), Words.Of(returned ? "귀향|떠난 동물" : "포식|떠난 동물"), returned ? ReturnedColor : ConsumedColor));
                 }
             return rows;
         }

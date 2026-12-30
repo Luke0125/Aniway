@@ -80,7 +80,7 @@ namespace AniWay
             Vector2 ArtAt(float x, float y) => Center(x, y, cardCenter);
             float centerX = consume ? 286.85f : 805.56f;
             Label(t, "Title", consume ? "포식" : "귀향", fonts.MethodHeading, 31.2f * ArtScale,
-                ArtAt(centerX, 400.1f), Size(160f, 44.8f), TextAlignmentOptions.Center, Color.white);
+                ArtAt(centerX, 400.1f), Size(137f, 44.8f), TextAlignmentOptions.Center, Color.white);
             Sprite pillSprite = consume ? skin.FarewellPillDevour : skin.FarewellPillReturn;
             Image pill = SettingsPageLayout.ArtImage(t, "SubtitlePlate", ArtAt(centerX, 435.2f),
                 Size(172f, 34.2f), pillSprite);

@@ -96,7 +96,7 @@ namespace AniWay
             UiFactory.Label(card.transform, "Heading", "다음 지역", font, 20f, new Vector2(-150f, 64f), new Vector2(94f, 24f), TextAlignmentOptions.Left, new Color(0.85f, 0.75f, 0.53f), true);
             UiFactory.Label(card.transform, "BossHeading", "다음 보스", font, 15f, new Vector2(-117f, 32f), new Vector2(136f, 20f), TextAlignmentOptions.Center, new Color(0.78f, 0.72f, 0.62f), true);
             TMP_Text terrain = UiFactory.Label(card.transform, "TerrainHeading", "다음 지형 · 늪", font, 15f, new Vector2(105f, 32f), new Vector2(156f, 20f), TextAlignmentOptions.Center, new Color(0.78f, 0.72f, 0.62f), true);
-            TMP_Text boss = UiFactory.Label(card.transform, "BossName", "오염된 악어", font, 17f, new Vector2(-59f, -20f), new Vector2(104f, 24f), TextAlignmentOptions.Left, new Color(0.94f, 0.89f, 0.8f), true);
+            TMP_Text boss = UiFactory.Label(card.transform, "BossName", "오염된 악어", font, 17f, new Vector2(-59f, -20f), new Vector2(104f, 44f), TextAlignmentOptions.Left, new Color(0.94f, 0.89f, 0.8f), true);
             return (card, boss, terrain);
         }
 

@@ -175,11 +175,11 @@ namespace AniWay
             AnimalCardData card = _leaving.Art.Card;
             CutsceneData cutscene = CutsceneData.Load();
             _skipDelay = cutscene != null ? cutscene.SkipDelay : 1f;
-            _screen = new FarewellScreen($"{chosen.DisplayName}  ·  {(_returning ? "귀향" : "포식")}", Accent(_returning),
+            _screen = new FarewellScreen($"{Words.Of(chosen.DisplayName)}  ·  {Words.Of(_returning ? "귀향" : "포식")}", Accent(_returning),
                 cutscene != null ? cutscene.Font : null,
-                _returning ? (card != null ? card.TraitIcon : null, card != null ? "습성 · " + card.TraitName : "습성")
-                    : (card != null ? card.SkillIcon : null, card != null ? "스킬 · " + card.SkillName : "스킬"),
-                _returning ? (_data.BlessingIcon, "축복 +1") : (_data.SatietyIcon, "포만감 회복"));
+                _returning ? (card != null ? card.TraitIcon : null, card != null ? Words.Of("습성 · {0}", Words.Of(card.TraitName)) : Words.Of("습성"))
+                    : (card != null ? card.SkillIcon : null, card != null ? Words.Of("스킬 · {0}", Words.Of(card.SkillName)) : Words.Of("스킬")),
+                _returning ? (_data.BlessingIcon, Words.Of("축복 +1")) : (_data.SatietyIcon, Words.Of("포만감 회복")));
 
             for (int i = 0; i < _playerRenderers.Length; i++)
             {

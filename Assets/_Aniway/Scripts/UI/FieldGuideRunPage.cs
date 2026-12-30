@@ -39,8 +39,8 @@ namespace AniWay
 
             Panel(new Rect(147, 723, 1626, 91));
             RunStat(178, 776, "현재 위치", stage != null ? StageHudProgress.DescribeLocation(stage).Replace("·", " · ") : "?", Mint);
-            RunStat(976, 359, "처치", stage?.Result != null ? $"{stage.Result.Killed}마리" : "?", Gold);
-            RunStat(1367, 362, "정화", stage?.Result != null ? $"{stage.Result.Purified}마리" : "?", Mint);
+            RunStat(976, 359, "처치", stage?.Result != null ? Words.Of("{0}마리", stage.Result.Killed) : "?", Gold);
+            RunStat(1367, 362, "정화|수", stage?.Result != null ? Words.Of("{0}마리", stage.Result.Purified) : "?", Mint);
 
             DrawRunRewards(hasRun);
         }
@@ -71,7 +71,7 @@ namespace AniWay
             bool returned = status == PlayerAnimalStatus.Returned;
             var color = returned ? new Color32(136, 213, 255, 255) : new Color32(255, 124, 121, 255);
             var badge = Plate(card, "Departure badge", new Rect(42, 135, 155, 57));
-            Label(badge.transform, returned ? "귀향" : "포식", new Rect(0, 0, 155, 57),
+            Label(badge.transform, returned ? "귀향|떠난 동물" : "포식|떠난 동물", new Rect(7, 0, 141, 57),
                 36, color, TextAlignmentOptions.Center);
         }
 
@@ -105,17 +105,17 @@ namespace AniWay
                     if (entry.Method == PlayerAnimalStatus.Returned)
                     {
                         acquiredBlessings++;
-                        if (card != null) traits.Add((card.TraitIcon, card.TraitName, card.TraitLine));
+                        if (card != null) traits.Add((card.TraitIcon, Words.Of(card.TraitName), Words.Of(card.TraitLine)));
                     }
                     else if (entry.Method == PlayerAnimalStatus.Consumed && card != null)
-                        skills.Add((card.SkillIcon, card.SkillName, card.SkillLine));
+                        skills.Add((card.SkillIcon, Words.Of(card.SkillName), Words.Of(card.SkillLine)));
                 }
             }
             if (hasRun && _player.TryGetComponent(out PlayerBlessings blessings)) heldBlessings = blessings.Count;
             if (hasRun && _player.TryGetComponent(out PlayerBuffs playerBuffs))
             {
                 foreach (BuffData buff in playerBuffs.Owned)
-                    buffs.Add((buff.Icon, buff.DisplayName, buff.Description));
+                    buffs.Add((buff.Icon, Words.Of(buff.DisplayName), buff.Description));
             }
 
             Panel(new Rect(147, 829, 1626, 138));
@@ -140,7 +140,7 @@ namespace AniWay
             if (rewards == null)
             {
                 RewardIcon(x + 76, 883, 47, _art.Menu.FarewellBlessing, "축복");
-                Label(_body, $"보유 {held} · 획득 {acquired}", new Rect(x + 133, 883, 198, 47), 24, Mint, bold: false);
+                Label(_body, Words.Of("보유 {0} · 획득 {1}", held, acquired), new Rect(x + 133, 883, 198, 47), 24, Mint, bold: false);
                 return;
             }
 

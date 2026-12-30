@@ -141,6 +141,8 @@ namespace AniWay
         {
             Image plate = HudArt.Art(root, "Blessings", skin.BlessingPlate, HudArt.BottomLeft, Vector2.zero, new Vector2(61f, 67f));
             plate.rectTransform.pivot = Vector2.zero;
+            plate.type = Image.Type.Sliced;   // 번역한 이름이 길면 판을 넓히므로 모서리는 늘어나지 않게
+            plate.pixelsPerUnitMultiplier = 1.25f;
             HudArt.Text(plate.transform, "Title", "축복", font, 14f, new Vector2(0f, 17.6f), new Vector2(56f, 20f), false);
             var dots = new Image[BlessingDots];
             for (int i = 0; i < dots.Length; i++)

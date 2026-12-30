@@ -1,13 +1,15 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace AniWay
 {
     /// <summary>설정 창(소리·화면·조작키 탭). 타이틀에서 열고, 나중에 일시정지 화면에서도 같은 창(프리팹)을 연다.
     /// 열 때 지금 값을 기억 → 바꾸면 바로 반영(소리·화면) → 취소(ESC도 같다)는 연 직전 값으로 되돌림, 확인은 저장(PlayerPrefs) → 초기화는 기본값.
-    /// 음량은 −/+를 누를 때마다 MenuData.VolumeStep만큼, 화면 흔들림은 반씩, 해상도는 ◀ ▶로 한 칸씩 바뀐다. 플레이 시간 표시와 번쩍임 줄이기는 켜고 끈다.</summary>
+    /// 음량은 −/+를 누를 때마다 MenuData.VolumeStep만큼, 화면 흔들림은 반씩, 해상도와 언어는 ◀ ▶로 한 칸씩 바뀐다. 플레이 시간 표시와 번쩍임 줄이기는 켜고 끈다.
+    /// 언어만은 바로 반영하지 않는다. 글은 화면을 만들 때 정해지므로 다음에 여는 씬부터 바뀌고, 타이틀에서는 확인을 누르면 타이틀을 다시 연다.</summary>
     public class SettingsWindow : MonoBehaviour
     {
         const float ShakeStep = 0.5f;   // 100% → 50% → 0%
@@ -27,6 +29,8 @@ namespace AniWay
         [SerializeField] OnOffButton _playTime;
         [SerializeField] VolumeStepper _shake;
         [SerializeField] OnOffButton _reduceFlash;
+        [Tooltip("GameLanguage를 차례로 고른다")]
+        [SerializeField] VolumeStepper _language;
 
         [Header("아래 버튼")]
         [SerializeField] Button _resetButton;
@@ -55,6 +59,8 @@ namespace AniWay
             _shake.Minus.onClick.AddListener(() => Edit(s => { s.Shake = Mathf.Clamp01(s.Shake - ShakeStep); return s; }));
             _shake.Plus.onClick.AddListener(() => Edit(s => { s.Shake = Mathf.Clamp01(s.Shake + ShakeStep); return s; }));
             _reduceFlash.Button.onClick.AddListener(() => Edit(s => { s.ReduceFlash = !s.ReduceFlash; return s; }));
+            _language.Minus.onClick.AddListener(() => Edit(s => { s.Language--; return s; }));   // 끝을 넘는 칸은 Edit이 막는다
+            _language.Plus.onClick.AddListener(() => Edit(s => { s.Language++; return s; }));
             _resetButton.onClick.AddListener(ResetValues);
             _cancelButton.onClick.AddListener(Cancel);
             _confirmButton.onClick.AddListener(Confirm);
@@ -78,7 +84,9 @@ namespace AniWay
 
         public void Open()
         {
-            _session = new SettingsSession(GameSettings.Load(_data), SettingsValues.Defaults(_data));
+            SettingsValues opened = GameSettings.Load(_data), defaults = SettingsValues.Defaults(_data);
+            defaults.Language = opened.Language;   // 설정을 초기화해도 언어는 그대로 둔다(읽을 수 없는 화면이 되지 않게)
+            _session = new SettingsSession(opened, defaults);
             gameObject.SetActive(true);
             UiSounds.Open();
             _keys?.BeginEdit();
@@ -92,6 +100,7 @@ namespace AniWay
             if (_session == null) return;
             SettingsValues values = change(_session.Editing);
             values.Resolution = GameSettings.ClampResolution(values.Resolution, _data);
+            values.Language = GameSettings.ClampLanguage(values.Language);
             _session.Editing = values;
             GameSettings.Apply(values, _data);
             ShowValues();
@@ -124,6 +133,8 @@ namespace AniWay
             _keys?.CommitEdits();
             GameSettings.Save(_session.Editing);
             Close();
+            if (GameSettings.Language != Words.Language && SceneManager.GetActiveScene().name == _data.TitleScene)
+                SceneFader.Load(_data.TitleScene);   // 타이틀은 바로 다시 열어 새 언어로 보여 준다
         }
 
         void Close()
@@ -146,6 +157,7 @@ namespace AniWay
             _playTime.Show(v.ShowPlayTime);
             _shake.Show(v.Shake);
             _reduceFlash.Show(v.ReduceFlash);
+            _language.Show(Words.NameOf(v.Language), v.Language > 0, v.Language < GameSettings.LastLanguage);
         }
     }
 }

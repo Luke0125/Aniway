@@ -148,7 +148,7 @@ namespace AniWay
         public string PurifyKeyName()
         {
             string path = HudKeyLabel.BindingPath(Controls, PurifyAction);
-            return path == null ? "미지정" : InputControlPath.ToHumanReadableString(path,
+            return path == null ? Words.Of("미지정") : InputControlPath.ToHumanReadableString(path,
                 InputControlPath.HumanReadableStringOptions.OmitDevice);
         }
     }

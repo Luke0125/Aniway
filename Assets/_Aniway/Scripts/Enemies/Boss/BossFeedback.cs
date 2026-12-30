@@ -60,7 +60,7 @@ namespace AniWay
             _status.SetBaseColor(_fx.BodyColor);
             RefreshPurifyKey();
             PlayerKeyBindings.Changed += RefreshPurifyKey;
-            _stunLabel = $"<color=#{ColorUtility.ToHtmlStringRGB(_fx.StarColor)}>{_fx.StunText}</color>\n";
+            _stunLabel = $"<color=#{ColorUtility.ToHtmlStringRGB(_fx.StarColor)}>{Words.Of(_fx.StunText)}</color>\n";
             HitFxData hitFx = HitFxData.Load();
             _flash = hitFx != null ? SpriteFlash.On(_boss.BodySprite, hitFx.FlashMaterial) : null;
             if (_flash != null) _overlay.gameObject.SetActive(false);   // 몸 모양 덮개를 쓰면 둥근 원은 늘 꺼 둔다
@@ -258,14 +258,14 @@ namespace AniWay
         {
             if (_boss.IsPermanentlyStunned)
             {
-                string line = IsPurifyingBody ? Percent(_channel.Progress) : string.Format(_fx.BodyPrompt, _key);
+                string line = IsPurifyingBody ? Percent(_channel.Progress) : Words.Of(_fx.BodyPrompt, _key);
                 ShowPrompt(_boss.Position + Vector2.up * (_boss.Data.BodyRadius + _fx.TextHeight), _stunLabel + line, _fx.TextSize);
                 return;
             }
             BossPillar pillar = _channel != null ? _channel.PillarInReach : null;
             if (pillar != null)
             {
-                string line = _channel.IsChanneling ? Percent(pillar.Progress) : string.Format(_fx.PillarPrompt, _key);
+                string line = _channel.IsChanneling ? Percent(pillar.Progress) : Words.Of(_fx.PillarPrompt, _key);
                 ShowPrompt((Vector2)pillar.transform.position + Vector2.up * _fx.PillarPromptHeight, line, _fx.PillarPromptSize);
                 return;
             }
@@ -274,7 +274,7 @@ namespace AniWay
 
         bool IsPurifyingBody => _channel != null && _channel.IsChanneling && _boss.IsPermanentlyStunned;
 
-        string Percent(float progress) => string.Format(_fx.PurifyingText, Mathf.FloorToInt(progress * 100f));
+        string Percent(float progress) => Words.Of(_fx.PurifyingText, Mathf.FloorToInt(progress * 100f));
 
         void ShowPrompt(Vector2 at, string text, float size)
         {
@@ -290,7 +290,7 @@ namespace AniWay
             _flashUntil = Time.time + _boss.Settings.TransitionSeconds;
             ScreenShake.Play(_fx.WeakenShakeSeconds, _fx.WeakenShakeAmplitude);
             FxBurst.Spawn(_fx.RingSprite, _boss.Position, _fx.WeakenColor, _fx.WeakenRingRadius, _fx.RingSeconds);
-            FxText.Spawn(_fx, _fx.WeakenText, _boss.Position, _fx.WeakenColor, HeadHeight, transform);
+            FxText.Spawn(_fx, Words.Of(_fx.WeakenText), _boss.Position, _fx.WeakenColor, HeadHeight, transform);
         }
 
         void OnStaggered() =>
@@ -320,7 +320,7 @@ namespace AniWay
             for (int i = 0; i < _fx.FinishRingCount; i++)
                 FxBurst.Spawn(_fx.RingSprite, at, solid, _fx.FinishRingRadius, _fx.RingSeconds, i * _fx.FinishRingGap);
             ScreenShake.Play(shakeSeconds, shakeAmplitude);
-            FxText.Spawn(_fx, text, at, solid, HeadHeight);
+            FxText.Spawn(_fx, Words.Of(text), at, solid, HeadHeight);
             HideAll();
             // 몸이 흐려질 때(EnemyHealth) 켜져 있는 그림은 모두 투명도가 1부터 내려간다 → 투명한 덮개가 검게 보이지 않게 끈다
             _overlay.gameObject.SetActive(false);

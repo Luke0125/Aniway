@@ -27,13 +27,13 @@ namespace AniWay
             _selectedLook.SetActive(selected && state != null && state.IsPlayable);
             if (state == null)
             {
-                _name.text = "빈 칸";
+                _name.text = Words.Of("빈 칸");
                 ShowPortrait(null);
                 _bars.SetActive(false);
                 _status.text = "";
                 return;
             }
-            _name.text = state.Data.DisplayName;
+            _name.text = Words.Of(state.Data.DisplayName);
             ShowPortrait(card != null ? card.Portrait : null);
             string status = StatusText(state.Status);
             _status.text = status;
@@ -52,9 +52,9 @@ namespace AniWay
         // 고를 수 없는 동물만 상태 글자를 보인다(고를 수 있으면 빈 글자 → 막대를 보인다)
         static string StatusText(PlayerAnimalStatus status) => status switch
         {
-            PlayerAnimalStatus.Defeated => "전투 불능",
-            PlayerAnimalStatus.Consumed => "포식",
-            PlayerAnimalStatus.Returned => "귀향",
+            PlayerAnimalStatus.Defeated => Words.Of("전투 불능"),
+            PlayerAnimalStatus.Consumed => Words.Of("포식|떠난 동물"),
+            PlayerAnimalStatus.Returned => Words.Of("귀향|떠난 동물"),
             _ => "",
         };
 

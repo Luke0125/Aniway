@@ -48,9 +48,9 @@ namespace AniWay
 
             bool dim = lowSatiety && !cooling && !locked && icon != null;
             _icon.color = dim ? _lowSatietyIcon : Color.white;
-            string seconds = cooling ? $"{cooldown:0.0}" : dim ? "포만감 부족" : "";
+            string seconds = cooling ? $"{cooldown:0.0}" : dim ? Words.Of("포만감 부족") : "";
             _seconds.text = locked ? "" : readyLabel.Length == 0 ? seconds :
-                seconds.Length == 0 ? readyLabel : $"{readyLabel}\n{seconds}초";
+                seconds.Length == 0 ? readyLabel : $"{readyLabel}\n{Words.Of("{0}초", seconds)}";
             _seconds.color = dim ? _lowSatietyText : _secondsText;
 
             _icon.color = Color.Lerp(_icon.color, _refusedIcon, _nudge.Strength * 0.7f);

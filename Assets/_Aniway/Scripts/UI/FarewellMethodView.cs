@@ -16,7 +16,7 @@ namespace AniWay
         private AnimalCardData _card;
 
         private void Awake() => EffectTooltip.Bind(_icon, _iconName.font, () => _card == null ? default
-            : _isConsume ? (_card.SkillName, _card.SkillLine) : (_card.TraitName, _card.TraitLine));
+            : _isConsume ? (Words.Of(_card.SkillName), Words.Of(_card.SkillLine)) : (Words.Of(_card.TraitName), Words.Of(_card.TraitLine)));
 
         public void Show(AnimalCardData card, bool selected)
         {
@@ -27,7 +27,7 @@ namespace AniWay
             Sprite icon = card == null ? null : _isConsume ? card.SkillIcon : card.TraitIcon;
             _icon.sprite = icon;
             _icon.enabled = icon != null;
-            _iconName.text = card == null ? "" : _isConsume ? card.SkillName : card.TraitName;
+            _iconName.text = card == null ? "" : Words.Of(_isConsume ? card.SkillName : card.TraitName);
         }
     }
 }

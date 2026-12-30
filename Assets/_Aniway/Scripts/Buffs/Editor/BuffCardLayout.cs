@@ -21,7 +21,7 @@ namespace AniWay
         static readonly Vector2 DescriptionCenter = new Vector2(13.5f, -8f); // 아이콘 액자 아래 ~ 구분선 위
         static readonly Vector2 DescriptionSize = new Vector2(408f, 51f);
         static readonly Vector2 RecommendCenter = new Vector2(-151f, -63f);  // '추천' 알약 90×36
-        static readonly Vector2 RecommendSize = new Vector2(86f, 33f);
+        static readonly Vector2 RecommendSize = new Vector2(75f, 33f);
         static readonly Vector2 RecommendRow = new Vector2(4.5f, -140f);     // 추천 동물 액자 줄(금테 가운데 x)
         // 고른 카드 그림: 금테가 평소 그림 금테(485×420)와 겹치게 0.966배로 줄이고 이만큼(px) 옮긴다
         const float SelectedScale = 0.966f;

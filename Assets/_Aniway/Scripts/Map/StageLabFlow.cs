@@ -81,7 +81,11 @@ namespace AniWay
         internal bool IsShowingBoss => _bossEntrance != null;
         /// <summary>결말 장면에서 빛이 친구에게 닿는 순간과 집이 깨어나는 순간(소리용).</summary>
         internal event System.Action<StageEndingCutscene.Moment> EndingReached;
-        public string StageName => StageNames[StageNumber - 1];
+        public string StageName => Words.Of(StageNames[StageNumber - 1]);
+        /// <summary>어디까지 왔는지: '2스테이지 늪'. 무한 모드에서는 '3바퀴  ·  늪'.</summary>
+        internal string StagePlace => RunSetup.IsEndless
+            ? $"{Words.Of("{0}바퀴", EndlessRun.Round)}  ·  {StageName}"
+            : Words.Of("{0}스테이지 {1}", StageNumber, StageName);
         public BossRoom CurrentStageBoss => BossRoomAt(StageNumber).Boss;
         public bool? Outcome(int stage)
         {

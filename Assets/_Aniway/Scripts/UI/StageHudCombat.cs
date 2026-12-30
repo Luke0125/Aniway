@@ -97,7 +97,7 @@ namespace AniWay
             if (waves != null && waves.IsCleared && !_shownClear)
             {
                 _shownClear = true;
-                Announce("방 클리어");
+                Announce(Words.Of("방 클리어"));
             }
             ShowBanner();
 
@@ -110,12 +110,13 @@ namespace AniWay
 
         private void ShowWave(RoomWaves waves)
         {
-            _waveTitle.text = $"웨이브 {waves.StartedWaves}/{waves.WaveCount}";
+            _waveTitle.text = Words.Of("웨이브 {0}/{1}", waves.StartedWaves, waves.WaveCount);
             float? next = waves.NextWaveWarningRemaining;
-            _waveDetail.text = $"남은 적 {waves.RemainingEnemies}" + (next.HasValue ? $" · 다음 웨이브 {Mathf.CeilToInt(next.Value)}초" : "");
+            _waveDetail.text = Words.Of("남은 적 {0}", waves.RemainingEnemies) +
+                (next.HasValue ? " · " + Words.Of("다음 웨이브 {0}초", Mathf.CeilToInt(next.Value)) : "");
             if (_shownWave == waves.StartedWaves) return;
             _shownWave = waves.StartedWaves;
-            Announce($"웨이브 {_shownWave}");
+            Announce(Words.Of("웨이브 {0}", _shownWave));
         }
 
         private void Announce(string label)
@@ -155,8 +156,8 @@ namespace AniWay
             bool live = boss != null && boss.Health.IsAlive;
             _bossPanel.SetActive(live);
             if (!live) return;
-            string state = boss.IsPermanentlyStunned ? " · 기절" : boss.IsEnraged ? " · 격앙" : boss.IsWeakened ? " · 약해짐" : "";
-            _bossName.text = boss.Data.DisplayName + state;
+            string state = boss.IsPermanentlyStunned ? Words.Of("기절") : boss.IsEnraged ? Words.Of("격앙") : boss.IsWeakened ? Words.Of("약해짐") : "";
+            _bossName.text = Words.Of(boss.Data.DisplayName) + (state.Length > 0 ? " · " + state : "");
             _bossFill.fillAmount = boss.Health.Hp / (float)boss.Health.MaxHp;
             ShowStaggerGauge(boss);
             _weakMarker.gameObject.SetActive(!boss.IsEnraged);

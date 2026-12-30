@@ -35,7 +35,7 @@ namespace AniWay
                 {
                     int index = child.GetSiblingIndex();
                     if (index == confirm.transform.GetSiblingIndex()) _confirmLabel = Place(button, ConfirmY, () => _confirmed());
-                    else if (index == cancel.transform.GetSiblingIndex()) Place(button, CancelY, () => cancelled()).text = "취소";
+                    else if (index == cancel.transform.GetSiblingIndex()) Place(button, CancelY, () => cancelled()).text = Words.Of("취소");
                     else Object.Destroy(child.gameObject);
                 }
                 else if (child.TryGetComponent(out TMP_Text title)) _title = title;

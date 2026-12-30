@@ -152,10 +152,10 @@ namespace AniWay
             }
 
             var copy = EndingCopy[ending];
-            _endingTitle.text = copy.title;
+            _endingTitle.text = Words.Of(copy.title);
             _endingTitle.color = copy.color;
-            _endingDescription.text = copy.description;
-            _endingLegacy.text = copy.legacy;
+            _endingDescription.text = Words.Of(copy.description);
+            _endingLegacy.text = Words.Of(copy.legacy);
         }
 
         // Positions are measured in the original card artwork (359 × 422).
@@ -172,6 +172,7 @@ namespace AniWay
             text.alignment = leftAligned ? TextAlignmentOptions.Left : TextAlignmentOptions.Center;
             text.fontSizeMin = fontSize;
             text.enableAutoSizing = false;
+            UiLabels.FitTranslated(text);
             return text;
         }
 
@@ -224,7 +225,7 @@ namespace AniWay
                 string name = data != null && data.Animal != null ? data.Animal.DisplayName : entry.AnimalId;
                 AddText(row, name, 25f, new Color(1f, .95f, .84f),
                     new Vector2(130f, 39f), new Vector2(72f, 19f));
-                AddText(row, returned ? "귀향" : "포식", 23f, accent,
+                AddText(row, returned ? "귀향|떠난 동물" : "포식|떠난 동물", 23f, accent,
                     new Vector2(130f, 35f), new Vector2(72f, -21f));
             }
         }
@@ -299,7 +300,7 @@ namespace AniWay
                 .GetComponent<TextMeshProUGUI>();
             Place(text.rectTransform, parent, size, at);
             text.font = _records[0].font;
-            text.text = content;
+            text.text = Words.Of(content);
             text.fontSize = fontSize;
             text.fontSizeMin = 17f;
             text.fontSizeMax = fontSize;

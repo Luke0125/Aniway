@@ -29,7 +29,7 @@ namespace AniWay
         {
             _icon.sprite = buff.Icon;
             _icon.color = buff.Icon != null ? Color.white : _emptyIconColor;
-            _name.text = buff.DisplayName;
+            _name.text = Words.Of(buff.DisplayName);
             _category.text = buff.CategoryName;
             _description.text = buff.Description;
             _selectedLook.SetActive(selected);

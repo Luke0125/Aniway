@@ -55,8 +55,9 @@ namespace AniWay
             _window.SetActive(false);
             _confirm = new ConfirmWindow(_window, _restart, _title, BackToMenu);
             // 다시하기 = 같은 파티(처음 고른 3마리)로 첫 스테이지부터
-            _restart.onClick.AddListener(() => Ask("다시 시작할까요?", "지금까지의 진행은 사라지고\n1스테이지부터 시작합니다", "다시 시작", _data.FirstScene));
-            _title.onClick.AddListener(() => Ask("타이틀로 나갈까요?", LeavingMessage(), "나가기", _data.TitleScene));
+            _restart.onClick.AddListener(() => Ask(Words.Of("다시 시작할까요?"),
+                Words.Of("지금까지의 진행은 사라지고\n1스테이지부터 시작합니다"), Words.Of("다시 시작"), _data.FirstScene));
+            _title.onClick.AddListener(() => Ask(Words.Of("타이틀로 나갈까요?"), LeavingMessage(), Words.Of("나가기"), _data.TitleScene));
         }
 
         private void OnEnable()
@@ -147,9 +148,9 @@ namespace AniWay
 
         private string LeavingMessage()
         {
-            if (_flow != null && _flow.CanSave) return "지금까지의 진행을 저장합니다\n다음에 이어서 할 수 있습니다";
-            if (_flow != null && _flow.IsFighting && RunSetup.HasSelection) return "싸우는 중에는 저장되지 않습니다\n이 방에 들어오기 전부터 이어집니다";
-            return "지금까지의 진행은\n저장되지 않습니다";
+            if (_flow != null && _flow.CanSave) return Words.Of("지금까지의 진행을 저장합니다\n다음에 이어서 할 수 있습니다");
+            if (_flow != null && _flow.IsFighting && RunSetup.HasSelection) return Words.Of("싸우는 중에는 저장되지 않습니다\n이 방에 들어오기 전부터 이어집니다");
+            return Words.Of("지금까지의 진행은\n저장되지 않습니다");
         }
 
         private void Ask(string title, string message, string confirm, string scene)

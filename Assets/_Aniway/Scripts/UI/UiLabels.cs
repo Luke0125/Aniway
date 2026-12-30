@@ -30,6 +30,25 @@ namespace AniWay
             return text;
         }
 
+        /// <summary>번역한 글이 칸보다 길면 들어갈 때까지 글자를 줄인다(최대 35%). 한국어는 칸에 맞춰 적혀 있으므로 건드리지 않는다.</summary>
+        public static void FitTranslated(TMP_Text text)
+        {
+            if (Words.Language == GameLanguage.Korean || text.enableAutoSizing) return;
+            text.fontSizeMax = text.fontSize;
+            text.fontSizeMin = text.fontSize * SmallestSize;
+            text.enableAutoSizing = true;
+        }
+
+        /// <summary>번역한 이름표가 한국어보다 길면 글자 칸과 그 밑의 판을 함께 넓힌다. margin은 글자 양옆에 남길 자리를 더한 값.</summary>
+        public static void WidenPlate(TMP_Text label, RectTransform plate, float margin)
+        {
+            if (Words.Language == GameLanguage.Korean) return;
+            float extra = label.GetPreferredValues(label.text).x + margin - label.rectTransform.sizeDelta.x;
+            if (extra <= 0f) return;
+            label.rectTransform.sizeDelta += new Vector2(extra, 0f);
+            plate.sizeDelta += new Vector2(extra, 0f);
+        }
+
         /// <summary>그림 없는 색 면 하나(구분선).</summary>
         public static Image Fill(Transform parent, Vector2 position, Vector2 size, Color color)
         {

@@ -33,14 +33,14 @@ namespace AniWay
             Copy(_runPage, "이어하기", 0f, continued);
             _saved = Line(_runPage, FirstLineY, RecordColor);
             Copy(_runPage, "새로하기", SecondY, () => { if (!SceneFader.IsBusy) Show(_modePage); });
-            Line(_runPage, SecondLineY, LineColor).text = "새 판을 시작하면 하던 판은 사라집니다";
+            Line(_runPage, SecondLineY, LineColor).text = Words.Of("새 판을 시작하면 하던 판은 사라집니다");
             Copy(_runPage, "뒤로(Esc)", BackY, back);
 
             _modePage = Page("Mode Page");
             Copy(_modePage, "기본 모드", 0f, () => started(RunMode.Story));
-            Line(_modePage, FirstLineY, LineColor).text = "세 스테이지를 지나 집으로 돌아갑니다";
+            Line(_modePage, FirstLineY, LineColor).text = Words.Of("세 스테이지를 지나 집으로 돌아갑니다");
             Copy(_modePage, "무한 모드", SecondY, () => started(RunMode.Endless));
-            Line(_modePage, SecondLineY, LineColor).text = "쓰러질 때까지 버프를 쌓으며 싸웁니다";
+            Line(_modePage, SecondLineY, LineColor).text = Words.Of("쓰러질 때까지 버프를 쌓으며 싸웁니다");
             _record = Line(_modePage, RecordY, RecordColor);
             Copy(_modePage, "뒤로(Esc)", BackY, back);
             Close();
@@ -52,7 +52,7 @@ namespace AniWay
             _hasSaved = saved != null;
             if (_hasSaved) _saved.text = Describe(saved);
             int best = EndlessRun.BestRooms;
-            _record.text = best > 0 ? $"최고 기록 {best}방" : "";
+            _record.text = best > 0 ? Words.Of("최고 기록 {0}방", best) : "";
             Show(_hasSaved ? _runPage : _modePage);
         }
 
@@ -71,8 +71,11 @@ namespace AniWay
         private static string Describe(RunSnapshot run)
         {
             int stage = run.Room / StageLabFlow.RoomsPerStage, seconds = Mathf.FloorToInt(run.Seconds);
-            string where = run.Mode == RunMode.Endless ? $"무한 모드 · {run.Round}바퀴" : $"기본 모드 · {stage + 1}스테이지";
-            return $"{where} {StageLabFlow.StageNames[stage]} · {seconds / 60:00}:{seconds % 60:00}";
+            string stageName = Words.Of(StageLabFlow.StageNames[stage]);
+            string where = run.Mode == RunMode.Endless
+                ? Words.Of("무한 모드 · {0}바퀴 {1}", run.Round, stageName)
+                : Words.Of("기본 모드 · {0}스테이지 {1}", stage + 1, stageName);
+            return $"{where} · {seconds / 60:00}:{seconds % 60:00}";
         }
 
         private GameObject Page(string pageName)
@@ -91,7 +94,7 @@ namespace AniWay
             Button button = Object.Instantiate(_menu[0], page.transform);
             button.name = label;
             ((RectTransform)button.transform).anchoredPosition = At(y);
-            button.GetComponentInChildren<TMP_Text>(true).text = label;
+            button.GetComponentInChildren<TMP_Text>(true).text = Words.Of(label);
             button.onClick.AddListener(() => clicked());
         }
 

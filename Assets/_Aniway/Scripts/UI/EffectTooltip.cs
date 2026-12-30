@@ -57,7 +57,7 @@ namespace AniWay
         internal static (string, string) ElementInfo(Element element, ElementPalette palette)
         {
             var entry = palette != null ? palette.Find(element) : null;
-            return entry == null ? default : (entry.DisplayName, FieldGuideEntries.ElementDescription(element));
+            return entry == null ? default : (Words.Of(entry.DisplayName), FieldGuideEntries.ElementDescription(element));
         }
 
         // 파티 칸 속성: 속성 설명 아래에 '포식 스킬 사용 시' 한 줄(그 동물이 조작 중일 때 포식 스킬에 붙는 효과)
@@ -75,7 +75,7 @@ namespace AniWay
             var entry = palette != null ? palette.Find(element) : null;
             string effect = FieldGuideEntries.DevourDescription(element, poisonStacks);
             return entry == null || effect.Length == 0 ? default
-                : (entry.DisplayName, $"포식 스킬 추가 효과 · 피해 없이 맞은 적마다 한 번\n{effect}");
+                : (Words.Of(entry.DisplayName), $"{Words.Of("포식 스킬 추가 효과 · 피해 없이 맞은 적마다 한 번")}\n{effect}");
         }
 
         internal static (string, string) BlessingInfo(PlayerBlessings blessings, PlayerAnimalState animal)
@@ -85,8 +85,8 @@ namespace AniWay
             int recoveryHp = blessings.RecoveryHp;
             if (animal != null) recoveryHp = Mathf.Clamp(recoveryHp, 1, animal.MaxHp);
 
-            return ($"축복 {blessings.Count}/{blessings.Maximum}",
-                $"쓰러질 만큼 피해를 받으면 축복 1개를 써서 버팀\nHP {recoveryHp}까지 회복\n{blessings.ProtectionDuration:0.##}초간 무적");
+            return (Words.Of("축복 {0}/{1}", blessings.Count, blessings.Maximum),
+                Words.Of("쓰러질 만큼 피해를 받으면 축복 1개를 써서 버팀\nHP {0}까지 회복\n{1:0.##}초간 무적", recoveryHp, blessings.ProtectionDuration));
         }
 
         // 마우스가 들어올 때 한 번 아이콘 기준으로 자리를 잡는다(커서를 따라다니지 않는다).

@@ -87,7 +87,7 @@ namespace AniWay
             CacheAppearance(button);
             button.interactable = !corrupted;
             _face.sprite = corrupted && _corruptedFrame != null ? _corruptedFrame : _normalFrame;
-            _name.text = corrupted ? $"실험체 {number:00}" : data.Animal.DisplayName;
+            _name.text = corrupted ? Words.Of("실험체 {0:00}", number) : Words.Of(data.Animal.DisplayName);
             _name.color = corrupted ? _corruptedName : _normalName;
             bool hasCorruptedPortrait = corrupted && data.CorruptedPortrait != null;
             Sprite portrait = hasCorruptedPortrait ? data.CorruptedPortrait : GetSelectionPortrait(data);
@@ -115,15 +115,15 @@ namespace AniWay
             _enemyOnly.SetActive(false);
             _basicLine.gameObject.SetActive(true);
             SetAttackColumns(false);
-            _stats.text = $"HP {Hp(data.Animal)} · 이동 ×{MoveRatio(data.Animal)}{ElementText(data.Animal.Element, palette, " · ")}";
+            _stats.text = Words.Of("HP {0} · 이동 ×{1}", Hp(data.Animal), MoveRatio(data.Animal)) + ElementText(data.Animal.Element, palette, " · ");
             PlaceIcon(IconOf(data.Animal.Element, palette));
-            _basicLine.text = $"<b><color=#{ColorUtility.ToHtmlStringRGB(_basicLabelColor)}>기본공격</color></b>  {data.BasicAttackLine}";
-            _skillLabel.text = "스킬";
-            _skillName.text = data.SkillName;
-            _skillLine.text = data.SkillLine;
-            _traitLabel.text = "습성";
-            _traitName.text = data.TraitName;
-            _traitLine.text = data.TraitLine;
+            _basicLine.text = $"<b><color=#{ColorUtility.ToHtmlStringRGB(_basicLabelColor)}>{Words.Of("기본공격")}</color></b>  {Words.Of(data.BasicAttackLine)}";
+            _skillLabel.text = Words.Of("스킬");
+            _skillName.text = Words.Of(data.SkillName);
+            _skillLine.text = Words.Of(data.SkillLine);
+            _traitLabel.text = Words.Of("습성");
+            _traitName.text = Words.Of(data.TraitName);
+            _traitLine.text = Words.Of(data.TraitLine);
         }
 
         void ShowEnemySelectionDetails(AnimalCardData data, ElementPalette palette, FieldGuideAssets fieldGuide)
@@ -136,26 +136,26 @@ namespace AniWay
                 _enemyOnly.SetActive(true);
                 _stats.text = ElementText(data.Animal.Element, palette, "");
                 PlaceIcon(IconOf(data.Animal.Element, palette));
-                _enemyStyle.text = data.EnemyStyle;
+                _enemyStyle.text = Words.Of(data.EnemyStyle);
                 return;
             }
 
             // Stage 1 uses the enemy asset's default difficulty for normal enemies.
             float hpMultiplier = enemy.Difficulty != null ? enemy.Difficulty.HpMultiplier : 1f;
             int hp = Mathf.Max(1, Mathf.RoundToInt(enemy.MaxHp * hpMultiplier));
-            _stats.text = $"HP {hp} · 이동 ×{MoveRatio(enemy.MoveSpeed)}{ElementText(enemy.Element, palette, " · ")}";
+            _stats.text = Words.Of("HP {0} · 이동 ×{1}", hp, MoveRatio(enemy.MoveSpeed)) + ElementText(enemy.Element, palette, " · ");
             _tooltipElement = enemy.Element;
             PlaceIcon(IconOf(enemy.Element, palette));
 
             _playerOnly.SetActive(true);
             _enemyOnly.SetActive(false);
             _basicLine.gameObject.SetActive(false);
-            _skillLabel.text = "기본공격";
-            _skillName.text = entry.Basic.Name;
-            _skillLine.text = entry.Basic.Description;
-            _traitLabel.text = "스킬";
-            _traitName.text = entry.Skill.Name;
-            _traitLine.text = entry.Skill.Description;
+            _skillLabel.text = Words.Of("기본공격");
+            _skillName.text = Words.Of(entry.Basic.Name);
+            _skillLine.text = Words.Of(entry.Basic.Description);
+            _traitLabel.text = Words.Of("스킬");
+            _traitName.text = Words.Of(entry.Skill.Name);
+            _traitLine.text = Words.Of(entry.Skill.Description);
             SetAttackColumns(true);
         }
 
@@ -167,7 +167,7 @@ namespace AniWay
             _tooltipElement = data.Animal.Element;
             _stats.text = ElementText(data.Animal.Element, palette, "");   // 적 HP는 동물 HP와 다르므로 속성만
             PlaceIcon(IconOf(data.Animal.Element, palette));
-            _enemyStyle.text = data.EnemyStyle;
+            _enemyStyle.text = Words.Of(data.EnemyStyle);
             SetOrder(0);
             GetComponent<Button>().enabled = false;
             var hover = GetComponent<MenuButton>();
@@ -187,7 +187,7 @@ namespace AniWay
         {
             CacheAppearance(GetComponent<Button>());
             PlayerAnimalData animal = data.Animal;
-            _name.text = animal.DisplayName;
+            _name.text = Words.Of(animal.DisplayName);
             // 그림이 아직 없으면 몸 색 상자로 대신한다. 적이면 오염 색을 곱한다
             Sprite portrait = asEnemy ? data.Portrait : GetSelectionPortrait(data);
             SetPortrait(portrait, portrait != null ? _portraitTint : animal.BodyColor,
@@ -200,12 +200,12 @@ namespace AniWay
         {
             float left = _skillLabel.rectTransform.offsetMin.x;
             float right = enemy ? -left : _basicLine.rectTransform.offsetMax.x;
-            const float playerLabelWidth = 44f;
             const float playerTitleGap = 4f;
-            float labelEnd = left + (enemy ? 76f : playerLabelWidth);
-            float titleGap = enemy
-                ? playerLabelWidth + playerTitleGap - _skillLabel.GetPreferredValues("스킬").x
-                : playerTitleGap;
+            // 동물 카드의 이름표 칸은 '스킬'과 '습성' 가운데 긴 쪽이 들어가는 폭(한국어는 44), 적 카드는 '기본공격'이 들어가는 폭(76)
+            float skillWidth = _skillLabel.GetPreferredValues(Words.Of("스킬")).x;
+            float playerLabelWidth = Mathf.Max(44f, skillWidth, _skillLabel.GetPreferredValues(Words.Of("습성")).x);
+            float labelEnd = left + (enemy ? Mathf.Max(76f, _skillLabel.GetPreferredValues().x) : playerLabelWidth);
+            float titleGap = enemy ? playerLabelWidth + playerTitleGap - skillWidth : playerTitleGap;
 
             SetHorizontalBounds(_skillLabel.rectTransform, left, labelEnd);
             SetHorizontalBounds(_traitLabel.rectTransform, left, labelEnd);
@@ -274,7 +274,7 @@ namespace AniWay
         static string ElementText(Element kind, ElementPalette palette, string prefix)
         {
             ElementPalette.Entry element = palette.Find(kind);
-            return element != null ? $"{prefix}<color=#{ColorUtility.ToHtmlStringRGB(element.Color)}>{element.DisplayName}</color>" : "";
+            return element != null ? $"{prefix}<color=#{ColorUtility.ToHtmlStringRGB(element.Color)}>{Words.Of(element.DisplayName)}</color>" : "";
         }
     }
 }

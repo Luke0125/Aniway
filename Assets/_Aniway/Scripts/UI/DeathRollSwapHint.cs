@@ -38,9 +38,9 @@ namespace AniWay
             CombatOverlay overlay = cam != null && body != null ? CombatOverlay.Get(cam) : null;
             if (overlay == null) return;
 
-            string text = (DebugGui.English ? "Swap to escape " : "교대로 탈출 ") + keys;
+            string text = Words.Of("교대로 탈출 {0}", keys);
             float wait = _party.ManualCooldownRemaining;
-            if (wait > 0f) text += DebugGui.English ? $" · {wait:0.0}s" : $" · {wait:0.0}초 뒤";
+            if (wait > 0f) text += " · " + Words.Of("{0:0.0}초 뒤", wait);
             overlay.Word(text, Place(cam, body), FontSize, TextColor);
         }
 

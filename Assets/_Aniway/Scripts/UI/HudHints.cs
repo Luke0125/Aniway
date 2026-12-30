@@ -203,7 +203,7 @@ namespace AniWay
 
         void Show(Hint hint)
         {
-            (_title.text, _body.text) = Words(hint);
+            (_title.text, _body.text) = Describe(hint);
             _shown = (int)hint;
             _hideAt = Time.time + ShowSeconds;
             _nextAt = _hideAt + RestSeconds;
@@ -235,22 +235,26 @@ namespace AniWay
         }
 
         // 제목 한 줄과 내용 두 줄. 키 이름은 지금 설정된 키로 쓴다
-        (string, string) Words(Hint hint) => hint switch
+        (string, string) Describe(Hint hint)
         {
-            Hint.BossBody => ("이제 보스를 정화할 수 있습니다",
-                $"{Key("Player/Purify")} 길게 누르기 — 가까이에 멈춰 서서 합니다.\n" +
-                (RunSetup.IsEndless ? "정화한 보스마다 오염 구역이 줄어듭니다." : "정화한 보스의 수에 따라 결말이 달라집니다.")),
-            Hint.Pillars => ("오염 기둥을 정화하세요",
-                "셋을 모두 정화하면 보스가 기절합니다.\n그 전에 쓰러뜨리면 정화가 아니라 처치로 남습니다."),
-            Hint.Purify => ("약해진 적은 정화할 수 있습니다",
-                $"{Key("Player/Purify")} 길게 누르기 — 가까이에 멈춰 서서 합니다.\n맞으면 끊기고, 해내면 파티의 체력이 찹니다."),
-            Hint.Eat => ("포만감이 반으로 줄었습니다",
-                $"{Key("Player/EatFood")} 음식 먹기 — 남은 동물이 나눠 먹습니다.\n0이 되면 공격과 이동이 절반으로 약해집니다."),
-            Hint.LeftSkill => ("떠난 동물의 스킬을 쓸 수 있습니다",
-                $"{Key("Player/CycleSkill")} 스킬 바꾸기 · {Key("Player/Skill")} 쓰기\n지금 동물의 속성 효과가 함께 걸립니다."),
-            _ => ("지쳤다면 다른 동물과 교대하세요",
-                $"{Key("Player/Swap1")} · {Key("Player/Swap2")} · {Key("Player/Swap3")} — 체력과 포만감은 저마다 따로입니다.\n교대하면 {_party.SwapPauseSeconds:0.##}초 동안 움직이지 못합니다."),
-        };
+            string hold = Words.Of("{0} 길게 누르기 — 가까이에 멈춰 서서 합니다.", Key("Player/Purify"));
+            return hint switch
+            {
+                Hint.BossBody => (Words.Of("이제 보스를 정화할 수 있습니다"),
+                    $"{hold}\n{Words.Of(RunSetup.IsEndless ? "정화한 보스마다 오염 구역이 줄어듭니다." : "정화한 보스의 수에 따라 결말이 달라집니다.")}"),
+                Hint.Pillars => (Words.Of("오염 기둥을 정화하세요"),
+                    Words.Of("셋을 모두 정화하면 보스가 기절합니다.\n그 전에 쓰러뜨리면 정화가 아니라 처치로 남습니다.")),
+                Hint.Purify => (Words.Of("약해진 적은 정화할 수 있습니다"),
+                    $"{hold}\n{Words.Of("맞으면 끊기고, 해내면 파티의 체력이 찹니다.")}"),
+                Hint.Eat => (Words.Of("포만감이 반으로 줄었습니다"),
+                    Words.Of("{0} 음식 먹기 — 남은 동물이 나눠 먹습니다.\n0이 되면 공격과 이동이 절반으로 약해집니다.", Key("Player/EatFood"))),
+                Hint.LeftSkill => (Words.Of("떠난 동물의 스킬을 쓸 수 있습니다"),
+                    Words.Of("{0} 스킬 바꾸기 · {1} 쓰기\n지금 동물의 속성 효과가 함께 걸립니다.", Key("Player/CycleSkill"), Key("Player/Skill"))),
+                _ => (Words.Of("지쳤다면 다른 동물과 교대하세요"),
+                    Words.Of("{0} · {1} · {2} — 체력과 포만감은 저마다 따로입니다.\n교대하면 {3:0.##}초 동안 움직이지 못합니다.",
+                        Key("Player/Swap1"), Key("Player/Swap2"), Key("Player/Swap3"), _party.SwapPauseSeconds)),
+            };
+        }
 
         string Key(string action) => $"<b><color={KeyColor}>{HudKeyLabel.SpokenName(_input.KeyName(action))}</color></b>";
 
@@ -267,6 +271,7 @@ namespace AniWay
             text.color = color;
             text.alignment = TextAlignmentOptions.Center;
             text.raycastTarget = false;
+            UiLabels.FitTranslated(text);
             return text;
         }
     }

@@ -135,7 +135,7 @@ namespace AniWay
             _viewport.anchorMin = _viewport.anchorMax = _viewport.pivot = new Vector2(.5f, .5f);
             _viewport.anchoredPosition = Vector2.zero;
             Art(_viewport, "Frame", new Rect(92, 47, 1736, 982), _art.Image("Window"));
-            Label(_viewport, "현장 도감", new Rect(766, 72, 388, 63), 44, Gold, TextAlignmentOptions.Center);
+            Label(_viewport, "현장 도감", new Rect(860, 72, 200, 63), 44, Gold, TextAlignmentOptions.Center);
             Button close = Press(_viewport, "Close", new Rect(1700, 107, 52, 47), _art.Menu.SmallButton, _art.Image("RowHover"), Close);
             Label(close.transform, "×", new Rect(0, 0, 52, 47), 38, Cream, TextAlignmentOptions.Center);
 
@@ -149,7 +149,7 @@ namespace AniWay
                 Button tab = Press(_viewport, labels[i], new Rect(147 + i * 234, 164, 222, 62), _art.Menu.ButtonNormal,
                     _art.Menu.ButtonHover, () => Show(destination), _art.Menu.ButtonPressed);
                 _tabs[i] = tab;
-                RectTransform caption = Box(tab.transform, "Caption", new Rect(6, 0, 210, 60));
+                RectTransform caption = Box(tab.transform, "Caption", new Rect(29, 0, 164, 60));   // 버튼 양 끝의 장식 안쪽
                 var layout = caption.gameObject.AddComponent<HorizontalLayoutGroup>();
                 layout.childAlignment = TextAnchor.MiddleCenter;
                 layout.spacing = 10;
@@ -158,7 +158,7 @@ namespace AniWay
                 var icon = Art(caption, "Tab Icon", new Rect(0, 0, 28, 28), _art.Illustration("TabIcons", i, labels.Length), true);
                 var iconSize = icon.gameObject.AddComponent<LayoutElement>();
                 iconSize.minWidth = iconSize.preferredWidth = iconSize.minHeight = iconSize.preferredHeight = 28;
-                _tabLabels[i] = Label(caption, labels[i], new Rect(0, 0, 172, 60), 30, Cream, TextAlignmentOptions.Center);
+                _tabLabels[i] = Label(caption, labels[i], new Rect(0, 0, 126, 60), 30, Cream, TextAlignmentOptions.Center);
                 _tabMarks[i] = Art(tab.transform, "Current tab", new Rect(88, 56, 46, 2), null, tint: Gold);
             }
         }
@@ -238,11 +238,12 @@ namespace AniWay
             label.font = _art.Font;
             label.fontSize = size;
             label.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
-            label.text = text;
+            label.text = Words.Of(text);
             label.color = color;
             label.alignment = alignment;
             label.textWrappingMode = TextWrappingModes.NoWrap;
             label.raycastTarget = false;
+            UiLabels.FitTranslated(label);
             return label;
         }
 
@@ -303,14 +304,15 @@ namespace AniWay
         {
             var plate = Plate(_body, "Badge", new Rect(x, y, width, 43));
             if (icon != null) Art(plate.transform, "Icon", new Rect(10, 9, 26, 25), icon, true);
-            Label(plate.transform, text, new Rect(icon != null ? 31 : 3, 0, width - (icon != null ? 37 : 6), 43), 26,
+            TMP_Text label = Label(plate.transform, text, new Rect(icon != null ? 31 : 3, 0, width - (icon != null ? 37 : 6), 43), 26,
                 color, TextAlignmentOptions.Center);
+            UiLabels.WidenPlate(label, plate.rectTransform, 18f);
         }
 
         private void Heading(string title, string badge, Color color, float badgeWidth, Sprite icon = null)
         {
             TMP_Text name = Label(_body, title, new Rect(608, 273, 1090, 67), 54, Cream);
-            Pill(badge, 633 + name.GetPreferredValues(title).x, 287, badgeWidth, color, icon);
+            Pill(badge, 633 + name.GetPreferredValues(name.text).x, 287, badgeWidth, color, icon);
         }
 
         private void ChooseRow(string title, string detail, Sprite icon, Rect rect, bool selected, Action action)

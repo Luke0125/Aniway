@@ -1,0 +1,576 @@
+﻿한국어,English,쓰이는 곳
+게임 시작,Play,타이틀 화면
+업적,Achievements,타이틀 화면
+설정,Settings,타이틀 화면
+종료,Quit,타이틀 화면
+이어하기,Continue,타이틀 화면
+새로하기,New Game,타이틀 화면
+뒤로(Esc),Back (Esc),타이틀 화면
+기본 모드,Story Mode,타이틀 화면
+무한 모드,Endless Mode,타이틀 화면
+새 판을 시작하면 하던 판은 사라집니다,A new game replaces your saved run,타이틀 화면
+세 스테이지를 지나 집으로 돌아갑니다,Cross three stages to get back home,타이틀 화면
+쓰러질 때까지 버프를 쌓으며 싸웁니다,Stack buffs and fight until you fall,타이틀 화면
+최고 기록 {0}방,Most rooms cleared: {0},타이틀 화면
+기본 모드 · {0}스테이지 {1},"Story Mode · Stage {0}, {1}",타이틀 화면
+무한 모드 · {0}바퀴 {1},"Endless Mode · Loop {0}, {1}",타이틀 화면
+함께 탈출할 동물 셋을 고르세요,Choose three animals to escape with,동물 고르기 화면
+0 / 3 · 카드를 눌러 선택하세요,0 / 3 · Click the cards to choose,동물 고르기 화면
+카드를 눌러 선택하세요,Click the cards to choose,동물 고르기 화면
+고르지 않은 동물은 이번 판의 적,The animals you leave will be your enemies,동물 고르기 화면
+타이틀로(Esc),Back (Esc),동물 고르기 화면
+무작위,Random,동물 고르기 화면
+출발(Enter),Set Out (Enter),동물 고르기 화면
+실험체 {0:00},Subject {0:00},동물 카드
+HP {0} · 이동 ×{1},HP {0} · Speed ×{1},동물 카드
+적 성향,As an enemy,동물 카드
+고유 스킬,Skill,동물 카드
+여우,Fox,동물 이름
+거북이,Turtle,동물 이름
+코뿔소,Rhino,동물 이름
+큰길달리기새,Roadrunner,동물 이름
+오리너구리,Platypus,동물 이름
+코브라,Cobra,동물 이름
+불,Fire,속성 이름
+물,Water,속성 이름
+땅,Earth,속성 이름
+바람,Wind,속성 이름
+전기,Electric,속성 이름
+독,Poison,속성 이름
+무속성,No element,속성 이름
+"근접 부채꼴, 비교적 빠름",Fairly quick melee sweep,동물의 기본 공격 설명
+"중거리 물방울, 맞으면 작은 범위 피해",Mid-range water shot with a small splash,동물의 기본 공격 설명
+"넓은 근접 부채꼴, 느리지만 강함","Wide melee sweep, slow but heavy",동물의 기본 공격 설명
+"짧고 빠른 근접, 4번 맞히면 다음이 최종타","Short, fast melee; every 4 hits ready a finisher",동물의 기본 공격 설명
+"산탄 3발, 가까울수록 많이 맞음","Spread of 3 shots, best up close",동물의 기본 공격 설명
+원거리 단일 투사체,Single long-range shot,동물의 기본 공격 설명
+도약,Pounce,스킬 이름
+자기보호,Shell Guard,스킬 이름
+대지 돌진,Earth Charge,스킬 이름
+돌풍 모으기,Gust Pull,스킬 이름
+감지 파동,Sensor Pulse,스킬 이름
+독니 사격,Fang Shot,스킬 이름
+지정 위치로 도약해 착지 범위 피해와 화상,"Leap to a spot, damaging and burning enemies where you land",스킬 설명
+"2초 동안 감소하는 보호막, 종료 시 주변 적에게 젖음","A shield that fades over 2s, then soaks nearby enemies",스킬 설명
+"관통 돌진 중 속박, 멈추면 내려찍기. 벽 충돌 시 피해·범위 증가","Charge through, rooting enemies, then slam. Walls boost the slam",스킬 설명
+앞쪽 적을 한곳에 모으고 피해,Pull enemies ahead into one spot and damage them,스킬 설명
+"주변 피해, 공격 예고 중인 잡몹은 공격 취소",Hit nearby enemies and cancel regular enemies' wind-ups,스킬 설명
+"멀리 날아가는 한 발, 맞은 적에게 큰 피해·중독",One long-range shot that deals heavy damage and Poison,스킬 설명
+여우불,Foxfire,습성 이름
+정화 효율,Swift Cleansing,습성 이름
+탄력 공격,Momentum Strike,습성 이름
+대시 2연속,Double Dash,습성 이름
+빈틈 감지,Weak Spot Sense,습성 이름
+맹독 송곳니,Venom Fangs,습성 이름
+"처치·정화 시 화상 여우불 3발, 같은 적 추가탄 피해 절반",Defeat or purify to fire 3 burning wisps; repeat hits deal half,습성 설명
+잡몹·보스 본체·기둥 정화 속도 25% 증가,"Purify enemies, bosses, and pillars 25% faster",습성 설명
+이동으로 충전 후 기본 공격 적중 시 충격파,Move to build charge; your next basic hit sends out a shockwave,습성 설명
+"3초 안에 대시 한 번 더, 대시 뒤 빨라짐·지나간 적 피해",Dash again within 3s. Dashes hurt enemies and speed you up,습성 설명
+공격 예고 중인 적을 치면 추가 전기 피해,Extra electric damage to enemies winding up an attack,습성 설명
+기본 공격마다 중독을 쌓음,Every basic attack stacks Poison,습성 설명
+도약 기습,Leaping ambush,적으로 나올 때의 성향
+버티며 중거리 포격,"Holds its ground, mid-range shells",적으로 나올 때의 성향
+근접 압박·돌진,Close pressure and charges,적으로 나올 때의 성향
+질주 돌파(치고 빠지기),Hit-and-run dashes,적으로 나올 때의 성향
+중거리 견제·근접 방전,"Mid-range shots, close discharge",적으로 나올 때의 성향
+제자리 저격,Stationary sniper,적으로 나올 때의 성향
+스킬,Skill,여러 화면
+습성,Trait,여러 화면
+축복,Blessings,여러 화면
+버프,Buffs,여러 화면
+기본 공격,Basic Attack,여러 화면
+기본공격,Basic Attack,여러 화면
+생존,Survival,여러 화면
+대시,Dash,여러 화면
+교대,Swap,여러 화면
+음식,Food,여러 화면
+정화,Purify,여러 화면
+처치,Defeated,여러 화면
+포식,Devour,여러 화면
+귀향,Homecoming,여러 화면
+포만감,Fullness,여러 화면
+전투 불능,Knocked Out,여러 화면
+미지정,Unset,여러 화면
+취소,Cancel,여러 화면
+확인,OK,여러 화면
+없음,None,여러 화면
+도움말,Help,여러 화면
+포식|떠난 동물,Devoured,떠난 동물의 상태
+귀향|떠난 동물,Went Home,떠난 동물의 상태
+좌클릭,Left Click,마우스 단추
+우클릭,Right Click,마우스 단추
+휠 클릭,Middle Click,마우스 단추
+마우스 뒤로,Mouse Back,마우스 단추
+마우스 앞으로,Mouse Forward,마우스 단추
+실험실,Lab,스테이지와 방의 이름
+늪,Swamp,스테이지와 방의 이름
+사막,Desert,스테이지와 방의 이름
+시작,Start,스테이지와 방의 이름
+전투 1,Battle 1,스테이지와 방의 이름
+전투 2,Battle 2,스테이지와 방의 이름
+보스,Boss,스테이지와 방의 이름
+{0}스테이지,Stage {0},스테이지와 방의 이름
+{0}스테이지 {1},Stage {0}: {1},스테이지와 방의 이름
+{0}스테이지 · {1},Stage {0} · {1},스테이지와 방의 이름
+{0}바퀴,Loop {0},스테이지와 방의 이름
+깨진 배양실 · 오른쪽 출구로,Broken Incubators · Exit right,스테이지와 방의 이름
+실험 장비 구역,Equipment Bay,스테이지와 방의 이름
+격리 실험장,Quarantine Lab,스테이지와 방의 이름
+중앙 연구실,Central Lab,스테이지와 방의 이름
+버려진 배수로,Abandoned Drain,스테이지와 방의 이름
+거목 숲,Great Tree Grove,스테이지와 방의 이름
+빛나는 버섯 숲,Glowcap Woods,스테이지와 방의 이름
+악어 둥지,Crocodile Nest,스테이지와 방의 이름
+벽화 절벽,Mural Cliff,스테이지와 방의 이름
+거대한 뼈 화석,Giant Fossil,스테이지와 방의 이름
+돌판 광장,Stone Slab Plaza,스테이지와 방의 이름
+석상 신전,Temple of Statues,스테이지와 방의 이름
+정화 중,Purifying,전투 화면
+진행 요약,Run Summary,전투 화면
+현재,Active,전투 화면
+빈 슬롯,Empty,전투 화면
+빈 칸,Empty,전투 화면
+0 · 고갈,0 · Empty,전투 화면
+포만감 0 · 고갈,Fullness 0 · Empty,전투 화면
+포만감 {0:0}/{1:0},Fullness {0:0}/{1:0},전투 화면
+포만감 부족,Too Hungry,전투 화면
+{0}초,{0}s,전투 화면
+음식 {0}/{1},Food {0}/{1},전투 화면
+웨이브 {0},Wave {0},전투 화면
+웨이브 {0}/{1},Wave {0}/{1},전투 화면
+남은 적 {0},Enemies: {0},전투 화면
+다음 웨이브 {0}초,Next wave: {0}s,전투 화면
+방 클리어,Room Cleared,전투 화면
+저장됨,Saved,전투 화면
+오염도 {0}구역  ·  -{1}%,Taint {0}  ·  -{1}%,전투 화면
+버프 {0}개 더,{0} more buffs,전투 화면
+{0} 키를 누르고 있으면 모두 보입니다.,Hold {0} to see them all.,전투 화면
+포만감 {0:0.#} · 재사용 {1:0.#}초,Fullness {0:0.#} · Cooldown {1:0.#}s,전투 화면
+축복 {0}/{1},Blessings {0}/{1},전투 화면
+쓰러질 만큼 피해를 받으면 축복 1개를 써서 버팀\nHP {0}까지 회복\n{1:0.##}초간 무적,A fatal blow uses 1 Blessing instead\nRestores HP to {0}\nInvincible for {1:0.##}s,전투 화면
+포식 스킬 추가 효과 · 피해 없이 맞은 적마다 한 번,"Extra effect of devoured skills · Once per enemy hit, no damage",전투 화면
+약해짐,Weakened,보스 체력 막대와 정화 표시
+격앙,Enraged,보스 체력 막대와 정화 표시
+기절,Stunned,보스 체력 막대와 정화 표시
+약해짐!,Weakened!,보스 체력 막대와 정화 표시
+[{0}] 정화,[{0}] Purify,보스 체력 막대와 정화 표시
+[{0}] 길게 눌러 정화,[{0}] Hold to purify,보스 체력 막대와 정화 표시
+정화 중 {0}%,Purifying {0}%,보스 체력 막대와 정화 표시
+정화 완료,Purified,보스 체력 막대와 정화 표시
+{0} {1:0.0}초,{0} {1:0.0}s,플레이어에게 걸린 상태
+진흙,Mud,플레이어에게 걸린 상태
+데스롤 · 교대로 해제,Death Roll · Swap to escape,플레이어에게 걸린 상태
+출혈 · 교대로 해제,Bleeding · Swap to stop it,플레이어에게 걸린 상태
+띄워 올림,Launched,플레이어에게 걸린 상태
+스킬 봉인 · 교대로 해제,Skills Sealed · Swap to lift it,플레이어에게 걸린 상태
+속박,Rooted,플레이어에게 걸린 상태
+중독,Poison,플레이어에게 걸린 상태
+교대로 탈출 {0},Swap to escape {0},플레이어에게 걸린 상태
+{0:0.0}초 뒤,in {0:0.0}s,플레이어에게 걸린 상태
+조작 안내,Controls,첫 판 조작 안내
+Space 또는 클릭으로 닫기,Press Space or click to close,첫 판 조작 안내
+{0} 길게 누르기 — 약해진 적 가까이에서,Hold {0} — near a weakened enemy,첫 판 조작 안내
+{0} — 잠깐 무적,{0} — briefly invincible,첫 판 조작 안내
+{0} · {1}로 바꾸기,{0} · {1} to switch,첫 판 조작 안내
+오염 구역 생성,Tainted zones,첫 판 조작 안내
+구역 안에서 공격력과 이동 속도 저하,Lower attack and speed inside,첫 판 조작 안내
+엘리트 잡몹 등장,Elite enemies,첫 판 조작 안내
+강화된 체력과 공격 패턴으로 공격,More HP and stronger attacks,첫 판 조작 안내
+약해진 적은 정화할 수 있습니다,Weakened enemies can be purified,처음 겪을 때 뜨는 안내 카드
+{0} 길게 누르기 — 가까이에 멈춰 서서 합니다.,Hold {0} — stand still close to it.,처음 겪을 때 뜨는 안내 카드
+"맞으면 끊기고, 해내면 파티의 체력이 찹니다.",Being hit interrupts it. Success heals your party.,처음 겪을 때 뜨는 안내 카드
+오염 기둥을 정화하세요,Purify the tainted pillars,처음 겪을 때 뜨는 안내 카드
+셋을 모두 정화하면 보스가 기절합니다.\n그 전에 쓰러뜨리면 정화가 아니라 처치로 남습니다.,Purify all three to stun the boss.\nBeat it sooner and it counts as defeated.,처음 겪을 때 뜨는 안내 카드
+이제 보스를 정화할 수 있습니다,Now you can purify the boss,처음 겪을 때 뜨는 안내 카드
+정화한 보스마다 오염 구역이 줄어듭니다.,Each purified boss means fewer tainted zones.,처음 겪을 때 뜨는 안내 카드
+정화한 보스의 수에 따라 결말이 달라집니다.,The ending depends on how many bosses you purify.,처음 겪을 때 뜨는 안내 카드
+포만감이 반으로 줄었습니다,Fullness is down to half,처음 겪을 때 뜨는 안내 카드
+{0} 음식 먹기 — 남은 동물이 나눠 먹습니다.\n0이 되면 공격과 이동이 절반으로 약해집니다.,"{0} to eat — all remaining animals share the food.\nAt 0, attack and speed drop by half.",처음 겪을 때 뜨는 안내 카드
+떠난 동물의 스킬을 쓸 수 있습니다,You can use the departed animal's skill,처음 겪을 때 뜨는 안내 카드
+{0} 스킬 바꾸기 · {1} 쓰기\n지금 동물의 속성 효과가 함께 걸립니다.,{0} to switch skills · {1} to use\nIt also applies the current animal's element.,처음 겪을 때 뜨는 안내 카드
+지쳤다면 다른 동물과 교대하세요,Worn out? Swap to another animal,처음 겪을 때 뜨는 안내 카드
+{0} · {1} · {2} — 체력과 포만감은 저마다 따로입니다.\n교대하면 {3:0.##}초 동안 움직이지 못합니다.,{0} · {1} · {2} — each animal has its own HP and Fullness.\nAfter swapping you cannot move for {3:0.##}s.,처음 겪을 때 뜨는 안내 카드
+Space · Enter · 클릭  건너뛰기,Space · Enter · Click  to skip,컷신
+전투 방 보상,Battle Room Reward,버프 고르기 창
+{0}스테이지 버프 선택,Stage {0} Buff,버프 고르기 창
+{0}개의 버프 중 1개를 선택하세요.,Choose 1 of {0} buffs.,버프 고르기 창
+남은 버프가 하나입니다. 카드를 눌러 선택하세요.,One buff is left. Click the card to take it.,버프 고르기 창
+추천,Best for,버프 고르기 창
+선택하기,Choose,버프 고르기 창
+튼튼한 체질,Sturdy Body,버프 이름
+날카로운 공격,Sharp Attack,버프 이름
+빠른 손놀림,Quick Hands,버프 이름
+강한 능력,Strong Ability,버프 이름
+빠른 재사용,Quick Recovery,버프 이름
+효율적인 소모,Efficient Use,버프 이름
+가벼운 발걸음,Light Step,버프 이름
+느린 허기,Slow Hunger,버프 이름
+든든한 식사,Hearty Meal,버프 이름
+정화의 보답,Purity's Reward,버프 이름
+빠른 회피,Quick Dodge,버프 이름
+갈라지는 탄환,Split Shot,버프 이름
+이어지는 베기,Follow-Through,버프 이름
+예비 대시,Spare Dash,버프 이름
+보호막 방출,Shield Pulse,버프 이름
+맹독 파열,Venom Burst,버프 이름
+도탄,Ricochet,버프 이름
+집중 사냥,Focused Hunt,버프 이름
+사냥의 흐름,Flow of the Hunt,버프 이름
+먼 거리의 위협,Distant Threat,버프 이름
+근접 압박,Close Pressure,버프 이름
+교차 사용,Alternating Skills,버프 이름
+포만감의 여유,Well Fed,버프 이름
+최대 HP 증가,Maximum HP,버프 효과 (뒤에 수치가 붙는다)
+기본 공격 피해 증가,Basic attack damage,버프 효과 (뒤에 수치가 붙는다)
+기본 공격 속도 증가,Basic attack speed,버프 효과 (뒤에 수치가 붙는다)
+스킬의 직접 피해·보호막량 증가,Skill damage and shield amount,버프 효과 (뒤에 수치가 붙는다)
+스킬 재사용 대기 감소,Skill cooldown,버프 효과 (뒤에 수치가 붙는다)
+스킬 포만감 비용 감소,Fullness cost of skills,버프 효과 (뒤에 수치가 붙는다)
+일반 이동 속도,Movement speed,버프 효과 (뒤에 수치가 붙는다)
+시간에 따른 포만감 소모,Fullness lost over time,버프 효과 (뒤에 수치가 붙는다)
+음식 포만감 회복량,Fullness restored by food,버프 효과 (뒤에 수치가 붙는다)
+잡몹 정화 시 생존 동물 추가 회복,Purifying a regular enemy also heals every standing animal,버프 효과 (뒤에 수치가 붙는다)
+대시 재사용 대기,Dash cooldown,버프 효과 (뒤에 수치가 붙는다)
+기본 투사체마다 추가 탄환 1발,Each basic projectile fires 1 extra shot,버프 효과 (뒤에 수치가 붙는다)
+근접 기본 공격 적중 시 전방 추가 베기,Melee basic hits add a slash ahead,버프 효과 (뒤에 수치가 붙는다)
+대시 충전을 하나씩 회복,Dashes recharge one by one,버프 효과 (뒤에 수치가 붙는다)
+스킬로 보호막을 얻으면 주변 공격 파동,Gaining a skill shield sends out a wave,버프 효과 (뒤에 수치가 붙는다)
+중독된 적에 기본 공격 적중 시 폭발,Basic hits on poisoned enemies explode,버프 효과 (뒤에 수치가 붙는다)
+기본 투사체가 가까운 다른 적에게 1회 튕김,Basic shots bounce once to a nearby enemy,버프 효과 (뒤에 수치가 붙는다)
+4초 내 같은 적에게 연속 적중,Hitting the same enemy again within 4s,버프 효과 (뒤에 수치가 붙는다)
+스킬로 적을 처치하면 해당 스킬의 재사용 대기 초기화,Defeating an enemy with a skill resets that skill's cooldown,버프 효과 (뒤에 수치가 붙는다)
+먼 거리 기본 투사체,Basic projectiles from afar,버프 효과 (뒤에 수치가 붙는다)
+가까운 적에게 직접 기본 공격 적중,Direct basic hits on close enemies,버프 효과 (뒤에 수치가 붙는다)
+직전에 쓴 것과 다른 스킬의 포만감 비용,Fullness cost of a skill different from the last one used,버프 효과 (뒤에 수치가 붙는다)
+음식 초과 회복을 보호막으로 전환,Food beyond full Fullness becomes a shield,버프 효과 (뒤에 수치가 붙는다)
+2회,2,버프 수치
+초기화,Reset,버프 수치
+{0} · 탄 피해 {1},{0} · Shot damage {1},버프 수치
+{0} · 피해 {1} · 범위 {2:0.#}m,{0} · Damage {1} · Range {2:0.#}m,버프 수치
+{0} · 최대 {1} · 큰길달리기새 습성과 함께면 3회,{0} · Up to {1} (3 with Roadrunner's trait),버프 수치
+{0} · 피해 {1} · 반경 {2:0.#}m,{0} · Damage {1} · Radius {2:0.#}m,버프 수치
+{0} · 피해 {1} · 재사용 {2:0.#}초,{0} · Damage {1} · Cooldown {2:0.#}s,버프 수치
+{0} · 피해 {1} · {2:0.#}m,{0} · Damage {1} · {2:0.#}m,버프 수치
+{0} · 적중당 {1} · 최대 +{2:0%},{0} · {1} per hit · Up to +{2:0%},버프 수치
+{0} · {1:0.#}m 이상 · 피해 {2},{0} · Over {1:0.#}m · Damage {2},버프 수치
+{0} · {1:0.#}m · 피해 {2},{0} · {1:0.#}m · Damage {2},버프 수치
+{0} · {1} · 최대 {2} · {3:0.#}초,{0} · {1} · Up to {2} · {3:0.#}s,버프 수치
+다음 지역,Next Area,작별 창
+다음 보스,Next Boss,작별 창
+다음 지형 · {0},Terrain · {0},작별 창
+고유 스킬 획득,Gain Its Skill,작별 창
+남은 동물 전원\n포만감 최대 회복,Fills everyone's\nFullness,작별 창
+습성 전원 계승,All Inherit Its Trait,작별 창
+축복 1개 추가,+1 Blessing,작별 창
+최종 확인,Confirm,작별 창
+선택,Selected,작별 창
+동물을 선택하세요,Choose an animal,작별 창
+선택한 동물의 고유 습성,The chosen animal's trait,작별 창
+떠난 동물은 이번 여정에 돌아오지 않습니다,A departed animal will not return on this journey,작별 창
+작별을 완료할 수 없습니다. 동물과 방식을 다시 확인하세요.,The farewell could not be completed. Check your choices again.,작별 창
+습성 · {0},Trait · {0},작별 장면
+스킬 · {0},Skill · {0},작별 장면
+축복 +1,Blessing +1,작별 장면
+포만감 회복,Fullness restored,작별 장면
+게임 메뉴,Paused,일시정지와 게임 오버 창
+게임 오버,Game Over,일시정지와 게임 오버 창
+계속하기,Resume,일시정지와 게임 오버 창
+다시하기,Restart,일시정지와 게임 오버 창
+타이틀로,Title Screen,일시정지와 게임 오버 창
+다시 시작할까요?,Restart?,일시정지와 게임 오버 창
+다시 시작,Restart,일시정지와 게임 오버 창
+타이틀로 나갈까요?,Leave to the title?,일시정지와 게임 오버 창
+나가기,Leave,일시정지와 게임 오버 창
+지금까지의 진행은 사라지고\n1스테이지부터 시작합니다,This run will be lost and\nyou will start again from Stage 1.,일시정지와 게임 오버 창
+지금까지의 진행을 저장합니다\n다음에 이어서 할 수 있습니다,Your progress will be saved.\nYou can continue it later.,일시정지와 게임 오버 창
+싸우는 중에는 저장되지 않습니다\n이 방에 들어오기 전부터 이어집니다,Fights are not saved. You will\ncontinue from before this room.,일시정지와 게임 오버 창
+지금까지의 진행은\n저장되지 않습니다,Your progress\nwill not be saved.,일시정지와 게임 오버 창
+{0}의 {1}에 쓰러졌습니다,Felled by the {0}'s {1},게임 오버의 기록
+{0}에 쓰러졌습니다,Felled by {0},게임 오버의 기록
+플레이 시간,Play Time,게임 오버의 기록
+비운 방,Rooms,게임 오버의 기록
+최고 기록,Best,게임 오버의 기록
+{0}  새 기록!,{0}  New Best!,게임 오버의 기록
+처치 · 정화,Defeat · Purify,게임 오버의 기록
+처치한 적,Enemies Defeated,게임 오버의 기록
+정화한 적,Enemies Purified,게임 오버의 기록
+작별 · {0},{0},게임 오버의 기록
+스킬 · 습성 · 축복,Skills · Traits · Blessings,Tab 요약 창
+전투 방을 비우거나 보스를 넘으면 하나씩 고릅니다,Pick one after every battle room and boss,Tab 요약 창
+1·2스테이지의 보스 방을 나갈 때 하나씩 고릅니다,Pick one when you leave the Stage 1 and 2 bosses,Tab 요약 창
+비운 방 {0},Rooms {0},Tab 요약 창
+처치 {0},Defeated {0},Tab 요약 창
+정화 {0},Purified {0},Tab 요약 창
+{0}  (포식),{0}  (Devour),Tab 요약 창
+{0}  (귀향),{0}  (Home),Tab 요약 창
+포만감 {0:0.#},Fullness {0:0.#},Tab 요약 창
+준비됨,Ready,Tab 요약 창
+쓰러질 피해를 한 번 막고 HP {0}로 버팁니다,Blocks one fatal blow and leaves you with {0} HP,Tab 요약 창
+새로 지은 집,A New Home,결말 화면
+함께 사는 집,A Shared Home,결말 화면
+되찾은 집,Home Reclaimed,결말 화면
+"실험이 남긴 힘으로, 변한 땅에 새 질서를 세웠습니다.","With the power the experiments left, you built a new order on the changed land.",결말 화면
+"되살아난 땅과 변한 땅에서, 함께 살아갑니다.","On land healed and land changed, you live side by side.",결말 화면
+땅은 실험 전의 모습으로 돌아왔습니다.,The land is as it was before the experiments.,결말 화면
+떠나온 것 · 옛 숲,Left behind · The old forest,결말 화면
+떠나온 것 · 온전한 한쪽,Left behind · A land made whole,결말 화면
+떠나온 것 · 동료에게 받은 스킬·습성,Left behind · The skills and traits your friends gave you,결말 화면
+작별 기록,Farewells,결말 화면
+플레이 기록,This Run,결말 화면
+포식 횟수,Devour,결말 화면
+귀향 횟수,Homecoming,결말 화면
+총 플레이 시간,Play Time,결말 화면
+타이틀 화면으로,Title Screen,결말 화면
+함께했던 동물,Companions,결말 화면
+해상도(16:9),Resolution (16:9),설정 창
+전체 화면,Fullscreen,설정 창
+플레이 시간 표시,Show Play Time,설정 창
+화면 흔들림,Screen Shake,설정 창
+번쩍임 줄이기,Reduce Flashing,설정 창
+언어 (Language),Language,설정 창
+이번 판의 플레이 시간을 게임 화면에 표시합니다.,Shows this run's time on the game screen.,설정 창
+때리거나 맞을 때 화면이 흔들리는 세기입니다.,How hard the screen shakes on hits.,설정 창
+맞을 때와 보스가 약해질 때의 번쩍임이 옅어집니다.,Softer flashes when hit or when a boss weakens.,설정 창
+게임 중에 바꾸면 다음 판이나 타이틀부터 바뀝니다.,Takes effect from the next run or the title screen.,설정 창
+이동 위,Move Up,설정 창
+이동 왼쪽,Move Left,설정 창
+이동 아래,Move Down,설정 창
+이동 오른쪽,Move Right,설정 창
+스킬 사용,Use Skill,설정 창
+스킬 순환,Switch Skill,설정 창
+음식 먹기,Eat Food,설정 창
+교대 1,Swap 1,설정 창
+교대 2,Swap 2,설정 창
+교대 3,Swap 3,설정 창
+세팅 초기화,Reset All,설정 창
+할당할 키 또는 마우스 버튼을 누르세요\nEsc로 취소,Press a key or mouse button to assign\nEsc to cancel,설정 창
+다른 기능에서 사용하는 키입니다.,Another action already uses this key.,설정 창
+소리,Sound,그림에 그려진 글
+화면,Display,그림에 그려진 글
+조작키,Controls,그림에 그려진 글
+전체 음량,Master Volume,그림에 그려진 글
+효과음,Sound Effects,그림에 그려진 글
+배경음,Music,그림에 그려진 글
+ESC : 일시정지 / 변경 취소,ESC: Pause / Cancel,그림에 그려진 글
+작별 - 한 마리와 작별해야 한다,Farewell — One must leave,그림에 그려진 글
+작별할 동물,Who Leaves,그림에 그려진 글
+작별 방식,How to Part,그림에 그려진 글
+여정,Route,그림에 그려진 글
+업적 달성!,Achievement Unlocked!,업적 창
+업적 정보,Details,업적 창
+업적 목록,Achievements,업적 창
+달성 완료,Unlocked,업적 창
+조건 확정 대기,To be decided,업적 창
+미달성,Locked,업적 창
+진행도,Progress,업적 창
+한 판 최고 기록,Best in One Run,업적 창
+첫 번째 탈출,First Escape,업적
+1스테이지 보스를 처치하거나 정화하기,Defeat or purify the Stage 1 boss,업적
+구해 준 숨,A Breath Saved,업적
+잡몹을 처음으로 정화하기,Purify a regular enemy for the first time,업적
+첫 번째 씨앗,The First Seed,업적
+보스를 처음으로 정화하여 정화의 씨앗 얻기,Purify a boss for the first time and gain a Purity Seed,업적
+남겨진 힘,Power Left Behind,업적
+한 판에서 두 번의 작별을 모두 포식으로 선택하기,Choose Devour for both farewells in one run,업적
+남겨진 마음,Heart Left Behind,업적
+한 판에서 두 번의 작별을 모두 귀향으로 선택하기,Choose Homecoming for both farewells in one run,업적
+엇갈린 선택,Parting Ways,업적
+한 판에서 포식과 귀향을 각각 한 번 선택하기,Choose Devour once and Homecoming once in one run,업적
+등 뒤의 온기,Warmth at Your Back,업적
+귀향 축복으로 동물의 전투 불능을 막기,Have a Homecoming Blessing save an animal from being knocked out,업적
+여섯 번의 작별,Six Farewells,업적
+여섯 동물을 모두 한 번 이상 작별 대상으로 선택하기,Say farewell to each of the six animals at least once,업적
+변화의 땅,Changed Land,업적
+정화의 씨앗 0개로 ‘새로 지은 집’ 엔딩에 도달하기,Reach the ending ‘A New Home’ with 0 Purity Seeds,업적
+서로의 자리,A Place for Each,업적
+정화의 씨앗 1~2개로 ‘함께 사는 집’ 엔딩에 도달하기,Reach the ending ‘A Shared Home’ with 1 or 2 Purity Seeds,업적
+원래의 숲으로,Back to the Forest,업적
+정화의 씨앗 3개로 ‘되찾은 집’ 엔딩에 도달하기,Reach the ending ‘Home Reclaimed’ with 3 Purity Seeds,업적
+세 갈래의 길,Three Paths,업적
+서로 다른 엔딩 3종에 모두 도달하기,Reach all three endings,업적
+남김없이 구한 방,No One Left Behind,업적
+전투방 한 곳의 잡몹을 모두 정화하여 클리어하기,Clear a battle room by purifying every enemy in it,업적
+정화를 선택한 하루,A Day of Mercy,업적
+한 판에서 잡몹을 30마리 이상 정화하기,Purify 30 or more regular enemies in one run,업적
+끊어지지 않은 여정,Unbroken Journey,업적
+동물의 전투 불능 없이 엔딩에 도달하기,Reach an ending without any animal being knocked out,업적
+상처 없는 승리,Unscathed,업적
+보스전 한 번을 직접 피격 없이 클리어하기\n보호막으로 막아도 피격으로 셉니다.,Win a boss fight without being hit (shielded hits count),업적
+발 빠른 귀향,Swift Way Home,업적
+15분 이내에 엔딩에 도달하기,Reach an ending within 15 minutes,업적
+불꽃이 닿는 곳,Where the Fire Lands,업적
+도약 한 번으로 적 3마리 이상 적중시키기,Hit 3 or more enemies with one Pounce,업적
+대지의 울림,Rumbling Earth,업적
+대지 돌진의 내려찍기 한 번으로 적 3마리 이상 적중시키기,Hit 3 or more enemies with one Earth Charge slam,업적
+휘몰아치는 바람,Whirling Wind,업적
+돌풍 모으기 한 번으로 잡몹 4마리 이상 끌어모으기,Pull in 4 or more regular enemies with one Gust Pull,업적
+예고된 빈틈,Telegraphed Opening,업적
+감지 파동 한 번으로 잡몹 2마리 이상의 공격 예고를 취소하기,Cancel the attacks of 2 or more regular enemies with one Sensor Pulse,업적
+퍼져 가는 맹독,Creeping Venom,업적
+껍질에 숨은 거북이에게 중독 5중첩 적용하기,Stack Poison 5 times on a Turtle hiding in its shell,업적
+경비 드론,Guard Drone,적과 보스의 이름
+연구원,Researcher,적과 보스의 이름
+오염된 악어,Tainted Crocodile,적과 보스의 이름
+오염된 전갈,Tainted Scorpion,적과 보스의 이름
+할퀴기,Claw,적의 공격 이름
+도약 · 불 장판,Pounce · Burning Ground,적의 공격 이름
+쪼기,Peck,적의 공격 이름
+칼바람 질주,Razor Dash,적의 공격 이름
+2연속 칼바람 질주,Double Razor Dash,적의 공격 이름
+독니 저격,Fang Snipe,적의 공격 이름
+독 뿜기,Venom Spit,적의 공격 이름
+독 뿜기 · 독 장판,Venom Spit · Poison Pool,적의 공격 이름
+물방울 포격,Water Lob,적의 공격 이름
+껍질 숨기,Shell Hide,적의 공격 이름
+껍질 숨기 · 파동 확대,Shell Hide · Wider Wave,적의 공격 이름
+뿔 올려치기,Horn Swipe,적의 공격 이름
+돌진,Charge,적의 공격 이름
+2연속 돌진,Double Charge,적의 공격 이름
+3갈래 산탄,Three-Way Shot,적의 공격 이름
+5갈래 산탄,Five-Way Shot,적의 공격 이름
+방전 파동,Discharge,적의 공격 이름
+레이저,Laser,적의 공격 이름
+오염 가스통,Tainted Gas Canister,보스의 공격 이름
+탄막 장치,Barrage Device,보스의 공격 이름
+주사기 투척,Syringe Throw,보스의 공격 이름
+매복,Ambush,보스의 공격 이름
+물어뜯기,Bite,보스의 공격 이름
+진흙 덩어리,Mud Ball,보스의 공격 이름
+진흙 폭발,Mud Burst,보스의 공격 이름
+데스롤,Death Roll,보스의 공격 이름
+꼬리치기,Tail Swipe,보스의 공격 이름
+출혈,Bleeding,보스의 공격 이름
+땅속 추적,Burrow Hunt,보스의 공격 이름
+엇갈리는 집게,Crossing Claws,보스의 공격 이름
+띄워 올리기,Launch,보스의 공격 이름
+모래 가르기,Sand Rift,보스의 공격 이름
+침묵하기,Silence,보스의 공격 이름
+독 뿌리기,Venom Spray,보스의 공격 이름
+독침 쏘기,Stinger Shot,보스의 공격 이름
+부채꼴 독침,Stinger Fan,보스의 공격 이름
+꼬리 세 번 찍기,Triple Tail Slam,보스의 공격 이름
+모래 파도,Sand Wave,보스의 공격 이름
+현장 도감,Field Guide,도감의 탭과 제목
+이번 판,This Run,도감의 탭과 제목
+규칙,Rules,도감의 탭과 제목
+적,Enemies,도감의 탭과 제목
+보스|탭,Bosses,도감의 탭과 제목
+동물,Animals,도감의 탭과 제목
+환경,Hazards,도감의 탭과 제목
+전투·정화,Combat,도감의 탭과 제목
+속성,Element,도감의 탭과 제목
+엘리트,Elite,도감의 탭과 제목
+일반,Normal,도감의 탭과 제목
+공격 패턴,Attack Patterns,도감의 탭과 제목
+대응 팁,Tip,도감의 탭과 제목
+등장 지역,Found In,도감의 탭과 제목
+등장 지형,Found In,도감의 탭과 제목
+등장 조건,Appears,도감의 탭과 제목
+발생 조건,Appears,도감의 탭과 제목
+특징,Trait,도감의 탭과 제목
+효과,Effect,도감의 탭과 제목
+공통 기믹,Shared Mechanics,도감의 탭과 제목
+전투,Fight,도감의 탭과 제목
+공격 예고,Attack Warning,도감의 탭과 제목
+처치|행동,Defeat,도감의 탭과 제목
+보상,Rewards,도감의 탭과 제목
+잡몹,Enemy,도감의 탭과 제목
+내 파티,My Party,도감의 이번 판
+이번 판의 적,This Run's Enemies,도감의 이번 판
+현재 위치,Location,도감의 이번 판
+정화|수,Purified,도감의 이번 판
+{0}마리,{0},도감의 이번 판
+획득 보상,Rewards,도감의 이번 판
+보유 {0} · 획득 {1},Held {0} · Gained {1},도감의 이번 판
+작별,Farewell,도감의 규칙
+결말,Endings,도감의 규칙
+*시간이 지나거나 스킬을 쓰면* 줄어듭니다.\n싸우는 동물은 쉬는 동물보다 빨리 줄어듭니다.,"It drops *over time and when you use skills*,\nfaster for the animal that is fighting.",도감의 규칙
+"*0이 되면* 이동과 공격이 절반으로 약해지고,\n스킬을 쓸 수 없습니다.","*At 0*, speed and attack drop by half\nand you cannot use skills.",도감의 규칙
+{0} *음식 먹기* — 남은 동물이 나눠 먹습니다.\n음식은 적을 처치하거나 정화하면 나옵니다.,{0} *Eat Food* — all remaining animals share it.\nDefeated and purified enemies drop food.,도감의 규칙
+"{0} · {1} · {2} *교대하기* — 나온 동물이 가까운 적에게\n속성 공격을 하고, 잠깐 움직이지 못합니다.","{0} · {1} · {2} *Swap* — the new animal strikes nearby\nenemies with its element, then briefly cannot move.",도감의 규칙
+*체력과 포만감*은 동물마다 따로입니다.\n지친 동물은 뒤로 물리고 다른 동물로 싸우세요.,*HP and Fullness* are separate for each animal.\nRest a tired one and fight with another.,도감의 규칙
+*쓰러지면* 다른 동물이 이어서 싸웁니다.\n쓰러진 동물은 보스를 이기면 다시 일어납니다.,"*If one falls*, another takes over.\nFallen animals get up again once you beat the boss.",도감의 규칙
+1·2스테이지의 보스를 이기면 한 마리와 작별합니다. *되돌릴 수 없습니다.*,After the Stage 1 and 2 bosses you part with one animal. *It cannot be undone.*,도감의 규칙
+떠난 동물의 *스킬*을 이어받습니다. ({0} 스킬 바꾸기)\n맞은 적에게 지금 동물의 속성 효과도 걸립니다.,You inherit its *skill*. ({0} to switch skills)\nIt also applies the current animal's element.,도감의 규칙
+떠난 동물의 *습성*을 남은 동물 모두가 이어받습니다.\n쓰러질 피해를 한 번 막는 축복도 하나 얻습니다.,Every remaining animal inherits its *trait*.\nYou also gain a Blessing that blocks one fatal blow.,도감의 규칙
+보스를 정화하면 씨앗을 얻습니다. *씨앗의 수*에 따라 결말이 달라집니다.,Purifying a boss earns a seed. The *number of seeds* decides the ending.,도감의 규칙
+0개,0 seeds,도감의 규칙
+1~2개,1-2 seeds,도감의 규칙
+3개,3 seeds,도감의 규칙
+1스테이지 · 실험실,Stage 1 · Lab,도감의 보스
+2스테이지 · 늪지대,Stage 2 · Swamp,도감의 보스
+3스테이지 · 사막,Stage 3 · Desert,도감의 보스
+오염 기둥과 정화,Tainted Pillars,도감의 보스
+"보스가 약해져 격앙에 들어가면 오염 기둥 3개가 나타납니다.\n기둥을 모두 정화하면 보스가 기절하고, 본체를 정화할 수 있습니다.","When a weakened boss becomes enraged, 3 tainted pillars appear.\nPurify them all to stun the boss, then purify the boss itself.",도감의 보스
+격앙과 피해 감소,Enrage,도감의 보스
+격앙 상태에서는 보스가 받는 피해가 감소합니다.,An enraged boss takes less damage.,도감의 보스
+경직 게이지,Stagger Gauge,도감의 보스
+"기본 공격과 속박·마비·넉백으로 경직 게이지를 깎습니다.\n모두 닳으면 보스가 2초 동안 경직되고, 다음 게이지는 더 깁니다.","Basic attacks, Root, Paralysis, and Knockback wear down the stagger gauge.\nWhen it runs out the boss staggers for 2s, and the next gauge is longer.",도감의 보스
+음식 획득,Food,도감의 전투
+HP 회복 및 음식,HP and Food,도감의 전투
+오염 효과 −{0}%p,Taint effect −{0}%,도감의 전투
+최저 {0}%,Down to {0}%,도감의 전투
+약해진 적,Weakened enemy,도감의 전투
+오염 구역 −{0}칸,Tainted zones −{0},도감의 전투
+"화상 · 일정 시간 지속 피해, 다시 걸면 지속 시간 갱신",Burn · Damage over time; applying it again refreshes it,도감의 상태 효과
+넉백 · 적을 밀어 벽 충돌 시 추가 피해 / 보스 경직 게이지를 깎음,"Knockback · Pushes enemies, with extra damage against walls / Wears down the boss stagger gauge",도감의 상태 효과
+"중독 · 다시 걸면 중첩, 중첩이 쌓일수록 지속 피해 증가",Poison · Applying it again stacks it; more stacks deal more damage over time,도감의 상태 효과
+"젖음 · 일정 시간 적의 이동 속도 감소, 다시 걸면 지속 시간 갱신",Soaked · Slows enemies for a while; applying it again refreshes it,도감의 상태 효과
+속박 · 적을 제자리에 묶어 이동 제한 / 보스 경직 게이지를 깎음,Root · Holds enemies in place / Wears down the boss stagger gauge,도감의 상태 효과
+마비 · 적의 공격을 끊고 잠시 행동 정지 / 보스 경직 게이지를 깎음,Paralysis · Interrupts attacks and briefly stops enemies / Wears down the boss stagger gauge,도감의 상태 효과
+포식 스킬 사용 시: 공격 예고 중인 적만 {0},"With a devoured skill: {0}, only on enemies winding up an attack",도감의 상태 효과
+포식 스킬 사용 시: 맞은 적마다 {0},With a devoured skill: {0} on every enemy hit,도감의 상태 효과
+화상 · 일정 시간 지속 피해,Burn · Damage over time,도감의 상태 효과
+끌어당김 · 맞은 적을 플레이어 쪽으로 끌어옴 / 보스 경직 게이지를 깎음,Pull · Drags enemies hit toward you / Wears down the boss stagger gauge,도감의 상태 효과
+중독 {0}중첩 · 중첩이 쌓일수록 지속 피해 증가,Poison ×{0} · More stacks deal more damage over time,도감의 상태 효과
+젖음 · 일정 시간 적의 이동 속도 감소,Soaked · Slows enemies for a while,도감의 상태 효과
+"마비 · 공격 예고 중인 적만, 공격을 끊고 잠시 행동 정지 / 보스 경직 게이지를 깎음",Paralysis · Only enemies winding up an attack: interrupts and briefly stops them / Wears down the boss stagger gauge,도감의 상태 효과
+정면의 가까운 범위를 부채꼴로 할큅니다.,Claws at the area right in front of it.,도감의 적
+예고 지점으로 뛰어들어 착지 원을 공격합니다.,Leaps to the marked spot and hits the landing circle.,도감의 적
+도약한 자리에 잠시 불 장판을 남깁니다.,Leaves burning ground where it lands for a while.,도감의 적
+착지 원을 벗어난 뒤 짧은 빈틈에 반격하세요.,"Leave the landing circle, then strike back in the short opening.",도감의 적
+바로 앞의 좁은 범위를 빠르게 쪼아 공격합니다.,Pecks quickly at a narrow area right in front.,도감의 적
+예고한 직선을 따라 빠르게 달려듭니다.,Dashes fast along the marked line.,도감의 적
+첫 질주 뒤 짧게 다시 예고하고 한 번 더 달려듭니다.,"After the first dash, a short warning and a second dash.",도감의 적
+돌진선을 옆으로 피하세요. 벽에 부딪히면 반격할 틈이 생깁니다.,"Step sideways out of the line. When it hits a wall, you can strike back.",도감의 적
+거리를 두고 독니 투사체 한 발을 직선으로 쏩니다.,Keeps its distance and fires one fang in a straight line.,도감의 적
+정면의 좁고 긴 직사각형 범위를 공격합니다.,"Hits a long, narrow strip in front.",도감의 적
+독을 뿜은 구간에 잠시 피해 장판을 남깁니다.,Leaves a harmful pool along the sprayed strip for a while.,도감의 적
+"독니는 벽이나 기둥으로 막고, 독을 뿜는 방향에서 옆으로 빠지세요.","Block the fangs with walls or pillars, and step out of the path of the venom.",도감의 적
+물방울을 포물선으로 날려 착탄 원에 피해를 줍니다.,Lobs a water drop that damages the circle where it lands.,도감의 적
+"껍질로 피해를 줄이고, 다시 나올 때 물결을 일으킵니다.",Takes less damage in its shell and makes a wave when it comes out.,도감의 적
+껍질에서 나온 뒤 더 넓은 범위로 물결을 일으킵니다.,Makes a wider wave when it comes out of its shell.,도감의 적
+화상과 중독은 껍질을 뚫습니다. 물결이 지나간 뒤 접근하세요.,Burn and Poison pierce the shell. Move in after the wave has passed.,도감의 적
+정면의 넓은 부채꼴을 뿔로 쓸어 올립니다.,Sweeps its horn across a wide area in front.,도감의 적
+예고 직선을 따라 돌진합니다. 벽에 부딪히면 멈춥니다.,Charges along the marked line and stops when it hits a wall.,도감의 적
+첫 돌진 뒤 짧게 다시 예고하고 한 번 더 돌진합니다.,"After the first charge, a short warning and a second charge.",도감의 적
+"돌진을 옆으로 피하고, 벽에 부딪힌 뒤 생기는 빈틈을 노리세요.",Sidestep the charge and use the opening after it hits a wall.,도감의 적
+중거리에서 정면으로 세 갈래 탄을 날립니다.,Fires three shots forward from mid range.,도감의 적
+가까이 접근한 상대에게 몸 주변으로 전기 파동을 냅니다.,Releases an electric wave around its body when you come close.,도감의 적
+더 넓은 부채꼴로 다섯 갈래 탄을 날립니다.,Fires five shots in a wider fan.,도감의 적
+"방전 범위 밖에서 공격하고, 산탄 방향이 고정되면 옆으로 비키세요.","Attack from outside the discharge, and step aside once the shots are aimed.",도감의 적
+오염 구역,Tainted Zone,도감의 환경
+2·3스테이지,Stages 2-3,도감의 환경
+2스테이지 늪지대와 3스테이지 사막의 방 안 지면,"The ground of rooms in Stage 2, Swamp, and Stage 3, Desert",도감의 환경
+누적 플레이 시간 60초마다 생성 목표가 1칸 늘어납니다.,One more zone can appear for every 60 seconds you have played.,도감의 환경
+구역에 들어가면 이동 속도와 직접 공격 피해가 감소합니다.,"Inside a zone, your speed and direct attack damage are lower.",도감의 환경
+보스를 정화하면 생성되는 오염 구역 수를 줄일 수 있습니다.,Purify bosses to reduce the number of tainted zones.,도감의 환경
+엘리트 잡몹,Elite Enemies,도감의 환경
+2스테이지 늪지대와 3스테이지 사막의 전투 구역,"Battle rooms of Stage 2, Swamp, and Stage 3, Desert",도감의 환경
+일반 잡몹과 함께 전투에 등장합니다.,They join battles alongside normal enemies.,도감의 환경
+일반 잡몹보다 강화된 공격 패턴을 사용합니다.,Their attack patterns are stronger than those of normal enemies.,도감의 환경
+적 탭에서 엘리트를 선택하면 동물별 공격 패턴을 볼 수 있습니다.,Pick Elite in the Enemies tab to see each animal's attack patterns.,도감의 환경
+늪지대 웅덩이,Swamp Pools,도감의 환경
+늪지대의 길과 방 둘레 물가,Along the paths and room edges of the swamp,도감의 환경
+늪의 땅 타일 가장자리와 통로 사이에 배치됩니다.,They lie at the edges of the ground and between paths.,도감의 환경
+걸어서 건널 수 없는 장애물입니다.,You cannot walk across them.,도감의 환경
+대시나 도약으로 웅덩이를 넘어 마른 땅에 착지하세요.,Dash or Pounce over the water and land on dry ground.,도감의 환경
+진흙장판,Mud,도감의 환경
+늪지대의 오염된 악어 보스 방,The Tainted Crocodile's room in the swamp,도감의 환경
+악어가 던진 진흙 덩어리가 바닥에 떨어지면 생깁니다.,Appears where the mud balls thrown by the crocodile land.,도감의 환경
+위에 서 있으면 이동 속도가 25% 감소합니다.,Standing on it lowers your speed by 25%.,도감의 환경
+매복 예고로 장판이 깜빡이면 폭발 범위에서 벗어나세요.,"When the mud blinks before an ambush, get out of the blast area.",도감의 환경
+사막의 오염된 전갈 보스 방,The Tainted Scorpion's room in the desert,도감의 환경
+보스전 중 벽 쪽에서 잠깐 예고한 뒤 방을 가로질러 이동합니다.,"During the boss fight, it crosses the room after a short warning at a wall.",도감의 환경
+움직이는 모래 능선에 닿으면 피해를 받습니다.,Touching the moving ridge of sand hurts you.,도감의 환경
+앞쪽 모래 알갱이로 방향을 읽고 능선의 경로를 피하세요.,Read its direction from the sand grains ahead and stay out of its path.,도감의 환경

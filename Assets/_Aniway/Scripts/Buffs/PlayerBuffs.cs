@@ -93,14 +93,14 @@ namespace AniWay
         public bool TryOpenSelection(int stage, Action chosen)
         {
             DrawOffer(stage, BossRewardPart + stage);
-            return Open($"{stage}스테이지 버프 선택", chosen);
+            return Open(Words.Of("{0}스테이지 버프 선택", stage), chosen);
         }
 
         /// <summary>전투 방을 비운 보상 창을 연다(무한 모드). room은 몇 번째 방인지(0부터). 낼 후보가 없으면 false.</summary>
         internal bool TryOpenRoomReward(int stage, int room)
         {
             DrawOffer(stage, RoomRewardPart + room);
-            return Open("전투 방 보상", null);
+            return Open(Words.Of("전투 방 보상"), null);
         }
 
         /// <summary>창을 열지 않고 하나를 무작위로 받는다. 개발자 이동으로 건너뛴 전투 방의 몫 → 적의 HP에 맞는 세기로 시험하게.</summary>
@@ -117,7 +117,11 @@ namespace AniWay
                 Debug.LogWarning("PlayerBuffs: 버프 창 프리팹이 비어 있어 버프 선택을 건너뜁니다.", this);
                 return false;
             }
-            if (_panel == null) _panel = Instantiate(_panelPrefab);   // 창은 자기 캔버스가 있어 씬 맨 위에 만든다
+            if (_panel == null)
+            {
+                _panel = Instantiate(_panelPrefab);   // 창은 자기 캔버스가 있어 씬 맨 위에 만든다
+                ScreenWords.Apply(_panel.gameObject);
+            }
             return _panel.Open(this, _offer, title, chosen);
         }
 
