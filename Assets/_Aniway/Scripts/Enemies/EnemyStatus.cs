@@ -198,7 +198,7 @@ namespace AniWay
                 feet = GroundShadow.FeetOf(_body);
                 floor = GroundShadow.FloorUnder(_body, transform.position);
                 // 잡몹의 체력바보다 위에 기절 고리를 띄웁니다.
-                head = new Vector2(body.center.x, body.max.y + 0.64f);
+                head = new Vector2(body.center.x, BodyBounds.HeadY(_body) + 0.64f);
                 if (boss != null)
                 {
                     // 보스는 몸 상자가 커서 머리 자리를 따로 적어 두었습니다. 옆을 볼 때 꼬리 쪽이 아니라 머리 쪽에 표시합니다.

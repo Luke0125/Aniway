@@ -20,6 +20,8 @@ namespace AniWay
         [Tooltip("막대 길이(m). 두께는 그림(CombatDisplayData)이 정해서 세로 값은 쓰지 않는다")]
         [SerializeField] Vector2 _barSize = new Vector2(1.2f, 0.14f);
         [SerializeField] float _barAboveHead = 0.25f;                            // 머리 꼭대기에서 막대 가운데까지(m)
+        [Tooltip("작별 뒤 왕관을 쓰면 플레이어 막대를 이만큼 더 올린다(m). 왕관은 머리 위로 0.13~0.21m 솟는다")]
+        [SerializeField] float _crownRoom = 0.2f;
         [SerializeField] Color _barColor = new Color(0.9f, 0.3f, 0.3f);
         [SerializeField] Color _purifiableColor = new Color(0.4f, 0.95f, 1f);   // 35% 미만 = 정화 가능
         [Header("플레이어")]
@@ -92,6 +94,7 @@ namespace AniWay
         PlayerPartyController _party;
         PlayerSatiety _satiety;
         PlayerPurification _purification;
+        PlayerFarewellController _farewell;
         PlayerScreenEdge _screenEdge;
         CombatDisplayData _data;
         int _heavyDamage = int.MaxValue;
@@ -114,6 +117,7 @@ namespace AniWay
             _party = _player.GetComponent<PlayerPartyController>();
             _satiety = _player.GetComponent<PlayerSatiety>();
             _purification = _player.GetComponent<PlayerPurification>();
+            _farewell = _player.GetComponent<PlayerFarewellController>();
             _screenEdge = new PlayerScreenEdge(_player, _satiety, _lowHpThreshold);
             if (_party != null) _party.HpRestored += OnHpRestored;
             _player.HpDamaged += OnPlayerDamaged;
@@ -285,13 +289,14 @@ namespace AniWay
         {
             Vector2 at = _player.transform.position;   // Rigidbody2D가 붙은 루트 — 보간된 위치
             PlayerAnimalData animal = _party != null ? _party.CurrentState?.Data : null;
+            float above = _barAboveHead + (_farewell != null && _farewell.History.Count > 0 ? _crownRoom : 0f);
             // 발에서 잰 높이를 쓰면 스프라이트 프레임의 여백과 자세에 체력바가 끌려가지 않습니다.
             if (animal != null && animal.HealthBarHeadHeight > 0f)
-                return at + Vector2.up * (animal.HealthBarHeadHeight + _barAboveHead);
+                return at + Vector2.up * (animal.HealthBarHeadHeight + above);
 
             SpriteRenderer bodyArt = _party != null ? _party.BodyRenderer : null;
             float top = bodyArt != null && bodyArt.sprite != null ? SteadyArtTop(animal, bodyArt) : at.y + .5f;
-            return new Vector2(at.x, top + _barAboveHead);
+            return new Vector2(at.x, top + above);
         }
 
         // 적 막대의 기준점: 루트 transform(Rigidbody2D가 붙은 곳 — 보간된 위치). Brain.Position(Rigidbody2D.position, 물리 위치)은 쓰지 않는다.
@@ -318,7 +323,7 @@ namespace AniWay
         // → 동물마다 지금까지 본 가장 높은 꼭대기를 기억해 두고 내려가지 않게 쓴다.
         float SteadyArtTop(PlayerAnimalData animal, SpriteRenderer art)
         {
-            float local = BodyBounds.Local(art.sprite).max.y;
+            float local = BodyBounds.Head(art.sprite);
             if (animal != null)
             {
                 if (_artTops.TryGetValue(animal, out float seen) && seen > local) local = seen;

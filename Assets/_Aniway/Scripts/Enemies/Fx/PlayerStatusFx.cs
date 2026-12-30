@@ -108,7 +108,7 @@ namespace AniWay
                 new Bounds(foot + Vector2.up * 0.35f, new Vector3(0.7f, 0.7f, 0f));
             if (body != null && body.enabled && body.sprite != null)
             {
-                Vector2 head = new Vector2(bounds.center.x, bounds.max.y - 0.12f);
+                Vector2 head = new Vector2(bounds.center.x, BodyBounds.HeadY(body) - 0.12f);
                 _hunger.Refresh(StatusFxKind.SatietyDepleted, hungry, Player, head, 1f, 1f,
                     sortRelativeTo: body, behind: true);
             }
@@ -118,7 +118,8 @@ namespace AniWay
             _mud.Refresh(StatusFxKind.SlowMud, mud, Player, foot, 1f, 0.95f, sortRelativeTo: body);
             _corruption.Refresh(StatusFxKind.SlowCorruption, contamination && !mud, Player, foot, 1f, 0.95f, sortRelativeTo: body);
 
-            Vector2 icon = new Vector2(bounds.max.x + 0.08f, bounds.max.y + 0.08f);
+            float top = body != null && body.sprite != null ? BodyBounds.HeadY(body) : bounds.max.y;
+            Vector2 icon = new Vector2(bounds.max.x + 0.08f, top + 0.08f);
             _attackDown.Refresh(StatusFxKind.AttackDown, contamination, Player, icon, 1f, 1f, sortRelativeTo: body);
         }
 

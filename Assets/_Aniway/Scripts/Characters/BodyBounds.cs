@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace AniWay
@@ -7,6 +8,41 @@ namespace AniWay
     /// 머리 위 글자·상태 효과·정화 빛처럼 몸 크기를 재는 코드는 renderer.bounds 대신 이것을 쓴다. Border가 0인 그림은 그대로다.</summary>
     internal static class BodyBounds
     {
+        // 서거나 걷는 동안 실제로 보이는 머리 꼭대기(피벗에서 위로 그림 픽셀, 48픽셀 = 1m). 몸 상자는 동물마다 같은 크기라
+        // 키 작은 동물(오리너구리·거북이)은 상자 위끝이 머리보다 반 미터쯤 높다. 그림을 새로 그려 키가 바뀌면 이 숫자도 고친다.
+        // 이름은 그림 파일 이름의 앞부분이다: Enemy_Platypus_Walk → Enemy_Platypus, Fox_Idle → Fox.
+        static readonly Dictionary<string, float> HeadPixels = new Dictionary<string, float>
+        {
+            ["Fox"] = 44f, ["Cobra"] = 44f, ["Platypus"] = 24f, ["Rhino"] = 38f, ["Roadrunner"] = 45f, ["Turtle"] = 34f,
+            ["Enemy_Fox"] = 21f, ["Enemy_Cobra"] = 23f, ["Enemy_Platypus"] = 5f,
+            ["Enemy_Rhino"] = 16f, ["Enemy_Roadrunner"] = 20f, ["Enemy_Turtle"] = 12f,
+            ["Elite_Fox"] = 21f, ["Elite_Cobra"] = 31f, ["Elite_Platypus"] = 10f,
+            ["Elite_Rhino"] = 17f, ["Elite_Roadrunner"] = 21f, ["Elite_Turtle"] = 18f,
+            ["DroneBody"] = 14f, ["DroneMove"] = 14f, ["DroneSpawn"] = 14f, ["DroneDestroy"] = 14f,
+        };
+        static readonly Dictionary<Sprite, float> _heads = new Dictionary<Sprite, float>();   // 그림마다 한 번만 이름을 읽는다
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ForgetHeads() => _heads.Clear();
+
+        /// <summary>피벗에서 실제 머리 꼭대기까지의 높이(크기를 바꾸기 전의 값). 표에 없는 그림(보스)은 몸 상자의 위끝이다.</summary>
+        internal static float Head(Sprite sprite)
+        {
+            if (_heads.TryGetValue(sprite, out float height)) return height;
+            string name = sprite.name;
+            int end = name.IndexOf('_');
+            if (name.StartsWith("Enemy_", System.StringComparison.Ordinal) || name.StartsWith("Elite_", System.StringComparison.Ordinal))
+                end = name.IndexOf('_', end + 1);
+            height = end > 0 && HeadPixels.TryGetValue(name.Substring(0, end), out float pixels)
+                ? pixels / sprite.pixelsPerUnit : Local(sprite).max.y;
+            _heads[sprite] = height;
+            return height;
+        }
+
+        /// <summary>지금 화면에 그려진 머리 꼭대기의 높이(월드 y).</summary>
+        internal static float HeadY(SpriteRenderer body) =>
+            body.transform.TransformPoint(new Vector3(0f, Head(body.sprite), 0f)).y;
+
         /// <summary>지금 화면에 그려진 몸 상자(월드 좌표).</summary>
         internal static Bounds Of(SpriteRenderer body)
         {

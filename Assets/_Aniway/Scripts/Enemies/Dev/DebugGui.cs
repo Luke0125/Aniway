@@ -59,16 +59,18 @@ namespace AniWay
         static readonly Dictionary<int, float> _headTops = new Dictionary<int, float>();   // 적마다 지금까지 잰 가장 높은 머리 높이
 
         /// <summary>몸 중심에서 머리 위끝까지(m) — 머리 위 막대·글자·피해 숫자를 놓는 높이.
-        /// 적·보스는 몸 그림(Body)의 위끝이라 그림 크기를 바꿔도 머리에 붙는다. 그림은 칸(48px) 전체로 재므로, 칸 위 여백이 큰 그림(오리너구리 등)은 막대가 조금 떠 보인다.
-        /// 공중 높이(점프)로 그림이 잠깐 올라가도 따라가지 않게 그림 자기 자리를 기준으로 재고,
-        /// 대기·걷기 그림의 칸 크기가 달라도(여우 걷기 64px) 막대가 오르내리지 않게 지금까지 잰 가장 높은 값을 쓴다.
+        /// 적·보스는 몸 그림(Body)에서 실제로 보이는 머리 꼭대기라 키 작은 동물에도 막대가 머리 바로 위에 붙는다(BodyBounds.Head).
+        /// 공중 높이(점프)로 그림이 잠깐 올라가도 따라가지 않게 그림의 원래 자리(부모의 원점)를 기준으로 재고,
+        /// 맞아서 찌그러지거나 엘리트로 바뀌는 동안 막대가 오르내리지 않게 지금까지 잰 가장 높은 값을 쓴다.
         /// 그림이 없으면 몸 원(CircleCollider2D)의 반지름, 그것도 없으면 0.5.</summary>
         public static float HeadHeight(Component body)
         {
             SpriteRenderer art = BodyArt(body);
             if (art != null && art.sprite != null)
             {
-                float top = BodyBounds.Of(art).max.y - art.transform.position.y;
+                Transform picture = art.transform;
+                float rest = picture != body.transform && picture.parent != null ? picture.parent.position.y : picture.position.y;
+                float top = BodyBounds.HeadY(art) - picture.position.y + rest - body.transform.position.y;
                 int id = body.gameObject.GetInstanceID();
                 if (_headTops.TryGetValue(id, out float highest) && highest > top) top = highest;
                 _headTops[id] = top;
