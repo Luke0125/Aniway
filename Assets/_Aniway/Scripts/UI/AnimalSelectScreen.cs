@@ -102,9 +102,38 @@ namespace AniWay
             foreach (int i in _selection.Picked) party.Add(_animals[i].Animal);
             var foes = new List<PlayerAnimalData>();
             foreach (int i in _selection.Unpicked()) foes.Add(_animals[i].Animal);
+            Depart(party, foes);
+        }
+
+        void Depart(IList<PlayerAnimalData> party, IList<PlayerAnimalData> foes)
+        {
             RunSetup.Set(party, foes);
             UiSounds.Confirm();
             SceneFader.Load(_data.FirstScene);
+        }
+
+        /// <summary>저장한 판의 동물이 모두 이 버전에 있는지.</summary>
+        internal bool Knows(RunSnapshot run) => Find(run.Party) != null && Find(run.Foes) != null;
+
+        /// <summary>저장한 판을 이어서 시작한다(타이틀의 '이어하기'). 이 화면이 꺼져 있어도 부를 수 있다.</summary>
+        internal void Continue(RunSnapshot run)
+        {
+            RunSetup.SetMode(run.Mode);
+            run.HandOver();
+            Depart(Find(run.Party), Find(run.Foes));
+        }
+
+        // AnimalId로 동물을 찾는다. 하나라도 없으면 null
+        PlayerAnimalData[] Find(string[] animalIds)
+        {
+            var found = new PlayerAnimalData[animalIds.Length];
+            for (int i = 0; i < found.Length; i++)
+            {
+                AnimalCardData card = Array.Find(_animals, data => data.Animal.AnimalId == animalIds[i]);
+                if (card == null) return null;
+                found[i] = card.Animal;
+            }
+            return found;
         }
 
         void Back()

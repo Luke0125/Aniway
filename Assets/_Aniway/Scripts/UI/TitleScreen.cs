@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace AniWay
 {
-    /// <summary>타이틀 화면(SFR-033): 게임 시작 · 설정 · 업적 · 종료. 게임 시작을 누르면 같은 판에서 모드를 고른다(TitleModeMenu).
+    /// <summary>타이틀 화면(SFR-033): 게임 시작 · 설정 · 업적 · 종료. 게임 시작을 누르면 같은 판에서 하던 판을 잇거나 새 판의 모드를 고른다(TitleStartMenu).
     /// 타이틀에 들어오면 지난 판의 선택(RunSetup)을 지운다.</summary>
     public class TitleScreen : MonoBehaviour
     {
@@ -15,46 +15,57 @@ namespace AniWay
         [SerializeField] GameObject _selectScreen;
         [SerializeField] SettingsWindow _settingsWindow;
         private FieldGuideWindow _guide;
-        private TitleModeMenu _modes;
+        private TitleStartMenu _start;
+        private AnimalSelectScreen _select;
+        private RunSnapshot _saved;   // 하던 판. 없으면 null
         private bool _guideWasOpen;
 
         void Awake()
         {
-            _startButton.onClick.AddListener(OpenModes);
+            _startButton.onClick.AddListener(OpenStart);
             _settingsButton.onClick.AddListener(OpenSettings);
             _quitButton.onClick.AddListener(Quit);
             if (_achievementsButton != null) _achievementsButton.onClick.AddListener(AchievementUi.Open);
             _guide = FieldGuideWindow.Install((RectTransform)transform, Vector2.one, new Vector2(-51f, -48f), 54f);
-            _modes = new TitleModeMenu(new[] { _startButton, _settingsButton, _achievementsButton, _quitButton }, StartGame, CloseModes);
+            _select = _selectScreen.GetComponent<AnimalSelectScreen>();
+            _start = new TitleStartMenu(new[] { _startButton, _settingsButton, _achievementsButton, _quitButton }, ContinueRun, StartGame, Back);
         }
 
         void OnEnable()
         {
             RunSetup.Clear();
-            _modes.Show(false);
+            _start.Close();
         }
 
         void OnDisable() => _guide?.Close();
 
         void Update()
         {
-            // 도감도 ESC로 닫힌다. 도감을 닫은 바로 그 프레임에 모드 고르기까지 함께 닫지 않도록 앞 프레임도 본다
+            // 도감도 ESC로 닫힌다. 도감을 닫은 바로 그 프레임에 이 판까지 뒤로 가지 않도록 앞 프레임도 본다
             bool guideOpen = _guide != null && _guide.IsOpen, guideJustOpen = guideOpen || _guideWasOpen;
             _guideWasOpen = guideOpen;
-            if (guideJustOpen || !_modes.IsOpen) return;
-            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) CloseModes();
+            if (guideJustOpen || !_start.IsOpen) return;
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) Back();
         }
 
-        void OpenModes()
-        {
-            if (!SceneFader.IsBusy) _modes.Show(true);
-        }
-
-        void CloseModes()
+        void OpenStart()
         {
             if (SceneFader.IsBusy) return;
-            _modes.Show(false);
+            _saved = RunSave.Read();
+            if (_saved != null && !_select.Knows(_saved)) _saved = null;
+            _start.Open(_saved);
+        }
+
+        void Back()
+        {
+            if (SceneFader.IsBusy) return;
+            _start.Back();
             UiSounds.Back();
+        }
+
+        void ContinueRun()
+        {
+            if (!SceneFader.IsBusy) _select.Continue(_saved);
         }
 
         void StartGame(RunMode mode)
