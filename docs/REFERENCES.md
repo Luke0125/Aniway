@@ -311,7 +311,7 @@
 
 ## 타격감과 이펙트 그림 (2026-12-29)
 
-- 맞은 자리의 불꽃 10종(`Art/Fx/Hit`), 정화와 처치의 마지막 장면 24장(`Enemy_*_Purified.png`·`_Ash.png`와 엘리트), 전투 표시 그림(`combat_display.png`)을 새로 만들었다. Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그렸다. 마지막 장면은 이 저장소의 동물 그림에서 뽑았다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 맞은 자리의 불꽃 10종(`Art/Fx/Hit`), 정화와 처치의 마지막 장면 24장(`Enemy_*_Purified.png`·`_Ash.png`와 엘리트), 전투 표시 그림(`CombatDisplay.png`)을 새로 만들었다. Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그렸다. 마지막 장면은 이 저장소의 동물 그림에서 뽑았다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
 - 늘려 쓰던 이펙트 11종도 같은 방법으로 게임 픽셀 크기로 새로 그렸다. 9종은 새 파일이고(`PlatypusPulse`, `TurtleSwap`, `CobraSwap`, `WindSwap`, `PlatypusSwap`, `EnemyVenomSpray`, `EnemyWaterBurst`, `EnemyDischarge`, `EnemyGust`), `WindGather.png`와 `BarrageBullet.png`는 팀이 제공받은 예전 그림을 바꾼 것이다.
 - 예전 막대 그림(`enemy_hp_frame.png`·`enemy_hp_fill.png`)은 더 쓰지 않아 지웠다.
 - 피해, 예고 시간, 판정은 그대로다. Unity 실기 확인은 아직 하지 않았다.
