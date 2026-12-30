@@ -422,3 +422,8 @@
 - 배경 음악 여섯 곡의 열 파일(`Audio/Music`의 `bgm_*.ogg` 전부)은 Anthropic Claude Code가 가락과 화음, 북 장단을 짓고 직접 쓴 Python 코드(NumPy·SciPy)로 모든 소리를 합성한 것이다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다. 느낌은 개발자가 들어 보고 골랐다.
 - 스팀에 출시할 때는 음악을 AI로 만들었다고 적어야 한다(그림과 효과음도 같다).
 - Unity 실기 확인은 아직 하지 않았다.
+
+## 영어 번역과 글자를 지운 그림 (2026-12-30)
+
+- 생성형 AI: Anthropic Claude Code. 번역표 `UI/Resources/Words.csv`의 영어를 모두 AI가 썼다. 사람이 읽어 고친 것은 아직 없다. 스팀에 출시할 때 AI로 만든 글로 함께 적는다.
+- `UI/Sprites/Start/Settings/*_blank.png`, `UI/Sprites/Game/Hud/hud_journey_panel_blank.png`, `UI/Sprites/Game/Farewell/farewell_divider_blank.png`는 팀이 만든 원래 그림에서 글자만 스크립트로 지운 것이다. 그림의 나머지는 그대로다.
