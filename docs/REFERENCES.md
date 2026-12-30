@@ -403,3 +403,10 @@
 - 퍼지는 고리와 번쩍임, 기절 별, 땅속으로 숨는 웅덩이(`Art/Fx/Boss`의 `BurstRing.png`·`BurstFlash.png`·`StunStar.png`·`BurrowSurface.png`)는 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그린 것이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
 - 모래 파도가 지나갈 길의 화살표와 줄(`Art/Fx/Scorpion/SandWavePath.png`)도 같은 방법으로 그렸다.
 - Unity 실기 확인은 아직 하지 않았다.
+
+## 새 배경 음악 (2026-12-30)
+
+- 실험실·늪·사막·보스전 배경 음악 여덟 파일(`Audio/Music`의 `bgm_lab`·`bgm_swamp`·`bgm_desert`·`bgm_boss`와 `*_fight`)은 Anthropic Claude Code가 가락과 화음, 북 장단을 짓고 직접 쓴 Python 코드(NumPy·SciPy)로 모든 소리를 합성한 것이다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다. 느낌은 개발자가 들어 보고 골랐다.
+- 스팀에 출시할 때는 음악을 AI로 만들었다고 적어야 한다(그림과 효과음도 같다).
+- 타이틀과 엔딩 곡은 팀 프로젝트 때의 것 그대로다.
+- Unity 실기 확인은 아직 하지 않았다.
