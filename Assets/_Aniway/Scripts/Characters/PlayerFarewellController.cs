@@ -20,6 +20,7 @@ namespace AniWay
         private bool _applying;
         private float _previousTimeScale;
         private PlayerFarewellRecord _presentation;
+        private bool _giftArrived;
 
         public int CompletedStage { get; private set; }
         public bool IsSelecting { get; private set; }
@@ -28,6 +29,9 @@ namespace AniWay
         public IReadOnlyList<PlayerFarewellRecord> History => _history;
         public event Action Changed;
         public event Action<PlayerFarewellRecord> Completed;
+        /// <summary>떠난 동물이 남긴 것이 남은 동물에게 닿은 순간. 한 번의 작별에 한 번만, 늦어도 Completed 바로 전에 알린다
+        /// (장면이 없거나 그 전에 건너뛰었을 때).</summary>
+        public event Action<PlayerFarewellRecord> GiftArrived;
 
         private void Awake()
         {
@@ -114,6 +118,7 @@ namespace AniWay
             IsSelecting = false;
             _selectionStage = 0;
             _presentation = record;
+            _giftArrived = false;
             _applying = false;
             bool playing = false;
             try
@@ -128,8 +133,17 @@ namespace AniWay
             return true;
         }
 
+        /// <summary>장면에서 빛이 닿은 순간에 부른다.</summary>
+        internal void AnnounceGift()
+        {
+            if (_presentation == null || _giftArrived) return;
+            _giftArrived = true;
+            GiftArrived?.Invoke(_presentation);
+        }
+
         internal void FinishPresentation()
         {
+            AnnounceGift();
             PlayerFarewellRecord record = _presentation;
             if (record == null) return;
             _presentation = null;

@@ -388,6 +388,7 @@ namespace AniWay
         public PlayerAnimalSlot GetSlot(int index) => index >= 0 && index < 3 ? _slots[index] : null;
         public bool IsPlayable(int index) => GetState(index) != null && GetState(index).IsPlayable;
 
+        /// <summary>작별 장면에 세울 몸 그림. 게임 시간이 멈춰 있어도 움직인다. 그림자는 부르는 쪽이 붙인다.</summary>
         internal SpriteRenderer CreateFarewellBody(PlayerAnimalData animal, Transform parent, Vector2 position)
         {
             var body = new GameObject(animal.AnimalId);
@@ -415,7 +416,6 @@ namespace AniWay
                 animator.runtimeAnimatorController = animal.BodyAnimation;
                 animator.Update(0f);
             }
-            GroundShadow.Follow(renderer);
             return renderer;
         }
 

@@ -59,6 +59,21 @@ namespace AniWay
             return hint;
         }
 
+        /// <summary>화면 위(edge = 1)나 아래(edge = 0)에 붙는 검은 띠. 높이는 쓰는 쪽이 sizeDelta로 정한다(처음은 0).</summary>
+        internal static RectTransform Bar(Transform parent, string name, float edge)
+        {
+            var bar = new GameObject(name, typeof(RectTransform)).AddComponent<Image>();
+            bar.color = Color.black;
+            bar.raycastTarget = false;
+            RectTransform rect = bar.rectTransform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(0f, edge);
+            rect.anchorMax = new Vector2(1f, edge);
+            rect.pivot = new Vector2(0.5f, edge);
+            rect.anchoredPosition = rect.sizeDelta = Vector2.zero;
+            return rect;
+        }
+
         T Stretch<T>(T graphic) where T : Graphic
         {
             RectTransform rect = graphic.rectTransform;

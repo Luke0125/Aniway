@@ -246,8 +246,8 @@ namespace AniWay
             {
                 System.Action<PlayerFarewellRecord> done = record =>
                     Play(record.Method == PlayerAnimalStatus.Consumed ? Data.Devour : Data.Homecoming);
-                farewell.Completed += done;
-                UndoLater(() => farewell.Completed -= done);
+                farewell.GiftArrived += done;   // 작별 장면에서 빛이 닿는 순간
+                UndoLater(() => farewell.GiftArrived -= done);
             }
             var blessings = player.GetComponent<PlayerBlessings>();
             if (blessings != null)

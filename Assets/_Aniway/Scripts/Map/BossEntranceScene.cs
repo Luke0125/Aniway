@@ -62,8 +62,8 @@ namespace AniWay
             scaler.matchWidthOrHeight = 0.5f;
 
             _card = new TitleCard(_overlay.transform, false, -40f, stage, $"{stage}스테이지 · {roomName}", boss.Data.DisplayName, null, font);
-            _topBar = Bar("Top bar", 1f);
-            _bottomBar = Bar("Bottom bar", 0f);
+            _topBar = CutsceneScreen.Bar(_overlay.transform, "Top bar", 1f);
+            _bottomBar = CutsceneScreen.Bar(_overlay.transform, "Bottom bar", 0f);
             _skipHint = CutsceneScreen.CreateSkipHint(_overlay.transform, font);
             Draw();
         }
@@ -118,20 +118,6 @@ namespace AniWay
             float since = _elapsed - NameAt;
             _card.Draw(Ease(since / 0.22f) * (1f - Ease((_elapsed - _leaveAt) / (_panOut * 0.6f))), since);
             _skipHint.enabled = CanSkip;
-        }
-
-        private RectTransform Bar(string name, float edge)
-        {
-            var bar = new GameObject(name, typeof(RectTransform)).AddComponent<Image>();
-            bar.color = Color.black;
-            bar.raycastTarget = false;
-            RectTransform rect = bar.rectTransform;
-            rect.SetParent(_overlay.transform, false);
-            rect.anchorMin = new Vector2(0f, edge);
-            rect.anchorMax = new Vector2(1f, edge);
-            rect.pivot = new Vector2(0.5f, edge);
-            rect.anchoredPosition = rect.sizeDelta = Vector2.zero;
-            return rect;
         }
     }
 }

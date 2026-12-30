@@ -1,0 +1,1497 @@
+fileFormatVersion: 2
+guid: 5b6fe66a9030fe17ff8ab2680fc41b6c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FarewellAura_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 420
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c16abc766c2fedd0f87fcaaf48b83397
+      internalID: 2113498683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_01
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 420
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64f96269b56a60a29e04b10e73c6ad33
+      internalID: 1881642071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_02
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 420
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6fd0c21b8450113a299b968c5334d13
+      internalID: 1467072046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_03
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 420
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c0ab8868acb9eb2045dbbcbca82433c
+      internalID: 679309710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_04
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 420
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 203e7ecafa7520636e9d1b14d9b557bc
+      internalID: 775209744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_05
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 420
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdb911a1104827d5c3976833d57bbec8
+      internalID: 1137407853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_06
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 420
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d42992390e9e3c05151fe656f37ea95
+      internalID: 1592608314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_07
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 420
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e4d21ecf8dcf5656ffbbb2c5d212218
+      internalID: 568208613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_08
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 420
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 585ed2b1a8e4600781f41f0c851766f7
+      internalID: 975852304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_09
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 420
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b51dbd8c74902946ee9eab719f985f5
+      internalID: 841512419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf57d9e72475f1463c2e9300a2888674
+      internalID: 1916840710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_11
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 336
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 171ed16d387564146bbfbaedb26f6d42
+      internalID: 306125618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_12
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 336
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a30adeabf060889055358fe96dabadfb
+      internalID: 294265199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_13
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 336
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0c4721dff176c38ca1bf61937b956b3
+      internalID: 694157851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_14
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 336
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c2622488b04d53abd32d3b1ffc642c2
+      internalID: 622589493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_15
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 336
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a7139d511fea0b6262b71a5ad5aa7bf
+      internalID: 688731890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_16
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 336
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4baf4953b69fc7aee5ff8b4518cbdf06
+      internalID: 187876246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_17
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 336
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d289f57bc6660730eadc6e21f9817865
+      internalID: 1632903407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_18
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 336
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58bd18db0c71e8d1c10e0a3e62ddb3a9
+      internalID: 774330349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_19
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 336
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c178133e16cfe3a5e1ef6fa4dffcd8
+      internalID: 474824302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 252
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51825eff44dc1baaf112f5c467382363
+      internalID: 671290248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_21
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 252
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de487940dacd9ac50d8a463e5d6d0b84
+      internalID: 1590180326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_22
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 252
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b963b5423df529e12e3fe98a3282e6f6
+      internalID: 289853624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_23
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 252
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60edfbcc3cc41017a98b4a7ff46c96b6
+      internalID: 4115315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_24
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 252
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cf4e44a79e8d9af066d93671e528d68
+      internalID: 952301164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_25
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 252
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3728d922cb6c45ff1b0cbb7775b2617b
+      internalID: 200805662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_26
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 252
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8034096b1d81ff59e83a5dee61cf78f
+      internalID: 1092181262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_27
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 252
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38f6230fdc5eaf8e8443d8d376f2def7
+      internalID: 2064619193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_28
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 252
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cd7c091097410baf7da0e18003c7b4b
+      internalID: 800728960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_29
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 252
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfa823a1ff0888abc227b3e326566408
+      internalID: 405951837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ad394d1c6fb2cd3c790f2b61aea2ccc
+      internalID: 1042179842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_31
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 168
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd9d80e7fad5f5e57e54dd58150e4f37
+      internalID: 514226263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_32
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 168
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6dd4057e4d0c9a1d13c5cc6fe2ac32e
+      internalID: 1832561569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_33
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 168
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44e4cb42971ee36545fc50c5bde9b6f6
+      internalID: 633039041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_34
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 168
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d173aa7de85ce3846a6235bc9a09a81b
+      internalID: 865268004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_35
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 168
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cb508debfbd86e32bf92df935478041
+      internalID: 638369245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_36
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 168
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71f09c475a24fe7089a6b45c1dde41ef
+      internalID: 1272301281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_37
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 168
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a18f8db26cc6e40d407b41ee594e296
+      internalID: 1168982432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_38
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 168
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29512a78d7ed23bacd5848da93cfd205
+      internalID: 1877353203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_39
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 168
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0b33ad956be77e47698864e359cb347
+      internalID: 127712728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 84
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a531fb7378a4fcc1dbe7b2740902942
+      internalID: 1523655229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_41
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 84
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05af182aff102fcf94858a6d7f930c7d
+      internalID: 211002889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_42
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 84
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31ab2d63f8b19cd200097488ad3371a9
+      internalID: 567987654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_43
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 84
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8261e2fe0324ae7628fd5a168f5db59e
+      internalID: 1351598960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_44
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 84
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d339ae96a97d8e4b36ae1e5600d93f2c
+      internalID: 1895050892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_45
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 84
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16cc3e08845544269b8cb07f2e4b56fc
+      internalID: 1728656095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_46
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 84
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61fccaad79e5adfae7361fa5d4ca1c83
+      internalID: 1429366978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_47
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 84
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34f056698fc07099b52b507e1a36bce7
+      internalID: 33829637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_48
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 84
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb09cd8f6db5955b7df7ab772904d66
+      internalID: 1434645415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_49
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 84
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d20a7e5d97e341bc231e532c7ac201da
+      internalID: 1770195372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8defc0e7c2f9735d92a8006d27ce1c1c
+      internalID: 120875918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_51
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa1ff22642b3ba0ebde9fadb990fee9a
+      internalID: 1240729333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_52
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f7e05b4e6cb7f8f5d0eb668daefccac
+      internalID: 1094950032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_53
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16c7df6785a53dda517385b4958fbbc0
+      internalID: 570496061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_54
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8227ec33a9dbdc12be7b7f0ec5b33bc2
+      internalID: 1121633288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_55
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e3b9ba8780584fb6c3ac3521576346d
+      internalID: 2145843219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_56
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed116414b11cc36c16da1f1f75f3f502
+      internalID: 50934054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_57
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 0
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33e8d4355c8bc2cfe845e0531ee27c4a
+      internalID: 907391152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_58
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ff5fe3375101a63e27708dea8bfb9cd
+      internalID: 1658055753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellAura_59
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 0
+        width: 88
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d7a9a14e9eb6f11c0182f1df0ab894c
+      internalID: 1805051152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b7d1f2f3f3b20ee4791507ad558b8f50
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FarewellAura_00: 2113498683
+      FarewellAura_01: 1881642071
+      FarewellAura_02: 1467072046
+      FarewellAura_03: 679309710
+      FarewellAura_04: 775209744
+      FarewellAura_05: 1137407853
+      FarewellAura_06: 1592608314
+      FarewellAura_07: 568208613
+      FarewellAura_08: 975852304
+      FarewellAura_09: 841512419
+      FarewellAura_10: 1916840710
+      FarewellAura_11: 306125618
+      FarewellAura_12: 294265199
+      FarewellAura_13: 694157851
+      FarewellAura_14: 622589493
+      FarewellAura_15: 688731890
+      FarewellAura_16: 187876246
+      FarewellAura_17: 1632903407
+      FarewellAura_18: 774330349
+      FarewellAura_19: 474824302
+      FarewellAura_20: 671290248
+      FarewellAura_21: 1590180326
+      FarewellAura_22: 289853624
+      FarewellAura_23: 4115315
+      FarewellAura_24: 952301164
+      FarewellAura_25: 200805662
+      FarewellAura_26: 1092181262
+      FarewellAura_27: 2064619193
+      FarewellAura_28: 800728960
+      FarewellAura_29: 405951837
+      FarewellAura_30: 1042179842
+      FarewellAura_31: 514226263
+      FarewellAura_32: 1832561569
+      FarewellAura_33: 633039041
+      FarewellAura_34: 865268004
+      FarewellAura_35: 638369245
+      FarewellAura_36: 1272301281
+      FarewellAura_37: 1168982432
+      FarewellAura_38: 1877353203
+      FarewellAura_39: 127712728
+      FarewellAura_40: 1523655229
+      FarewellAura_41: 211002889
+      FarewellAura_42: 567987654
+      FarewellAura_43: 1351598960
+      FarewellAura_44: 1895050892
+      FarewellAura_45: 1728656095
+      FarewellAura_46: 1429366978
+      FarewellAura_47: 33829637
+      FarewellAura_48: 1434645415
+      FarewellAura_49: 1770195372
+      FarewellAura_50: 120875918
+      FarewellAura_51: 1240729333
+      FarewellAura_52: 1094950032
+      FarewellAura_53: 570496061
+      FarewellAura_54: 1121633288
+      FarewellAura_55: 2145843219
+      FarewellAura_56: 50934054
+      FarewellAura_57: 907391152
+      FarewellAura_58: 1658055753
+      FarewellAura_59: 1805051152
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

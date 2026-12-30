@@ -1,0 +1,1221 @@
+fileFormatVersion: 2
+guid: f850bf25a26c727eae58cc017d87ea52
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FarewellArrive_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 280
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fec23f5825e7051fff2b24d8dab7ad0
+      internalID: 1475625970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_01
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 280
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afe49cbdaa5ffe531872031313cc097b
+      internalID: 105224950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_02
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 280
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d05b524eea5f34ba898efa123f0a4c29
+      internalID: 1891251067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_03
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 280
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ed7c1a286370c83af8e3490e7429e7
+      internalID: 1351965091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_04
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 280
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d0aba371d35a2d1d0cfe0b8ca50f5fa
+      internalID: 1413498585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_05
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 280
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e94dd522ea9c95b2d39b46ecc554ff3
+      internalID: 1817859904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_06
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 280
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 643557d287fed6a5687e274fc14d1fac
+      internalID: 638169356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_07
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 280
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 237fb611e20b319a368430361cadfeef
+      internalID: 125431461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b10c8f9154aa458f9c172eecd679529
+      internalID: 253992071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_09
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 224
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a864ab1dabf644598e7cb48b61806fe
+      internalID: 961604608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_10
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 224
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d429806ae589deb89bb0e6824cad84c5
+      internalID: 1929750929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_11
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 224
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22a2302058436e2929d16f5f12866afe
+      internalID: 434518290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_12
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 224
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faaeb069df67b806d9a40e53dfe89057
+      internalID: 1358526796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_13
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 224
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd9bf320981bba27994ec948a48c567b
+      internalID: 879652195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_14
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 224
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bae5724d033b2bf1db659bf575e32a7
+      internalID: 1170368569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_15
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 224
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eef477df868258ee2a44f5c0745c722
+      internalID: 1627794686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52849399d3c98cf306df0a4646beb1e2
+      internalID: 1931478876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_17
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 168
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 332fd80281ecfdea9dfdbe08d0c0757d
+      internalID: 871471864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_18
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 168
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d3e6a39a8d741e496dcc8f70fca007d
+      internalID: 1843075246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_19
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 168
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48b5c116f60c87fa8f01604aeac2ebf9
+      internalID: 6362719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_20
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 168
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 298637734549851d704728bd594dc3e5
+      internalID: 1950573291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_21
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 168
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c86b5ba45dbc1bb63853f572b884647c
+      internalID: 978769808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_22
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 168
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7211357201f8f381dccddee2ba948da5
+      internalID: 1329756827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_23
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 168
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cebca4451ce691c78812ebebe4f2d89e
+      internalID: 2062011075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 769f1cdbb4b403881d41bdd82649c5cf
+      internalID: 597873451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_25
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 112
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 685b74000577e15150aaa29c7f408483
+      internalID: 837689105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_26
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 112
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0f36cbf78de0a78df9a1d79e5673b9d
+      internalID: 1355550030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_27
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 112
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcae1cd3a23629f87e8c3121e54cfbd9
+      internalID: 239813993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_28
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 112
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99be1d44243e2373d2db22638fa2ac1b
+      internalID: 225506727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_29
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 112
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5795da1169910ab8c3122f6d6389686a
+      internalID: 739469663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_30
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 112
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6037cb6b3cd077ca538157a011004913
+      internalID: 1004126961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_31
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 112
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40434dfc967450b4d39548c0d4092743
+      internalID: 283997539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 978a0af1c2303b604e32e41ef051fac1
+      internalID: 90454309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_33
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 56
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ceb8e6ee5f0bda29b488c2859b131124
+      internalID: 512284594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_34
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 56
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 185cf7cdf15079089e103dc568640892
+      internalID: 635303695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_35
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 56
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0de53a7e4b891d1d886b7e5bb12f971
+      internalID: 416609216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_36
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 56
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cdad0cafdbcf84786bf66177840f5d1
+      internalID: 1806754932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_37
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 56
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d156bbd2008663ecde73d9ca43a7f21
+      internalID: 192630438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_38
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 56
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ba86a6f16ee85f260dda960ab19d606
+      internalID: 1887559609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_39
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 56
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 527444aa7036e6d758a8e857e7053f81
+      internalID: 1670006905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 410be528a9d7a948b3de1ffa45c35f64
+      internalID: 1251118758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_41
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eebd4445e6dcf860fa386315621f17a1
+      internalID: 1892347500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_42
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0223b8fc71eacf2aeb6087a0328ef885
+      internalID: 349154784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_43
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43c7a2fdaf23ff6c3731da79aa3f153c
+      internalID: 951903254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_44
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f73c85a2a237e69f76ac06b0a8ab8de8
+      internalID: 808035936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_45
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6385120b42df058980059d7a16648731
+      internalID: 1412877913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_46
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22c93f2865e4e0ce47648dc4943f352a
+      internalID: 659526084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FarewellArrive_47
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 0
+        width: 88
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03a5f6682f035f7b387960fdf8272860
+      internalID: 605099125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3c9e3523cb6778e03b74ccacb1b2c4e1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FarewellArrive_00: 1475625970
+      FarewellArrive_01: 105224950
+      FarewellArrive_02: 1891251067
+      FarewellArrive_03: 1351965091
+      FarewellArrive_04: 1413498585
+      FarewellArrive_05: 1817859904
+      FarewellArrive_06: 638169356
+      FarewellArrive_07: 125431461
+      FarewellArrive_08: 253992071
+      FarewellArrive_09: 961604608
+      FarewellArrive_10: 1929750929
+      FarewellArrive_11: 434518290
+      FarewellArrive_12: 1358526796
+      FarewellArrive_13: 879652195
+      FarewellArrive_14: 1170368569
+      FarewellArrive_15: 1627794686
+      FarewellArrive_16: 1931478876
+      FarewellArrive_17: 871471864
+      FarewellArrive_18: 1843075246
+      FarewellArrive_19: 6362719
+      FarewellArrive_20: 1950573291
+      FarewellArrive_21: 978769808
+      FarewellArrive_22: 1329756827
+      FarewellArrive_23: 2062011075
+      FarewellArrive_24: 597873451
+      FarewellArrive_25: 837689105
+      FarewellArrive_26: 1355550030
+      FarewellArrive_27: 239813993
+      FarewellArrive_28: 225506727
+      FarewellArrive_29: 739469663
+      FarewellArrive_30: 1004126961
+      FarewellArrive_31: 283997539
+      FarewellArrive_32: 90454309
+      FarewellArrive_33: 512284594
+      FarewellArrive_34: 635303695
+      FarewellArrive_35: 416609216
+      FarewellArrive_36: 1806754932
+      FarewellArrive_37: 192630438
+      FarewellArrive_38: 1887559609
+      FarewellArrive_39: 1670006905
+      FarewellArrive_40: 1251118758
+      FarewellArrive_41: 1892347500
+      FarewellArrive_42: 349154784
+      FarewellArrive_43: 951903254
+      FarewellArrive_44: 808035936
+      FarewellArrive_45: 1412877913
+      FarewellArrive_46: 659526084
+      FarewellArrive_47: 605099125
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

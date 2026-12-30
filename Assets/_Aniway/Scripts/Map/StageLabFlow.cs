@@ -300,7 +300,8 @@ namespace AniWay
             float left = room.Center.x - room.SizeWithWalls.x * .5f;
             float vertical = room.Center.y - room.transform.position.y + _verticalCameraMargin;
             var roomView = Rect.MinMaxRect(left, room.Center.y - vertical, right, room.Center.y + vertical);
-            _farewellCutscene = new StageFarewellCutscene(record, _party, room, roomView, _player, _camera, HudCanvas());
+            _farewellCutscene = new StageFarewellCutscene(record, _farewell.History, _party, room, roomView, _player, _camera,
+                HudCanvas(), _farewell.AnnounceGift);
             return true;
         }
 

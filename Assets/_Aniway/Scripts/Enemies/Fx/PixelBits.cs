@@ -18,6 +18,7 @@ namespace AniWay
             public Vector2 At, Velocity;
             public float Gravity, Age, Life;
             public Color Color;
+            public bool Unscaled;
         }
 
         static PixelBits _instance;
@@ -34,20 +35,21 @@ namespace AniWay
             _square = null;
         }
 
-        /// <summary>조각 하나를 at에서 velocity(m/s)로 날린다. gravity(m/s²)만큼 아래로 당겨지고 life초 뒤에 사라진다. pixels는 한 변의 크기.</summary>
-        internal static void Emit(Vector2 at, Vector2 velocity, float gravity, float life, int pixels, Color color)
+        /// <summary>조각 하나를 at에서 velocity(m/s)로 날린다. gravity(m/s²)만큼 아래로 당겨지고 life초 뒤에 사라진다. pixels는 한 변의 크기.
+        /// unscaled가 참이면 게임 시간이 멈춘 동안에도 움직인다(작별 장면).</summary>
+        internal static void Emit(Vector2 at, Vector2 velocity, float gravity, float life, int pixels, Color color, bool unscaled = false)
         {
             if (life <= 0f) return;
             if (_instance == null) _instance = new GameObject("[픽셀 조각 풀]").AddComponent<PixelBits>();
-            _instance.Add(at, velocity, gravity, life, pixels, color);
+            _instance.Add(at, velocity, gravity, life, pixels, color, unscaled);
         }
 
-        void Add(Vector2 at, Vector2 velocity, float gravity, float life, int pixels, Color color)
+        void Add(Vector2 at, Vector2 velocity, float gravity, float life, int pixels, Color color, bool unscaled)
         {
             int i = _next;
             _next = (_next + 1) % Max;
             if (_bits[i].Life <= 0f) _alive++;
-            _bits[i] = new Bit { At = at, Velocity = velocity, Gravity = gravity, Life = life, Color = color };
+            _bits[i] = new Bit { At = at, Velocity = velocity, Gravity = gravity, Life = life, Color = color, Unscaled = unscaled };
             if (_views[i] == null) _views[i] = MakeView();
             _views[i].transform.localScale = new Vector3(pixels * Pixel, pixels * Pixel, 1f);
             _views[i].enabled = true;
@@ -72,10 +74,10 @@ namespace AniWay
 
         void Update()
         {
-            float dt = Time.deltaTime;
             for (int i = 0; i < Max && _alive > 0; i++)
             {
                 if (_bits[i].Life <= 0f) continue;
+                float dt = _bits[i].Unscaled ? Time.unscaledDeltaTime : Time.deltaTime;
                 _bits[i].Age += dt;
                 if (_bits[i].Age >= _bits[i].Life)
                 {

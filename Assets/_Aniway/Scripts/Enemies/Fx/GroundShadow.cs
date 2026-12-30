@@ -55,18 +55,22 @@ namespace AniWay
             ByWidth.Clear();
         }
 
-        /// <summary>몸 그림에 그림자를 붙인다. 바닥 자리는 몸을 움직이는 Rigidbody2D를 따르고, 없으면(작별 장면) 그림 자리를 따른다.</summary>
-        public static void Follow(SpriteRenderer body)
+        /// <summary>그림자만 따로 옅게 할 때 쓴다(작별 장면에서 몸이 빛으로 흩어질 때). 보통은 1.</summary>
+        internal float Fade { get; set; } = 1f;
+
+        /// <summary>몸 그림에 그림자를 붙인다. 바닥 자리는 ground를 따르고, 비우면 몸을 움직이는 Rigidbody2D를, 그것도 없으면 그림 자리를 따른다.</summary>
+        internal static GroundShadow Follow(SpriteRenderer body, Transform ground = null)
         {
-            if (body == null) return;
+            if (body == null) return null;
             var shadow = new GameObject("Ground shadow").AddComponent<GroundShadow>();
-            var root = body.GetComponentInParent<Rigidbody2D>();
+            var root = ground == null ? body.GetComponentInParent<Rigidbody2D>() : null;
             shadow._body = body;
-            shadow._ground = root != null ? root.transform : body.transform;
+            shadow._ground = ground != null ? ground : root != null ? root.transform : body.transform;
             shadow._view = shadow.gameObject.AddComponent<SpriteRenderer>();
             shadow._view.sortingLayerID = body.sortingLayerID;
             shadow._view.sortingOrder = SortingOrder;
             shadow._view.enabled = false;
+            return shadow;
         }
 
         /// <summary>몸 그림의 발끝 자리: 그림자 가운데와 같은 세로줄에서 발이 닿는 높이. 도약하면 몸과 함께 떠오른다.
@@ -112,7 +116,7 @@ namespace AniWay
             bool shown = _known && _body.enabled && !_body.forceRenderingOff && _body.gameObject.activeInHierarchy;
             // 작별 장면은 게임 시간이 멈춘 채 나오므로 멈추지 않는 시간을 쓴다
             _strength = Mathf.MoveTowards(_strength, shown ? 1f : 0f, Time.unscaledDeltaTime / FadeSeconds);
-            float alpha = _strength * _body.color.a;
+            float alpha = _strength * _body.color.a * Fade;
             _view.enabled = alpha > 0.01f;
             if (!_view.enabled) return;
 
