@@ -57,7 +57,7 @@
 - **Build Settings 순서가 바뀐다:** Title → Test_RunStart → (원래 씬). 게임은 Title에서 시작한다.
 - **소리:** 앞으로 만드는 AudioSource의 Output을 `Audio/MainMixer`의 **SFX** 또는 **BGM** 그룹으로 정해야 설정 창의 음량이 먹는다.
 - **TextMeshPro:** 새로 만드는 TMP 글자는 기본 글꼴이 `UI_Main`(한글 됨)이다.
-- **화면에 나오는 글(2026-12-30):** 한국어로 적고 `Words.Of("…")`로 감싼 뒤 번역표(`UI/Resources/Words.csv`)에 한 줄을 더한다. 자세한 것은 `HOW_IT_WORKS.md` 13장.
+- **화면에 나오는 글(2026-12-30):** 한국어로 적고 `Words.Of("…")`로 감싼 뒤 번역표(`UI/Resources/Words.csv`)에 한 줄을 더한다. 한 번만 적고 다시 적지 않는 글은 `ScreenWords.Write(칸, "…")`로 적어야 게임 중에 언어를 바꿀 때 따라온다. 실행 중에 프리팹으로 만든 창은 `ScreenWords.Apply(창)`을 부른다. 자세한 것은 `HOW_IT_WORKS.md` 13장.
 - **`UI/Fonts/UI_Main.asset`은 플레이하면 바뀐다**(쓴 글자를 그때그때 그려 넣는다). 글꼴을 바꾼 게 아니면 커밋하지 말고 되돌린다(GitHub Desktop에서 우클릭 → Discard Changes).
 - **TMP 기본 파일(`Assets/TextMesh Pro/`)은 이 PR(`feature/title-select`)에 들어간다.** 다른 브랜치에서 따로 가져오지(Import) 않는다. 따로 가져오면 같은 파일이 GUID만 달라 합칠 때 충돌한다.
 
