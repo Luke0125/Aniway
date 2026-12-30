@@ -59,6 +59,22 @@ namespace AniWay
             if (source != null && source.TryGetComponent(out AchievementRun run)) run.Award(id);
         }
 
+        internal void SaveTo(RunSnapshot run)
+        {
+            run.PurifiedFoes = _purified;
+            run.LostAnimal = _lostAnimal;
+            run.DeveloperUsed = _developerUsed;
+        }
+
+        /// <summary>이어 가는 판: 지금까지 센 것을 이어받는다. 작별은 먼저 되돌린 작별 기록에서 다시 센다.</summary>
+        internal void ContinueRun(RunSnapshot run)
+        {
+            _purified = run.PurifiedFoes;
+            _lostAnimal = run.LostAnimal;
+            _developerUsed = run.DeveloperUsed;
+            foreach (PlayerFarewellRecord record in _farewell.History) CountFarewell(record.Method);
+        }
+
         internal void EnableDeveloperMode() => _developerUsed = true;
         internal bool DeveloperUsed => _developerUsed;
         /// <summary>결말 장면이 나오는 동안에는 알림을 미뤘다가 결과 창에서 보인다.</summary>
@@ -119,14 +135,18 @@ namespace AniWay
 
         void OnFarewell(PlayerFarewellRecord record)
         {
-            if (record.Method == PlayerAnimalStatus.Consumed) _consumed++;
-            else if (record.Method == PlayerAnimalStatus.Returned) _returned++;
-            else return;
+            CountFarewell(record.Method);
             int animal = System.Array.IndexOf(Animals, record.AnimalId);
             if (animal >= 0) Award(AchievementId.SixFarewells, bit: 1 << animal);
             if (_consumed == 2) Award(AchievementId.Power);
             if (_returned == 2) Award(AchievementId.Heart);
             if (_consumed == 1 && _returned == 1) Award(AchievementId.CrossedChoice);
+        }
+
+        void CountFarewell(PlayerAnimalStatus method)
+        {
+            if (method == PlayerAnimalStatus.Consumed) _consumed++;
+            else _returned++;
         }
 
         internal void Finish(int seeds, float? elapsedSeconds)

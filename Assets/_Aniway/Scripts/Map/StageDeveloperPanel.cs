@@ -97,7 +97,7 @@ namespace AniWay
         private void JumpTo(StageLabRoom room)
         {
             // 판정을 건너뛰어 문을 열지 않습니다. 도착 지점의 기존 트리거가 방을 시작합니다.
-            _flow.MovePlayerForDeveloper(room);
+            _flow.MovePlayer(room);
             Close();
         }
 

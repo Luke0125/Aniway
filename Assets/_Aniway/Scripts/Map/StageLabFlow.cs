@@ -54,6 +54,8 @@ namespace AniWay
         private float _rewardAt;
         private int _roomIndex;
         private bool _swampTipShown;
+        private RunSnapshot _carried;   // 이어 가는 판. Start가 마저 맞추면 놓습니다
+        private bool _saveDue;          // 저장할 일이 생겼습니다. 싸움과 창이 끝나는 대로 저장합니다
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         private int _developerDestination;
         private bool _previewsEnding;
@@ -64,6 +66,13 @@ namespace AniWay
         public StageLabRoom CurrentRoom => _rooms[_roomIndex];
         public bool IsChoosingBuff => _buffs != null && _buffs.IsChoosing;
         public bool IsRunComplete { get; private set; }
+        /// <summary>새로 시작한 판이 아니라 이어 가는 판인지: 저장한 판이거나 무한 모드의 다음 바퀴.</summary>
+        internal bool IsContinued { get; private set; }
+        /// <summary>싸움이 끝나 판을 저장한 순간(화면 표시용).</summary>
+        internal event System.Action Saved;
+        /// <summary>지금 싸우고 있는지. 싸우는 동안에는 판을 저장하지 않는다.</summary>
+        internal bool IsFighting => System.Array.Exists(_rooms, room => room.IsFighting);
+        internal bool CanSave => RoomToSave() >= 0;
         /// <summary>이번 판의 첫 시드. 무한 모드의 다음 바퀴는 여기에 하나씩 더한 시드를 쓴다 → 이 숫자만 알면 모든 바퀴가 다시 나온다.</summary>
         internal int FirstSeed => _firstSeed;
         /// <summary>이번 판에 비운 방의 수: 비운 전투 방과 넘은 보스. 무한 모드의 기록이다.</summary>
@@ -84,12 +93,15 @@ namespace AniWay
 
         private void Awake()
         {
-            EndlessRun carried = EndlessRun.Begin();   // 무한 모드의 다음 바퀴면 앞 바퀴에서 넘어온 것, 새 판이면 null
+            _carried = RunSnapshot.Take();   // 이어 가는 판이면 넘겨받은 것, 새 판이면 null
+            IsContinued = _carried != null;
+            EndlessRun.Begin(_carried);
             int pastRounds = EndlessRun.Round - 1;
-            int seed = carried != null ? carried.FirstSeed : _fixedSeed;
+            int seed = IsContinued ? _carried.FirstSeed : _fixedSeed;
             RunSeed.Begin(seed > 0 ? seed + pastRounds : 0);
             _firstSeed = RunSeed.Value - pastRounds;
             Debug.Log($"[판] 이번 판의 시드 {_firstSeed}{(RunSetup.IsEndless ? $" · 무한 모드 {EndlessRun.Round}바퀴" : "")} — StageLabFlow의 Fixed Seed에 넣으면 같은 판이 다시 나옵니다.", this);
+            if (IsContinued) _roomIndex = _carried.Room;
             MatchStrength();
             _party = _player.GetComponent<PlayerPartyController>();
             _farewell = _player.GetComponent<PlayerFarewellController>();
@@ -99,7 +111,7 @@ namespace AniWay
             _contamination.Connect(_player);
             _achievements = _player.gameObject.AddComponent<AchievementRun>();
             _achievements.Connect(_rooms);
-            if (carried != null) ContinueRun(carried);
+            if (IsContinued) ContinueRun(_carried);
             if (_exitGuideArrow != null && _exitGuideFirefly != null)
                 _exitGuide = new StageExitGuide(transform, _exitGuideArrow, _exitGuideFirefly);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -107,19 +119,99 @@ namespace AniWay
 #endif
         }
 
-        private void ContinueRun(EndlessRun carried)
+        private void ContinueRun(RunSnapshot run)
         {
-            carried.Restore(_player.gameObject, _result);
-            ClearedRooms = carried.ClearedRooms;
-            _roundStartedAt = carried.Seconds;
-            _swampTipShown = true;   // 늪의 안내는 첫 바퀴에서 봤습니다
-            if (carried.DeveloperUsed) _achievements.EnableDeveloperMode();
+            run.Restore(_player.gameObject, _result);
+            _achievements.ContinueRun(run);
+            ClearedRooms = run.ClearedRooms;
+            _finishedStage = run.FinishedStage;
+            _roundStartedAt = run.RoundStartedAt;
+            _swampTipShown = run.SwampTipShown;
+            _saveDue = false;   // 저장한 그대로입니다
         }
+
+        // 이어 가는 판의 나머지: HP는 최대 HP 버프가 걸린 뒤에, 방과 자리는 문과 길찾기가 준비된 뒤에 맞춥니다.
+        private void Start()
+        {
+            if (_carried == null) return;
+            RunSnapshot run = _carried;
+            _carried = null;
+            _party.ContinueHp(run.Hp);
+            for (int i = 0; i <= run.Room; i++)
+                _rooms[i].ContinuePassed(run.BossPurified[StageOf(i) - 1], StageOf(i) <= _finishedStage);
+            if (run.Room > 0) MovePlayer(_rooms[run.Room]);
+            _player.GetComponent<PlayerFoodPouch>().ContinueDrops(run.Drops);
+            _rewardRoom = run.RewardRoom;
+            _rewardAt = Time.time + RoomRewardDelay;
+        }
+
+        // 저장한 판을 이어서 시작할 방: 지금 방의 싸움이 아직이면 그 앞 방. 지금 저장하면 안 되면 -1입니다.
+        // 동물을 고르지 않고 씬을 바로 플레이한 판은 저장하지 않습니다.
+        private int RoomToSave()
+        {
+            if (!RunSetup.HasSelection || SceneFader.IsBusy || IsFighting || !IsUnderWay) return -1;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (_developerDestination != 0) return -1;
+#endif
+            int room = CurrentRoom.IsPassed ? _roomIndex : _roomIndex - 1;
+            // 개발자 이동으로 싸움이나 보상을 남겨 두고 온 판은 그대로 이을 수 없습니다.
+            if (_finishedStage < StageOf(room) - 1) return -1;
+            for (int i = 0; i < room; i++)
+                if (!_rooms[i].IsPassed) return -1;
+            return room;
+        }
+
+        /// <summary>싸우는 중이 아니면 판을 저장한다. 전투가 끝날 때마다, 그리고 타이틀로 나가거나 게임을 끌 때 부른다.</summary>
+        internal void SaveIfSafe()
+        {
+            int room = RoomToSave();
+            if (room < 0) return;
+            _saveDue = false;
+            // 스테이지에 들어설 때의 저장과, 보상을 고른 뒤 곧 다시 할 저장은 알리지 않습니다.
+            if (RunSave.Write(TakeSnapshot(room)) && RoomInStage > 0 && _rewardRoom < 0) Saved?.Invoke();
+        }
+
+        private void OnApplicationQuit() => SaveIfSafe();
+
+        private RunSnapshot TakeSnapshot(int room)
+        {
+            RunSnapshot run = RunSnapshot.Of(_player.gameObject, _result);
+            run.FirstSeed = _firstSeed;
+            run.Room = room;
+            run.RewardRoom = _rewardRoom;
+            run.FinishedStage = _finishedStage;
+            run.BossPurified = PurifiedBosses();
+            run.SwampTipShown = _swampTipShown;
+            run.ClearedRooms = ClearedRooms;
+            run.RoundStartedAt = _roundStartedAt;
+            _achievements.SaveTo(run);
+            return run;
+        }
+
+        private bool[] PurifiedBosses()
+        {
+            var purified = new bool[StageCount];
+            for (int i = 0; i < StageCount; i++) purified[i] = Outcome(i + 1) == true;
+            return purified;
+        }
+
+        private void MarkSaveDue() => _saveDue = true;
+
+        // 판이 끝났습니다(전원 전투 불능, 결말). 이어 할 판이 없습니다.
+        private void ForgetRun()
+        {
+            if (RunSetup.HasSelection) RunSave.Delete();
+        }
+
+        // 판이 그대로 이어지는 중인지: 끝나지 않았고, 고르는 창이나 작별 장면도 떠 있지 않습니다.
+        private bool IsUnderWay => _party.IsReady && !_party.IsGameOver && !IsRunComplete && !IsChoosingBuff &&
+            !_farewell.IsSelecting && !_farewell.IsPresenting;
 
         // 적과 보스의 세기는 스테이지마다 다릅니다(무한 모드). 스테이지의 첫 방에는 적이 없어서 들어선 뒤에 맞춰도 늦지 않습니다.
         private void MatchStrength()
         {
             if (_strengthStage == StageNumber) return;
+            if (StageNumber > _strengthStage) _saveDue = true;   // 새 판의 첫 방과 새 스테이지의 첫 방(보스 방으로 되돌아온 것은 아닙니다)
             _strengthStage = StageNumber;
             RunDifficulty.EnterStage(StageNumber);
         }
@@ -130,6 +222,8 @@ namespace AniWay
             {
                 BossRoomAt(stage).Exit.Approached += OnBossExitApproached;
                 BossRoomAt(stage).Boss.OnBossStarted.AddListener(OnBossStarted);
+                BossRoomAt(stage).Boss.OnBossKilled.AddListener(MarkSaveDue);
+                BossRoomAt(stage).Boss.OnBossPurified.AddListener(MarkSaveDue);
             }
             for (int i = 0; i < _rooms.Length; i++)
             {
@@ -139,6 +233,7 @@ namespace AniWay
                 _rooms[i].Waves.OnRoomCleared.AddListener(cleared);
                 _battleRooms.Add((_rooms[i].Waves, cleared));
             }
+            _party.GameOver += ForgetRun;
             _farewell.Completed += OnFarewellCompleted;
             _farewell.PlayPresentation = PlayFarewell;
             if (_result != null) _result.PlayEnding = PlayEnding;
@@ -154,6 +249,8 @@ namespace AniWay
             {
                 BossRoomAt(stage).Exit.Approached -= OnBossExitApproached;
                 BossRoomAt(stage).Boss.OnBossStarted.RemoveListener(OnBossStarted);
+                BossRoomAt(stage).Boss.OnBossKilled.RemoveListener(MarkSaveDue);
+                BossRoomAt(stage).Boss.OnBossPurified.RemoveListener(MarkSaveDue);
             }
             foreach (var (waves, cleared) in _battleRooms)
                 if (waves != null) waves.OnRoomCleared.RemoveListener(cleared);
@@ -161,6 +258,7 @@ namespace AniWay
             _rewardRoom = -1;
             if (_result != null) _result.PlayEnding = null;
             EndEnding();
+            if (_party != null) _party.GameOver -= ForgetRun;
             if (_farewell == null) return;
             _farewell.PlayPresentation = null;
             EndFarewell();
@@ -211,6 +309,7 @@ namespace AniWay
             if (SceneFader.IsBusy || Time.timeScale <= 0f) return;
 
             IsRunComplete = true;
+            ForgetRun();
             int seeds = 0;
             for (int stage = 1; stage <= StageCount; stage++)
                 if (Outcome(stage) == true) seeds++;
@@ -222,8 +321,7 @@ namespace AniWay
         private bool PlayEnding(int seeds, System.Action<bool> showResult)
         {
             if (_camera == null || !_result.TryGetComponent(out Canvas window)) return false;
-            var purified = new bool[StageCount];
-            for (int i = 0; i < StageCount; i++) purified[i] = Outcome(i + 1) == true;
+            bool[] purified = PurifiedBosses();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (_previewsEnding)
                 for (int i = 0; i < StageCount; i++) purified[i] = i < seeds;
@@ -283,6 +381,7 @@ namespace AniWay
         private void OnBattleRoomCleared(int room)
         {
             CountClearedRoom();
+            _saveDue = true;
             if (_buffs == null || !RunSetup.IsEndless) return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (_developerDestination != 0)
@@ -300,10 +399,10 @@ namespace AniWay
         private void OpenRoomReward()
         {
             if (_rewardRoom < 0 || (Time.time < _rewardAt && _roomIndex == _rewardRoom)) return;
-            if (Time.timeScale != 1f || SceneFader.IsBusy || !_party.IsReady || _party.IsGameOver || IsRunComplete ||
-                IsChoosingBuff || _farewell.IsSelecting || _farewell.IsPresenting) return;
+            if (Time.timeScale != 1f || SceneFader.IsBusy || !IsUnderWay) return;
             int room = _rewardRoom;
             _rewardRoom = -1;
+            _saveDue = true;
             // 쓸 수 있는 버프를 모두 가졌으면 그 대신 HP를 조금 회복합니다.
             if (!_buffs.TryOpenRoomReward(StageOf(room), room)) _party.HealSurvivingAnimals(EndlessRules.Load().HealWithoutBuff);
         }
@@ -346,6 +445,7 @@ namespace AniWay
         private void FinishStage(int stage)
         {
             _finishedStage = stage;
+            _saveDue = true;
             CountClearedRoom();
             if (stage < StageCount) BossRoomAt(stage).OpenExit();
             else StartNextRound();
@@ -355,7 +455,9 @@ namespace AniWay
         private void StartNextRound()
         {
             if (SceneFader.IsBusy) return;
-            EndlessRun.Carry(_player.gameObject, _result, _firstSeed, ClearedRooms, DeveloperUsed);
+            RunSnapshot next = TakeSnapshot(0).ForNextRound();
+            if (RunSetup.HasSelection) RunSave.Write(next);
+            next.HandOver();
             SceneFader.Load(gameObject.scene.name);
         }
 
@@ -414,14 +516,6 @@ namespace AniWay
             _result.Open(seeds);
         }
 
-        internal void MovePlayerForDeveloper(StageLabRoom room)
-        {
-            _player.GetComponent<PlayerMovement>().CancelCurrentMotion();
-            _player.position = room.Arrival;
-            _player.transform.position = room.Arrival;
-            Physics2D.SyncTransforms();
-        }
-
         private void ContinueDeveloperTravel()
         {
             if (_developerDestination == 0 || _farewell.IsSelecting || _farewell.IsPresenting || IsChoosingBuff) return;
@@ -429,7 +523,7 @@ namespace AniWay
             int stage = _finishedStage + 1;
             if (stage >= _developerDestination)
             {
-                if (_developerDestination <= StageCount) MovePlayerForDeveloper(_rooms[(_developerDestination - 1) * RoomsPerStage]);
+                if (_developerDestination <= StageCount) MovePlayer(_rooms[(_developerDestination - 1) * RoomsPerStage]);
                 _developerDestination = 0;
                 return;
             }
@@ -450,6 +544,15 @@ namespace AniWay
             OpenStageRewards(stage);
         }
 #endif
+
+        // 방의 입구 안쪽으로 바로 옮깁니다(이어 가는 판, 개발자 이동).
+        internal void MovePlayer(StageLabRoom room)
+        {
+            _player.GetComponent<PlayerMovement>().CancelCurrentMotion();
+            _player.position = room.Arrival;
+            _player.transform.position = room.Arrival;
+            Physics2D.SyncTransforms();
+        }
 
         private float CameraRightLimit(int roomIndex)
         {
@@ -505,11 +608,10 @@ namespace AniWay
 
             if (!_swampTipShown && StageNumber == 2 && RoomInStage == 0 && _party.IsReady && !_party.IsGameOver)
                 _swampTipShown = ControlsGuide.TryShowSwampTip(_player.GetComponent<PlayerInputReader>());
+            if (_saveDue) SaveIfSafe();
 
             RefreshContamination();
-            bool showGuide = _party.IsReady && !_party.IsGameOver && !IsRunComplete && !IsChoosingBuff &&
-                !_farewell.IsSelecting && !_farewell.IsPresenting;
-            _exitGuide?.Refresh(CurrentRoom, _roomIndex, StageNumber, position, showGuide);
+            _exitGuide?.Refresh(CurrentRoom, _roomIndex, StageNumber, position, IsUnderWay);
 
             // Switch only the camera after an open exit is crossed. Gameplay/HUD
             // room selection retains its original floor-based transition point.

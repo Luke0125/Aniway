@@ -7,7 +7,8 @@ namespace AniWay
     /// <summary>게임 안 ESC 일시정지 창(게임 메뉴): 계속하기 · 설정 · 다시하기 · 타이틀로. 열려 있을 때 ESC를 한 번 더 눌러도 계속한다.
     /// 여는 동안 게임 시간을 멈추고(적·재사용 대기·포만감 포함) 이동·공격 입력을 잠근다. 버프·작별 창과 같은 방식이다.
     /// 다른 창(버프·작별)이 떠 있거나, 게임 오버이거나, 화면 전환 중이면 ESC를 무시한다.
-    /// 다시하기·타이틀로는 진행이 사라지므로 확인 창(ConfirmWindow)에서 한 번 더 묻는다. 그때의 ESC는 '취소'다.
+    /// 다시하기·타이틀로는 확인 창(ConfirmWindow)에서 하던 판이 어떻게 되는지 알리고 한 번 더 묻는다. 그때의 ESC는 '취소'다.
+    /// 타이틀로 나갈 때는 판을 저장하고 나간다. 싸우는 중이면 저장하지 않으므로, 앞서 저장한 대로 이 방에 들어오기 전부터 이어진다.
     /// 게임 창을 떠났다 돌아오면(다른 프로그램으로 넘어감) 이 창이 열려 있다 → 돌아오자마자 맞지 않는다.
     /// 설정 창이 떠 있을 때의 ESC는 설정 창이 '취소'로 쓴다 → 이 창이 먼저 실행되게 해서(DefaultExecutionOrder) 같은 ESC로 일시정지까지 풀리지 않게 한다.
     /// PlayerBase의 PauseMenuHost가 씬이 시작될 때 만들고 Connect로 플레이어를 넘긴다.</summary>
@@ -26,6 +27,7 @@ namespace AniWay
         private PlayerPartyController _party;
         private PlayerBuffs _buffs;
         private PlayerFarewellController _farewell;
+        private StageLabFlow _flow;   // 시험 씬에는 없다
         private FieldGuideWindow _guide;
         private ConfirmWindow _confirm;
         private float _previousTimeScale = 1f;
@@ -40,6 +42,7 @@ namespace AniWay
             _party = player.GetComponent<PlayerPartyController>();
             _buffs = player.GetComponent<PlayerBuffs>();
             _farewell = player.GetComponent<PlayerFarewellController>();
+            _flow = FindFirstObjectByType<StageLabFlow>();
             var panel = (RectTransform)_resume.transform.parent;
             _guide = FieldGuideWindow.Install(panel, Vector2.one, new Vector2(-107f, -118f), 48f, player);
         }
@@ -53,7 +56,7 @@ namespace AniWay
             _confirm = new ConfirmWindow(_window, _restart, _title, BackToMenu);
             // 다시하기 = 같은 파티(처음 고른 3마리)로 첫 스테이지부터
             _restart.onClick.AddListener(() => Ask("다시 시작할까요?", "지금까지의 진행은 사라지고\n1스테이지부터 시작합니다", "다시 시작", _data.FirstScene));
-            _title.onClick.AddListener(() => Ask("타이틀로 나갈까요?", "지금까지의 진행은\n저장되지 않습니다", "나가기", _data.TitleScene));
+            _title.onClick.AddListener(() => Ask("타이틀로 나갈까요?", LeavingMessage(), "나가기", _data.TitleScene));
         }
 
         private void OnEnable()
@@ -142,6 +145,13 @@ namespace AniWay
             if (_input != null) _input.SetGameplayBlocked(this, false);
         }
 
+        private string LeavingMessage()
+        {
+            if (_flow != null && _flow.CanSave) return "지금까지의 진행을 저장합니다\n다음에 이어서 할 수 있습니다";
+            if (_flow != null && _flow.IsFighting && RunSetup.HasSelection) return "싸우는 중에는 저장되지 않습니다\n이 방에 들어오기 전부터 이어집니다";
+            return "지금까지의 진행은\n저장되지 않습니다";
+        }
+
         private void Ask(string title, string message, string confirm, string scene)
         {
             _window.SetActive(false);
@@ -158,7 +168,9 @@ namespace AniWay
         // 시간은 SceneFader가 새 씬을 부르기 직전에 1로 되돌린다
         private void Leave(string scene)
         {
-            if (!SceneFader.IsBusy) SceneFader.Load(scene);
+            if (SceneFader.IsBusy) return;
+            if (scene == _data.TitleScene && _flow != null) _flow.SaveIfSafe();
+            SceneFader.Load(scene);
         }
     }
 }

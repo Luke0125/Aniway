@@ -27,6 +27,10 @@ namespace AniWay
 
         public bool IsBossHandled { get; private set; }
         public bool IsBossPurified { get; private set; }
+        /// <summary>이 방의 싸움이 시작돼 아직 끝나지 않았는지.</summary>
+        internal bool IsFighting => _waves != null ? _waves.IsStarted && !_waves.IsCleared : _boss != null && _boss.IsEntered && !IsBossHandled;
+        /// <summary>남은 싸움이 없는 방인지: 시작 방, 비운 전투 방, 보스를 넘은 방.</summary>
+        internal bool IsPassed => _waves != null ? _waves.IsCleared : _boss == null || IsBossHandled;
 
         public void LockDoors()
         {
@@ -52,6 +56,21 @@ namespace AniWay
         {
             IsBossPurified = true;
             MarkBossHandled();
+        }
+
+        /// <summary>이어 가는 판: 이미 지나온 방으로 둔다. 싸움도 알림도 없이 문만 그때의 모습으로 맞춘다. 앞 방부터 차례로 부른다.</summary>
+        internal void ContinuePassed(bool bossPurified, bool stageFinished)
+        {
+            if (_waves != null)
+            {
+                _waves.ContinueCleared();
+                MarkCombatCleared();
+            }
+            if (_boss == null) return;
+            _boss.ContinueHandled();
+            if (bossPurified) MarkBossPurified();
+            else MarkBossHandled();
+            if (stageFinished) OpenExit();
         }
 
         public void OpenExit()

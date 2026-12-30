@@ -125,6 +125,13 @@ namespace AniWay
             StartCoroutine(Run());
         }
 
+        /// <summary>이어 가는 판: 이미 비운 방으로 둔다. 보상과 기록은 그때 받았으므로 알림은 보내지 않는다.</summary>
+        internal void ContinueCleared()
+        {
+            IsStarted = IsCleared = true;
+            StartedWaves = WaveCount;
+        }
+
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         internal void SkipForDeveloper()
         {
@@ -134,9 +141,7 @@ namespace AniWay
                 if (enemy != null && enemy.IsAlive) Destroy(enemy.gameObject);
             _alive.Clear();
             _pending = 0;
-            IsStarted = true;
-            StartedWaves = WaveCount;
-            IsCleared = true;
+            ContinueCleared();
             OnRoomCleared.Invoke();
         }
 #endif

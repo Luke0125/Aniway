@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace AniWay
@@ -7,7 +8,7 @@ namespace AniWay
     /// <summary>이번 판에 얻은 버프 목록. 버프는 파티 전체에 걸리고 작별 뒤에도 남는다.
     /// 목록이 바뀔 때마다 목록 전체로 처음부터 다시 계산해 PlayerStatCalculator에 넣는다 → 몇 번을 다시 계산해도 쌓이지 않는다.
     /// 버프 창도 여기서 연다(보스를 처리했을 때, 무한 모드에서는 전투 방을 비웠을 때도): 창 프리팹과 스테이지별 후보군이 PlayerBase 프리팹에 연결돼 있어서 씬마다 따로 놓고 연결하지 않아도 된다.
-    /// 목록은 이 몸체에 있다(세 스테이지가 씬 하나). 무한 모드에서 씬을 다시 부를 때는 EndlessRun이 목록을 들고 다음 씬으로 건넨다.</summary>
+    /// 목록은 이 몸체에 있다(세 스테이지가 씬 하나). 판을 이어 갈 때(저장한 판, 무한 모드의 다음 바퀴)는 RunSnapshot이 이름으로 적어 둔 목록을 돌려준다.</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerStatCalculator), typeof(PlayerPartyController))]
     public sealed class PlayerBuffs : MonoBehaviour
@@ -73,11 +74,20 @@ namespace AniWay
             _effects = GetComponent<PlayerStageBuffEffects>();
         }
 
-        // 파티가 Awake에서 동물 상태를 만든 뒤에 한 번 맞춘다(무한 모드의 다음 바퀴에서는 이어받은 목록으로)
+        // 파티가 Awake에서 동물 상태를 만든 뒤에 한 번 맞춘다(이어 가는 판에서는 이어받은 목록으로)
         private void Start() => Apply();
 
-        // 무한 모드의 다음 바퀴: 앞 바퀴의 버프를 이어받는다. 수치는 Start가 맞춘다
-        internal void ContinueRun(IEnumerable<BuffData> buffs) => _owned.AddRange(buffs);
+        // 이어 가는 판: 얻어 둔 버프를 에셋 이름으로 찾아 이어받는다. 수치는 Start가 맞춘다
+        internal void ContinueRun(IEnumerable<string> names)
+        {
+            BuffData[] known = _pools.Where(pool => pool != null).SelectMany(pool => pool.Candidates).Where(buff => buff != null).ToArray();
+            foreach (string buffName in names)
+            {
+                BuffData buff = Array.Find(known, candidate => candidate.name == buffName);
+                if (buff != null) _owned.Add(buff);
+                else Debug.LogWarning($"[버프] 이어 가는 판에 적힌 '{buffName}'이 이 버전에 없어 뺍니다.", this);
+            }
+        }
 
         /// <summary>보스를 처리한 뒤의 버프 창을 연다. 낼 후보나 창 프리팹이 없으면 false → 부른 쪽은 버프 없이 넘어간다.</summary>
         public bool TryOpenSelection(int stage, Action chosen)

@@ -54,7 +54,7 @@ namespace AniWay
         StageLabFlow _flow;
         PlayerPartyController _party;
         BossRoom _room;            // 지금 방의 보스 방(없으면 null)
-        bool _bossStarted, _bossDone;
+        bool _bossStarted;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() => _instance = null;
@@ -158,9 +158,8 @@ namespace AniWay
             WatchRoom(room != null ? room.Boss : null);
             if (_room != null)
             {
-                bool done = _bossDone || (_bossStarted && _room.Boss == null);   // 개발자 건너뛰기는 알림 없이 보스를 지운다
-                if (_bossStarted && !done) return _data.MusicBoss;
-                if (done && _flow.StageNumber >= LastStage && !RunSetup.IsEndless) return _data.MusicEnding;   // 무한 모드에는 결말이 없다
+                if (_bossStarted && !room.IsBossHandled) return _data.MusicBoss;
+                if (room.IsBossHandled && _flow.StageNumber >= LastStage && !RunSetup.IsEndless) return _data.MusicEnding;   // 무한 모드에는 결말이 없다
             }
             switch (_flow.StageNumber)
             {
@@ -170,27 +169,20 @@ namespace AniWay
             }
         }
 
-        // 방이 바뀌면 그 방의 보스 시작·끝 알림을 듣는다(보스 방이 아니면 null)
+        // 방이 바뀌면 그 방의 보스가 시작되는 알림을 듣는다(보스 방이 아니면 null)
         void WatchRoom(BossRoom room)
         {
             if (room == _room) return;
             if (_room != null)
             {
                 _room.OnBossStarted.RemoveListener(OnBossStarted);
-                _room.OnBossKilled.RemoveListener(OnBossDone);
-                _room.OnBossPurified.RemoveListener(OnBossDone);
             }
             _room = room;
             _bossStarted = room != null && room.Boss != null;
-            _bossDone = false;
-            if (room == null) return;
-            room.OnBossStarted.AddListener(OnBossStarted);
-            room.OnBossKilled.AddListener(OnBossDone);
-            room.OnBossPurified.AddListener(OnBossDone);
+            if (room != null) room.OnBossStarted.AddListener(OnBossStarted);
         }
 
         void OnBossStarted() => _bossStarted = true;
-        void OnBossDone() => _bossDone = true;
 
         /// <summary>북을 얹을 때인가: 전투 방은 첫 웨이브부터 방을 비울 때까지, 보스 곡은 보스가 격앙한 동안.</summary>
         bool IsFighting()

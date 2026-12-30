@@ -37,6 +37,8 @@ namespace AniWay
 
         /// <summary>지금 보스. 없으면 null. HP·35% 지점·격앙·기절·기둥 진행도를 읽을 수 있다.</summary>
         public BossBrain Boss { get; private set; }
+        /// <summary>플레이어가 들어와 보스전이 시작됐는지. 끝난 뒤에도 true다.</summary>
+        internal bool IsEntered => _entered;
         public Vector2[] DeviceSpots { get; private set; }
         public Vector2[] PillarSpots { get; private set; }
         internal float PillarRadius => _bossPrefab.Settings.PillarRadius;
@@ -85,6 +87,9 @@ namespace AniWay
             Boss.MinionKilled += OnMinionKilled.Invoke;
             OnBossStarted.Invoke();
         }
+
+        /// <summary>이어 가는 판: 이미 넘은 보스 방이다. 다시 들어와도 보스가 나오지 않는다.</summary>
+        internal void ContinueHandled() => enabled = false;
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         internal void SkipForDeveloper()

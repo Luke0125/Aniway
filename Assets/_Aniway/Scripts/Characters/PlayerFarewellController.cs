@@ -43,7 +43,7 @@ namespace AniWay
             _movement = GetComponent<PlayerMovement>();
         }
 
-        // 무한 모드의 다음 바퀴: 앞 바퀴에서 한 작별을 이어받습니다. 이미 한 작별은 다시 하지 않습니다.
+        // 이어 가는 판: 지금까지 한 작별을 이어받습니다. 이미 한 작별은 다시 하지 않습니다.
         internal void ContinueRun(IReadOnlyList<PlayerFarewellRecord> history)
         {
             _history.AddRange(history);

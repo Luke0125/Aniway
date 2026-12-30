@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.SceneManagement;
@@ -38,18 +39,32 @@ namespace AniWay
                 pickup => { if (pickup != null) Destroy(pickup.gameObject); });
         }
 
-        // 무한 모드의 다음 바퀴: 남은 음식을 이어받습니다.
+        // 이어 가는 판: 남은 음식을 이어받습니다.
         internal void ContinueRun(int count) => Count = Mathf.Clamp(count, 0, Capacity);
+
+        /// <summary>바닥에 남아 있는 음식(판을 저장할 때).</summary>
+        internal IEnumerable<RunSnapshot.Drop> Drops => _drops.Where(pickup => pickup != null)
+            .Select(pickup => new RunSnapshot.Drop { Position = pickup.transform.position, Purified = pickup.IsPurifiedFood });
+
+        internal void ContinueDrops(IEnumerable<RunSnapshot.Drop> drops)
+        {
+            foreach (RunSnapshot.Drop drop in drops) PlaceFood(drop.Position, drop.Purified, gameObject.scene);
+        }
 
         private void OnEnable() => EnemyHealth.Resolved += DropFood;
         private void OnDisable() => EnemyHealth.Resolved -= DropFood;
 
         private void DropFood(EnemyHealth enemy, bool purified)
         {
-            if (_pool == null || _party.IsGameOver) return;
+            if (!_party.IsGameOver) PlaceFood(enemy.Position, purified, enemy.gameObject.scene);
+        }
+
+        private void PlaceFood(Vector2 position, bool purified, Scene scene)
+        {
+            if (_pool == null) return;
             PlayerFoodPickup pickup = _pool.Get();
-            SceneManager.MoveGameObjectToScene(pickup.gameObject, enemy.gameObject.scene);
-            pickup.Place(enemy.Position, purified, _data);
+            SceneManager.MoveGameObjectToScene(pickup.gameObject, scene);
+            pickup.Place(position, purified, _data);
             _drops.Add(pickup);
         }
 

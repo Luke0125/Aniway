@@ -26,7 +26,7 @@ namespace AniWay
             Changed?.Invoke();
         }
 
-        // 무한 모드의 다음 바퀴: 남은 축복을 이어받습니다.
+        // 이어 가는 판: 남은 축복을 이어받습니다.
         internal void ContinueRun(int count) => Count = Mathf.Clamp(count, 0, Maximum);
 
         // HP가 0이 되기 전에 검사해 전투 불능과 자동 교대가 먼저 발생하지 않게 합니다.

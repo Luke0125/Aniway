@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace AniWay
 {
-    /// <summary>HUD 위쪽의 진행 정보: 왼쪽 위 여정과 플레이 시간, 오른쪽 위 방 진행과 오염도, Tab 요약 창.
+    /// <summary>HUD 위쪽의 진행 정보: 왼쪽 위 여정과 플레이 시간, 판을 저장했을 때 잠깐 뜨는 '저장됨', 오른쪽 위 방 진행과 오염도, Tab 요약 창.
     /// 그림은 HudSkin에서 상태에 맞게 고른다: 지금 스테이지·지금 방은 노란 테 그림, 아직 가지 않은 방은 어둡게.</summary>
     [DefaultExecutionOrder(220)]
     public sealed class StageHudProgress : MonoBehaviour
@@ -45,17 +45,20 @@ namespace AniWay
         private PlayerPartyController _party;
         private PlayerFarewellController _farewell;
         private TMP_Text _contamination;
+        private CanvasGroup _savedMark;
+        private float _savedAt = float.NegativeInfinity;
         private RunSummaryPanel _summaryPanel;   // 처음 Tab을 누를 때 만든다
         private int _lastZoneCount = -1, _lastPenalty = -1;
         private bool _wasContaminated;
         public float ElapsedSeconds { get; private set; }
+        private const float SavedSeconds = 1.8f, SavedFadeSeconds = 0.25f;   // '저장됨'이 떠 있는 시간(나타나고 사라지는 시간 포함)
         private const float MaxFrameSeconds = 0.25f;   // 한 프레임에 더하는 판 시간의 최대값: 창을 뒤로 뒀다 돌아온 첫 프레임처럼 길어도 이만큼만 센다
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         internal void AddDeveloperMinute() => ElapsedSeconds += 60f;
 #endif
 
-        // 무한 모드의 다음 바퀴: 플레이 시간을 이어서 셉니다.
+        // 이어 가는 판: 플레이 시간을 이어서 셉니다.
         internal void ContinueRun(float seconds) => ElapsedSeconds = seconds;
 
         private void Awake()
@@ -63,10 +66,24 @@ namespace AniWay
             _input = _player.GetComponent<PlayerInputReader>();
             _party = _player.GetComponent<PlayerPartyController>();
             _farewell = _player.GetComponent<PlayerFarewellController>();
-            CreateContaminationLabel();
+            _contamination = CreatePlate("Contamination", (RectTransform)_location.transform.parent, 0.5f, new Vector2(0f, -6f), new Vector2(264f, 44f));
+            _contamination.transform.parent.gameObject.SetActive(false);
+            var journey = (RectTransform)_time.transform.parent.parent;
+            TMP_Text saved = CreatePlate("Saved", journey, 1f, new Vector2(-4f, -7f), new Vector2(124f, 55.2f));   // 시간 판의 오른쪽
+            saved.text = "저장됨";
+            _savedMark = saved.transform.parent.gameObject.AddComponent<CanvasGroup>();
+            _savedMark.alpha = 0f;
         }
 
-        private void OnDisable() => DebugGui.Covered = false;
+        private void OnEnable() => _flow.Saved += ShowSaved;
+
+        private void OnDisable()
+        {
+            _flow.Saved -= ShowSaved;
+            DebugGui.Covered = false;
+        }
+
+        private void ShowSaved() => _savedAt = Time.unscaledTime;
 
         private void LateUpdate()
         {
@@ -76,11 +93,13 @@ namespace AniWay
                 ElapsedSeconds += Mathf.Min(Time.unscaledDeltaTime, MaxFrameSeconds);
 
             int stage = _flow.StageNumber;
-            int mapIndex = room;
-            _visited[stage - 1, mapIndex] = true;
+            // 길은 앞으로만 이어지므로 지금 방까지는 모두 지나온 방이다(이어 가는 판도 그렇다)
+            for (int i = 0; i <= _flow.CurrentRoomIndex; i++) _visited[i / RoomKinds.Length, i % RoomKinds.Length] = true;
             _location.text = DescribeLocation(_flow);
-            ShowRooms(mapIndex);
+            ShowRooms(room);
             ShowJourney();
+            float savedAge = Time.unscaledTime - _savedAt;
+            _savedMark.alpha = Mathf.Clamp01(Mathf.Min(savedAge, SavedSeconds - savedAge) / SavedFadeSeconds);
 
             int seconds = Mathf.FloorToInt(ElapsedSeconds);
             string time = $"{seconds / 60:00}:{seconds % 60:00}";
@@ -96,30 +115,29 @@ namespace AniWay
             _summaryPanel.Refresh(_visited, ElapsedSeconds);
         }
 
-        private void CreateContaminationLabel()
+        // 시간 판을 복사해 다른 판(above)의 아래에 매단다(그림과 글꼴이 같다). side는 맞출 끝: 0 왼쪽, 0.5 가운데, 1 오른쪽
+        private TMP_Text CreatePlate(string plateName, RectTransform above, float side, Vector2 position, Vector2 size)
         {
-            var timePanel = (RectTransform)_time.transform.parent;
-            var roomPanel = (RectTransform)_location.transform.parent;
-            var panel = Instantiate(timePanel, roomPanel, false);
-            panel.name = "Contamination";
-            panel.anchorMin = panel.anchorMax = new Vector2(0.5f, 0f);
-            panel.pivot = new Vector2(0.5f, 1f);
-            panel.anchoredPosition = new Vector2(0f, -6f);
-            panel.sizeDelta = new Vector2(264f, 44f);
+            var plate = Instantiate((RectTransform)_time.transform.parent, above, false);
+            plate.name = plateName;
+            plate.anchorMin = plate.anchorMax = new Vector2(side, 0f);
+            plate.pivot = new Vector2(side, 1f);
+            plate.anchoredPosition = position;
+            plate.sizeDelta = size;
 
-            _contamination = panel.GetComponentInChildren<TMP_Text>(true);
-            RectTransform label = _contamination.rectTransform;
+            var text = plate.GetComponentInChildren<TMP_Text>(true);
+            RectTransform label = text.rectTransform;
             label.anchorMin = Vector2.zero;
             label.anchorMax = Vector2.one;
             var padding = new Vector2(26f, 6f);
             label.offsetMin = padding;
             label.offsetMax = -padding;
-            _contamination.fontSize = 24f;
-            _contamination.fontSizeMax = 24f;
-            _contamination.fontSizeMin = 18f;
-            _contamination.enableAutoSizing = true;
-            _contamination.textWrappingMode = TextWrappingModes.NoWrap;
-            panel.gameObject.SetActive(false);
+            text.fontSize = 24f;
+            text.fontSizeMax = 24f;
+            text.fontSizeMin = 18f;
+            text.enableAutoSizing = true;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            return text;
         }
 
         private void ShowContamination(int stage)

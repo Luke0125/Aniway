@@ -583,13 +583,23 @@ namespace AniWay
             return true;
         }
 
-        // 무한 모드의 다음 바퀴: 앞 씬의 동물 상태와 조작하던 칸을 이어받습니다. Start가 그 동물의 모습과 능력을 맞춥니다.
+        // 이어 가는 판: 동물의 상태와 조작하던 칸을 이어받습니다. Start가 그 동물의 모습과 능력을 맞춥니다.
         internal void ContinueRun(IReadOnlyList<PlayerAnimalStatus> statuses, IReadOnlyList<float> satiety, int slot)
         {
             if (!IsReady) return;
             for (int i = 0; i < _states.Length; i++)
                 _states[i]?.ContinueRun(statuses[i], satiety[i]);
             CurrentSlotIndex = IsPlayable(slot) ? slot : FindNextPlayable(-1);
+        }
+
+        // 이어 가는 판의 HP입니다. 최대 HP 버프가 걸린 뒤(PlayerBuffs의 Start 뒤)에 부릅니다.
+        internal void ContinueHp(IReadOnlyList<int> hp)
+        {
+            if (!IsReady) return;
+            for (int i = 0; i < _states.Length; i++)
+                _states[i]?.SurviveWithHp(hp[i]);
+            if (_health != null) _health.NotifyAnimalChanged();
+            StateChanged?.Invoke();
         }
 
         internal bool TryReturnAnimal(int index) => TryDepartAnimal(index, PlayerAnimalStatus.Returned);

@@ -29,7 +29,8 @@ namespace AniWay
         // 스테이지 씬(플레이어 입력과 진행 HUD가 있는 씬)이 열리면 띄운다. 이미 떠 있으면 하나 더 만들지 않는다
         static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (FindAnyObjectByType<ControlsGuide>() != null || EndlessRun.Round > 1) return;   // 무한 모드의 다음 바퀴는 이어지는 판이다
+            var flow = FindAnyObjectByType<StageLabFlow>();
+            if (FindAnyObjectByType<ControlsGuide>() != null || (flow != null && flow.IsContinued)) return;   // 이어 가는 판에서는 이미 봤다
             var input = FindAnyObjectByType<PlayerInputReader>();
             if (input == null || FindAnyObjectByType<StageHudProgress>() == null) return;
             Show(input, swampTip: false);
