@@ -427,3 +427,11 @@
 
 - 생성형 AI: Anthropic Claude Code. 번역표 `UI/Resources/Words.csv`의 영어를 모두 AI가 썼다. 사람이 읽어 고친 것은 아직 없다. 스팀에 출시할 때 AI로 만든 글로 함께 적는다.
 - `UI/Sprites/Start/Settings/*_blank.png`, `UI/Sprites/Game/Hud/hud_journey_panel_blank.png`, `UI/Sprites/Game/Farewell/farewell_divider_blank.png`는 팀이 만든 원래 그림에서 글자만 스크립트로 지운 것이다. 그림의 나머지는 그대로다.
+
+## 게임 아이콘 (2026-12-30)
+
+- 게임 아이콘 여덟 장(`Art/Icon/AniwayIcon_*.png`)과 스팀에 올릴 아이콘 세 파일(`docs/steam`)은 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그렸다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다. 후보 여섯 가지 중에서 개발자가 골랐다. 스팀에 출시할 때 AI로 만든 그림으로 함께 적는다.
+- Unity 6.3 데스크톱 아이콘 설정과 크기: https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/windows/playersettings
+- 스팀 아이콘 규격: https://partner.steamgames.com/doc/store/assets/community
+- 맥 아이콘의 여백과 모서리(1024 안에 824, 둘레 100, 모서리 반지름 185.4): https://developer.apple.com/forums/thread/670578
+- 빌드에서는 아직 확인하지 않았다.

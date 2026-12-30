@@ -87,6 +87,7 @@ docs/                  파트별 설명 문서
 | [docs/buffs](docs/buffs) | 스테이지 버프 |
 | [docs/ui](docs/ui) | 타이틀·동물 선택·설정·HUD·작별 창 |
 | [docs/map](docs/map) | 스테이지 연결, 개발자 모드 |
+| [docs/steam](docs/steam) | 스팀에 올릴 아이콘 파일과 올리는 자리 |
 | [docs/REFERENCES.md](docs/REFERENCES.md) | 작업별 참고 자료 기록 |
 
 ## 개발 환경
