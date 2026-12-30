@@ -583,6 +583,15 @@ namespace AniWay
             return true;
         }
 
+        // 무한 모드의 다음 바퀴: 앞 씬의 동물 상태와 조작하던 칸을 이어받습니다. Start가 그 동물의 모습과 능력을 맞춥니다.
+        internal void ContinueRun(IReadOnlyList<PlayerAnimalStatus> statuses, IReadOnlyList<float> satiety, int slot)
+        {
+            if (!IsReady) return;
+            for (int i = 0; i < _states.Length; i++)
+                _states[i]?.ContinueRun(statuses[i], satiety[i]);
+            CurrentSlotIndex = IsPlayable(slot) ? slot : FindNextPlayable(-1);
+        }
+
         internal bool TryReturnAnimal(int index) => TryDepartAnimal(index, PlayerAnimalStatus.Returned);
         internal bool TryConsumeAnimal(int index) => TryDepartAnimal(index, PlayerAnimalStatus.Consumed);
 

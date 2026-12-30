@@ -144,10 +144,16 @@ namespace AniWay
                 return;
             }
 
-            float size = Mathf.Min(47, 292f / rewards.Count - 6f);
-            float left = x + 169 - ((size + 6) * rewards.Count - 6) * .5f;
-            for (int i = 0; i < rewards.Count; i++)
+            // 무한 모드는 버프가 스무 개도 넘는다. 한 줄에 다 못 넣으면 마지막 칸에 남은 수를 적는다
+            const int mostIcons = 8;
+            int cells = Mathf.Min(mostIcons, rewards.Count);
+            int icons = rewards.Count > mostIcons ? mostIcons - 1 : rewards.Count;
+            float size = Mathf.Min(47, 292f / cells - 6f);
+            float left = x + 169 - ((size + 6) * cells - 6) * .5f;
+            for (int i = 0; i < icons; i++)
                 RewardIcon(left + i * (size + 6), 885, size, rewards[i].icon, rewards[i].name, rewards[i].description, unframed);
+            if (icons < rewards.Count)
+                Label(_body, $"+{rewards.Count - icons}", new Rect(left + icons * (size + 6) - 4, 885, size + 14, size), 21, Mint, TextAlignmentOptions.Center);
         }
 
         private void RewardIcon(float x, float y, float size, Sprite icon, string text, string description = null, bool unframed = false)

@@ -36,7 +36,9 @@ namespace AniWay
         public static readonly HudSkin.RoomKind[] RoomKinds =
             { HudSkin.RoomKind.Start, HudSkin.RoomKind.Battle, HudSkin.RoomKind.Battle, HudSkin.RoomKind.Boss };
         internal static readonly string[] RoomNames = { "시작", "전투 1", "전투 2", "보스" };
-        internal static string DescribeLocation(StageLabFlow flow) => $"{flow.StageNumber}·{flow.StageName}·{RoomNames[flow.RoomInStage]}";
+        // 무한 모드에서는 스테이지 번호 대신 바퀴 수를 앞에 적는다
+        internal static string DescribeLocation(StageLabFlow flow) =>
+            $"{(RunSetup.IsEndless ? $"{EndlessRun.Round}바퀴" : $"{flow.StageNumber}")}·{flow.StageName}·{RoomNames[flow.RoomInStage]}";
 
         private readonly bool[,] _visited = new bool[StageLabFlow.StageCount, RoomKinds.Length];
         private PlayerInputReader _input;
@@ -52,6 +54,9 @@ namespace AniWay
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         internal void AddDeveloperMinute() => ElapsedSeconds += 60f;
 #endif
+
+        // 무한 모드의 다음 바퀴: 플레이 시간을 이어서 셉니다.
+        internal void ContinueRun(float seconds) => ElapsedSeconds = seconds;
 
         private void Awake()
         {

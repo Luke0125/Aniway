@@ -57,6 +57,9 @@ namespace AniWay
         private PlayerBlessings _blessingPool;
         private PlayerBuffs _buffs;
         private PlayerFarewellController _farewell;
+        private PlayerInputReader _input;
+        private const int EndlessBuffSlots = 8;
+        private TMP_Text _moreBuffs;   // 칸이 모자랄 때 마지막 칸에 적는 '+N'(무한 모드)
 
         private void Awake()
         {
@@ -70,10 +73,43 @@ namespace AniWay
             _blessingPool = _player.GetComponent<PlayerBlessings>();
             _buffs = _player.GetComponent<PlayerBuffs>();
             _farewell = _player.GetComponent<PlayerFarewellController>();
+            _input = _player.GetComponent<PlayerInputReader>();
             _status.gameObject.SetActive(false);
+            if (RunSetup.IsEndless) ArrangeBuffSlots(EndlessBuffSlots);
             BindTooltips();
             if (_player.GetComponent<DeathRollSwapHint>() == null) _player.AddComponent<DeathRollSwapHint>();   // 데스롤 때 머리 위 '교대로 탈출' 안내
         }
+
+        // 무한 모드는 버프를 많이 얻습니다. 프리팹의 칸(6개)이 모자란 만큼 첫 칸을 복사해 채우고, 네 칸씩 두 줄로 세웁니다.
+        // 한 줄로 쌓으면 왼쪽 가장자리의 '화면 밖 적' 화살표를 가립니다.
+        private void ArrangeBuffSlots(int count)
+        {
+            const int perColumn = 4;
+            int made = _buffIcons.Length;
+            if (made < 2) return;
+            var first = (RectTransform)_buffIcons[0].transform.parent;
+            Vector2 corner = first.anchoredPosition;
+            float step = ((RectTransform)_buffIcons[1].transform.parent).anchoredPosition.y - corner.y;
+            if (made < count) System.Array.Resize(ref _buffIcons, count);
+            for (int i = 0; i < _buffIcons.Length; i++)
+            {
+                if (i >= made)
+                {
+                    RectTransform copy = Instantiate(first, first.parent);
+                    copy.name = $"Buff{i + 1}";
+                    copy.SetSiblingIndex(first.GetSiblingIndex() + 1);   // Tab 요약 창보다 뒤에 그려지게
+                    _buffIcons[i] = copy.GetChild(0).GetComponent<Image>();
+                }
+                var slot = (RectTransform)_buffIcons[i].transform.parent;
+                slot.anchoredPosition = corner + new Vector2(i / perColumn, i % perColumn) * step;
+            }
+            var last = (RectTransform)_buffIcons[_buffIcons.Length - 1].transform.parent;
+            _moreBuffs = UiLabels.Copy(_status, last, Vector2.zero, last.sizeDelta, 17f, new Color(0.98f, 0.93f, 0.82f), TextAlignmentOptions.Center);
+        }
+
+        // 두 줄에 다 넣지 못한 버프의 수. 마지막 칸을 '+N'에 내주므로 그 칸의 버프도 센다
+        private int HiddenBuffs => _moreBuffs != null && _buffs.Owned.Count > _buffIcons.Length
+            ? _buffs.Owned.Count - _buffIcons.Length + 1 : 0;
 
         private void BindTooltips()
         {
@@ -88,6 +124,8 @@ namespace AniWay
                 EffectTooltip.BindArea((RectTransform)_buffIcons[i].transform.parent, font, () =>
                 {
                     if (_buffs == null || slot >= _buffs.Owned.Count) return default;
+                    if (HiddenBuffs > 0 && slot == _buffIcons.Length - 1)
+                        return ($"버프 {HiddenBuffs}개 더", $"{HudKeyLabel.SpokenName(_input.KeyName("Player/Summary"))} 키를 누르고 있으면 모두 보입니다.");
                     BuffData buff = _buffs.Owned[slot];
                     return (buff.DisplayName, buff.Description);
                 });
@@ -236,15 +274,26 @@ namespace AniWay
             }
         }
 
-        // 얻은 버프의 아이콘을 아래부터 위로(마우스 올림 설명은 정보창 단계에서)
+        // 얻은 버프의 아이콘을 아래부터 위로(무한 모드는 넷이 차면 오른쪽 줄에 — 자리는 ArrangeBuffSlots가 정한다)
         private void ShowBuffs()
         {
             int owned = _buffs != null ? _buffs.Owned.Count : 0;
+            int hidden = owned > 0 ? HiddenBuffs : 0;
+            if (_moreBuffs != null)
+            {
+                _moreBuffs.enabled = hidden > 0;
+                if (hidden > 0) _moreBuffs.text = $"+{hidden}";
+            }
             for (int i = 0; i < _buffIcons.Length; i++)
             {
                 bool on = i < owned;
                 _buffIcons[i].transform.parent.gameObject.SetActive(on);
                 if (!on) continue;
+                if (hidden > 0 && i == _buffIcons.Length - 1)
+                {
+                    _buffIcons[i].enabled = false;
+                    continue;
+                }
                 Sprite icon = _buffs.Owned[i].Icon;
                 _buffIcons[i].sprite = icon;
                 _buffIcons[i].enabled = icon != null;

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace AniWay
 {
-    /// <summary>게임 오버 창에 이번 판의 기록을 적는다: 어디에서 무엇에 쓰러졌는지, 플레이 시간, 처치·정화 수, 작별한 동물.
+    /// <summary>게임 오버 창에 이번 판의 기록을 적는다: 어디에서 무엇에 쓰러졌는지, 플레이 시간, 처치·정화 수, 작별한 동물. 무한 모드는 비운 방과 최고 기록도.
     /// 값은 결과 화면(StageRunResult)과 같은 곳에서 읽고, 글자는 창의 제목 글자를 복사해 만든다(글꼴이 같다).</summary>
     internal sealed class GameOverRecord
     {
@@ -20,6 +20,7 @@ namespace AniWay
         private static readonly Color DividerColor = new Color(0.72f, 0.46f, 0.2f, 0.55f);
         private static readonly Color ReturnedColor = new Color(0.57f, 0.89f, 0.72f);   // 결과 화면의 귀향·포식 색
         private static readonly Color ConsumedColor = new Color(1f, 0.64f, 0.5f);
+        private static readonly Color RecordColor = new Color(1f, 0.78f, 0.3f);
 
         private readonly TMP_Text _heading;
         private readonly Transform _panel;
@@ -34,7 +35,8 @@ namespace AniWay
         /// <summary>기록을 적고 버튼을 아래로 내린다. 게임 오버는 씬마다 한 번뿐이라 다시 그리는 일은 없다.</summary>
         public void Show(StageLabFlow flow, PlayerPartyController party, string cause, Button restart, Button title)
         {
-            AddText($"{flow.StageNumber}스테이지 {flow.StageName}  ·  {flow.CurrentRoom.DisplayName}", PlaceY, 25f, PlaceColor,
+            string round = RunSetup.IsEndless ? $"{EndlessRun.Round}바퀴  ·  " : $"{flow.StageNumber}스테이지 ";
+            AddText($"{round}{flow.StageName}  ·  {flow.CurrentRoom.DisplayName}", PlaceY, 25f, PlaceColor,
                 TextWidth, TextAlignmentOptions.Center);
             if (cause.Length > 0) AddText(cause, CauseY, 20f, LabelColor, TextWidth, TextAlignmentOptions.Center);
             UiLabels.Fill(_panel, new Vector2(0f, DividerY), new Vector2(RowWidth, 2f), DividerColor);
@@ -72,12 +74,20 @@ namespace AniWay
         {
             StageRunResult result = flow.Result;
             int seconds = Mathf.FloorToInt(result.ElapsedSeconds ?? 0f);
-            var rows = new List<(string, string, Color)>
+            var rows = new List<(string, string, Color)> { ("플레이 시간", $"{seconds / 60:00}:{seconds % 60:00}", ValueColor) };
+            if (RunSetup.IsEndless)
             {
-                ("플레이 시간", $"{seconds / 60:00}:{seconds % 60:00}", ValueColor),
-                ("처치한 적", result.Killed.ToString(), ValueColor),
-                ("정화한 적", result.Purified.ToString(), ValueColor),
-            };
+                // 줄이 여섯을 넘으면 글자가 서로 닿으므로 처치와 정화는 한 줄에 적는다
+                bool record = !flow.DeveloperUsed && flow.ClearedRooms > EndlessRun.BestBefore;
+                rows.Insert(0, ("비운 방", record ? $"{flow.ClearedRooms}  새 기록!" : flow.ClearedRooms.ToString(), record ? RecordColor : ValueColor));
+                rows.Insert(1, ("최고 기록", EndlessRun.BestRooms.ToString(), ValueColor));
+                rows.Add(("처치 · 정화", $"{result.Killed}  ·  {result.Purified}", ValueColor));
+            }
+            else
+            {
+                rows.Add(("처치한 적", result.Killed.ToString(), ValueColor));
+                rows.Add(("정화한 적", result.Purified.ToString(), ValueColor));
+            }
             if (party.TryGetComponent(out PlayerFarewellController farewell))
                 foreach (PlayerFarewellRecord entry in farewell.History)
                 {

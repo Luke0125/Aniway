@@ -39,6 +39,15 @@ namespace AniWay
             _movement = GetComponent<PlayerMovement>();
         }
 
+        // 무한 모드의 다음 바퀴: 앞 바퀴에서 한 작별을 이어받습니다. 이미 한 작별은 다시 하지 않습니다.
+        internal void ContinueRun(IReadOnlyList<PlayerFarewellRecord> history)
+        {
+            _history.AddRange(history);
+            foreach (PlayerFarewellRecord record in history)
+                CompletedStage = Mathf.Max(CompletedStage, record.Stage);
+            _preparedStage = CompletedStage;
+        }
+
         // 스테이지 담당이 보스 완료 후, 버프 선택 전에 한 번 호출합니다.
         public bool TryPrepareStageRecovery(int stage)
         {

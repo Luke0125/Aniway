@@ -41,6 +41,14 @@ namespace AniWay
             _title.onClick.AddListener(() => SceneFader.Load("Title"));
         }
 
+        // 무한 모드의 다음 바퀴: 앞 바퀴까지의 기록에 이어서 셉니다.
+        internal void ContinueRun(int killed, int purified, float seconds)
+        {
+            _killed = killed;
+            _purified = purified;
+            if (_progress != null) _progress.ContinueRun(seconds);
+        }
+
         private void OnEnable() => EnemyHealth.AnyResolved += RecordEnemy;
 
         private void RecordEnemy(EnemyHealth enemy, bool purified)

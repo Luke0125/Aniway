@@ -10,13 +10,16 @@ namespace AniWay
     internal sealed class HudPurifyMarks
     {
         // 표시가 다니는 네모를 화면 가장자리에서 띄우는 거리(1920×1080 기준): 버프 줄·음식 판(왼쪽 아래), 보스 막대·기둥 칸(위)을 피한다
-        const float LeftInset = 146f, RightInset = 90f, BottomInset = 345f, TopInset = 312f;
+        const float StoryLeftInset = 146f, EndlessLeftInset = 192f;   // 무한 모드는 버프 칸이 두 줄이다
+        const float RightInset = 90f, BottomInset = 345f, TopInset = 312f;
         const float SkillCornerWidth = 240f, SkillCornerHeight = 435f;   // 오른쪽 아래의 스킬 원 묶음
         const float FadeRange = 0.05f;     // 화면 밖으로 이만큼(화면 크기의 비율) 나가면 다 보인다
         const float MarkGap = 74f;         // 두 표시가 겹치지 않게 띄우는 거리
         const float ArrowGap = 4f, ArrowPush = 4f, ArrowTurns = 0.8f;   // 화살표가 바깥으로 밀렸다 돌아오는 폭과 초당 횟수
         static readonly Vector2 PillarSize = new Vector2(29.6f, 52.8f), PlateSize = new Vector2(48f, 61.6f);
         static readonly Vector2 BossSize = new Vector2(49.2f, 48f), ArrowSize = new Vector2(36.8f, 41.6f);
+
+        static float LeftInset => RunSetup.IsEndless ? EndlessLeftInset : StoryLeftInset;
 
         sealed class Mark
         {

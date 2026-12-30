@@ -41,7 +41,7 @@ namespace AniWay
             DebugGui.Box(area, new Color(0f, 0f, 0f, 0.75f));
             DebugGui.Text(new Rect(area.x + 14f * k, area.y + 8f * k, area.width, 36f * k), "엘리트 부르기 · fn+F12", rules.MarkColor, 22, TextAnchor.MiddleLeft);
             RoomWaves room = RoomAt(PlayerPosition());
-            float stage = room != null && room.StageDifficulty != null ? room.StageDifficulty.HpMultiplier : 1f;
+            float stage = (room != null && room.StageDifficulty != null ? room.StageDifficulty.HpMultiplier : 1f) * RunDifficulty.Hp;
             DebugGui.Text(new Rect(area.x + 14f * k, area.y + 44f * k, area.width, 28f * k),
                 $"이 방 HP ×{stage:0.0#} · 엘리트 ×{rules.HpMultiplier:0.0#}", Color.white, 16, TextAnchor.MiddleLeft);
             if (rules.Roster == null)

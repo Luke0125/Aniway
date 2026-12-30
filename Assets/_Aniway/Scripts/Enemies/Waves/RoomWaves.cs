@@ -191,7 +191,7 @@ namespace AniWay
             int count = _waveCounts[wave];
             float wait = Mathf.Max(0f, _nextSpawnAt - Time.time);
             List<Vector2> spots = SpawnSpotPicker.Pick(_candidates, _player.position, count, AlivePositions(), _rules, _rng);
-            List<int> elites = EliteEnemy.PickSpots(spots.Count, EliteCount, _rng);   // 엘리트가 나올 자리(시드로). 0마리면 난수를 안 쓴다
+            List<int> elites = EliteEnemy.PickSpots(spots.Count, RunDifficulty.EliteCount(EliteCount, spots.Count), _rng);   // 엘리트가 나올 자리(시드로). 0마리면 난수를 안 쓴다
             for (int i = 0; i < spots.Count; i++)
             {
                 SpawnRing ring = Instantiate(_ringPrefab, spots[i], Quaternion.identity);

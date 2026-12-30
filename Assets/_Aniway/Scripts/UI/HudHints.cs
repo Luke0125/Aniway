@@ -238,7 +238,8 @@ namespace AniWay
         (string, string) Words(Hint hint) => hint switch
         {
             Hint.BossBody => ("이제 보스를 정화할 수 있습니다",
-                $"{Key("Player/Purify")} 길게 누르기 — 가까이에 멈춰 서서 합니다.\n정화한 보스의 수에 따라 결말이 달라집니다."),
+                $"{Key("Player/Purify")} 길게 누르기 — 가까이에 멈춰 서서 합니다.\n" +
+                (RunSetup.IsEndless ? "정화한 보스마다 오염 구역이 줄어듭니다." : "정화한 보스의 수에 따라 결말이 달라집니다.")),
             Hint.Pillars => ("오염 기둥을 정화하세요",
                 "셋을 모두 정화하면 보스가 기절합니다.\n그 전에 쓰러뜨리면 정화가 아니라 처치로 남습니다."),
             Hint.Purify => ("약해진 적은 정화할 수 있습니다",

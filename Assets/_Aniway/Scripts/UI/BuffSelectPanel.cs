@@ -6,8 +6,8 @@ using UnityEngine.UI;
 
 namespace AniWay
 {
-    /// <summary>보스를 클리어하면 여는 버프 선택 창. 후보군에서 서로 다른 버프 2개를 보여 주고, 카드를 고른 뒤 '선택하기'를 누르면 그 버프 하나만 얻는다.
-    /// 제목의 스테이지 번호와 부제의 개수는 후보군에서, 카드의 추천 동물은 버프 데이터에서 읽되 지금 파티에서 살아 있는 동물만 보인다.
+    /// <summary>보스를 처리하면(무한 모드에서는 전투 방을 비워도) 여는 버프 선택 창. 서로 다른 버프 2개를 보여 주고, 카드를 고른 뒤 '선택하기'를 누르면 그 버프 하나만 얻는다.
+    /// 후보와 제목은 PlayerBuffs가 정해 준다. 카드의 추천 동물은 버프 데이터에서 읽되 지금 파티에서 살아 있는 동물만 보인다.
     /// 여는 동안 게임 시간을 멈추고(포만감 소모 포함) 이동·공격 입력을 잠근다. 작별 창과 같은 방식이다.
     /// 닫을 때는 시간을 먼저 되돌린 뒤 알린다 → 바로 이어서 여는 작별 창이 멈춘 시간을 '이전 값'으로 기억하지 않게.</summary>
     public sealed class BuffSelectPanel : MonoBehaviour
@@ -41,18 +41,18 @@ namespace AniWay
             _window.SetActive(false);
         }
 
-        /// <summary>후보를 뽑아 창을 연다(PlayerBuffs.TryOpenSelection이 부른다). 적용할 수 있는 후보가 없으면 false → 버프 없이 넘어간다.</summary>
-        public bool Open(PlayerBuffs buffs, StageBuffPool pool, Action chosen)
+        /// <summary>창을 연다(PlayerBuffs가 부른다). 보여 줄 후보가 없으면 false → 버프 없이 넘어간다.</summary>
+        public bool Open(PlayerBuffs buffs, IReadOnlyList<BuffData> offer, string title, Action chosen)
         {
-            if (IsOpen || buffs == null || pool == null) return false;
-            pool.Draw(_offer);
-            if (_offer.Count == 0) return false;
+            if (IsOpen || buffs == null || offer.Count == 0) return false;
+            _offer.Clear();
+            _offer.AddRange(offer);
 
             _buffs = buffs;
             _input = buffs.GetComponent<PlayerInputReader>();
             _party = buffs.GetComponent<PlayerPartyController>();
-            _title.text = $"{pool.Stage}스테이지 버프 선택";
-            _subtitle.text = $"{_offer.Count}개의 버프 중 1개를 선택하세요.";
+            _title.text = title;
+            _subtitle.text = _offer.Count > 1 ? $"{_offer.Count}개의 버프 중 1개를 선택하세요." : "남은 버프가 하나입니다. 카드를 눌러 선택하세요.";
             _chosen = chosen;
             _selected = -1;
             _previousTimeScale = Time.timeScale;

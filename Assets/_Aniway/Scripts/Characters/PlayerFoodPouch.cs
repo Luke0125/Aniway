@@ -38,6 +38,9 @@ namespace AniWay
                 pickup => { if (pickup != null) Destroy(pickup.gameObject); });
         }
 
+        // 무한 모드의 다음 바퀴: 남은 음식을 이어받습니다.
+        internal void ContinueRun(int count) => Count = Mathf.Clamp(count, 0, Capacity);
+
         private void OnEnable() => EnemyHealth.Resolved += DropFood;
         private void OnDisable() => EnemyHealth.Resolved -= DropFood;
 

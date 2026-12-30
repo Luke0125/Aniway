@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>이번 판의 선택 결과: 고른 동물 3마리(고른 순서 = 번호키 1·2·3)와 안 고른 3마리(이번 판의 적).
+    /// <summary>판의 규칙. Story = 기본 모드(세 스테이지를 지나 집으로 간다), Endless = 무한 모드(쓰러질 때까지 세 스테이지를 되풀이한다).</summary>
+    public enum RunMode { Story, Endless }
+
+    /// <summary>이번 판의 선택 결과: 모드, 고른 동물 3마리(고른 순서 = 번호키 1·2·3)와 안 고른 3마리(이번 판의 적).
     /// 동물 선택 화면이 출발할 때 담고, 시작 방의 플레이어·적 코드가 읽는다. 씬이 바뀌어도 남는다(static).
     /// '다시 시작하기'를 위해 출발한 뒤에도 남겨 두고, 타이틀 화면에 들어오면 지운다.
     /// 비어 있으면(시작 씬을 바로 플레이) 받는 쪽은 Inspector 값을 그대로 쓴다.</summary>
@@ -20,10 +23,19 @@ namespace AniWay
         /// <summary>안 고른 동물. 이 동물들의 적 버전이 이번 판에 나온다(SFR-019).</summary>
         public static IReadOnlyList<PlayerAnimalData> Foes => _foes;
         public static bool HasSelection => _party.Length == PartySize;
+        /// <summary>고른 모드. 타이틀로 나가도 남아서, 다음에 고를 때 마지막 모드가 먼저 켜져 있다. 씬을 바로 플레이하면 기본 모드.</summary>
+        public static RunMode Mode { get; private set; }
+        public static bool IsEndless => Mode == RunMode.Endless;
 
         // 플레이를 다시 시작할 때(도메인 다시 불러오기를 끈 경우 포함) 지난 판의 값이 남지 않게 한다
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() => Clear();
+        static void ResetStatics()
+        {
+            Clear();
+            Mode = RunMode.Story;
+        }
+
+        public static void SetMode(RunMode mode) => Mode = mode;
 
         public static void Set(IList<PlayerAnimalData> party, IList<PlayerAnimalData> foes)
         {

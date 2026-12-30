@@ -160,7 +160,7 @@ namespace AniWay
             {
                 bool done = _bossDone || (_bossStarted && _room.Boss == null);   // 개발자 건너뛰기는 알림 없이 보스를 지운다
                 if (_bossStarted && !done) return _data.MusicBoss;
-                if (done && _flow.StageNumber >= LastStage) return _data.MusicEnding;
+                if (done && _flow.StageNumber >= LastStage && !RunSetup.IsEndless) return _data.MusicEnding;   // 무한 모드에는 결말이 없다
             }
             switch (_flow.StageNumber)
             {

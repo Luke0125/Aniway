@@ -82,6 +82,13 @@ namespace AniWay
             if (IsPlayable) Hp = Mathf.Clamp(hp, 1, MaxHp);
         }
 
+        // 무한 모드의 다음 바퀴: 떠난 동물은 떠난 채로, 포만감은 남아 있던 만큼. HP는 보스를 넘을 때 가득 차므로 그대로 둡니다.
+        internal void ContinueRun(PlayerAnimalStatus status, float satiety)
+        {
+            MarkRemoved(status);   // 떠난 동물이 아니면 아무것도 바꾸지 않습니다.
+            Satiety = Mathf.Clamp(satiety, 0f, MaximumSatiety);
+        }
+
         public bool MarkRemoved(PlayerAnimalStatus status)
         {
             if (Status == PlayerAnimalStatus.Consumed || Status == PlayerAnimalStatus.Returned ||

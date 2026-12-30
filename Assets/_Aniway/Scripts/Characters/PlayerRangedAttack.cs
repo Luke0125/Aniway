@@ -17,6 +17,7 @@ namespace AniWay
         private PlayerStageBuffEffects _buffEffects;
         private PlayerStatCalculator _stats;
         public PlayerRangedAttackData Data => _attackData;
+        internal override bool FiresProjectile => true;
         public override float AttackInterval => _attackData != null ? _attackData.AttackInterval : 0f;
         public Vector2 LastAttackPosition { get; private set; }
         public Vector2 LastAttackDirection { get; private set; } = Vector2.right;

@@ -23,7 +23,7 @@ namespace AniWay
         private StageHudProgress _progress;
         private TMP_FontAsset _font;
         private TMP_Text _status;
-        private Button _travelSwamp, _travelDesert, _skipMode, _stateLabels;
+        private Button _travelSwamp, _travelDesert, _nextRound, _skipMode, _stateLabels;
         private Button _weakenMobs, _purifyMobs, _weakenBoss, _finishPillar, _finishBoss;
         private BossBrain _boss;
         private bool _open, _confirmAchievementReset;
@@ -105,6 +105,12 @@ namespace AniWay
         {
             Close();
             _flow.BeginDeveloperTravel(stage);
+        }
+
+        private void SkipRound()
+        {
+            Close();
+            _flow.SkipRoundForDeveloper();
         }
 
         private void RestoreParty()
@@ -199,6 +205,7 @@ namespace AniWay
             _resetAchievements.GetComponentInChildren<TMP_Text>().text = _confirmAchievementReset ? "한 번 더 눌러 삭제" : "업적 기록 지우기";
             _travelSwamp.interactable = _flow.CanTravelForDeveloper(2);
             _travelDesert.interactable = _flow.CanTravelForDeveloper(3);
+            if (_nextRound != null) _nextRound.interactable = _flow.CanSkipRoundForDeveloper;
             _skipMode.GetComponentInChildren<TMP_Text>().text = _flow.DeveloperSkipAsPurified ? "건너뛴 보스: 정화" : "건너뛴 보스: 처치";
             _stateLabels.GetComponentInChildren<TMP_Text>().text = EnemyStateLabels.Showing ? "상태 글자 F8: 켜짐" : "상태 글자 F8: 꺼짐";
             _weakenMobs.interactable = canWeaken;
@@ -213,7 +220,7 @@ namespace AniWay
             int seconds = Mathf.FloorToInt(_progress != null ? _progress.ElapsedSeconds : 0f);
             _status.text = $"{room.DisplayName}   잡몹 {mobs}{boss}   플레이 {seconds / 60:00}:{seconds % 60:00}\n" +
                 $"{animal.Data.DisplayName}   HP {animal.Hp}/{animal.MaxHp}   포만감 {animal.Satiety:0}/{animal.MaximumSatiety:0}\n" +
-                $"대시 {_dash.CooldownRemaining:0.0}초   스킬 {_skills.CooldownRemaining:0.0}초   시험 무적 {(_protection.DeveloperInvulnerable ? "켜짐" : "꺼짐")}   판 시드 {RunSeed.Value}";
+                $"대시 {_dash.CooldownRemaining:0.0}초   스킬 {_skills.CooldownRemaining:0.0}초   시험 무적 {(_protection.DeveloperInvulnerable ? "켜짐" : "꺼짐")}   판 시드 {_flow.FirstSeed}{(RunSetup.IsEndless ? $" · {EndlessRun.Round}바퀴" : "")}";
         }
 
         private void BuildView()
@@ -250,7 +257,8 @@ namespace AniWay
                 AddButton(panel, StageHudProgress.RoomNames[i], 250f * (i - 1.5f), 132f, () => JumpTo(room));
             }
 
-            Text(panel, "전투 생략 · 버프와 작별은 직접 선택", 75f, 38f, 25f);
+            Text(panel, RunSetup.IsEndless ? "전투 생략 · 방 보상 버프는 자동, 보스 버프와 작별은 직접 선택" : "전투 생략 · 버프와 작별은 직접 선택", 75f, 38f, 25f);
+            if (RunSetup.IsEndless) _nextRound = AddButton(panel, "다음 바퀴로", -375f, 26f, SkipRound);
             _travelSwamp = AddButton(panel, "2스테이지 · 늪", -125f, 26f, () => TravelToStage(2));
             _travelDesert = AddButton(panel, "3스테이지 · 사막", 125f, 26f, () => TravelToStage(3));
             _skipMode = AddButton(panel, "", 375f, 26f, () => { _flow.DeveloperSkipAsPurified = !_flow.DeveloperSkipAsPurified; Refresh(); });

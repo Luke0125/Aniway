@@ -6,12 +6,15 @@ namespace AniWay
 {
     /// <summary>이번 판에 얻은 버프 목록. 버프는 파티 전체에 걸리고 작별 뒤에도 남는다.
     /// 목록이 바뀔 때마다 목록 전체로 처음부터 다시 계산해 PlayerStatCalculator에 넣는다 → 몇 번을 다시 계산해도 쌓이지 않는다.
-    /// 보스 뒤 버프 창도 여기서 연다: 창 프리팹과 스테이지별 후보군이 PlayerBase 프리팹에 연결돼 있어서 씬마다 따로 놓고 연결하지 않아도 된다.
-    /// 목록은 지금 이 몸체에 있다(1스테이지는 씬 하나). 스테이지가 씬으로 나뉘면 _owned만 RunSetup 같은 static 보관함으로 옮기면 된다.</summary>
+    /// 버프 창도 여기서 연다(보스를 처리했을 때, 무한 모드에서는 전투 방을 비웠을 때도): 창 프리팹과 스테이지별 후보군이 PlayerBase 프리팹에 연결돼 있어서 씬마다 따로 놓고 연결하지 않아도 된다.
+    /// 목록은 이 몸체에 있다(세 스테이지가 씬 하나). 무한 모드에서 씬을 다시 부를 때는 EndlessRun이 목록을 들고 다음 씬으로 건넨다.</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerStatCalculator), typeof(PlayerPartyController))]
     public sealed class PlayerBuffs : MonoBehaviour
     {
+        private const int DefaultOfferCount = 2;                       // 후보군이 없는 스테이지에서 보여 줄 버프 수
+        private const int RoomRewardPart = 1000, BossRewardPart = 1100;   // 후보를 뽑는 난수의 번호(방·보스의 번호와 겹치지 않게)
+
         [Tooltip("버프 선택 창 프리팹. 처음 고를 때 씬에 하나 만든다")]
         [SerializeField] private BuffSelectPanel _panelPrefab;
         [Tooltip("스테이지별 후보군. 각 후보군의 Stage 번호로 찾는다")]
@@ -20,6 +23,7 @@ namespace AniWay
         private readonly List<BuffData> _owned = new List<BuffData>();
         private PlayerStatCalculator _stats;
         private PlayerPartyController _party;
+        private readonly List<BuffData> _offer = new List<BuffData>();   // 이번에 보여 줄 후보
         private BuffSelectPanel _panel;
         private PlayerStageBuffEffects _effects;
 
@@ -69,20 +73,98 @@ namespace AniWay
             _effects = GetComponent<PlayerStageBuffEffects>();
         }
 
-        // 파티가 Awake에서 동물 상태를 만든 뒤에 한 번 맞춘다(목록이 씬을 넘어 이어질 때를 위해)
+        // 파티가 Awake에서 동물 상태를 만든 뒤에 한 번 맞춘다(무한 모드의 다음 바퀴에서는 이어받은 목록으로)
         private void Start() => Apply();
 
-        /// <summary>그 스테이지의 버프 창을 연다. 후보군이나 창 프리팹이 없으면 false → 부른 쪽은 버프 없이 넘어간다.</summary>
+        // 무한 모드의 다음 바퀴: 앞 바퀴의 버프를 이어받는다. 수치는 Start가 맞춘다
+        internal void ContinueRun(IEnumerable<BuffData> buffs) => _owned.AddRange(buffs);
+
+        /// <summary>보스를 처리한 뒤의 버프 창을 연다. 낼 후보나 창 프리팹이 없으면 false → 부른 쪽은 버프 없이 넘어간다.</summary>
         public bool TryOpenSelection(int stage, Action chosen)
         {
-            StageBuffPool pool = FindPool(stage);
-            if (pool == null || _panelPrefab == null)
+            DrawOffer(stage, BossRewardPart + stage);
+            return Open($"{stage}스테이지 버프 선택", chosen);
+        }
+
+        /// <summary>전투 방을 비운 보상 창을 연다(무한 모드). room은 몇 번째 방인지(0부터). 낼 후보가 없으면 false.</summary>
+        internal bool TryOpenRoomReward(int stage, int room)
+        {
+            DrawOffer(stage, RoomRewardPart + room);
+            return Open("전투 방 보상", null);
+        }
+
+        /// <summary>창을 열지 않고 하나를 무작위로 받는다. 개발자 이동으로 건너뛴 전투 방의 몫 → 적의 HP에 맞는 세기로 시험하게.</summary>
+        internal void TakeRoomReward(int stage, int room)
+        {
+            DrawOffer(stage, RoomRewardPart + room);
+            if (_offer.Count > 0) Add(_offer[0]);
+        }
+
+        private bool Open(string title, Action chosen)
+        {
+            if (_panelPrefab == null)
             {
-                Debug.LogWarning($"PlayerBuffs: {stage}스테이지 후보군이나 버프 창 프리팹이 비어 있어 버프 선택을 건너뜁니다.", this);
+                Debug.LogWarning("PlayerBuffs: 버프 창 프리팹이 비어 있어 버프 선택을 건너뜁니다.", this);
                 return false;
             }
             if (_panel == null) _panel = Instantiate(_panelPrefab);   // 창은 자기 캔버스가 있어 씬 맨 위에 만든다
-            return _panel.Open(this, pool, chosen);
+            return _panel.Open(this, _offer, title, chosen);
+        }
+
+        // 그 스테이지의 후보군에서 뽑는다. 후보군이 없거나(3스테이지) 남은 후보가 모자라면 모든 후보군을 섞어 뽑는다.
+        // 난수는 이번 판의 시드에서 나온다 → 같은 시드, 같은 버프면 같은 후보. 시험 씬에서는 누를 때마다 다르게.
+        private void DrawOffer(int stage, int part)
+        {
+            _offer.Clear();
+            StageBuffPool own = FindPool(stage);
+            int count = own != null ? own.OfferCount : DefaultOfferCount;
+            if (own != null) own.AddTo(_offer, CanOffer);
+            if (_offer.Count < count)
+                foreach (StageBuffPool pool in _pools)
+                    if (pool != null) pool.AddTo(_offer, CanOffer);
+            StageBuffPool.KeepRandom(_offer, count, RunSeed.Value == 0 ? new System.Random() : RunSeed.For(part));
+        }
+
+        // 이미 가진 버프와, 받아도 아무것도 달라지지 않는 버프는 내지 않는다
+        private bool CanOffer(BuffData buff) =>
+            IsConnected(buff.Stat) && !_owned.Contains(buff) && PartyCanUse(buff.Stat);
+
+        // 투사체·근접 전용이거나 특정 스킬이 있어야 하는 버프가 있다. 동물이 떠나면 그 버프를 쓸 동물이 파티에 하나도 없을 수 있다.
+        // 쓰러진 동물은 보스를 처리하면 돌아오므로 있는 것으로 센다.
+        private bool PartyCanUse(BuffStat stat)
+        {
+            switch (stat)
+            {
+                case BuffStat.SplitShot:
+                case BuffStat.Ricochet:
+                case BuffStat.LongThreat:
+                    return CountMembers((slot, status) => Stays(status) && slot.Attack != null && slot.Attack.FiresProjectile) > 0;
+                case BuffStat.FollowThrough:
+                    return CountMembers((slot, status) => Stays(status) && slot.Attack != null && !slot.Attack.FiresProjectile) > 0;
+                case BuffStat.ShieldPulse:   // 보호막 스킬: 포식으로 이어받아도 된다
+                    return CountMembers((slot, status) => status != PlayerAnimalStatus.Returned && slot.Skill is TurtleShieldSkill) > 0;
+                case BuffStat.VenomBurst:    // 중독: 코브라가 떠나도 습성(귀향)이나 스킬(포식)로 남는다
+                    return CountMembers((slot, status) => slot.Data != null && (slot.Data.NativeTraits & PlayerTraitKind.PoisonFangs) != 0) > 0;
+                case BuffStat.AlternatingSkills:   // 번갈아 쓸 스킬이 둘은 있어야 한다
+                    return CountMembers((slot, status) => status != PlayerAnimalStatus.Returned && slot.Skill != null) > 1;
+                default:
+                    return true;
+            }
+        }
+
+        private static bool Stays(PlayerAnimalStatus status) =>
+            status == PlayerAnimalStatus.Available || status == PlayerAnimalStatus.Defeated;
+
+        private int CountMembers(Func<PlayerAnimalSlot, PlayerAnimalStatus, bool> match)
+        {
+            int count = 0;
+            for (int i = 0; i < RunSetup.PartySize; i++)
+            {
+                PlayerAnimalSlot slot = _party.GetSlot(i);
+                PlayerAnimalState state = _party.GetState(i);
+                if (slot != null && state != null && match(slot, state.Status)) count++;
+            }
+            return count;
         }
 
         public StageBuffPool FindPool(int stage)

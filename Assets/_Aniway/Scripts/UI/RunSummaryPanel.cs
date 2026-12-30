@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,12 +9,15 @@ namespace AniWay
     /// HUD에는 그림만 있어서, 전투 중에 무엇을 가졌는지 글로 읽는 곳이 여기다. 값은 읽기만 한다.</summary>
     internal sealed class RunSummaryPanel
     {
-        private const int Rows = 4;   // 왼쪽: 고유 스킬 1 + 작별로 얻은 스킬·습성 2 + 축복. 오른쪽: 버프(한 판에 2개, 개발자 모드로 더 넣으면 4개까지)
-        private const int LeastRows = 2;
-        // 자리는 네 줄이 다 찬 판(456)의 가운데가 0. 줄이 적으면 판의 아래쪽만 줄어든다
+        private const int GrowthRows = 4;   // 왼쪽: 고유 스킬 1 + 작별로 얻은 스킬·습성 2 + 축복
+        private const int BuffRows = 8;     // 오른쪽: 버프. 이보다 많으면(무한 모드) 설명을 빼고 이름과 크기만 두 줄로 적는다
+        private const int LeastRows = 2, DesignRows = 4;
+        // 자리는 네 줄(DesignRows)이 찬 판(456)의 가운데가 0. 줄 수에 따라 판의 아래쪽만 늘거나 줄어든다
         private const float Width = 1080f, Height = 456f, Side = 496f, ColumnGap = 22f;
         private const float HeadY = 186f, HeadLineY = 159f, RoomY = 119f, StageNameY = 83f, RoomLineY = 59f, TitleY = 36f;
         private const float FirstRowY = -4f, RowHeight = 52f, IconSize = 44f, TextLeft = 56f;
+        private const float CellHeight = 34f, CellIconSize = 28f, CellTextLeft = 36f;
+        private const float CellWidth = (Side - ColumnGap - 18f) * 0.5f;   // 두 줄 사이를 18 띄운다
         private const float StageGap = 330f, RoomGap = 58f, RoomIconSize = 40f;
         private static readonly Color BrightColor = new Color(0.98f, 0.93f, 0.82f);
         private static readonly Color TextColor = new Color(0.86f, 0.81f, 0.74f);
@@ -44,6 +48,7 @@ namespace AniWay
         private readonly Image[,] _rooms = new Image[StageLabFlow.StageCount, StageLabFlow.RoomsPerStage];
         private readonly TMP_Text[] _stageNames = new TMP_Text[StageLabFlow.StageCount];
         private readonly Row[] _buffRows, _growthRows;
+        private readonly List<Row> _buffCells = new List<Row>();   // 버프가 많을 때만 만든다(설명 글자가 없다)
         private int _rowsShown;
 
         /// <summary>panel은 HUD 프리팹의 요약 판, source는 그 안의 글자(글꼴을 복사한다). 판에 있던 글자는 숨기고 새로 채운다.</summary>
@@ -83,17 +88,19 @@ namespace AniWay
             Text(ColumnGap, TitleY, 440f, 20f, GoldColor).text = "버프";
             _divider = UiLabels.Fill(_content, Vector2.zero, Vector2.zero, LineColor);
             _noBuff = Text(ColumnGap, FirstRowY, 440f, 18f, SoftColor, bold: false);
-            _noBuff.text = "1·2스테이지의 보스 방을 나갈 때 하나씩 고릅니다";
-            _growthRows = BuildRows(-Side);
-            _buffRows = BuildRows(ColumnGap);
+            _noBuff.text = RunSetup.IsEndless ? "전투 방을 비우거나 보스를 넘으면 하나씩 고릅니다" : "1·2스테이지의 보스 방을 나갈 때 하나씩 고릅니다";
+            _growthRows = BuildRows(-Side, GrowthRows);
+            _buffRows = BuildRows(ColumnGap, BuffRows);
         }
 
         /// <summary>요약이 보이는 동안 프레임마다 부른다. visited는 [스테이지, 방] 순서로 지나온 방.</summary>
         public void Refresh(bool[,] visited, float seconds)
         {
             int whole = Mathf.FloorToInt(seconds);
-            _place.text = $"{_flow.StageNumber}스테이지 {_flow.StageName}  ·  {_flow.CurrentRoom.DisplayName}";
-            _record.text = $"{whole / 60:00}:{whole % 60:00}   ·   처치 {_flow.Result.Killed}   ·   정화 {_flow.Result.Purified}";
+            string round = RunSetup.IsEndless ? $"{EndlessRun.Round}바퀴  ·  " : $"{_flow.StageNumber}스테이지 ";
+            string cleared = RunSetup.IsEndless ? $"비운 방 {_flow.ClearedRooms}   ·   " : "";
+            _place.text = $"{round}{_flow.StageName}  ·  {_flow.CurrentRoom.DisplayName}";
+            _record.text = $"{cleared}{whole / 60:00}:{whole % 60:00}   ·   처치 {_flow.Result.Killed}   ·   정화 {_flow.Result.Purified}";
             ShowRooms(visited);
             FitHeight(Mathf.Max(LeastRows, Mathf.Max(ShowGrowth(), ShowBuffs())));
         }
@@ -102,7 +109,7 @@ namespace AniWay
         {
             if (rows == _rowsShown) return;
             _rowsShown = rows;
-            _panel.sizeDelta = new Vector2(Width, Height - RowHeight * (Rows - rows));
+            _panel.sizeDelta = new Vector2(Width, Height + RowHeight * (rows - DesignRows));
             float top = TitleY + 12f, bottom = FirstRowY - RowHeight * (rows - 0.5f);
             _divider.rectTransform.anchoredPosition = new Vector2(0f, (top + bottom) * 0.5f);
             _divider.rectTransform.sizeDelta = new Vector2(2f, top - bottom);
@@ -145,23 +152,46 @@ namespace AniWay
             }
         }
 
+        // 돌려주는 값은 차지한 높이(보통 줄의 수)
         private int ShowBuffs()
         {
-            int count = _buffs != null ? Mathf.Min(_buffs.Owned.Count, _buffRows.Length) : 0;
+            int count = _buffs != null ? _buffs.Owned.Count : 0;
+            bool many = count > _buffRows.Length;
             for (int i = 0; i < _buffRows.Length; i++)
             {
-                _buffRows[i].Root.SetActive(i < count);
-                if (i < count) Fill(_buffRows[i], _buffs.Owned[i].Icon, _buffs.Owned[i].DisplayName, "", _buffs.Owned[i].Description);
+                bool on = !many && i < count;
+                _buffRows[i].Root.SetActive(on);
+                if (on) Fill(_buffRows[i], _buffs.Owned[i].Icon, _buffs.Owned[i].DisplayName, "", _buffs.Owned[i].Description);
             }
             _noBuff.gameObject.SetActive(count == 0);
-            return count;
+            return many ? ShowBuffCells(count) : count;
+        }
+
+        // 왼쪽 줄을 위에서 아래로 채우고 오른쪽 줄로 넘어간다
+        private int ShowBuffCells(int count)
+        {
+            while (_buffCells.Count < count) _buffCells.Add(BuildCell());
+            int perColumn = (count + 1) / 2;
+            float top = FirstRowY + (RowHeight - CellHeight) * 0.5f;
+            for (int i = 0; i < count; i++)
+            {
+                BuffData buff = _buffs.Owned[i];
+                Row cell = _buffCells[i];
+                ((RectTransform)cell.Root.transform).anchoredPosition = new Vector2(
+                    ColumnGap + (CellWidth + 18f) * (i / perColumn), top - CellHeight * (i % perColumn));
+                cell.Icon.sprite = buff.Icon;
+                cell.Icon.enabled = buff.Icon != null;
+                cell.Name.text = buff.DisplayName;
+                cell.Note.text = buff.AmountText;
+            }
+            return Mathf.CeilToInt(perColumn * CellHeight / RowHeight);
         }
 
         // 지금 동물의 스킬(고유 → 포식) → 귀향으로 이어받은 습성 → 축복
         private int ShowGrowth()
         {
             int row = 0;
-            for (int i = 0; i < _skills.SkillCount && row < Rows; i++)
+            for (int i = 0; i < _skills.SkillCount && row < GrowthRows; i++)
             {
                 PlayerSkillBehaviour skill = _skills.GetSkillAt(i);
                 AnimalCardData card = _partyHud.CardOfSkill(skill);
@@ -172,14 +202,14 @@ namespace AniWay
             }
             foreach (PlayerFarewellRecord record in _farewell.History)
             {
-                if (record.Method != PlayerAnimalStatus.Returned || row >= Rows) continue;
+                if (record.Method != PlayerAnimalStatus.Returned || row >= GrowthRows) continue;
                 AnimalCardData card = _partyHud.CardById(record.AnimalId);
                 if (card != null) Fill(_growthRows[row++], card.TraitIcon, $"{card.TraitName}  (귀향)", "습성", card.TraitLine);
             }
-            if (_blessings != null && _blessings.Count > 0 && row < Rows)
+            if (_blessings != null && _blessings.Count > 0 && row < GrowthRows)
                 Fill(_growthRows[row++], _skin.BlessingOn, "축복", $"{_blessings.Count} / {_blessings.Maximum}",
                     $"쓰러질 피해를 한 번 막고 HP {_blessings.RecoveryHp}로 버팁니다");
-            for (int i = row; i < Rows; i++) _growthRows[i].Root.SetActive(false);
+            for (int i = row; i < GrowthRows; i++) _growthRows[i].Root.SetActive(false);
             return row;
         }
 
@@ -193,11 +223,11 @@ namespace AniWay
             row.Detail.text = detail;
         }
 
-        private Row[] BuildRows(float left)
+        private Row[] BuildRows(float left, int count)
         {
-            var rows = new Row[Rows];
+            var rows = new Row[count];
             const float textWidth = Side - ColumnGap - TextLeft;
-            for (int i = 0; i < Rows; i++)
+            for (int i = 0; i < count; i++)
             {
                 var root = new GameObject("Row", typeof(RectTransform));
                 root.transform.SetParent(_content, false);
@@ -216,6 +246,22 @@ namespace AniWay
                 };
             }
             return rows;
+        }
+
+        private Row BuildCell()
+        {
+            var root = new GameObject("Cell", typeof(RectTransform));
+            root.transform.SetParent(_content, false);
+            const float textWidth = CellWidth - CellTextLeft, nameWidth = textWidth - 56f;
+            return new Row
+            {
+                Root = root,
+                Icon = UiLabels.Picture(root.transform, new Vector2(CellIconSize * 0.5f, 0f), Vector2.one * CellIconSize),
+                Name = UiLabels.Copy(_source, root.transform, new Vector2(CellTextLeft + nameWidth * 0.5f, 0f), new Vector2(nameWidth, 26f), 17f,
+                    BrightColor, TextAlignmentOptions.Left),
+                Note = UiLabels.Copy(_source, root.transform, new Vector2(CellWidth - 27f, 0f), new Vector2(54f, 24f), 16f,
+                    SoftColor, TextAlignmentOptions.Right, false),
+            };
         }
 
         private TMP_Text Text(float left, float y, float width, float size, Color color,

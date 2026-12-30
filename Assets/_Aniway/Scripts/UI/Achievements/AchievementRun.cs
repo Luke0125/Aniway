@@ -60,6 +60,7 @@ namespace AniWay
         }
 
         internal void EnableDeveloperMode() => _developerUsed = true;
+        internal bool DeveloperUsed => _developerUsed;
         internal bool CanShowToast => (_farewell == null || !_farewell.IsSelecting) &&
             (!TryGetComponent(out PlayerBuffs buffs) || !buffs.IsChoosing);
 
