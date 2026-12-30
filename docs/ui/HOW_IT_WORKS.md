@@ -63,7 +63,7 @@ MenuData의 First Scene (지금 Test_RunStart)
 **전체 화면과 16:9(INR-002).** 전체 화면은 테두리 없는 전체 화면(`FullScreenWindow`) + 고른 16:9 해상도다.
 - Unity 문서상 이 모드는 화면 비율이 다르면 검은 띠를 붙여 늘어나지 않게 한다. 맥북(16:10) 확인은 빌드에서 한다. Editor의 Game 창은 해상도가 바뀌지 않으므로 16:9로 두고 시험한다.
 - 같은 해상도·모드면 다시 부르지 않는다(화면이 한 번 깜빡이는 것을 막는다).
-- 기본값(1920×1080)보다 큰 해상도는 모니터에 들어갈 때만 고를 수 있다(`GameSettings.LastResolution`). 저장한 뒤 작은 모니터로 바꾸면 고를 수 있는 가장 큰 것으로 내려간다.
+- 기본값(1920×1080)보다 큰 해상도는 모니터에 들어갈 때만 고를 수 있다(`GameSettings.LastResolution`). 맥의 레티나 화면에서는 `Display.main`이 실제 픽셀의 절반을 알려 줄 때가 있어 `Screen.currentResolution`과 비교해 큰 쪽을 모니터 크기로 본다. 저장한 뒤 작은 모니터로 바꾸면 고를 수 있는 가장 큰 것으로 내려간다.
 
 **흔들림과 번쩍임(`GameSettings`).** 화면을 흔드는 `ScreenShake`는 `ShakeStrength`(1 · 0.5 · 0)를, 흰 번쩍임 `SpriteFlash`와 보스의 `BossFeedback`은 `FlashStrength`(1, 줄이면 0.35)를 곱한다. 번쩍임 줄이기를 켜면 보스는 깜빡이지 않고 옅은 색으로 머문다. 새 연출을 만들 때 화면을 흔들거나 번쩍이면 이 두 값을 곱한다.
 
