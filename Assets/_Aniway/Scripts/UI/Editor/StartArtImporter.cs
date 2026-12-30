@@ -9,6 +9,7 @@ namespace AniWay
     /// Sprite 한 장 · PPU 100(그림 1px = 1920×1080 화면의 1칸) · Bilinear(그려진 그림이라 부드럽게 줄인다) · 압축 없음 · 밉맵 끔 ·
     /// 사각형 메시(Full Rect — 9칸 자르기가 되게). 캐릭터 그림(Art/Characters, Point)과 다르다.
     /// 단, Portraits 폴더(카드용 동물 픽셀 그림)는 Point — 정수배로 키울 때 픽셀이 번지지 않게.
+    /// 여러 칸으로 자른 그림(시트)은 여기 두지 않는다: 한 장짜리로 바뀌어 칸이 모두 사라지고, 그 칸을 쓰던 곳이 빈다 → Art 폴더에 둔다.
     /// 늘려 쓰는 그림은 9칸 자르기 경계를 넣는다(Borders) → 네 모서리 장식은 그대로 두고 변·가운데만 늘어난다.</summary>
     public class StartArtImporter : AssetPostprocessor
     {
@@ -31,6 +32,8 @@ namespace AniWay
             bool ours = assetPath.StartsWith(Folder) || assetPath.StartsWith(GameFolder);
             if (!ours || !assetPath.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase)) return;
             var importer = (TextureImporter)assetImporter;
+            if (!importer.importSettingsMissing && importer.spriteImportMode == SpriteImportMode.Multiple)
+                LogWarning($"[그림 가져오기] {assetPath}: 이 폴더의 그림은 한 장짜리로 바뀌어 잘라 둔 칸이 사라집니다. 여러 칸 그림은 Art 폴더에 두세요.");
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.spritePixelsPerUnit = 100f;

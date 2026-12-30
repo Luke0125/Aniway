@@ -59,7 +59,9 @@ namespace AniWay
                 if (data == null || !data.IsReady)
                 {
                     _missing = true;
-                    Debug.LogError("CombatOverlay: 전투 표시 데이터(Resources/CombatDisplayData)가 없거나 비어 있어 머리 위 막대와 피해 숫자를 그리지 못합니다.");
+                    string why = data == null ? "Resources 폴더에서 CombatDisplayData를 읽지 못해" :
+                        $"전투 표시 데이터의 {data.EmptySlot} 그림이 비어 있어(그림이 여러 칸으로 잘려 있는지 확인)";
+                    Debug.LogError($"CombatOverlay: {why} 머리 위 막대와 피해 숫자를 그리지 못합니다.", data);
                     return null;
                 }
                 _instance = Create(data, cam);

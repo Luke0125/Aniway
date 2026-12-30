@@ -4,7 +4,8 @@ using UnityEngine;
 namespace AniWay
 {
     /// <summary>전투 표시(머리 위 막대·피해 숫자·짧은 낱말)의 그림과 글꼴, 움직임 값 한곳.
-    /// 그림은 게임 그림과 같은 픽셀 크기로 그린 한 장(UI/Sprites/Game/Hud/combat_display.png)에 들어 있다.
+    /// 그림은 게임 그림과 같은 픽셀 크기로 그린 한 장(Art/Fx/Hit/CombatDisplay.png)을 여러 칸으로 잘라 쓴다.
+    /// 이 그림은 UI/Sprites/Start·Game 폴더에 두지 않는다: 그 폴더의 그림은 가져올 때 한 장짜리로 바뀌어(StartArtImporter) 칸이 모두 사라진다.
     /// Resources 폴더(ScriptableObjects/Enemies/Resources)에 두고 코드가 이름으로 읽는다 → 씬에 연결하지 않아도 모든 씬에서 보인다.
     /// 막대 색은 EnemyHpBars의 칸에서 바꾼다.</summary>
     [CreateAssetMenu(menuName = "AniWay/적/전투 표시 데이터", fileName = ResourceName)]
@@ -62,7 +63,25 @@ namespace AniWay
         [Tooltip("플레이어가 한 번에 최대 HP의 이만큼 이상 잃으면 큰 숫자로 보인다")]
         [Range(0f, 1f)] public float PlayerLargeHitRatio = 0.2f;
 
-        internal bool IsReady => White != null && EnemyFrame != null && Fill != null && Digits.Length == 10;
+        internal bool IsReady => EmptySlot == null;
+
+        /// <summary>그림이 비어 있는 첫 칸의 이름. 모두 채워져 있으면 null.</summary>
+        internal string EmptySlot =>
+            EnemyFrame == null ? nameof(EnemyFrame) : PurifiableFrame == null ? nameof(PurifiableFrame) :
+            EliteFrame == null ? nameof(EliteFrame) : ElitePurifiableFrame == null ? nameof(ElitePurifiableFrame) :
+            PlayerFrame == null ? nameof(PlayerFrame) : SatietyFrame == null ? nameof(SatietyFrame) :
+            Fill == null ? nameof(Fill) : EliteFill == null ? nameof(EliteFill) : SatietyFill == null ? nameof(SatietyFill) :
+            White == null ? nameof(White) : PurifyMark == null ? nameof(PurifyMark) : GuardMark == null ? nameof(GuardMark) :
+            !IsFull(SmallDigits) ? nameof(SmallDigits) : !IsFull(Digits) ? nameof(Digits) :
+            !IsFull(LargeDigits) ? nameof(LargeDigits) : null;
+
+        static bool IsFull(Sprite[] digits)
+        {
+            if (digits.Length != 10) return false;
+            foreach (Sprite digit in digits)
+                if (digit == null) return false;
+            return true;
+        }
 
         /// <summary>Resources 폴더에서 이름으로 읽는다. 없으면 null.</summary>
         public static CombatDisplayData Load() => Resources.Load<CombatDisplayData>(ResourceName);
