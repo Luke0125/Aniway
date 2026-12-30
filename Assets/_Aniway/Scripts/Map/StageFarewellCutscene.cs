@@ -163,7 +163,7 @@ namespace AniWay
             _firstWalk = toThreshold / _walkSpeed;
             _lastWalk = Vector2.Distance(_threshold, _beyond) / _walkSpeed;
             _arriveAt = new float[_survivors.Count];
-            _giftAt = _returning ? GreetAt + _leaving.Art.LapSeconds + Length(_leaving.Art.Greeting) - GiftLead : DissolveAt + GatherAfter;
+            _giftAt = _returning ? GreetAt + _leaving.Art.LapSeconds + _leaving.GreetingSeconds - GiftLead : DissolveAt + GatherAfter;
             float flightAt = _returning ? _giftAt + GiftRise : DissolveAt + SplitAfter;
             for (int i = 0; i < _arriveAt.Length; i++)
                 _arriveAt[i] = flightAt + i * SecondGift + (_returning ? GiftFlight : DevourFlight);
@@ -264,22 +264,10 @@ namespace AniWay
             _door.color = light;
         }
 
-        // 인사 그림을 차례로 보인다. 끝나면 until까지 마지막 그림으로 있는다
         private void Greet(FarewellActor actor, float startAt, float now, float until)
         {
-            FarewellSceneData.Step[] steps = actor.Art.Greeting;
-            if (steps.Length == 0 || now >= until) return;
-            float at = startAt;
-            for (int i = 0; i < steps.Length; i++)
-            {
-                if (now < at + steps[i].Seconds || i == steps.Length - 1)
-                {
-                    actor.Pose(actor.Art.Greet, steps[i].Frame);
-                    if (steps[i].Thump != 0f && Passed(at)) Thump(actor, steps[i].Thump);
-                    return;
-                }
-                at += steps[i].Seconds;
-            }
+            float thump = actor.Greet(startAt, _before, now, until);
+            if (thump != 0f) Thump(actor, thump);
         }
 
         private void RunAroundFriends(float progress, float seconds)
@@ -355,7 +343,7 @@ namespace AniWay
 
             // 남은 자국은 빛이 떠난 뒤에도 잠시 빛나다가, 고개를 숙이는 동안 꺼진다
             float traced = dissolving - 5f * DissolveFrame;
-            Show(_trace, _light.Trace, traced <= 0f ? -1 : Mathf.Max(0, (int)((now - _bowAt - 0.45f) / 0.18f)));
+            FarewellSceneData.Show(_trace, _light.Trace, traced <= 0f ? -1 : Mathf.Max(0, (int)((now - _bowAt - 0.45f) / 0.18f)));
             Color trace = Color.white;
             trace.a = Ease(traced / 0.4f);
             _trace.color = trace;
@@ -368,7 +356,7 @@ namespace AniWay
                 else if (since > -OpenMouth && since < 0.06f) friend.Pose(friend.Art.Eat, 0);
                 else if (since >= 0.06f && since < Swallow) friend.Pose(friend.Art.Eat, 1);
                 else if (since >= Swallow && since < Swallow + HeadUp) friend.Pose(friend.Art.Eat, 2);
-                Show(_auras[i], _light.Aura, since < 0.12f ? -1 : (int)((since - 0.12f) / 0.1f));
+                FarewellSceneData.Show(_auras[i], _light.Aura, since < 0.12f ? -1 : (int)((since - 0.12f) / 0.1f));
                 _auras[i].transform.position = friend.Ground;
                 Color white = Color.white;
                 white.a = since < 0f ? 0f : 0.85f * (1f - Ease((since - 0.05f) / 0.2f)) * GameSettings.FlashStrength;
@@ -387,7 +375,7 @@ namespace AniWay
                 FarewellActor friend = _survivors[i];
                 float since = now - _arriveAt[i];
                 bool flying = now >= _giftAt && since < 0f;
-                Show(_lights[i], _light.Light, flying ? (int)((now - _giftAt) * 12f) : -1, true);
+                FarewellSceneData.Show(_lights[i], _light.Light, flying ? (int)((now - _giftAt) * 12f) : -1, true);
                 if (flying)
                 {
                     Vector2 at = LightAt(now, 1f + since / flight, friend);
@@ -397,7 +385,7 @@ namespace AniWay
                             new Vector2(Between(-0.15f, 0.15f), Between(-0.1f, 0.25f)), 0.5f, Between(0.25f, 0.5f), _random.Next(1, 3), Pick(), true);
                 }
 
-                Show(_rings[i], _light.Arrive, since < 0f ? -1 : (int)(since / 0.07f));
+                FarewellSceneData.Show(_rings[i], _light.Arrive, since < 0f ? -1 : (int)(since / 0.07f));
                 _rings[i].transform.position = friend.Ground;
                 if (since < 0f) continue;
                 friend.Crown = _crownAfter;
@@ -495,21 +483,6 @@ namespace AniWay
             var views = new SpriteRenderer[_survivors.Count];
             for (int i = 0; i < views.Length; i++) views[i] = View(name, order);
             return views;
-        }
-
-        // index가 0보다 작거나(아직) 그림 수를 넘으면(끝) 숨긴다. loop면 되풀이한다
-        private static void Show(SpriteRenderer view, Sprite[] frames, int index, bool loop = false)
-        {
-            if (loop && index >= 0 && frames.Length > 0) index %= frames.Length;
-            view.enabled = index >= 0 && index < frames.Length;
-            if (view.enabled) view.sprite = frames[index];
-        }
-
-        private static float Length(FarewellSceneData.Step[] steps)
-        {
-            float seconds = 0f;
-            foreach (FarewellSceneData.Step step in steps) seconds += step.Seconds;
-            return seconds;
         }
 
         private static float Ease(float t) => TitleCard.Ease(t);

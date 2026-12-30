@@ -69,6 +69,36 @@ namespace AniWay
         /// <summary>이번 프레임에 보일 동작의 그림. 부르지 않은 프레임에는 애니메이션의 그림이 보인다.</summary>
         internal void Pose(Sprite[] frames, int index) => _pose = FarewellSceneData.Frame(frames, index);
 
+        /// <summary>제 인사 한 번에 걸리는 시간(초).</summary>
+        internal float GreetingSeconds
+        {
+            get
+            {
+                float seconds = 0f;
+                foreach (FarewellSceneData.Step step in Art.Greeting) seconds += step.Seconds;
+                return seconds;
+            }
+        }
+
+        /// <summary>startAt에 시작한 인사의 그림을 차례로 보인다. 끝나면 until까지 마지막 그림으로 있는다.
+        /// 지난 프레임(before)과 지금(now) 사이에 발을 굴렀으면 그 자리(두 발 사이에서 잰 픽셀)를, 아니면 0을 돌려준다.</summary>
+        internal float Greet(float startAt, float before, float now, float until)
+        {
+            FarewellSceneData.Step[] steps = Art.Greeting;
+            if (now < startAt || now >= until) return 0f;
+            float at = startAt;
+            for (int i = 0; i < steps.Length; i++)
+            {
+                if (now < at + steps[i].Seconds || i == steps.Length - 1)
+                {
+                    Pose(Art.Greet, steps[i].Frame);
+                    return before < at ? steps[i].Thump : 0f;
+                }
+                at += steps[i].Seconds;
+            }
+            return 0f;
+        }
+
         /// <summary>제자리에 선다(0) 또는 그 빠르기(m/s)로 걷는 그림을 보인다. 발놀림은 게임에서의 이동속도에 맞춘다.</summary>
         internal void Walk(float speed)
         {

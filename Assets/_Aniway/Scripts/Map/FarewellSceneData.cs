@@ -113,5 +113,13 @@ namespace AniWay
         /// <summary>frames의 index번째 그림. 넘치면 마지막 그림, 비어 있으면 null.</summary>
         internal static Sprite Frame(Sprite[] frames, int index) =>
             frames != null && frames.Length > 0 ? frames[Mathf.Clamp(index, 0, frames.Length - 1)] : null;
+
+        /// <summary>frames의 index번째 그림을 보인다. 0보다 작거나(아직) 그림 수를 넘으면(끝) 숨긴다. loop면 되풀이한다.</summary>
+        internal static void Show(SpriteRenderer view, Sprite[] frames, int index, bool loop = false)
+        {
+            if (loop && index >= 0 && frames.Length > 0) index %= frames.Length;
+            view.enabled = index >= 0 && index < frames.Length;
+            if (view.enabled) view.sprite = frames[index];
+        }
     }
 }

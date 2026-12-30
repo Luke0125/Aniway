@@ -113,6 +113,12 @@ namespace AniWay
             _flow.SkipRoundForDeveloper();
         }
 
+        private void PreviewEnding(int seeds)
+        {
+            Close();
+            _flow.PreviewEndingForDeveloper(seeds);
+        }
+
         private void RestoreParty()
         {
             _party.HealSurvivingAnimals(int.MaxValue);
@@ -244,7 +250,7 @@ namespace AniWay
             Image dim = Box(root.transform, "Backdrop", Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, .65f));
             dim.rectTransform.anchorMin = Vector2.zero;
             dim.rectTransform.anchorMax = Vector2.one;
-            RectTransform panel = Box(dim.transform, "Panel", Vector2.zero, new Vector2(1100f, 820f),
+            RectTransform panel = Box(dim.transform, "Panel", Vector2.zero, new Vector2(1100f, 900f),
                 new Color(.08f, .11f, .16f)).rectTransform;
 
             Text(panel, "개발자 모드 · F11", 371f, 56f, 42f);
@@ -274,10 +280,13 @@ namespace AniWay
             _weakenBoss = AddButton(panel, "보스 약화", -250f, -226f, () => DamageBoss(false));
             _finishPillar = AddButton(panel, "기둥 하나 정화", 0f, -226f, () => { _boss.Pillars.CompleteNext(); Refresh(); });
             _finishBoss = AddButton(panel, "약화된 보스 처치", 250f, -226f, () => DamageBoss(true));
-            _resetAchievements = AddButton(panel, "업적 기록 지우기", -260f, -332f, ResetAchievements);
-            AddButton(panel, "닫기 · F11", 0f, -332f, Close);
+            AddButton(panel, "결말 · 새로 지은 집", -250f, -308f, () => PreviewEnding(0));
+            AddButton(panel, "결말 · 함께 사는 집", 0f, -308f, () => PreviewEnding(2));
+            AddButton(panel, "결말 · 되찾은 집", 250f, -308f, () => PreviewEnding(3));
+            _resetAchievements = AddButton(panel, "업적 기록 지우기", -260f, -396f, ResetAchievements);
+            AddButton(panel, "닫기 · F11", 0f, -396f, Close);
             _buffPicker = new StageDeveloperBuffPicker(this, panel, _body.GetComponent<PlayerBuffs>());
-            AddButton(panel, "버프 직접 선택", 260f, -332f, _buffPicker.Open).interactable = _buffPicker.HasCandidates;
+            AddButton(panel, "버프 직접 선택", 260f, -396f, _buffPicker.Open).interactable = _buffPicker.HasCandidates;
         }
 
         private void ResetAchievements()

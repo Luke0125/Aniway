@@ -28,6 +28,8 @@ namespace AniWay
         private PlayerPartyController _party;
         private PlayerFarewellController _farewell;
         private StageFarewellCutscene _farewellCutscene;
+        private StageEndingCutscene _ending;
+        private System.Action<bool> _showResult;
         private BossEntranceScene _bossEntrance;
         private int _cameraRoom = -1;
         private int _warningRoom = -1;   // 공격 예고를 이 방의 바닥 안에만 그린다
@@ -54,6 +56,7 @@ namespace AniWay
         private bool _swampTipShown;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         private int _developerDestination;
+        private bool _previewsEnding;
 #endif
         public int CurrentRoomIndex => _roomIndex;
         public int StageNumber => _roomIndex / RoomsPerStage + 1;
@@ -67,6 +70,8 @@ namespace AniWay
         internal int ClearedRooms { get; private set; }
         internal bool DeveloperUsed => _achievements != null && _achievements.DeveloperUsed;
         internal bool IsShowingBoss => _bossEntrance != null;
+        /// <summary>결말 장면에서 빛이 친구에게 닿는 순간과 집이 깨어나는 순간(소리용).</summary>
+        internal event System.Action<StageEndingCutscene.Moment> EndingReached;
         public string StageName => StageNames[StageNumber - 1];
         public BossRoom CurrentStageBoss => BossRoomAt(StageNumber).Boss;
         public bool? Outcome(int stage)
@@ -136,6 +141,7 @@ namespace AniWay
             }
             _farewell.Completed += OnFarewellCompleted;
             _farewell.PlayPresentation = PlayFarewell;
+            if (_result != null) _result.PlayEnding = PlayEnding;
         }
 
         private void OnDisable()
@@ -153,6 +159,8 @@ namespace AniWay
                 if (waves != null) waves.OnRoomCleared.RemoveListener(cleared);
             _battleRooms.Clear();
             _rewardRoom = -1;
+            if (_result != null) _result.PlayEnding = null;
+            EndEnding();
             if (_farewell == null) return;
             _farewell.PlayPresentation = null;
             EndFarewell();
@@ -208,6 +216,67 @@ namespace AniWay
                 if (Outcome(stage) == true) seeds++;
             _achievements.Finish(seeds, _result.ElapsedSeconds);
             _result.Open(seeds);
+        }
+
+        // 결말 장면을 차립니다. 화면이 검을 때 결과 창(StageRunResult)이 부릅니다. 거짓이면 장면 없이 결과 창이 바로 열립니다.
+        private bool PlayEnding(int seeds, System.Action<bool> showResult)
+        {
+            if (_camera == null || !_result.TryGetComponent(out Canvas window)) return false;
+            var purified = new bool[StageCount];
+            for (int i = 0; i < StageCount; i++) purified[i] = Outcome(i + 1) == true;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (_previewsEnding)
+                for (int i = 0; i < StageCount; i++) purified[i] = i < seeds;
+#endif
+            _showResult = showResult;
+            _ending = StageEndingCutscene.Create(seeds, _party, PartedAnimals(), purified, _camera, window, () => ShowRunResult(true));
+            if (_ending == null) return false;
+            _ending.Reached += moment => EndingReached?.Invoke(moment);
+            _achievements.HoldToasts = true;
+            return true;
+        }
+
+        // 결말에서 다시 만날 동물: 작별한 차례대로. 평소에는 이 둘이 전부입니다.
+        // 개발자 창으로 건너뛰어 아직 작별하지 않은 동물이 남았으면, 먼저 집에 가 있는 것으로 칩니다.
+        private List<PlayerFarewellRecord> PartedAnimals()
+        {
+            var parted = new List<PlayerFarewellRecord>(_farewell.History);
+            for (int slot = 0; slot < 3; slot++)
+            {
+                PlayerAnimalState animal = _party.GetState(slot);
+                if (animal == null || slot == _party.CurrentSlotIndex || parted.Exists(record => record.SlotIndex == slot)) continue;
+                var method = PlayerAnimalStatus.Returned;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if (_previewsEnding && parted.Count == 0) method = PlayerAnimalStatus.Consumed;   // 미리 보기에서는 두 모습을 다 보여 줍니다
+#endif
+                parted.Add(new PlayerFarewellRecord(parted.Count + 1, slot, animal.Data.AnimalId, method));
+            }
+            return parted;
+        }
+
+        // 장면이 도중에 망가져도 결과 창은 열립니다. 이야기가 끝난 뒤에도 장면은 결과 창 뒤에서 계속 움직입니다.
+        private void TickEnding()
+        {
+            try { _ending.Tick(); }
+            catch (System.Exception error)
+            {
+                Debug.LogException(error, this);
+                EndEnding();
+                ShowRunResult(false);
+            }
+        }
+
+        private void ShowRunResult(bool overScene)
+        {
+            _achievements.HoldToasts = false;
+            _showResult?.Invoke(overScene);
+        }
+
+        private void EndEnding()
+        {
+            if (_ending == null) return;
+            _ending.Dispose();
+            _ending = null;
         }
 
         // 무한 모드에서는 전투 방을 비울 때마다 버프를 하나 고릅니다. 창은 잠시 뒤(RoomRewardDelay)에 엽니다.
@@ -336,6 +405,15 @@ namespace AniWay
             if (CanSkipRoundForDeveloper) _developerDestination = StageCount + 1;
         }
 
+        // 지금 동물 그대로 결말을 바로 봅니다. 보스의 자리는 씨앗 수만큼 앞에서부터 정화한 것으로 그립니다. 기록과 업적은 남지 않습니다.
+        internal void PreviewEndingForDeveloper(int seeds)
+        {
+            if (SceneFader.IsBusy || Time.timeScale <= 0f || !_party.IsReady || _party.IsGameOver || IsRunComplete) return;
+            IsRunComplete = true;
+            _previewsEnding = true;
+            _result.Open(seeds);
+        }
+
         internal void MovePlayerForDeveloper(StageLabRoom room)
         {
             _player.GetComponent<PlayerMovement>().CancelCurrentMotion();
@@ -398,6 +476,11 @@ namespace AniWay
 
         private void LateUpdate()
         {
+            if (_ending != null)
+            {
+                TickEnding();
+                return;
+            }
             if (_farewellCutscene != null)
             {
                 if (_farewell.IsPresenting && _farewellCutscene.Tick()) return;

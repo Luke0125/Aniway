@@ -5,7 +5,7 @@ using UnityEngine.Video;
 
 namespace AniWay
 {
-    /// <summary>메뉴 AniWay → 컷씬 데이터 만들기: 영상 4개의 가져오기 설정을 맞추고, CutsceneData 에셋을 만들어(있으면 그것을 쓴다) 영상·음량·엔딩 글자·글꼴을 채운다.
+    /// <summary>메뉴 AniWay → 컷씬 데이터 만들기: 영상의 가져오기 설정을 맞추고, CutsceneData 에셋을 만들어(있으면 그것을 쓴다) 영상·음량·글자·글꼴을 채운다.
     /// 다시 눌러도 같은 경로의 같은 에셋이라 GUID가 그대로이고, Inspector에서 바꾼 음량·글자는 건드리지 않는다(비어 있는 칸만 채운다).</summary>
     public static class CutsceneDataBuilder
     {
@@ -13,13 +13,10 @@ namespace AniWay
         const string DataFolder = "Assets/_Aniway/ScriptableObjects/Cutscene/Resources";
         const string FontPath = "Assets/_Aniway/UI/Fonts/UI_Main.asset";
 
-        // 이름 · 음량(시험값 — 측정한 소리 크기를 가장 작은 엔딩3에 맞춤: 오프닝 −10.5dB, 엔딩1 −4.5dB, 엔딩2 −2.2dB) · 멈출 시각(잰 값 — 그 뒤는 검은 화면) · 제목 · 한 줄
+        // 이름 · 음량(시험값) · 멈출 시각(잰 값 — 그 뒤는 검은 화면) · 제목 · 한 줄
         static readonly (string id, float volume, float stopAt, string title, string line)[] Defaults =
         {
             ("Opening", 0.30f, 9.6f, "", ""),
-            ("Ending_NewHome", 0.60f, 9.7f, "새로 지은 집", "실험이 남긴 힘으로, 변해 버린 땅에 새 집을 지었다."),
-            ("Ending_Together", 0.78f, 9.4f, "함께 사는 집", "되살아난 땅과 변한 땅 사이에서, 함께 살아가기로 했다."),
-            ("Ending_Reclaimed", 1.00f, 9.8f, "되찾은 집", "숲은 실험 전 모습을 되찾았다. 동료에게 받은 힘은 숲에 돌려주고."),
         };
 
         [MenuItem("AniWay/컷씬 데이터 만들기")]

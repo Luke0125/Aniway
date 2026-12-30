@@ -6,6 +6,11 @@ namespace AniWay
 {
     public sealed class StageRunResult : MonoBehaviour
     {
+        private const float AppearSeconds = 0.35f;   // 결말 장면 위로 창이 나타나는 시간
+        private const float PanelDrop = -35f;        // 그때 '함께했던 동물' 칸의 아래를 카드의 기록 칸 아래에 맞춘다
+        private const float CardLeft = 40f;          // 결말 장면이 뒤에 보일 때 카드를 이만큼 띄워 왼쪽에 붙인다(오른쪽의 집과 동물을 비워 둔다)
+        private const float PaintedDim = 0.7f, PaintedShade = 0.32f, SceneShade = 0.12f;
+
         [SerializeField] private PlayerInputReader _input;
         [SerializeField] private GameObject _panel;
         [SerializeField] private Button _title;
@@ -19,6 +24,8 @@ namespace AniWay
         private RectTransform _farewellPanel;
         private int _killed, _purified;
         private bool _open;
+        private bool _overScene;                     // 뒤에 결말 장면이 살아 움직이고 있다
+        private CanvasGroup _appearing;
         private float _previousTimeScale;
         private TMP_Text _endingTitle, _endingDescription, _endingLegacy;
 
@@ -33,6 +40,10 @@ namespace AniWay
         internal float? ElapsedSeconds => _progress != null ? _progress.ElapsedSeconds : null;
         internal int Killed => _killed;
         internal int Purified => _purified;
+
+        /// <summary>씨앗 수에 맞는 결말 장면을 차리고, 이야기가 끝나면 받은 함수로 결과 창을 연다
+        /// (참 = 장면을 뒤에 두고, 거짓 = 그림 배경으로). 차리지 못하면 거짓을 돌려준다. StageLabFlow가 넣는다.</summary>
+        internal System.Func<int, System.Action<bool>, bool> PlayEnding { get; set; }
 
         private void Awake()
         {
@@ -65,19 +76,23 @@ namespace AniWay
             _previousTimeScale = Time.timeScale;
             _input.SetGameplayBlocked(this, true);
             Time.timeScale = 0f;
-            // 결과 화면을 밑에 켜 두고 그 위에 씨앗 수에 맞는 엔딩 영상을 튼다 → 영상이 옅어지면 결과 화면이 드러난다
-            SceneFader.Switch(() => { ShowResult(seeds); CutscenePlayer.Play(CutsceneData.EndingFor(seeds), null); });
+            // 화면이 검은 동안 결말 장면을 차린다. 장면이 없으면 그림 배경의 결과 창이 바로 나온다
+            SceneFader.Switch(() =>
+            {
+                if (PlayEnding == null || !PlayEnding(seeds, overScene => ShowResult(seeds, overScene))) ShowResult(seeds, false);
+            });
         }
 
-        private void ShowResult(int seeds)
+        private void ShowResult(int seeds, bool overScene)
         {
+            _overScene = overScene;
             int ending = seeds == 0 ? 0 : seeds == 3 ? 2 : 1;
             if (_endingCard != null)
             {
                 _endingCard.sprite = _endingCards[ending];
                 UpdateEndingCopy(ending);
                 _endingBackground.sprite = _endingBackgrounds[ending];
-                _endingBackground.enabled = _endingBackground.sprite != null;
+                _endingBackground.enabled = !overScene && _endingBackground.sprite != null;
                 if (_endingBackground.enabled && _endingBackground.TryGetComponent(out AspectRatioFitter fitter))
                     fitter.aspectRatio = _endingBackground.sprite.rect.width / _endingBackground.sprite.rect.height;
                 int consumed = 0, returned = 0;
@@ -95,7 +110,20 @@ namespace AniWay
                 _records[4].text = _purified.ToString();
             }
             ShowFarewellPanel();
+            Dim(_panel, overScene ? 0f : PaintedDim);
+            Transform shade = _panel.transform.Find("EndingShade");
+            if (shade != null) Dim(shade.gameObject, overScene ? SceneShade : PaintedShade);
+            if (_appearing == null && !_panel.TryGetComponent(out _appearing)) _appearing = _panel.AddComponent<CanvasGroup>();
+            _appearing.alpha = overScene ? 0f : 1f;
             _panel.SetActive(true);
+        }
+
+        private static void Dim(GameObject cover, float alpha)
+        {
+            if (!cover.TryGetComponent(out Image image)) return;
+            Color color = image.color;
+            color.a = alpha;
+            image.color = color;
         }
 
         private void UpdateEndingCopy(int ending)
@@ -152,7 +180,7 @@ namespace AniWay
             if (_endingCard == null) return;
             RectTransform card = _endingCard.rectTransform;
             card.anchorMin = card.anchorMax = card.pivot = Vector2.one * .5f;
-            card.anchoredPosition = Vector2.zero;
+            PlaceCard();
             if (_farewellPanel != null)
             {
                 _farewellPanel.gameObject.SetActive(false);
@@ -168,7 +196,7 @@ namespace AniWay
             _farewellPanel = panel.rectTransform;
             _farewellPanel.anchorMin = _farewellPanel.anchorMax = new Vector2(1f, .5f);
             _farewellPanel.pivot = new Vector2(0f, .5f);
-            _farewellPanel.anchoredPosition = new Vector2(24f, 0f);
+            _farewellPanel.anchoredPosition = new Vector2(24f, _overScene ? PanelDrop : 0f);
             panel.sprite = Resources.Load<Sprite>("FarewellResultFrame");
             if (panel.sprite != null)
             {
@@ -186,8 +214,9 @@ namespace AniWay
                 bool returned = entry.Method == PlayerAnimalStatus.Returned;
                 Color accent = returned ? new Color(.57f, .89f, .72f) : new Color(1f, .64f, .50f);
                 float y = _farewellPanel.sizeDelta.y * .5f - 66f - rowHeight * (index++ + .5f);
-                var row = AddImage(_farewellPanel, "Farewell entry", new Color(.14f, .099f, .09f),
-                    new Vector2(282f, 164f), new Vector2(0f, y)).rectTransform;
+                // 칸에 바탕을 깔면 틀의 아래쪽 모서리 무늬를 가린다
+                var row = (RectTransform)new GameObject("Farewell entry", typeof(RectTransform)).transform;
+                Place(row, _farewellPanel, new Vector2(282f, 164f), new Vector2(0f, y));
                 AddImage(row, "Method accent", accent, new Vector2(3f, 136f), new Vector2(-132f, 0f));
                 Sprite portrait = data != null ? data.Portrait ?? data.SelectionPortrait : null;
                 if (portrait != null) AddFace(row, entry.AnimalId, portrait, accent);
@@ -202,7 +231,21 @@ namespace AniWay
 
         private void LateUpdate()
         {
-            if (_open && _farewellPanel != null) FitFarewellPanel();
+            if (!_open) return;
+            if (_appearing != null && _appearing.alpha < 1f)
+                _appearing.alpha = Mathf.MoveTowards(_appearing.alpha, 1f, Time.unscaledDeltaTime / AppearSeconds);
+            if (_endingCard == null) return;
+            PlaceCard();
+            if (_farewellPanel != null) FitFarewellPanel();
+        }
+
+        // 그림 배경이면 가운데, 결말 장면이 뒤에 있으면 왼쪽
+        private void PlaceCard()
+        {
+            RectTransform card = _endingCard.rectTransform;
+            float x = _overScene && card.parent is RectTransform overlay
+                ? Mathf.Min(0f, CardLeft + (card.rect.width - overlay.rect.width) * .5f) : 0f;
+            card.anchoredPosition = new Vector2(x, 0f);
         }
 
         private void FitFarewellPanel()
@@ -210,7 +253,7 @@ namespace AniWay
             RectTransform card = _endingCard.rectTransform;
             if (!(card.parent is RectTransform overlay)) return;
             float maxRight = overlay.rect.width * .5f - 12f;
-            float space = maxRight - card.rect.width * .5f - 24f;
+            float space = maxRight - card.anchoredPosition.x - card.rect.width * .5f - 24f;
             _farewellPanel.localScale = Vector3.one * Mathf.Clamp01(space / _farewellPanel.rect.width);
         }
 

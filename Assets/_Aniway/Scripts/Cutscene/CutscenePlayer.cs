@@ -6,12 +6,12 @@ using UnityEngine.Video;
 
 namespace AniWay
 {
-    /// <summary>컷씬 재생기: 오프닝·엔딩(나중에 스테이지 사이 컷씬도)을 같은 방법으로 튼다. 처음 부를 때 스스로 생겨 씬이 바뀌어도 남는다(씬·프리팹은 그대로).
+    /// <summary>컷씬 재생기: 오프닝 영상(나중에 스테이지 사이 컷씬도)을 튼다. 결말은 영상이 아니라 게임 속 장면이다(StageEndingCutscene). 처음 부를 때 스스로 생겨 씬이 바뀌어도 남는다(씬·프리팹은 그대로).
     /// 흐름: 미리 읽기(검정) → 재생(소리는 배경음 그룹 × 영상 음량) → 멈출 시각(StopAt)에 영상을 멈춰 그 장면을 남김(그 뒤 검은 부분은 안 튼다)
     /// → 제목이 있으면 멈추기 TitleLead초 전부터 제목·한 줄(아래쪽 어두운 띠와 함께), 멈춘 장면에 TitleHold초 → 옅어지며 닫고 onDone.
     /// 건너뛰기: 시작하고 SkipDelay초 뒤에 '새로 누른' Space·Enter·클릭만 받는다 → 게임 시작 클릭이나 마지막 방에서 누르던 키로 바로 넘어가지 않는다.
     /// 재생 중(IsPlaying)에는 배경 음악이 멈추고(MusicPlayer) 업적 알림이 미뤄지며(AchievementUi), 키보드가 밑 화면 버튼을 누르지 않게 UI 키 이동을 끈다.
-    /// 시간(timeScale)과 상관없이 돈다 — 엔딩은 시간이 멈춘 채 튼다(플레이 시간이 안 늘어난다).</summary>
+    /// 시간(timeScale)과 상관없이 돈다 → 게임 시간이 멈춘 동안에도 틀 수 있다.</summary>
     public sealed class CutscenePlayer : MonoBehaviour
     {
         enum Phase { Preparing, Playing, Holding, Closing }

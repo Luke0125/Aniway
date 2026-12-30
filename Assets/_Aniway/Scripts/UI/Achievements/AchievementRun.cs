@@ -61,7 +61,9 @@ namespace AniWay
 
         internal void EnableDeveloperMode() => _developerUsed = true;
         internal bool DeveloperUsed => _developerUsed;
-        internal bool CanShowToast => (_farewell == null || !_farewell.IsSelecting) &&
+        /// <summary>결말 장면이 나오는 동안에는 알림을 미뤘다가 결과 창에서 보인다.</summary>
+        internal bool HoldToasts { get; set; }
+        internal bool CanShowToast => !HoldToasts && (_farewell == null || !_farewell.IsSelecting) &&
             (!TryGetComponent(out PlayerBuffs buffs) || !buffs.IsChoosing);
 
         void Award(AchievementId id, int value = 1, int bit = 0)

@@ -12,12 +12,11 @@ namespace AniWay
     {
         public const string ResourceName = "CutsceneData";
         public const string Opening = "Opening";
-        static readonly string[] Endings = { "Ending_NewHome", "Ending_Together", "Ending_Reclaimed" };
 
         [System.Serializable]
         public class Entry
         {
-            [Tooltip("코드가 찾는 이름(Opening, Ending_NewHome …)")]
+            [Tooltip("코드가 찾는 이름(Opening …)")]
             public string Id;
             public VideoClip Clip;
             [Tooltip("이 영상 소리 크기(0~1, 시험값). 영상마다 원래 크기가 달라서 맞춘다. 설정의 마스터·배경음 음량이 위에 곱해진다")]
@@ -41,9 +40,6 @@ namespace AniWay
         public float TitleHold = 2f;
         [Tooltip("닫을 때 옅어지는 시간(초)")]
         public float FadeOutSeconds = 0.3f;
-
-        /// <summary>씨앗 수에 맞는 엔딩 이름: 0개 새로 지은 집 · 1~2개 함께 사는 집 · 3개 되찾은 집(결과 화면과 같은 나눔).</summary>
-        public static string EndingFor(int seeds) => Endings[seeds <= 0 ? 0 : seeds >= 3 ? 2 : 1];
 
         public Entry Find(string id)
         {

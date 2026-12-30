@@ -38,6 +38,12 @@ namespace AniWay
             _weakened.Clear();
             _seen.Clear();
             _flow = FindAnyObjectByType<StageLabFlow>();
+            if (_flow != null)
+            {
+                StageLabFlow flow = _flow;
+                flow.EndingReached += OnEnding;
+                UndoLater(() => flow.EndingReached -= OnEnding);
+            }
             _health = player != null ? player.GetComponent<PlayerHealth>() : null;
             _nextHeartbeat = 0f;
             _stage = 0;
@@ -76,6 +82,10 @@ namespace AniWay
             if (enemy.GetComponent<GuardDroneVisual>() != null) PlayAt(Data.Explosion, at);
             else PlayAt(purified ? Data.Purified : Data.EnemyDie, at);
         }
+
+        // 결말: 빛이 친구에게 닿으면 축복 소리, 집이 깨어나면 귀향 소리
+        void OnEnding(StageEndingCutscene.Moment moment) =>
+            Play(moment == StageEndingCutscene.Moment.Awakening ? Data.Homecoming : Data.Blessing);
 
         void OnTelegraph(AttackTelegraph telegraph) => PlayAt(Data.Telegraph, telegraph.transform.position);
 

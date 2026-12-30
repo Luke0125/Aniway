@@ -122,7 +122,8 @@ namespace AniWay
             rect.sizeDelta = size;
         }
 
-        private static T Cover<T>(T graphic, Transform root) where T : Graphic
+        /// <summary>화면 전체를 덮게 늘린다. 클릭은 받지 않는다.</summary>
+        internal static T Cover<T>(T graphic, Transform root) where T : Graphic
         {
             RectTransform rect = graphic.rectTransform;
             rect.SetParent(root, false);
@@ -133,8 +134,8 @@ namespace AniWay
             return graphic;
         }
 
-        // 가운데는 비고 화면 가장자리로 갈수록 어두워진다
-        private static Texture2D Shade()
+        /// <summary>가운데는 비고 화면 가장자리로 갈수록 어두워지는 그림. 쓴 쪽이 치울 때 없앤다.</summary>
+        internal static Texture2D Shade()
         {
             const int width = 64, height = 36;
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
