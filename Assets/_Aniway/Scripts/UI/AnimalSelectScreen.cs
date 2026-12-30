@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace AniWay
 {
     /// <summary>동물 선택 화면(SFR-001). 카드를 누른 순서가 번호키 1·2·3이 된다. 고른 카드를 다시 누르면 빠지고 번호를 다시 매긴다.
-    /// 3마리를 다 고르면 나머지 카드는 같은 자리에서 오염된 모습으로 바뀐다. 카드 아래에서 기본 모드와 무한 모드를 고른다(RunModeTabs).
+    /// 3마리를 다 고르면 나머지 카드는 같은 자리에서 오염된 모습으로 바뀐다. 모드는 타이틀에서 이미 골랐고, 무한 모드면 고른 수 앞에 적는다.
     /// 규칙은 PartySelection이 정하고, 이 화면은 보여 주기만 한다.</summary>
     public class AnimalSelectScreen : MonoBehaviour
     {
@@ -47,7 +47,6 @@ namespace AniWay
             _randomButton.onClick.AddListener(PickRandom);
             _backButton.onClick.AddListener(Back);
             _departButton.onClick.AddListener(Depart);
-            RunModeTabs.Attach(transform, _randomButton, _selectionCount);
         }
 
         // 화면에 들어올 때마다 처음부터 고른다
@@ -90,7 +89,7 @@ namespace AniWay
                 _cards[i].SetCorrupted(_animals[i], _palette, i + 1, _selection.IsFull && order == 0, _fieldGuide);
             }
             if (_selectionCount != null)
-                _selectionCount.text = $"{_selection.Picked.Count} / {RunSetup.PartySize} · " +
+                _selectionCount.text = (RunSetup.IsEndless ? "무한 모드 · " : "") + $"{_selection.Picked.Count} / {RunSetup.PartySize} · " +
                     (_selection.IsFull ? "고르지 않은 동물은 이번 판의 적" : "카드를 눌러 선택하세요");
             _departButton.interactable = _selection.IsFull;
         }
