@@ -369,6 +369,7 @@ Intro(1.6초 무적) → Move → Telegraph → Attack → Recover → Move …
 동물 선택에서 안 고른 3종의 적 버전이 전투 방에 나온다(SFR-001·019). `EnemyRoster`는 동물 데이터 → 적 프리팹 6줄 표다.
 - `RoomWaves`는 `Awake`에서 `RunSetup`(공용 약속, `Common/RunSetup.cs`)에 선택이 있으면 이 표로 `Foes`를 바꾼다. 웨이브마다 `Foes`를 읽으므로 그다음은 원래 흐름 그대로다.
 - 선택이 없으면(씬을 바로 플레이) Inspector의 `Foes`를 쓴다. 표에 없는 동물이 있으면 Console에 오류를 남기고 Inspector 값을 쓴다.
+- 저장한 판을 이어 하면 이미 비운 방은 `RoomWaves.ContinueCleared`, 이미 넘은 보스 방은 `BossRoom.ContinueHandled`가 끝난 상태로 만든다. 적도 보스도 나오지 않고 시작·끝 알림도 보내지 않는다(12/30).
 - 동물 선택 화면은 `docs/ui/`에 있다.
 
 ## 14. 보스 연출 — `Boss/BossFeedback.cs`·`Fx/` (11/7)
