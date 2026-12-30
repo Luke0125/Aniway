@@ -213,7 +213,7 @@ namespace AniWay
             int seconds = Mathf.FloorToInt(_progress != null ? _progress.ElapsedSeconds : 0f);
             _status.text = $"{room.DisplayName}   잡몹 {mobs}{boss}   플레이 {seconds / 60:00}:{seconds % 60:00}\n" +
                 $"{animal.Data.DisplayName}   HP {animal.Hp}/{animal.MaxHp}   포만감 {animal.Satiety:0}/{animal.MaximumSatiety:0}\n" +
-                $"대시 {_dash.CooldownRemaining:0.0}초   스킬 {_skills.CooldownRemaining:0.0}초   시험 무적 {(_protection.DeveloperInvulnerable ? "켜짐" : "꺼짐")}";
+                $"대시 {_dash.CooldownRemaining:0.0}초   스킬 {_skills.CooldownRemaining:0.0}초   시험 무적 {(_protection.DeveloperInvulnerable ? "켜짐" : "꺼짐")}   판 시드 {RunSeed.Value}";
         }
 
         private void BuildView()

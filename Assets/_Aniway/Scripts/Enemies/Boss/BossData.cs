@@ -45,7 +45,7 @@ namespace AniWay
         public float FarDistance = 7f;
         [Tooltip("그때 비중에 곱하는 값")]
         public float PreferMultiplier = 2f;
-        [Tooltip("같은 값이면 같은 순서로 패턴을 고른다(버그 재현용)")]
+        [Tooltip("이 보스만의 번호. 이번 판의 시드(RunSeed)와 섞어 패턴의 순서를 뽑는다")]
         public int Seed = 1;
 
         [Header("35% 전환과 격앙")]

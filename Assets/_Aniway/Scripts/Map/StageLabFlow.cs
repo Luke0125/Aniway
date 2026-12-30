@@ -19,6 +19,8 @@ namespace AniWay
         [SerializeField] private StageRunResult _result;
         [SerializeField] private Sprite _exitGuideArrow;
         [SerializeField] private Sprite _exitGuideFirefly;
+        [Tooltip("0이면 판마다 새로 뽑습니다. Console에 적힌 '이번 판의 시드'를 넣으면 같은 판(적 구성, 보스의 공격 순서, 버프 후보)이 다시 나옵니다. 버그를 확인한 뒤에는 0으로 되돌려 주세요.")]
+        [SerializeField, Min(0)] private int _fixedSeed;
 
         private PlayerPartyController _party;
         private PlayerFarewellController _farewell;
@@ -61,6 +63,8 @@ namespace AniWay
 
         private void Awake()
         {
+            RunSeed.Begin(_fixedSeed);
+            Debug.Log($"[판] 이번 판의 시드 {RunSeed.Value} — StageLabFlow의 Fixed Seed에 넣으면 같은 판이 다시 나옵니다.", this);
             _party = _player.GetComponent<PlayerPartyController>();
             _farewell = _player.GetComponent<PlayerFarewellController>();
             _buffs = _player.GetComponent<PlayerBuffs>();

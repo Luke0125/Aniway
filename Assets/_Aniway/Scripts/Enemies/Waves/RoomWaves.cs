@@ -8,7 +8,7 @@ namespace AniWay
     /// <summary>전투 방 하나의 웨이브 진행. 방을 덮는 트리거 상자와 같이 방 오브젝트에 붙인다.
     /// 흐름: 플레이어가 들어옴 → 방 시작 알림 → 고리 → 적이 한꺼번에 나옴 → 다음 웨이브 → 다 처리하면 방 클리어 알림.
     /// 문 잠그기·열기는 맵 담당이 두 알림을 받아서 한다. 수치는 WaveRules 에셋에 있다.
-    /// 무작위는 시드를 정한 난수 하나만 쓴다 → 같은 시드면 같은 구성이 나오고, 플레이어와 남은 적의 자리까지 같으면 같은 자리에 나온다.</summary>
+    /// 무작위는 이번 판의 시드(RunSeed)와 방 번호로 만든 난수 하나만 쓴다 → 판마다 다르고, 같은 시드면 같은 구성이 나온다. 플레이어와 남은 적의 자리까지 같으면 자리도 같다.</summary>
     [RequireComponent(typeof(BoxCollider2D))]
     public class RoomWaves : MonoBehaviour
     {
@@ -26,7 +26,7 @@ namespace AniWay
         [Tooltip("이 오브젝트의 자식들이 생성 지점 후보다. 가장 큰 웨이브의 마릿수보다 많이 둔다")]
         [SerializeField] Transform _spawnPointRoot;
         [SerializeField] SpawnRing _ringPrefab;
-        [Tooltip("같은 값이면 같은 웨이브 구성이 나온다(버그 재현용). 방마다 다른 값을 준다")]
+        [Tooltip("이 방만의 번호. 방마다 다른 값을 준다. 이번 판의 시드(RunSeed)와 섞어 웨이브 구성과 자리를 뽑는다")]
         [SerializeField] int _seed = 1;
         [Tooltip("시험용: 진행을 시각과 함께 Console에 적는다")]
         [SerializeField] bool _logToConsole;
@@ -121,7 +121,7 @@ namespace AniWay
             IsStarted = true;
             _player = other.transform;   // 교대해도 플레이어 몸은 같은 오브젝트다
             _startedAt = Time.time;
-            _rng = new System.Random(_seed);
+            _rng = RunSeed.For(_seed);
             StartCoroutine(Run());
         }
 

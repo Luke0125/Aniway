@@ -151,8 +151,8 @@ namespace AniWay
                 candidates.Add(area);
             }
 
-            // 배치만 섞고 기존 전투 랜덤 시드에는 관여하지 않습니다.
-            var random = new System.Random(roomMin.GetHashCode() ^ System.Environment.TickCount);
+            // 이번 판의 시드와 방의 자리로 난수를 따로 만들어, 전투의 난수에는 관여하지 않습니다.
+            System.Random random = RunSeed.For(roomMin.GetHashCode());
             for (int i = candidates.Count - 1; i > 0; i--)
             {
                 int j = random.Next(i + 1);

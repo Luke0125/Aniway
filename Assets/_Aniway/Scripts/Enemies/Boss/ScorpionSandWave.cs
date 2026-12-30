@@ -49,7 +49,7 @@ namespace AniWay
                 _floor = new Rect(b.min, b.size);
             }
 
-            _random = new System.Random(_boss.Settings.Seed + 137);
+            _random = RunSeed.For(_boss.Settings.Seed + 137);
             _view = ScorpionSandWaveView.Create(_boss.Room.transform, _settings);
         }
 

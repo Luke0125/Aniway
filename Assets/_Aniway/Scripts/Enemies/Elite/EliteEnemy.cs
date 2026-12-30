@@ -34,7 +34,7 @@ namespace AniWay
         // ── 웨이브 ──
 
         /// <summary>이번 웨이브에서 엘리트가 될 자리 번호들. 시드 난수로 섞어서 앞에서 eliteCount개.
-        /// 엘리트가 0마리면 난수를 쓰지 않는다 → 같은 시드의 1스테이지 구성은 예전과 똑같다.</summary>
+        /// 엘리트가 0마리면 난수를 쓰지 않는다.</summary>
         internal static List<int> PickSpots(int spotCount, int eliteCount, System.Random rng)
         {
             var spots = new List<int>();
