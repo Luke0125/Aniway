@@ -33,7 +33,7 @@ namespace AniWay
             if (!ours || !assetPath.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase)) return;
             var importer = (TextureImporter)assetImporter;
             if (!importer.importSettingsMissing && importer.spriteImportMode == SpriteImportMode.Multiple)
-                LogWarning($"[그림 가져오기] {assetPath}: 이 폴더의 그림은 한 장짜리로 바뀌어 잘라 둔 칸이 사라집니다. 여러 칸 그림은 Art 폴더에 두세요.");
+                Debug.LogWarning($"[그림 가져오기] {assetPath}: 이 폴더의 그림은 한 장짜리로 바뀌어 잘라 둔 칸이 사라집니다. 여러 칸 그림은 Art 폴더에 두세요.");
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.spritePixelsPerUnit = 100f;
