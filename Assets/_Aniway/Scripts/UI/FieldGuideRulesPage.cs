@@ -16,7 +16,7 @@ namespace AniWay
                 $"{Point("0이 되면")} 이동과 공격이 절반으로 약해지고,\n스킬을 쓸 수 없습니다.",
                 $"{Key("Player/EatFood")} {Point("음식 먹기")} — 남은 동물이 나눠 먹습니다.\n음식은 적을 처치하거나 정화하면 나옵니다.");
             PictureRule(new Vector2(971, 249), "교대", "RuleSwap",
-                $"{Key("Player/Swap1")} · {Key("Player/Swap2")} · {Key("Player/Swap3")} {Point("교대하기")} — 나오면서 둘레의 적을 때리고,\n그 직후에는 잠깐 움직이지 못합니다.",
+                $"{Key("Player/Swap1")} · {Key("Player/Swap2")} · {Key("Player/Swap3")} {Point("교대하기")} — 나온 동물이 가까운 적에게\n속성 공격을 하고, 잠깐 움직이지 못합니다.",
                 $"{Point("체력과 포만감")}은 동물마다 따로입니다.\n지친 동물은 뒤로 물리고 다른 동물로 싸우세요.",
                 $"{Point("쓰러지면")} 다른 동물이 이어서 싸웁니다.\n쓰러진 동물은 보스를 이기면 다시 일어납니다.");
             DrawFarewellRule(new Vector2(147, 619));
