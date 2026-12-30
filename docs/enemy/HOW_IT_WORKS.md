@@ -863,8 +863,8 @@ Intro(1.6초 무적) → Move → Telegraph → Attack → Recover → Move …
 - 드론처럼 그림이 없는 적은 예전처럼 0.3초 흐려진다(`Play`가 false를 돌려준다). 보스의 마지막 장면은 32장에 있다.
 
 **전투 표시(`CombatOverlay`).** 머리 위 막대, 피해 숫자, '정화 가능', 화면 가장자리 경고를 IMGUI에서 캔버스로 옮겼다. 처음 필요할 때 '[전투 표시]' 캔버스가 저절로 생긴다.
-- 정렬은 −2다. 회복 빛(−1), HUD(0), 모든 메뉴보다 아래라서 창을 가리지 않는다.
-- 부르는 쪽이 매 프레임 `LateUpdate`에서 `Frame`·`Fill`·`Number`·`Word`를 부르면 그 프레임에만 보인다. 그림은 `combat_display.png` 한 장에서 잘라 메시 하나로 그린다.
+- 게임 카메라가 세계와 함께 그린다(Screen Space - Camera, 정렬 5000). 세계의 모든 그림보다 위이고, 회복 빛·HUD·메뉴는 카메라가 다 그린 뒤에 얹히므로 창을 가리지 않는다. `Scene` 창에서도 적 머리 위에 보인다.
+- 부르는 쪽이 매 프레임 `LateUpdate`에서 `CombatOverlay.Get(카메라)`를 받아 `Frame`·`Fill`·`Number`·`Word`를 부르면 그 프레임에만 보인다. 그림은 `combat_display.png` 한 장에서 잘라 메시 하나로 그린다.
 - 막대는 맞은 만큼 밝은 자국이 0.16초 남았다가 줄어든다. 약해지면 틀이 하늘색으로 바뀌고 물방울이 뜬다. 정화하는 동안 막대가 정화 진행도를 보여 준다.
 - 숫자는 세 크기다. 센 공격·약해짐·쓰러짐은 크고 금색, 지속 피해와 격앙 보스는 작게.
 - **`Graphic`·`MaskableGraphic`을 직접 물려받는 클래스에는 `[RequireComponent(typeof(CanvasRenderer))]`를 꼭 붙인다.** `Image`나 `RawImage`와 달리 저절로 붙지 않는다. 빠지면 빌드에서는 보이는데 에디터에서는 오류도 없이 안 보인다. 처음에 이것을 빠뜨려 막대와 숫자가 모두 안 보였고, 축복 빛(`BlessingScreenFx`)과 회복 반짝임(`HudHealSparkles`)도 같은 상태라 함께 고쳤다(12/29).
