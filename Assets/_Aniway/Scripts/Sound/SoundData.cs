@@ -3,7 +3,7 @@ using UnityEngine.Audio;
 
 namespace AniWay
 {
-    /// <summary>소리 데이터 한 곳: 순간(칸)마다 파일 몇 가지·음량·높이 흔들기·중요도, 보스 공격과 목소리, 배경 음악 6곡, 믹서 그룹. 모두 시험값이라 Inspector에서 바꾼다.
+    /// <summary>소리 데이터 한 곳: 순간(칸)마다 파일 몇 가지·음량·높이 흔들기·중요도, 보스 공격과 목소리, 배경 음악 6곡과 싸울 때 얹는 소리, 믹서 그룹. 모두 시험값이라 Inspector에서 바꾼다.
     /// Resources 폴더에 두어 이름으로 읽는다(SfxPlayer·MusicPlayer·SoundCues). 파일은 메뉴 AniWay → 소리 데이터 만들기가 이름으로 채운다.</summary>
     [CreateAssetMenu(menuName = "AniWay/소리 데이터", fileName = ResourceName)]
     public class SoundData : ScriptableObject
@@ -19,12 +19,18 @@ namespace AniWay
         [Header("배경 음악")]
         public AudioClip MusicTitle;
         public AudioClip MusicLab, MusicSwamp, MusicDesert, MusicBoss, MusicEnding;
+        [Tooltip("싸울 때만 위의 곡에 얹는 소리(북). 위의 곡과 길이가 똑같아야 한다. 비우면 얹지 않는다. 보스 곡은 보스가 격앙한 동안 얹는다")]
+        public AudioClip FightLab, FightSwamp, FightDesert, FightBoss;
         [Tooltip("배경 음악 기본 크기(효과음보다 작게)")]
         [Range(0f, 1f)] public float MusicVolume = 0.45f;
         [Tooltip("곡을 바꿀 때 엇갈려 바꾸는 시간(초)")]
         [Min(0f)] public float CrossfadeSeconds = 1f;
         [Tooltip("게임 오버 때 음악이 줄어들어 멈추는 시간(초)")]
         [Min(0f)] public float GameOverFadeSeconds = 1.5f;
+        [Tooltip("싸움이 시작될 때 얹는 소리가 커지는 시간(초)")]
+        [Min(0f)] public float FightInSeconds = 0.8f;
+        [Tooltip("싸움이 끝난 뒤 얹은 소리가 빠지는 시간(초)")]
+        [Min(0f)] public float FightOutSeconds = 2.5f;
 
         [Header("규칙")]
         [Tooltip("적에게 준 직접 피해가 이 값 이상이면 '강타' 소리")]

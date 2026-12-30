@@ -20,9 +20,15 @@ MonoBehaviour:
   MusicDesert: {fileID: 8300000, guid: d79d6e64722394cd3a48dd4ef2633398, type: 3}
   MusicBoss: {fileID: 8300000, guid: 6d1d976fcb0b44f94a8c2f7461ba90f5, type: 3}
   MusicEnding: {fileID: 8300000, guid: a3671d00c3879472ea9b666dbeb2aaa2, type: 3}
+  FightLab: {fileID: 8300000, guid: 64056a52f1367b9a21906eb537d6f08f, type: 3}
+  FightSwamp: {fileID: 8300000, guid: c09ba1e68e7a387a70b2ec960c7a0ffe, type: 3}
+  FightDesert: {fileID: 8300000, guid: ece91ff582f221cda5f0e25571b1292c, type: 3}
+  FightBoss: {fileID: 8300000, guid: ca10e3d4367d7c27b1fab18046fe5734, type: 3}
   MusicVolume: 0.45
   CrossfadeSeconds: 1
   GameOverFadeSeconds: 1.5
+  FightInSeconds: 0.8
+  FightOutSeconds: 2.5
   HeavyHitDamage: 20
   PurifyPulseInterval: 0.25
   LowHpRatio: 0.25

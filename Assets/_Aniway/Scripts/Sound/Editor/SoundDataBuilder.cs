@@ -7,7 +7,7 @@ using static AniWay.EnemyTestDataBuilder;
 namespace AniWay
 {
     /// <summary>메뉴 'AniWay → 소리 데이터 만들기'(에디터 전용). 다시 눌러도 같은 결과다 — 빈 칸만 채워서 Inspector에서 바꾼 파일·음량은 그대로 둔다.
-    /// ① Audio/Sfx·Audio/Music(*.ogg) 가져오기 설정(효과음 Decompress On Load, 배경 음악 Streaming)
+    /// ① Audio/Sfx·Audio/Music(*.ogg) 가져오기 설정(효과음 Decompress On Load, 배경 음악 Streaming, 싸울 때 얹는 소리가 있는 곡은 Compressed In Memory)
     /// → ② Resources의 SoundData를 만들고 빈 칸을 파일 이름으로 채운다 → ③ 믹서 그룹(SFX·BGM) → ④ 메뉴 데이터의 클릭 소리를 click으로.
     /// 같은 순간의 다른 소리는 이름 뒤에 _2, _3을 붙여 두면 함께 들어간다(예: hit, hit_2, hit_3).</summary>
     static class SoundDataBuilder
@@ -15,6 +15,7 @@ namespace AniWay
         const string Title = "소리 데이터 만들기";
         const string SfxFolder = "Assets/_Aniway/Audio/Sfx";
         const string MusicFolder = "Assets/_Aniway/Audio/Music";
+        const string FightSuffix = "_fight";   // 싸울 때만 얹는 소리의 이름 끝(bgm_lab.ogg + bgm_lab_fight.ogg)
         const string DataFolder = "Assets/_Aniway/Scenes/ScriptableObjects/Sound/Resources";
         const string EnemyFolder = "Assets/_Aniway/Scenes/ScriptableObjects/Enemies";
         const int MaxVariations = 6;
@@ -75,6 +76,8 @@ namespace AniWay
         {
             ("MusicTitle", "bgm_title"), ("MusicLab", "bgm_lab"), ("MusicSwamp", "bgm_swamp"),
             ("MusicDesert", "bgm_desert"), ("MusicBoss", "bgm_boss"), ("MusicEnding", "bgm_ending"),
+            ("FightLab", "bgm_lab" + FightSuffix), ("FightSwamp", "bgm_swamp" + FightSuffix),
+            ("FightDesert", "bgm_desert" + FightSuffix), ("FightBoss", "bgm_boss" + FightSuffix),
         };
 
         [MenuItem("AniWay/" + Title)]
@@ -103,7 +106,7 @@ namespace AniWay
                 EditorUtility.SetDirty(data);
                 AssetDatabase.SaveAssetIfDirty(data);
                 bool click = SetClickSound();
-                Debug.Log($"[{Title}] 완료 — 칸 {Slots.Length}개·음악 {Music.Length}곡 · 빈 칸 {linked}개 채움 · 클릭 소리 {(click ? "click으로 바꿈" : "그대로")} · 데이터 {AssetDatabase.GetAssetPath(data)}", data);
+                Debug.Log($"[{Title}] 완료 — 칸 {Slots.Length}개·음악 파일 {Music.Length}개 · 빈 칸 {linked}개 채움 · 클릭 소리 {(click ? "click으로 바꿈" : "그대로")} · 데이터 {AssetDatabase.GetAssetPath(data)}", data);
             }
             catch (System.Exception e)
             {
@@ -112,7 +115,8 @@ namespace AniWay
             }
         }
 
-        // 효과음은 짧아서 미리 풀어 두고(Decompress On Load), 배경 음악은 길어서 읽으며 튼다(Streaming). 이미 맞으면 다시 가져오지 않는다
+        // 효과음은 짧아서 미리 풀어 두고(Decompress On Load), 배경 음악은 길어서 읽으며 튼다(Streaming).
+        // 싸울 때 얹는 소리가 있는 곡은 두 파일을 같은 순간에 시작해야 해서 압축한 채 메모리에 올려 둔다(Compressed In Memory). 이미 맞으면 다시 가져오지 않는다
         static void ImportSettings()
         {
             foreach (string guid in AssetDatabase.FindAssets("t:AudioClip", new[] { SfxFolder, MusicFolder }))
@@ -121,13 +125,21 @@ namespace AniWay
                 if (!(AssetImporter.GetAtPath(path) is AudioImporter importer)) continue;
                 bool music = path.StartsWith(MusicFolder);
                 AudioImporterSampleSettings settings = importer.defaultSampleSettings;
-                AudioClipLoadType load = music ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad;
+                AudioClipLoadType load = !music ? AudioClipLoadType.DecompressOnLoad
+                    : HasFightLayer(path) ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.Streaming;
                 if (settings.loadType == load && importer.loadInBackground == music) continue;
                 settings.loadType = load;
                 importer.defaultSampleSettings = settings;
                 importer.loadInBackground = music;
                 importer.SaveAndReimport();
             }
+        }
+
+        // 싸울 때 얹는 소리 자신이거나, 그런 짝이 있는 곡인가
+        static bool HasFightLayer(string path)
+        {
+            string name = Path.GetFileNameWithoutExtension(path);
+            return name.EndsWith(FightSuffix) || File.Exists($"{MusicFolder}/{name}{FightSuffix}.ogg");
         }
 
         // 칸의 파일이 비어 있을 때만 이름.ogg와 이름_2, 이름_3 …을 채운다(채웠으면 1)
