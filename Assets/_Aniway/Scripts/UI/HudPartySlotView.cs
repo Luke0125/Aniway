@@ -28,7 +28,7 @@ namespace AniWay
         [SerializeField] private Color _waitShade = new Color(0f, 0f, 0f, 0.55f);
         [SerializeField] private Color _defeatedText = new Color(1f, 0.42f, 0.36f);
         [SerializeField] private Color _farewellText = new Color(0.8f, 0.8f, 0.8f);
-        [SerializeField] private Color _hungerTextOnBar = new Color(0.16f, 0.08f, 0.02f);
+        [SerializeField] private Color _hungerTextOnBar = new Color(0.97f, 0.95f, 0.9f);
         [SerializeField] private Color _hungerTextOnEmpty = new Color(0.95f, 0.95f, 0.97f);
         [SerializeField] private Color _starvedText = new Color(1f, 0.35f, 0.3f);
         [Tooltip("교대할 수 없을 때 누르면 칸이 잠깐 물드는 색")]
@@ -120,7 +120,7 @@ namespace AniWay
             else if (_healSparkles != null) _healSparkles.enabled = false;
         }
 
-        // HP는 흰 글자. 포만감은 막대가 반 넘게 차 있으면 어두운 글자(밝은 노란 막대 위), 아니면 밝은 글자, 0이면 빨간 '0 · 고갈'
+        // HP와 포만감 모두 어두운 외곽선을 두른 밝은 글자(어두운 글자는 외곽선과 뭉개져 노란 막대 위에서 안 읽혔다). 포만감이 0이면 빨간 '0 · 고갈'
         private void ShowBars(PlayerAnimalState state, bool current)
         {
             float recoveryAge = Time.unscaledTime - _recoveryStarted;
