@@ -94,7 +94,13 @@ namespace AniWay
             return last;
         }
 
-        static bool FitsMonitor(Vector2Int size) => size.x <= Display.main.systemWidth && size.y <= Display.main.systemHeight;
+        // 맥의 레티나 화면에서는 Display.main이 실제 픽셀의 절반을 알려 줄 때가 있다. 바탕 화면의 해상도도 읽어 큰 쪽을 모니터 크기로 본다
+        static bool FitsMonitor(Vector2Int size)
+        {
+            Resolution desktop = Screen.currentResolution;
+            return size.x <= Mathf.Max(Display.main.systemWidth, desktop.width)
+                && size.y <= Mathf.Max(Display.main.systemHeight, desktop.height);
+        }
 
         // 막대 값(0~1)을 믹서의 데시벨로. 소리 크기는 로그로 느끼므로 20 × log10을 쓴다. 예: 0.5 → 약 −6dB
         static float ToDecibels(float volume) => volume <= 0.0001f ? MinDecibels : Mathf.Max(MinDecibels, 20f * Mathf.Log10(volume));
