@@ -404,6 +404,13 @@
 - 모래 파도가 지나갈 길의 화살표와 줄(`Art/Fx/Scorpion/SandWavePath.png`)도 같은 방법으로 그렸다.
 - Unity 실기 확인은 아직 하지 않았다.
 
+## 작별 장면 그림 (2026-12-30)
+
+- 동물 여섯 종의 작별 동작(`Animation/Characters/<동물>/<동물>_Farewell.png`)과 장면의 빛·고리·기운·자국·문의 빛(`Art/Fx/Farewell`의 6장)은 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그린 것이다. 동물은 이미 있던 동작 그림과 같은 부품과 색을 쓴다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 장면의 문장도 Claude Code가 썼다.
+- 스킬·습성·축복·음식 아이콘은 작별 창과 HUD에 있던 그림을 그대로 쓴다.
+- Unity 실기 확인은 아직 하지 않았다.
+
 ## 새 배경 음악 (2026-12-30)
 
 - 배경 음악 여섯 곡의 열 파일(`Audio/Music`의 `bgm_*.ogg` 전부)은 Anthropic Claude Code가 가락과 화음, 북 장단을 짓고 직접 쓴 Python 코드(NumPy·SciPy)로 모든 소리를 합성한 것이다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다. 느낌은 개발자가 들어 보고 골랐다.
