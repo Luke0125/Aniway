@@ -35,7 +35,7 @@ namespace AniWay
             if (keys.Length == 0) return;   // 교대할 동물이 없으면 띄우지 않는다
             Camera cam = Camera.main;
             SpriteRenderer body = _party.BodyRenderer;
-            CombatOverlay overlay = cam != null && body != null ? CombatOverlay.Get() : null;
+            CombatOverlay overlay = cam != null && body != null ? CombatOverlay.Get(cam) : null;
             if (overlay == null) return;
 
             string text = (DebugGui.English ? "Swap to escape " : "교대로 탈출 ") + keys;

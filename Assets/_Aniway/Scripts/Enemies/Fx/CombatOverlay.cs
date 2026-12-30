@@ -6,15 +6,16 @@ using UnityEngine.UI;
 namespace AniWay
 {
     /// <summary>전투 표시 화면: 머리 위 막대·피해 숫자·짧은 낱말을 그리는 캔버스. 처음 부를 때 저절로 생기고 씬과 함께 사라진다.
-    /// HUD와 메뉴보다 아래(정렬 −2)에 그려서 판이나 창을 가리지 않는다.
-    /// 쓰는 법: 매 프레임 LateUpdate에서 Get()을 받아 Frame·Fill·Number·Word를 부른다. 부른 프레임에만 보이고, 부르지 않으면 사라진다.
+    /// 게임 카메라가 세계와 함께 그린다(Screen Space - Camera) → 세계가 보이는 창에는 막대도 함께 보인다. 세계의 그림보다는 위, HUD와 메뉴보다는 아래다.
+    /// 쓰는 법: 매 프레임 LateUpdate에서 Get(카메라)을 받아 Frame·Fill·Number·Word를 부른다. 부른 프레임에만 보이고, 부르지 않으면 사라진다.
     /// 그림은 한 장의 시트에서 잘라 메시 하나로 모아 한 번에 그리고, 낱말(TextMeshPro)은 만들어 둔 것을 다시 쓴다.
     /// 좌표는 화면 픽셀(왼쪽 아래가 0). 그림은 정수배로만 키우고 자리도 픽셀에 맞춰서 흐려지지 않는다.</summary>
     [RequireComponent(typeof(CanvasRenderer))]   // 직접 만든 Graphic에는 저절로 붙지 않는다. 없으면 에디터에서 오류 없이 아무것도 안 그린다
     [DefaultExecutionOrder(2000)]   // 그리는 쪽(EnemyHpBars 1100 등)의 LateUpdate가 모두 끝난 뒤에 모은다
     internal sealed class CombatOverlay : MaskableGraphic
     {
-        const int SortingOrder = -2;          // 회복·축복 빛(−1), HUD(0)보다 아래
+        const int SortingOrder = 5000;        // 세계의 그림 중 맨 위(출구 안내 화살표 2100보다 위). HUD와 메뉴는 카메라가 다 그린 뒤에 얹힌다
+        const float PlaneDistance = 1f;       // 카메라 앞 1m = 카메라(z −10)와 세계(z 0) 사이
         const float ArtPixelsPerMeter = 48f;  // 게임 그림: 1m = 48픽셀
 
         struct Quad
@@ -31,6 +32,7 @@ namespace AniWay
         readonly List<Quad> _quads = new List<Quad>();
         readonly List<TextMeshProUGUI> _words = new List<TextMeshProUGUI>();
         CombatDisplayData _data;
+        Canvas _screen;                       // 이 표시만 담는 캔버스
         RawImage _edge;                       // 화면 가장자리 경고(막대·숫자보다 아래)
         int _usedWords;
         int _frame = -1;                      // 마지막으로 그림을 받은 프레임
@@ -46,8 +48,9 @@ namespace AniWay
         internal CombatDisplayData Data => _data;
         public override Texture mainTexture => _data != null && _data.White != null ? _data.White.texture : s_WhiteTexture;
 
-        /// <summary>이번 프레임에 그릴 전투 표시 화면. 그림 데이터가 없으면 null(표시만 안 보이고 게임은 그대로 돌아간다).</summary>
-        internal static CombatOverlay Get()
+        /// <summary>이번 프레임에 그릴 전투 표시 화면. cam = 게임 화면을 비추는 카메라.
+        /// 그림 데이터가 없으면 null(표시만 안 보이고 게임은 그대로 돌아간다).</summary>
+        internal static CombatOverlay Get(Camera cam)
         {
             if (_instance == null)
             {
@@ -59,17 +62,20 @@ namespace AniWay
                     Debug.LogError("CombatOverlay: 전투 표시 데이터(Resources/CombatDisplayData)가 없거나 비어 있어 머리 위 막대와 피해 숫자를 그리지 못합니다.");
                     return null;
                 }
-                _instance = Create(data);
+                _instance = Create(data, cam);
             }
+            if (_instance._screen.worldCamera != cam) _instance._screen.worldCamera = cam;
             _instance.StartFrame();
             return _instance;
         }
 
-        static CombatOverlay Create(CombatDisplayData data)
+        static CombatOverlay Create(CombatDisplayData data, Camera cam)
         {
             var root = new GameObject("[전투 표시]", typeof(RectTransform), typeof(Canvas));
             var overlay = root.GetComponent<Canvas>();
-            overlay.renderMode = RenderMode.ScreenSpaceOverlay;
+            overlay.renderMode = RenderMode.ScreenSpaceCamera;
+            overlay.worldCamera = cam;
+            overlay.planeDistance = PlaneDistance;
             overlay.sortingOrder = SortingOrder;
             overlay.additionalShaderChannels = AdditionalCanvasShaderChannels.TexCoord1 |
                 AdditionalCanvasShaderChannels.Normal | AdditionalCanvasShaderChannels.Tangent;   // TextMeshPro가 쓰는 칸
@@ -83,6 +89,7 @@ namespace AniWay
             Stretch(graphic.rectTransform, root.transform);
             graphic.raycastTarget = false;
             graphic._data = data;
+            graphic._screen = overlay;
             graphic._edge = edge;
             graphic.SetAllDirty();
             return graphic;

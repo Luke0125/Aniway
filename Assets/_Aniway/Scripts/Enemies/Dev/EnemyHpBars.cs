@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>머리 위 HP 막대와 떠오르는 피해 숫자. 그림은 CombatOverlay(HUD보다 아래에 있는 캔버스)에 그린다.
+    /// <summary>머리 위 HP 막대와 떠오르는 피해 숫자. 그림은 CombatOverlay(게임 카메라가 세계 위에 그리는 캔버스)에 그린다.
     /// 적 코드는 이 표시를 모른다. 이 표시가 EnemyHealth의 피해 알림(AnyDamageReported)을 '듣기'만 한다(관찰자 패턴) →
     /// 표시를 바꿔도 적 코드는 그대로다. 그림·글꼴·움직임 값은 CombatDisplayData, 색은 이 컴포넌트의 칸에서 바꾼다.
     /// 적 막대: 약해짐 지점에 흰 눈금이 있고, 그 아래로 내려가면 틀이 민트빛으로 빛나며 '정화 가능'이 붙는다(SFR-032).
@@ -205,7 +205,7 @@ namespace AniWay
             PlayerBarArea = Rect.zero;
             if (DebugGui.Hidden) return;
             Camera cam = Camera.main;
-            CombatOverlay overlay = cam != null ? CombatOverlay.Get() : null;
+            CombatOverlay overlay = cam != null ? CombatOverlay.Get(cam) : null;
             if (overlay == null) return;
             int pixel = CombatOverlay.PixelSize(cam);
             if (_screenEdge != null) _screenEdge.DrawWarning(overlay);
