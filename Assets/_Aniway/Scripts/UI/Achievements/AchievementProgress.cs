@@ -5,7 +5,7 @@ namespace AniWay
 {
     internal static class AchievementProgress
     {
-        const string Prefix = "AniWay.Achievements.";
+        const string Prefix = ProgressKey.Prefix + "Achievements.";
         static AchievementCatalog _catalog;
 
         internal static AchievementCatalog Catalog

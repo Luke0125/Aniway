@@ -6,7 +6,7 @@ namespace AniWay
 {
     /// <summary>첫 판 안내: 처음 겪는 순간(약해진 적, 반으로 준 포만감, 보스의 기둥 …)에 화면 아래 가운데에 짧은 카드를 띄운다. 게임은 멈추지 않는다.
     /// 그 행동을 한 번 해 보면 익힌 것으로 적어 두고 다시 띄우지 않는다. 안 해 봤어도 모두 세 번까지만 띄운다.
-    /// 적어 두는 곳은 PlayerPrefs(AniWay.Hint.*)라 게임을 다시 켜도 남는다. 다시 보려면 메뉴 AniWay → 첫 판 안내 다시 보기.
+    /// 적어 두는 곳은 PlayerPrefs(ProgressKey)라 게임을 다시 켜도 남는다. 다시 보려면 메뉴 AniWay → 첫 판 안내 다시 보기.
     /// StageHudCombat이 만들어 연결한다. 읽기만 하고 게임은 바꾸지 않는다.</summary>
     [DefaultExecutionOrder(221)]   // 전투 HUD(220)가 이번 프레임의 방·보스를 정한 뒤
     public sealed class HudHints : MonoBehaviour
@@ -14,7 +14,7 @@ namespace AniWay
         /// <summary>앞에 있을수록 먼저 띄운다.</summary>
         internal enum Hint { BossBody, Pillars, Purify, Eat, LeftSkill, Swap }
 
-        const string SaveKey = "AniWay.Hint.";
+        const string SaveKey = ProgressKey.Prefix + "Hint.";
         const int Learned = 100;            // 익혔다(적어 두는 값). 그보다 작으면 띄운 횟수
         const int MaxTimes = 3;
         const float ShowSeconds = 8f;       // 띄워 두는 시간(시험값)

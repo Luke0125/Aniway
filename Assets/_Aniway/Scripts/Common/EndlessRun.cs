@@ -8,7 +8,7 @@ namespace AniWay
     /// 다음 씬의 StageLabFlow가 한 번 꺼내 쓰면 없어진다 → 다시 하기나 타이틀에서 새로 시작한 판은 늘 1바퀴부터다.</summary>
     internal sealed class EndlessRun
     {
-        private const string BestKey = "AniWay.Endless.BestRooms";
+        private const string BestKey = ProgressKey.Prefix + "Endless.BestRooms";
 
         private static EndlessRun _next;
 
