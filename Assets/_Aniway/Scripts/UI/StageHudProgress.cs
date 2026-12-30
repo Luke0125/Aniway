@@ -70,9 +70,10 @@ namespace AniWay
             _contamination.transform.parent.gameObject.SetActive(false);
             var journey = (RectTransform)_time.transform.parent.parent;
             TMP_Text saved = CreatePlate("Saved", journey, 1f, new Vector2(-4f, -7f), new Vector2(124f, 55.2f));   // 시간 판의 오른쪽
-            saved.text = Words.Of("저장됨");
+            ScreenWords.Write(saved, "저장됨");
             _savedMark = saved.transform.parent.gameObject.AddComponent<CanvasGroup>();
             _savedMark.alpha = 0f;
+            ScreenWords.Keep(this, () => _lastZoneCount = -1);   // 오염도는 값이 달라질 때만 적는다 → 언어가 바뀌면 다시 적게 한다
         }
 
         private void OnEnable() => _flow.Saved += ShowSaved;

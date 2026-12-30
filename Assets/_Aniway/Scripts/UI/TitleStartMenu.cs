@@ -33,14 +33,14 @@ namespace AniWay
             Copy(_runPage, "이어하기", 0f, continued);
             _saved = Line(_runPage, FirstLineY, RecordColor);
             Copy(_runPage, "새로하기", SecondY, () => { if (!SceneFader.IsBusy) Show(_modePage); });
-            Line(_runPage, SecondLineY, LineColor).text = Words.Of("새 판을 시작하면 하던 판은 사라집니다");
+            ScreenWords.Write(Line(_runPage, SecondLineY, LineColor), "새 판을 시작하면 하던 판은 사라집니다");
             Copy(_runPage, "뒤로(Esc)", BackY, back);
 
             _modePage = Page("Mode Page");
             Copy(_modePage, "기본 모드", 0f, () => started(RunMode.Story));
-            Line(_modePage, FirstLineY, LineColor).text = Words.Of("세 스테이지를 지나 집으로 돌아갑니다");
+            ScreenWords.Write(Line(_modePage, FirstLineY, LineColor), "세 스테이지를 지나 집으로 돌아갑니다");
             Copy(_modePage, "무한 모드", SecondY, () => started(RunMode.Endless));
-            Line(_modePage, SecondLineY, LineColor).text = Words.Of("쓰러질 때까지 버프를 쌓으며 싸웁니다");
+            ScreenWords.Write(Line(_modePage, SecondLineY, LineColor), "쓰러질 때까지 버프를 쌓으며 싸웁니다");
             _record = Line(_modePage, RecordY, RecordColor);
             Copy(_modePage, "뒤로(Esc)", BackY, back);
             Close();
@@ -94,7 +94,7 @@ namespace AniWay
             Button button = Object.Instantiate(_menu[0], page.transform);
             button.name = label;
             ((RectTransform)button.transform).anchoredPosition = At(y);
-            button.GetComponentInChildren<TMP_Text>(true).text = Words.Of(label);
+            ScreenWords.Write(button.GetComponentInChildren<TMP_Text>(true), label);
             button.onClick.AddListener(() => clicked());
         }
 

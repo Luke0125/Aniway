@@ -14,8 +14,7 @@ namespace AniWay
         private readonly Transform _hud;
         private readonly TMP_FontAsset _font;
         private TitleCard _card;
-        private int _stage;
-        private string _name, _room;
+        private StageLabFlow _flow;
         private bool _waiting;
         private float _startedAt;
 
@@ -25,12 +24,10 @@ namespace AniWay
             _font = font;
         }
 
-        internal void Show(int stage, string name, string room)
+        internal void Show(StageLabFlow flow)
         {
             Clear();
-            _stage = stage;
-            _name = name;
-            _room = room;
+            _flow = flow;
             _waiting = true;
         }
 
@@ -48,10 +45,7 @@ namespace AniWay
             {
                 _waiting = false;
                 _startedAt = Time.time;
-                string small = RunSetup.IsEndless
-                    ? $"{Words.Of("무한 모드")}  ·  {Words.Of("{0}바퀴", EndlessRun.Round)}"
-                    : Words.Of("{0}스테이지", _stage);
-                _card = new TitleCard(_hud, true, Height, _stage, small, _name, _room, _font);
+                _card = new TitleCard(_hud, true, Height, _flow.StageNumber, Place, () => _flow.StageName, () => _flow.CurrentRoom.DisplayName, _font);
             }
             if (_card == null) return;
 
@@ -59,5 +53,9 @@ namespace AniWay
             if (since >= FadeIn + Hold + FadeOut) Clear();
             else _card.Draw(TitleCard.Ease(since / FadeIn) * (1f - TitleCard.Ease((since - FadeIn - Hold) / FadeOut)), since);
         }
+
+        private string Place() => RunSetup.IsEndless
+            ? $"{Words.Of("무한 모드")}  ·  {Words.Of("{0}바퀴", EndlessRun.Round)}"
+            : Words.Of("{0}스테이지", _flow.StageNumber);
     }
 }

@@ -50,14 +50,12 @@ namespace AniWay
             _hint = CreateSkipHint(transform, font);
         }
 
-        private static string SkipHint => Words.Of("Space · Enter · 클릭  건너뛰기");
-
         internal static TextMeshProUGUI CreateSkipHint(Transform parent, TMP_FontAsset font)
         {
             var hint = Label(parent, "Hint", font, 22f, new Vector2(0.97f, 0.04f), FontStyles.Normal);
             hint.alignment = TextAlignmentOptions.BottomRight;
             hint.rectTransform.pivot = new Vector2(1f, 0f);
-            hint.text = SkipHint;
+            ScreenWords.Write(hint, "Space · Enter · 클릭  건너뛰기");
             return hint;
         }
 
@@ -125,7 +123,6 @@ namespace AniWay
             _video.enabled = false;
             _title.text = Words.Of(title);
             _line.text = Words.Of(line);
-            _hint.text = SkipHint;   // 이 화면은 씬이 바뀌어도 남는다 → 그사이 언어를 바꿨을 수 있다
             SetTitleAlpha(0f);
             SetHint(false);
         }

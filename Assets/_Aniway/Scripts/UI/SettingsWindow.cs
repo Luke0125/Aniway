@@ -1,15 +1,13 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace AniWay
 {
     /// <summary>설정 창(소리·화면·조작키 탭). 타이틀에서 열고, 나중에 일시정지 화면에서도 같은 창(프리팹)을 연다.
-    /// 열 때 지금 값을 기억 → 바꾸면 바로 반영(소리·화면) → 취소(ESC도 같다)는 연 직전 값으로 되돌림, 확인은 저장(PlayerPrefs) → 초기화는 기본값.
-    /// 음량은 −/+를 누를 때마다 MenuData.VolumeStep만큼, 화면 흔들림은 반씩, 해상도와 언어는 ◀ ▶로 한 칸씩 바뀐다. 플레이 시간 표시와 번쩍임 줄이기는 켜고 끈다.
-    /// 언어만은 바로 반영하지 않는다. 글은 화면을 만들 때 정해지므로 다음에 여는 씬부터 바뀌고, 타이틀에서는 확인을 누르면 타이틀을 다시 연다.</summary>
+    /// 열 때 지금 값을 기억 → 바꾸면 바로 반영(소리·화면·언어) → 취소(ESC도 같다)는 연 직전 값으로 되돌림, 확인은 저장(PlayerPrefs) → 초기화는 기본값.
+    /// 음량은 −/+를 누를 때마다 MenuData.VolumeStep만큼, 화면 흔들림은 반씩, 해상도와 언어는 ◀ ▶로 한 칸씩 바뀐다. 플레이 시간 표시와 번쩍임 줄이기는 켜고 끈다.</summary>
     public class SettingsWindow : MonoBehaviour
     {
         const float ShakeStep = 0.5f;   // 100% → 50% → 0%
@@ -84,9 +82,7 @@ namespace AniWay
 
         public void Open()
         {
-            SettingsValues opened = GameSettings.Load(_data), defaults = SettingsValues.Defaults(_data);
-            defaults.Language = opened.Language;   // 설정을 초기화해도 언어는 그대로 둔다(읽을 수 없는 화면이 되지 않게)
-            _session = new SettingsSession(opened, defaults);
+            _session = new SettingsSession(GameSettings.Load(_data), SettingsValues.Defaults(_data));
             gameObject.SetActive(true);
             UiSounds.Open();
             _keys?.BeginEdit();
@@ -114,12 +110,13 @@ namespace AniWay
             return Mathf.Clamp01(Mathf.Round(volume / step + direction) * step);
         }
 
+        // 언어만은 지금 고른 것을 그대로 둔다(읽을 수 없는 화면이 되지 않게)
         void ResetValues()
         {
+            GameLanguage language = _session.Editing.Language;
             _session.ResetToDefaults();
             _keys?.ResetToDefaults();
-            GameSettings.Apply(_session.Editing, _data);
-            ShowValues();
+            Edit(s => { s.Language = language; return s; });
         }
 
         void Cancel()
@@ -133,8 +130,6 @@ namespace AniWay
             _keys?.CommitEdits();
             GameSettings.Save(_session.Editing);
             Close();
-            if (GameSettings.Language != Words.Language && SceneManager.GetActiveScene().name == _data.TitleScene)
-                SceneFader.Load(_data.TitleScene);   // 타이틀은 바로 다시 열어 새 언어로 보여 준다
         }
 
         void Close()

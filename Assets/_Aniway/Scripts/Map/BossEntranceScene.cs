@@ -38,7 +38,7 @@ namespace AniWay
         private float _panOut = PanOut;
         private bool _wasPaused;
 
-        internal BossEntranceScene(BossBrain boss, int stage, string roomName, MonoBehaviour owner, Rigidbody2D player, Canvas hud)
+        internal BossEntranceScene(BossBrain boss, int stage, StageLabRoom room, MonoBehaviour owner, Rigidbody2D player, Canvas hud)
         {
             _boss = boss;
             _boss.InEntranceScene = true;
@@ -61,8 +61,8 @@ namespace AniWay
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            _card = new TitleCard(_overlay.transform, false, -40f, stage, Words.Of("{0}스테이지 · {1}", stage, roomName),
-                Words.Of(boss.Data.DisplayName), null, font);
+            _card = new TitleCard(_overlay.transform, false, -40f, stage, () => Words.Of("{0}스테이지 · {1}", stage, room.DisplayName),
+                () => Words.Of(boss.Data.DisplayName), null, font);
             _topBar = CutsceneScreen.Bar(_overlay.transform, "Top bar", 1f);
             _bottomBar = CutsceneScreen.Bar(_overlay.transform, "Bottom bar", 0f);
             _skipHint = CutsceneScreen.CreateSkipHint(_overlay.transform, font);

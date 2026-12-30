@@ -42,7 +42,7 @@ namespace AniWay
         internal RectTransform HintCard => _hints != null ? _hints.Card : null;
 
         private readonly int[] _offscreen = new int[4];
-        private readonly Queue<string> _bannerQueue = new Queue<string>();
+        private readonly Queue<System.Func<string>> _bannerQueue = new Queue<System.Func<string>>();
         private readonly Vector3[] _bannerCorners = new Vector3[4];
         private Canvas _canvas;
         private PlayerPurification _purification;
@@ -53,6 +53,7 @@ namespace AniWay
         private int _shownStage;
         private int _shownWave;
         private bool _shownClear;
+        private System.Func<string> _bannerWords;   // 지금 띠에 보이는 글
         private float _bannerUntil;
 
         private void Awake()
@@ -85,8 +86,8 @@ namespace AniWay
                 _bannerQueue.Clear();
                 _bannerUntil = 0f;
                 _stageTitle.Clear();
-                if (_flow.StageNumber != _shownStage) _stageTitle.Show(_flow.StageNumber, _flow.StageName, room.DisplayName);
-                else if (room.Boss == null) Announce(room.DisplayName);
+                if (_flow.StageNumber != _shownStage) _stageTitle.Show(_flow);
+                else if (room.Boss == null) AnnounceRoom(room);
                 _shownStage = _flow.StageNumber;
             }
             _stageTitle.Tick(Time.timeScale > 0f && !SceneFader.IsBusy && _canvas.enabled);
@@ -97,7 +98,7 @@ namespace AniWay
             if (waves != null && waves.IsCleared && !_shownClear)
             {
                 _shownClear = true;
-                Announce(Words.Of("방 클리어"));
+                Announce(() => Words.Of("방 클리어"));
             }
             ShowBanner();
 
@@ -116,12 +117,16 @@ namespace AniWay
                 (next.HasValue ? " · " + Words.Of("다음 웨이브 {0}초", Mathf.CeilToInt(next.Value)) : "");
             if (_shownWave == waves.StartedWaves) return;
             _shownWave = waves.StartedWaves;
-            Announce(Words.Of("웨이브 {0}", _shownWave));
+            AnnounceWave(_shownWave);
         }
 
-        private void Announce(string label)
+        private void AnnounceRoom(StageLabRoom room) => Announce(() => room.DisplayName);
+        private void AnnounceWave(int wave) => Announce(() => Words.Of("웨이브 {0}", wave));
+
+        // 띠의 글은 보이는 동안 계속 다시 적는다 → 그사이 언어를 바꿔도 따라간다
+        private void Announce(System.Func<string> words)
         {
-            if (!string.IsNullOrEmpty(label)) _bannerQueue.Enqueue(label);
+            if (!string.IsNullOrEmpty(words())) _bannerQueue.Enqueue(words);
         }
 
         // 지금 띠가 끝났고 기다리는 글이 있으면 다음 글을 보인다
@@ -129,10 +134,11 @@ namespace AniWay
         {
             if (Time.time >= _bannerUntil && _bannerQueue.Count > 0)
             {
-                _bannerText.text = _bannerQueue.Dequeue();
+                _bannerWords = _bannerQueue.Dequeue();
                 _bannerUntil = Time.time + _bannerSeconds;
             }
             _banner.SetActive(Time.time < _bannerUntil);
+            if (_banner.activeSelf) _bannerText.text = _bannerWords();
             ShareBannerArea();
         }
 

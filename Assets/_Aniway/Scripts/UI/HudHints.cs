@@ -78,6 +78,7 @@ namespace AniWay
             _title.fontStyle = FontStyles.Bold;
             _body = Label("Body", font, 19f, BodyColor, BodyAt, BodySize);
             card.SetActive(false);
+            ScreenWords.Keep(this, WriteShown);
             Listen();
         }
 
@@ -203,12 +204,17 @@ namespace AniWay
 
         void Show(Hint hint)
         {
-            (_title.text, _body.text) = Describe(hint);
             _shown = (int)hint;
+            WriteShown();
             _hideAt = Time.time + ShowSeconds;
             _nextAt = _hideAt + RestSeconds;
             _readyAt[_shown] = _hideAt + AgainSeconds;
             Save(hint, _times[_shown] + 1);
+        }
+
+        void WriteShown()
+        {
+            if (_shown >= 0) (_title.text, _body.text) = Describe((Hint)_shown);
         }
 
         /// <summary>해 봤다: 다시 띄우지 않고, 떠 있으면 바로 내린다.</summary>
@@ -271,7 +277,6 @@ namespace AniWay
             text.color = color;
             text.alignment = TextAlignmentOptions.Center;
             text.raycastTarget = false;
-            UiLabels.FitTranslated(text);
             return text;
         }
     }

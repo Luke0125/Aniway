@@ -1,20 +1,26 @@
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace AniWay
 {
-    /// <summary>씬과 프리팹에 미리 적어 둔 글, 그림에 그려 둔 글자를 지금 언어로 바꾼다. 한국어일 때는 아무것도 하지 않는다.
-    /// 씬에 있는 것은 씬이 열릴 때 저절로 바뀐다. 실행 중에 프리팹으로 만드는 창은 만든 쪽이 만들자마자 Apply를 부른다.</summary>
+    /// <summary>화면의 언어를 바꾼다. 언어를 고르면 이미 떠 있는 글과 그림까지 그 자리에서 새 언어로 다시 보인다.
+    /// 씬과 프리팹에 미리 적어 둔 글은 TranslatedScreen이 맡는다. 씬에 있는 것은 씬이 열릴 때 저절로 들어오고,
+    /// 실행 중에 프리팹으로 만드는 창은 만든 쪽이 만들자마자 Apply를 부른다.
+    /// 코드가 적는 글은 매 프레임이나 창을 열 때마다 적으면 저절로 따라온다. 한 번만 적는 글은 Write나 Keep으로 적는다.</summary>
     internal static class ScreenWords
     {
-        private static WordPictures _pictures;
+        private static readonly List<TranslatedScreen> Screens = new List<TranslatedScreen>();
+        private static readonly List<(Object Owner, Action Write)> Kept = new List<(Object, Action)>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Install()
         {
-            _pictures = null;
+            Screens.Clear();
+            Kept.Clear();
             SceneManager.sceneLoaded -= OnSceneLoaded;   // 플레이를 여러 번 눌러도 한 번만 등록
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
@@ -22,58 +28,43 @@ namespace AniWay
         // 씬의 Awake 뒤, Start 앞에 불린다
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (Words.Language == GameLanguage.Korean) return;
+            ForgetDestroyed();
             foreach (GameObject root in scene.GetRootGameObjects()) Apply(root);
         }
 
-        /// <summary>root 아래의 글과 그림을 지금 언어로 바꾼다. 꺼져 있는 것도 함께.</summary>
+        /// <summary>언어를 바꾸고 떠 있는 화면을 모두 그 언어로 다시 보인다. 지금 언어와 같으면 아무것도 하지 않는다.</summary>
+        internal static void Use(GameLanguage language)
+        {
+            if (language == Words.Language) return;
+            Words.Use(language);
+            ForgetDestroyed();
+            foreach (TranslatedScreen screen in Screens) screen.Show();
+            for (int i = 0; i < Kept.Count; i++) Kept[i].Write();   // 다시 적다가 새 글이 더해져도 멈추지 않게 번호로 돈다
+        }
+
+        /// <summary>root 아래에 한국어로 적혀 있는 글과 그림을 지금 언어로 보이고, 언어가 바뀌면 따라 바뀌게 한다. 꺼져 있는 것도 함께.</summary>
         internal static void Apply(GameObject root)
         {
-            if (Words.Language == GameLanguage.Korean) return;
-            foreach (TextMeshProUGUI text in root.GetComponentsInChildren<TextMeshProUGUI>(true))
-            {
-                if (text.text != null && Words.TryTranslate(text.text, out string translated)) text.text = translated;
-                UiLabels.FitTranslated(text);
-            }
-
-            if (_pictures == null) _pictures = Resources.Load<WordPictures>(WordPictures.ResourceName);
-            if (_pictures == null) return;
-            foreach (Image image in root.GetComponentsInChildren<Image>(true))
-                foreach (WordPictures.Entry entry in _pictures.Entries)
-                    if (image.sprite != null && image.sprite == entry.Korean)
-                    {
-                        Redraw(image, entry);
-                        break;
-                    }
+            var screen = new TranslatedScreen(root);
+            Screens.Add(screen);
+            if (Words.Language != GameLanguage.Korean) screen.Show();   // 한국어는 적혀 있는 그대로 둔다
         }
 
-        private static void Redraw(Image image, WordPictures.Entry entry)
+        /// <summary>한 번만 적는 글: 지금 언어로 적고, 언어가 바뀔 때마다 다시 적는다.
+        /// 같은 칸에 나중에 다른 글을 적을 때도 Write로 적는다(언어를 바꾸면 마지막에 Write로 적은 글이 남는다).</summary>
+        internal static void Write(TMP_Text label, string korean) => Keep(label, () => label.text = Words.Of(korean));
+
+        /// <summary>한 번만 하는 일 가운데 언어를 따르는 것: write를 지금 부르고, 언어가 바뀔 때마다 다시 부른다. owner가 없어지면 잊는다.</summary>
+        internal static void Keep(Object owner, Action write)
         {
-            Rect picture = entry.Korean.rect;
-            float scale = image.rectTransform.rect.width / picture.width;   // 화면의 크기 ÷ 그림의 크기
-            image.sprite = entry.Blank;
-            image.enabled &= entry.Blank != null;
-            for (int i = entry.Lines.Length - 1; i >= 0; i--) AddLine(image.transform, entry.Lines[i], picture, scale);
+            write();
+            Kept.Add((owner, write));
         }
 
-        private static void AddLine(Transform parent, WordPictures.Line line, Rect picture, float scale)
+        private static void ForgetDestroyed()
         {
-            var text = new GameObject("Words", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
-            RectTransform rect = text.rectTransform;
-            rect.SetParent(parent, false);
-            rect.SetAsFirstSibling();   // 그림 바로 위, 그림에 딸린 다른 것들의 아래(그림에 그려져 있던 글자와 같은 자리)
-            rect.anchorMin = new Vector2(line.Area.xMin / picture.width, 1f - line.Area.yMax / picture.height);
-            rect.anchorMax = new Vector2(line.Area.xMax / picture.width, 1f - line.Area.yMin / picture.height);
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
-            text.font = _pictures.Font;
-            text.fontSize = line.Size * scale;
-            text.fontStyle = FontStyles.Bold;
-            text.color = line.Color;
-            text.alignment = line.Alignment;
-            text.textWrappingMode = TextWrappingModes.NoWrap;
-            text.raycastTarget = false;
-            text.text = Words.Of(line.Text);
-            UiLabels.FitTranslated(text);
+            Screens.RemoveAll(screen => screen.IsDestroyed);
+            Kept.RemoveAll(kept => kept.Owner == null);
         }
     }
 }

@@ -11,7 +11,7 @@ namespace AniWay
         public bool ShowPlayTime;
         public float Shake;        // 화면 흔들림 0~1
         public bool ReduceFlash;   // 번쩍임 줄이기
-        public GameLanguage Language;   // 다음에 여는 씬부터 쓰는 언어
+        public GameLanguage Language;   // 화면의 글에 쓰는 언어
 
         public static SettingsValues Defaults(MenuData data) => new SettingsValues
         {

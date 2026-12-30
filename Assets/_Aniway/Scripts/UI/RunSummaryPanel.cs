@@ -84,11 +84,11 @@ namespace AniWay
             Line(HeadLineY);
             BuildRooms();
             Line(RoomLineY);
-            Text(-Side, TitleY, 440f, 20f, GoldColor).text = Words.Of("스킬 · 습성 · 축복");
-            Text(ColumnGap, TitleY, 440f, 20f, GoldColor).text = Words.Of("버프");
+            ScreenWords.Write(Text(-Side, TitleY, 440f, 20f, GoldColor), "스킬 · 습성 · 축복");
+            ScreenWords.Write(Text(ColumnGap, TitleY, 440f, 20f, GoldColor), "버프");
             _divider = UiLabels.Fill(_content, Vector2.zero, Vector2.zero, LineColor);
             _noBuff = Text(ColumnGap, FirstRowY, 440f, 18f, SoftColor, bold: false);
-            _noBuff.text = Words.Of(RunSetup.IsEndless
+            ScreenWords.Write(_noBuff, RunSetup.IsEndless
                 ? "전투 방을 비우거나 보스를 넘으면 하나씩 고릅니다"
                 : "1·2스테이지의 보스 방을 나갈 때 하나씩 고릅니다");
             _growthRows = BuildRows(-Side, GrowthRows);
@@ -128,9 +128,11 @@ namespace AniWay
                     float x = center + RoomGap * (room - (StageLabFlow.RoomsPerStage - 1) * 0.5f);
                     _rooms[stage, room] = UiLabels.Picture(_content, new Vector2(x, RoomY), Vector2.one * RoomIconSize);
                 }
-                _stageNames[stage] = UiLabels.Copy(_source, _content, new Vector2(center, StageNameY), new Vector2(240f, 28f), 19f,
+                TMP_Text label = UiLabels.Copy(_source, _content, new Vector2(center, StageNameY), new Vector2(240f, 28f), 19f,
                     SoftColor, TextAlignmentOptions.Center);
-                _stageNames[stage].text = Words.Of("{0}스테이지 {1}", stage + 1, Words.Of(StageLabFlow.StageNames[stage]));
+                int index = stage;
+                ScreenWords.Keep(label, () => label.text = Words.Of("{0}스테이지 {1}", index + 1, Words.Of(StageLabFlow.StageNames[index])));
+                _stageNames[stage] = label;
             }
         }
 

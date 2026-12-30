@@ -26,7 +26,6 @@ namespace AniWay
         readonly Queue<AchievementCatalog.Entry> _queued = new();
         readonly List<AchievementRow> _rows = new();
         GameObject _previousSelection;
-        GameLanguage _language;   // 이 창의 글을 어느 언어로 만들었는가
         float _toastRemaining;
         int _selected;
         internal static bool IsOpen => _instance != null && _instance._window.activeSelf;
@@ -41,8 +40,8 @@ namespace AniWay
             var prefab = Resources.Load<AchievementUi>(ResourceName);
             if (prefab == null) return;
             _instance = Instantiate(prefab);
-            _instance._language = Words.Language;
             ScreenWords.Apply(_instance.gameObject);
+            ScreenWords.Keep(_instance, _instance.ClearRows);   // 언어가 바뀌면 다음에 열 때 새 언어로 만든다
             DontDestroyOnLoad(_instance.gameObject);
         }
 
@@ -133,18 +132,12 @@ namespace AniWay
             _previousSelection = null;
         }
 
-        void OnSceneChanged(Scene before, Scene after)
-        {
-            Close();
-            if (_language == Words.Language) return;
+        void OnSceneChanged(Scene before, Scene after) => Close();
 
-            // 언어를 바꾸고 처음 여는 씬: 이 창은 씬이 바뀌어도 남으므로 새 언어로 다시 만들고, 아직 못 보여 준 알림을 넘긴다
-            _instance = null;
-            Install();
-            if (_instance != null)
-                foreach (var entry in _queued) _instance._queued.Enqueue(entry);
-            gameObject.SetActive(false);
-            Destroy(gameObject);
+        void ClearRows()
+        {
+            foreach (var row in _rows) Destroy(row.gameObject);
+            _rows.Clear();
         }
 
         void OnUnlocked(AchievementCatalog.Entry entry)
@@ -179,7 +172,7 @@ namespace AniWay
                 (_run != null && !_run.CanShowToast)) return;
             var entry = _queued.Dequeue();
             _toastIcon.sprite = entry.ColorIcon;
-            _toastName.text = Words.Of(entry.Title);
+            ScreenWords.Write(_toastName, entry.Title);
             _toastRemaining = 2.5f;
             _toast.SetActive(true);
             UiSounds.Achievement();

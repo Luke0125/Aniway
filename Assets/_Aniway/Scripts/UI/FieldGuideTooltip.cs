@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -6,6 +7,8 @@ namespace AniWay
     internal sealed class FieldGuideTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         private GameObject _box;
+
+        internal TMP_Text Label => _box.GetComponentInChildren<TMP_Text>(true);
 
         internal void Connect(GameObject box)
         {

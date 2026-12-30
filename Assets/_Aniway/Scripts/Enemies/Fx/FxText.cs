@@ -16,13 +16,14 @@ namespace AniWay
         float _age;
         Color _color;
 
-        public static void Spawn(BossFxData fx, string text, Vector2 at, Color color, float height, Transform follow = null)
+        /// <param name="korean">한국어 글. 지금 언어로 바꿔 보인다</param>
+        public static void Spawn(BossFxData fx, string korean, Vector2 at, Color color, float height, Transform follow = null)
         {
-            if (fx == null || fx.Font == null || string.IsNullOrEmpty(text)) return;
+            if (fx == null || fx.Font == null || string.IsNullOrEmpty(korean)) return;
             var go = new GameObject("FxText", typeof(RectTransform));
             var label = go.AddComponent<TextMeshPro>();
             label.font = fx.Font;
-            label.text = text;
+            ScreenWords.Write(label, korean);
             label.fontSize = fx.TextSize;
             label.fontStyle = FontStyles.Bold;
             label.alignment = TextAlignmentOptions.Center;

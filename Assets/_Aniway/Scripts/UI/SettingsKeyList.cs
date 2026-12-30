@@ -63,6 +63,7 @@ namespace AniWay
                 }
                 button.onClick.AddListener(() => BeginCapture(row));
             }
+            ScreenWords.Keep(this, Refresh);   // '좌클릭' 같은 키 이름
         }
 
         void OnEnable() => Refresh();

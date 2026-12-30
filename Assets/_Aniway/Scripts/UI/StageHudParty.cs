@@ -83,8 +83,15 @@ namespace AniWay
         // 화면의 글이 번역된 뒤(ScreenWords)에 잰다. 번역한 '축복'이 작은 판보다 길면 판을 넓힌다
         private void Start()
         {
-            if (_blessingPlate != null)
-                UiLabels.WidenPlate(_blessingPlate.GetComponentInChildren<TMP_Text>(true), _blessingPlate, 10f);
+            if (_blessingPlate == null) return;
+            var label = _blessingPlate.GetComponentInChildren<TMP_Text>(true);
+            Vector2 plateSize = _blessingPlate.sizeDelta, labelSize = label.rectTransform.sizeDelta;
+            ScreenWords.Keep(this, () =>
+            {
+                _blessingPlate.sizeDelta = plateSize;
+                label.rectTransform.sizeDelta = labelSize;
+                UiLabels.WidenPlate(label, _blessingPlate, 10f);
+            });
         }
 
         // 무한 모드는 버프를 많이 얻습니다. 프리팹의 칸(6개)이 모자란 만큼 첫 칸을 복사해 채우고, 네 칸씩 두 줄로 세웁니다.

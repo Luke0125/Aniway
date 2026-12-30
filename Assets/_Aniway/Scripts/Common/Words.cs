@@ -9,7 +9,7 @@ namespace AniWay
     /// 번역은 표 하나(UI/Resources/Words.csv)에 모여 있고, 표에 없는 글은 한국어 그대로 나온다.
     /// 값이 들어가는 글은 Words.Of("웨이브 {0}/{1}", 지금, 전체)처럼 자리를 비워 적는다 → 언어마다 말의 순서가 달라도 된다.
     /// 같은 한국어가 자리에 따라 다른 말이 되면 뒤에 '|자리'를 붙여 나눈다("정화|수"). 한국어 화면에는 '|' 앞만 나온다.
-    /// 글은 화면을 만들 때 정해지므로, 언어는 씬을 새로 여는 순간에만 바꾼다(SceneFader).</summary>
+    /// 언어는 ScreenWords.Use로 바꾼다. 그래야 이미 떠 있는 글도 함께 바뀐다.</summary>
     public static class Words
     {
         private const string TableName = "Words";
@@ -64,7 +64,7 @@ namespace AniWay
         /// <summary>자리({0}, {1}…)가 있는 글을 지금 언어로 바꾸고 값을 넣는다.</summary>
         public static string Of(string korean, params object[] values) => string.Format(Of(korean), values);
 
-        /// <summary>언어를 바꾸고 그 언어의 글을 표에서 읽는다. 한국어는 표를 읽지 않는다.</summary>
+        /// <summary>언어를 바꾸고 그 언어의 글을 표에서 읽는다. 한국어는 표를 읽지 않는다. 떠 있는 화면은 바꾸지 않으므로 ScreenWords만 부른다.</summary>
         internal static void Use(GameLanguage language)
         {
             if (language == Language && (language == GameLanguage.Korean || Table.Count > 0)) return;

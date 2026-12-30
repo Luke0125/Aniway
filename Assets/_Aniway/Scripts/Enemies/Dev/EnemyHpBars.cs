@@ -73,7 +73,7 @@ namespace AniWay
             public float Born;
             public float Side;            // 옆으로 흘러가는 쪽: −1 왼쪽, +1 오른쪽
             public bool Guarded;          // 방패를 붙인다
-            public string Word;           // 숫자 위 작은 낱말('벽 충돌'). 없으면 null
+            public bool WallHit;          // 숫자 위에 '벽 충돌'을 적는다
         }
 
         readonly List<Watched> _watched = new List<Watched>();
@@ -181,7 +181,7 @@ namespace AniWay
             AddPopup(report.Enemy.Position, DebugGui.HeadHeight(report.Enemy), new Popup
             {
                 Amount = report.Amount, Guarded = guarded, Size = SizeOf(report), Color = ColorOf(report),
-                Word = IsWallHit(report) ? (DebugGui.English ? "wall hit" : "벽 충돌") : null,
+                WallHit = IsWallHit(report),
             });
         }
 
@@ -244,13 +244,13 @@ namespace AniWay
 
             Rect area = CombatOverlay.FrameArea(frame, center, cells, pixel);
             if (elite)
-                overlay.Word(DebugGui.English ? "ELITE" : "엘리트", new Vector2(area.center.x, area.yMax + data.WordSize * .5f * DebugGui.Scale),
+                overlay.Word(Words.Of("엘리트"), new Vector2(area.center.x, area.yMax + data.WordSize * .5f * DebugGui.Scale),
                     data.WordSize * .85f, EliteEnemy.MarkColor);
             if (!w.Weakened || w.WeakenRatio <= 0f || data.PurifyMark == null) return;
             // 물방울이 천천히 위아래로 떠서 눈에 띈다
             float bob = Mathf.Round(Mathf.Sin(Time.time * 5f)) * pixel;
             float right = overlay.Mark(data.PurifyMark, new Vector2(area.xMax + pixel, area.center.y + bob), pixel, Color.white);
-            overlay.Word(DebugGui.English ? "purifiable" : "정화 가능", new Vector2(right + WordGap * pixel, area.center.y),
+            overlay.Word(Words.Of("정화 가능"), new Vector2(right + WordGap * pixel, area.center.y),
                 data.WordSize, _purifiableColor, true);
         }
 
@@ -381,12 +381,12 @@ namespace AniWay
             {
                 // 다 막혔다: 숫자 0 대신 방패와 '막힘'
                 float right = overlay.Mark(mark, center - new Vector2((mark.rect.width + 9f) * pixel, 0f), Mathf.RoundToInt(pixel), color);
-                overlay.Word(DebugGui.English ? "blocked" : "막힘", new Vector2(right + pixel, center.y), data.WordSize * pop, color, true);
+                overlay.Word(Words.Of("막힘"), new Vector2(right + pixel, center.y), data.WordSize * pop, color, true);
                 return;
             }
             overlay.Number(p.Amount, digits, center, pixel, color, mark);
-            if (p.Word != null)
-                overlay.Word(p.Word, center + Vector2.up * (digits[0].rect.height * pixel * .5f + data.WordSize * .55f * DebugGui.Scale), data.WordSize, color);
+            if (p.WallHit)
+                overlay.Word(Words.Of("벽 충돌"), center + Vector2.up * (digits[0].rect.height * pixel * .5f + data.WordSize * .55f * DebugGui.Scale), data.WordSize, color);
         }
 
         Watched Find(EnemyBrain brain)

@@ -102,7 +102,7 @@ namespace AniWay
                 PlayTime = OnOff(ScreenRow(page, "PlayTime", 2, "플레이 시간 표시", "이번 판의 플레이 시간을 게임 화면에 표시합니다.", font, skin), font, skin),
                 Shake = Stepper(ScreenRow(page, "Shake", 3, "화면 흔들림", "때리거나 맞을 때 화면이 흔들리는 세기입니다.", font, skin), "−", "+", "100%", 130f, font, skin),
                 ReduceFlash = OnOff(ScreenRow(page, "ReduceFlash", 4, "번쩍임 줄이기", "맞을 때와 보스가 약해질 때의 번쩍임이 옅어집니다.", font, skin), font, skin),
-                Language = Stepper(ScreenRow(page, "Language", 5, "언어 (Language)", "게임 중에 바꾸면 다음 판이나 타이틀부터 바뀝니다.", font, skin), "◀", "▶", "한국어", 176f, font, skin),
+                Language = Stepper(ScreenRow(page, "Language", 5, "언어 (Language)", "고르면 화면의 글이 바로 바뀝니다.", font, skin), "◀", "▶", "한국어", 176f, font, skin),
             };
         }
 

@@ -279,7 +279,7 @@ namespace AniWay
                 BossBrain boss = room.Boss.Boss;
                 if (boss == null || boss.Current != BossBrain.State.Intro) continue;
                 EndBossEntrance();
-                _bossEntrance = new BossEntranceScene(boss, stage, room.DisplayName, this, _player, HudCanvas());
+                _bossEntrance = new BossEntranceScene(boss, stage, room, this, _player, HudCanvas());
                 return;
             }
         }

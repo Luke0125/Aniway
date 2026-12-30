@@ -21,7 +21,7 @@ namespace AniWay
         public static bool ReduceFlash => _reduceFlash ??= PlayerPrefs.GetInt(Prefix + "ReduceFlash", 0) == 1;
         /// <summary>번쩍임의 진하기 0~1. 번쩍이는 색의 투명도에 곱한다.</summary>
         public static float FlashStrength => ReduceFlash ? ReducedFlash : 1f;
-        /// <summary>저장된 언어. 고른 적이 없으면 컴퓨터의 언어를 따른다. 화면에는 다음에 여는 씬부터 쓴다(SceneFader).</summary>
+        /// <summary>저장된 언어. 고른 적이 없으면 컴퓨터의 언어를 따른다. 화면에 쓰는 언어는 Words.Language다.</summary>
         public static GameLanguage Language => ClampLanguage((GameLanguage)PlayerPrefs.GetInt(Prefix + "Language", (int)Words.Preferred));
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -34,7 +34,7 @@ namespace AniWay
 
         // 첫 씬의 글이 만들어지기 전에
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void StartLanguage() => Words.Use(Language);
+        private static void StartLanguage() => ScreenWords.Use(Language);
 
         public static SettingsValues Load(MenuData data)
         {
@@ -68,11 +68,12 @@ namespace AniWay
             PlayerPrefs.Save();
         }
 
-        /// <summary>값을 바로 반영한다. 소리는 믹서의 공개 칸, 화면은 해상도·전체 화면.
+        /// <summary>값을 바로 반영한다. 소리는 믹서의 공개 칸, 화면은 해상도·전체 화면, 언어는 떠 있는 글까지.
         /// 전체 화면은 테두리 없는 전체 화면(FullScreenWindow)이라, 화면 비율이 16:9가 아니면 Unity가 검은 띠를 붙인다.</summary>
         public static void Apply(SettingsValues values, MenuData data)
         {
             ApplyComfort(values);
+            ScreenWords.Use(values.Language);
             if (data.Mixer != null)
             {
                 data.Mixer.SetFloat(data.MasterParameter, ToDecibels(values.Master));

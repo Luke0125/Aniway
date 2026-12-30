@@ -27,8 +27,8 @@ namespace AniWay
 
         /// <param name="centered">참이면 화면 가운데, 거짓이면 왼쪽 끝에 붙여 왼쪽부터 쓴다</param>
         /// <param name="y">화면 가운데에서 위로 떨어진 거리(1080p 기준 px)</param>
-        /// <param name="note">줄 아래 덧붙이는 글. 비우면 없다</param>
-        internal TitleCard(Transform parent, bool centered, float y, int stage, string small, string big, string note, TMP_FontAsset font)
+        /// <param name="note">줄 아래 덧붙이는 글. null이면 없다</param>
+        internal TitleCard(Transform parent, bool centered, float y, int stage, Func<string> small, Func<string> big, Func<string> note, TMP_FontAsset font)
         {
             _centered = centered;
             _y = y;
@@ -56,7 +56,7 @@ namespace AniWay
             var bar = new GameObject("Line", typeof(RectTransform)).AddComponent<Image>();
             bar.color = accent;
             bar.raycastTarget = false;
-            if (!string.IsNullOrEmpty(note)) Text("Note", font, 30f, note, new Vector2(TextLeft, -116f));
+            if (note != null) Text("Note", font, 30f, note, new Vector2(TextLeft, -116f));
             _line = bar.rectTransform;
             Place(_line, _card, new Vector2(side, 0.5f), new Vector2(side, 0.5f), new Vector2(centered ? 0f : TextLeft, -78f), new Vector2(0f, 6f));
             Draw(0f, 0f);
@@ -80,7 +80,7 @@ namespace AniWay
 
         internal static float Ease(float t) => Mathf.SmoothStep(0f, 1f, t);
 
-        private TextMeshProUGUI Text(string name, TMP_FontAsset font, float size, string text, Vector2 position)
+        private TextMeshProUGUI Text(string name, TMP_FontAsset font, float size, Func<string> words, Vector2 position)
         {
             float side = _centered ? 0.5f : 0f;
             TextMeshProUGUI label = CutsceneScreen.Label(_card, name, font, size, new Vector2(side, 0.5f),
@@ -89,7 +89,7 @@ namespace AniWay
             label.rectTransform.anchoredPosition = _centered ? new Vector2(0f, position.y) : position;
             label.rectTransform.sizeDelta = new Vector2(1000f, size * 1.5f);
             label.alignment = _centered ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
-            label.text = text;
+            ScreenWords.Keep(label, () => label.text = words());
             return label;
         }
 

@@ -29,6 +29,7 @@ namespace AniWay
         private bool _elite;
         private PlayerInputReader _blockedInput;
         private float? _gameplayTimeScale;
+        private GameLanguage _language;   // 이 창의 글을 적은 언어
 
         internal bool IsOpen => gameObject.activeSelf;
 
@@ -65,6 +66,7 @@ namespace AniWay
                 selectedColor = Gold, disabledColor = Color.gray, colorMultiplier = 1f, fadeDuration = .08f
             };
             var tooltip = guide.Tooltip(launcher, parent, "도움말", 102f, 38f);
+            ScreenWords.Write(tooltip.Label, "도움말");   // 창 안의 글과 달리 다시 만들지 않는다
             button.onClick.AddListener(() =>
             {
                 if (SceneFader.IsBusy) return;
@@ -78,7 +80,7 @@ namespace AniWay
         internal void Open(bool pauseGameplay = false)
         {
             if (IsOpen) return;
-            if (_viewport == null) Build();
+            if (_viewport == null || _language != Words.Language) Build();
             transform.SetAsLastSibling();
             gameObject.SetActive(true);
             Resize();
@@ -129,8 +131,9 @@ namespace AniWay
 
         private void Build()
         {
-            var dim = _canvasBox.gameObject.AddComponent<Image>();
-            dim.color = new Color(0, 0, 0, .88f);
+            _language = Words.Language;
+            if (_viewport != null) Destroy(_viewport.gameObject);   // 언어가 바뀌었다: 새 언어로 다시 만든다
+            else _canvasBox.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, .88f);
             _viewport = Box(_canvasBox, "1920x1080 Layout", new Rect(0, 0, 1920, 1080));
             _viewport.anchorMin = _viewport.anchorMax = _viewport.pivot = new Vector2(.5f, .5f);
             _viewport.anchoredPosition = Vector2.zero;

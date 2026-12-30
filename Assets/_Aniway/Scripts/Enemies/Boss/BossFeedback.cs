@@ -58,9 +58,8 @@ namespace AniWay
             }
             _status = GetComponent<EnemyStatus>();
             _status.SetBaseColor(_fx.BodyColor);
-            RefreshPurifyKey();
-            PlayerKeyBindings.Changed += RefreshPurifyKey;
-            _stunLabel = $"<color=#{ColorUtility.ToHtmlStringRGB(_fx.StarColor)}>{Words.Of(_fx.StunText)}</color>\n";
+            PlayerKeyBindings.Changed += RefreshPromptWords;
+            ScreenWords.Keep(this, RefreshPromptWords);
             HitFxData hitFx = HitFxData.Load();
             _flash = hitFx != null ? SpriteFlash.On(_boss.BodySprite, hitFx.FlashMaterial) : null;
             if (_flash != null) _overlay.gameObject.SetActive(false);   // 몸 모양 덮개를 쓰면 둥근 원은 늘 꺼 둔다
@@ -78,7 +77,12 @@ namespace AniWay
             HideAll();
         }
 
-        void RefreshPurifyKey() => _key = _fx.PurifyKeyName();
+        // 키나 언어를 바꾸면 다시 적는다
+        void RefreshPromptWords()
+        {
+            _key = _fx.PurifyKeyName();
+            _stunLabel = $"<color=#{ColorUtility.ToHtmlStringRGB(_fx.StarColor)}>{Words.Of(_fx.StunText)}</color>\n";
+        }
 
         // 프리팹의 네모 별을 그림 별로 갈아입힌다
         void DressStars()
@@ -99,7 +103,7 @@ namespace AniWay
 
         void OnDestroy()
         {
-            PlayerKeyBindings.Changed -= RefreshPurifyKey;
+            PlayerKeyBindings.Changed -= RefreshPromptWords;
             if (_boss == null) return;
             _boss.WeakenStarted -= OnWeakenStarted;
             _boss.Staggered -= OnStaggered;
@@ -290,7 +294,7 @@ namespace AniWay
             _flashUntil = Time.time + _boss.Settings.TransitionSeconds;
             ScreenShake.Play(_fx.WeakenShakeSeconds, _fx.WeakenShakeAmplitude);
             FxBurst.Spawn(_fx.RingSprite, _boss.Position, _fx.WeakenColor, _fx.WeakenRingRadius, _fx.RingSeconds);
-            FxText.Spawn(_fx, Words.Of(_fx.WeakenText), _boss.Position, _fx.WeakenColor, HeadHeight, transform);
+            FxText.Spawn(_fx, _fx.WeakenText, _boss.Position, _fx.WeakenColor, HeadHeight, transform);
         }
 
         void OnStaggered() =>
@@ -320,7 +324,7 @@ namespace AniWay
             for (int i = 0; i < _fx.FinishRingCount; i++)
                 FxBurst.Spawn(_fx.RingSprite, at, solid, _fx.FinishRingRadius, _fx.RingSeconds, i * _fx.FinishRingGap);
             ScreenShake.Play(shakeSeconds, shakeAmplitude);
-            FxText.Spawn(_fx, Words.Of(text), at, solid, HeadHeight);
+            FxText.Spawn(_fx, text, at, solid, HeadHeight);
             HideAll();
             // 몸이 흐려질 때(EnemyHealth) 켜져 있는 그림은 모두 투명도가 1부터 내려간다 → 투명한 덮개가 검게 보이지 않게 끈다
             _overlay.gameObject.SetActive(false);

@@ -157,6 +157,9 @@ HP {0} · 이동 ×{1},HP {0} · Speed ×{1},동물 카드
 [{0}] 길게 눌러 정화,[{0}] Hold to purify,보스 체력 막대와 정화 표시
 정화 중 {0}%,Purifying {0}%,보스 체력 막대와 정화 표시
 정화 완료,Purified,보스 체력 막대와 정화 표시
+정화 가능,Purifiable,적의 머리 위 표시
+막힘,Blocked,적의 머리 위 표시
+벽 충돌,Wall Hit,적의 머리 위 표시
 {0} {1:0.0}초,{0} {1:0.0}s,플레이어에게 걸린 상태
 진흙,Mud,플레이어에게 걸린 상태
 데스롤 · 교대로 해제,Death Roll · Swap to escape,플레이어에게 걸린 상태
@@ -331,7 +334,7 @@ Space · Enter · 클릭  건너뛰기,Space · Enter · Click  to skip,컷신
 이번 판의 플레이 시간을 게임 화면에 표시합니다.,Shows this run's time on the game screen.,설정 창
 때리거나 맞을 때 화면이 흔들리는 세기입니다.,How hard the screen shakes on hits.,설정 창
 맞을 때와 보스가 약해질 때의 번쩍임이 옅어집니다.,Softer flashes when hit or when a boss weakens.,설정 창
-게임 중에 바꾸면 다음 판이나 타이틀부터 바뀝니다.,Takes effect from the next run or the title screen.,설정 창
+고르면 화면의 글이 바로 바뀝니다.,Changes the text on screen right away.,설정 창
 이동 위,Move Up,설정 창
 이동 왼쪽,Move Left,설정 창
 이동 아래,Move Down,설정 창
