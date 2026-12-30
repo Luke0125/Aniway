@@ -407,7 +407,6 @@
 ## 작별 장면 그림 (2026-12-30)
 
 - 동물 여섯 종의 작별 동작(`Animation/Characters/<동물>/<동물>_Farewell.png`)과 장면의 빛·고리·기운·자국·문의 빛(`Art/Fx/Farewell`의 6장)은 Anthropic Claude Code가 직접 쓴 Python 코드(NumPy·Pillow)로 그린 것이다. 동물은 이미 있던 동작 그림과 같은 부품과 색을 쓴다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
-- 장면의 문장도 Claude Code가 썼다.
 - 스킬·습성·축복·음식 아이콘은 작별 창과 HUD에 있던 그림을 그대로 쓴다.
 - Unity 실기 확인은 아직 하지 않았다.
 
