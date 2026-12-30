@@ -35,20 +35,55 @@ Shader "AniWay/AnimalAttackTelegraph"
                 float _DroneWarning;
             CBUFFER_END
 
-            static const half3 WarningGlowTint = half3(1.0, 0.40, 0.44);
+            // 지금 싸우는 방의 바닥(왼쪽 아래 x, y, 오른쪽 위 x, y). 예고가 벽 밖으로 나가지 않게 자른다. 크기가 0이면 자르지 않는다.
+            float4 _RoomFloor;
+
+            static const half3 WarningGlowTint = half3(1.0, 0.30, 0.29);
+            // 가장 바깥 한 칸의 색. 밝은 모래 위에서도 범위의 끝이 묻히지 않게 어두운 붉은색을 쓴다.
+            static const half3 EdgeShade = half3(0.085, 0.004, 0.010);
+            static const float PixelsPerMeter = 48.0;
+            static const float PixelSize = 1.0 / PixelsPerMeter;
 
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                float2 positionInArea : TEXCOORD0;
+                float2 positionWS : TEXCOORD0;
             };
 
             Varyings Vert(float3 positionOS : POSITION)
             {
                 Varyings output;
                 output.positionCS = TransformObjectToHClip(positionOS);
-                output.positionInArea = positionOS.xy * 2.0 * (_Area.xy + _State.z);
+                output.positionWS = TransformObjectToWorld(positionOS).xy;
                 return output;
+            }
+
+            // 게임 그림과 같은 굵기의 칸(1m = 48칸)으로 끊는다. 예고가 돌아가 있어도 칸은 바닥 그림의 칸과 나란하다.
+            float2 PixelCenter(float2 cell)
+            {
+                return (cell + 0.5) * PixelSize;
+            }
+
+            float2 ToArea(float2 positionWS)
+            {
+                return TransformWorldToObject(float3(positionWS, 0.0)).xy * 2.0 * (_Area.xy + _State.z);
+            }
+
+            // 0~1 사이를 네 칸 무늬로 흩어, 색의 단계가 바뀌는 자리를 도트 그림처럼 잇는다.
+            float PixelDither(float2 cell)
+            {
+                float2 p = cell - 4.0 * floor(cell * 0.25);
+                float2 low = p - 2.0 * floor(p * 0.5);
+                float2 high = floor(p * 0.5);
+                float fine = low.x * 2.0 + low.y * 3.0 - low.x * low.y * 4.0;
+                float coarse = high.x * 2.0 + high.y * 3.0 - high.x * high.y * 4.0;
+                return (fine * 4.0 + coarse + 0.5) / 16.0;
+            }
+
+            // 값을 몇 단계로 끊는다. 면은 고르게 두고, 단계가 바뀌는 좁은 자리에만 점을 흩는다.
+            float Stepped(float value, float steps, float dither)
+            {
+                return floor(value * steps + 0.5 + (dither - 0.5) * 0.45) / steps;
             }
 
             float SoftBand(float distance, float width)
@@ -68,7 +103,7 @@ Shader "AniWay/AnimalAttackTelegraph"
                 const float cellSize = 0.34;
                 float band = smoothstep(0.005, 0.05, gap) * (1.0 - smoothstep(0.117, 0.32, gap));
                 float2 cellPosition = (positionInArea + float2(0.044, -0.126)) / cellSize;
-                float aa = clamp(length(fwidth(cellPosition)) * 0.44, 0.038, 0.10);
+                const float aa = 0.04;
                 if (band <= 0.0 || mask <= 0.0) return half4(0.0, 0.0, 0.0, 0.0);
                 float2 cell = floor(cellPosition);
                 float seed = GrainHash(cell);
@@ -113,7 +148,7 @@ Shader "AniWay/AnimalAttackTelegraph"
                 float age = max(0.0, gap) * _FillDuration / extent;
                 float lifetime = 1.0 - smoothstep(0.025, 0.17, age);
                 float2 uv = (positionInArea + float2(0.12, 0.07)) / float2(0.27, min(0.22, _Area.y * 0.9));
-                float aa = clamp(length(fwidth(uv)) * 0.28, 0.04, 0.12);
+                const float aa = 0.05;
                 if (gap <= 0.0 || tail <= 0.0 || lifetime <= 0.0) return 0.0;
 
                 float2 cell = floor(uv);
@@ -190,7 +225,7 @@ Shader "AniWay/AnimalAttackTelegraph"
                     float2 distanceToEdge = _Area.xy - abs(positionInArea);
                     lane = (distanceToEdge.x < distanceToEdge.y ? positionInArea.y : positionInArea.x) * 5.2;
                 }
-                float dashAA = clamp(fwidth(lane), 0.04, 0.19);
+                const float dashAA = 0.04;
                 float dash = 1.0 - smoothstep(0.12, 0.12 + dashAA, abs(frac(lane + 0.5) - 0.5));
                 float innerBand = SoftBand(boundary - inset * 1.8, max(0.025, width * 0.075));
                 float accents = dash * innerBand * warningPeak * 0.085 * (1.0 - _SmoothFill);
@@ -212,18 +247,28 @@ Shader "AniWay/AnimalAttackTelegraph"
 
             half4 Frag(Varyings input) : SV_Target
             {
-                float2 positionInArea = input.positionInArea;
+                float2 cell = floor(input.positionWS * PixelsPerMeter);
+                float2 positionWS = PixelCenter(cell);
+                float2 positionInArea = ToArea(positionWS);
+                float dither = PixelDither(cell);
                 float boundary, distance, extent;
                 ShapeDistances(positionInArea, boundary, distance, extent);
+                if (_RoomFloor.z > _RoomFloor.x)
+                {
+                    float2 toWall = min(positionWS - _RoomFloor.xy, _RoomFloor.zw - positionWS);
+                    boundary = min(boundary, min(toWall.x, toWall.y));
+                }
 
-                float antialias = max(fwidth(boundary) * 0.65, 0.005);
-                float mask = smoothstep(-antialias, antialias, boundary);
-                float rim = mask * SoftBand(boundary - 0.012, max(0.064, antialias));
+                float mask = step(0.0, boundary);
+                // 테두리는 두 겹: 가장 바깥 한 칸은 어둡게, 그 안쪽 한 칸은 밝게
+                float outerEdge = mask * (1.0 - step(PixelSize, boundary));
+                float innerEdge = mask * step(PixelSize, boundary) * (1.0 - step(2.0 * PixelSize, boundary));
 
                 if (_State.y >= 0.0)
                 {
                     half opacity = 0.45 * mask * FillRetention(1.0, distance / extent)
                                  * (1.0 - smoothstep(0.0, 0.94, saturate(_State.y)));
+                    opacity = Stepped(opacity, 10.0, dither);
                     return half4(_Body.rgb * opacity, opacity);
                 }
 
@@ -233,9 +278,9 @@ Shader "AniWay/AnimalAttackTelegraph"
                 charge *= 1.06 - 0.06 * charge;
                 float gap = charge * extent - distance;
                 float grows = saturate(charge * extent / 0.12);
-                float frontAA = max(fwidth(gap) * 0.95, 0.079);
+                const float frontAA = 0.03;
                 float fill = mask * smoothstep(-frontAA, frontAA, gap) * grows;
-                half edgeOpacity = saturate(0.26 * rim + 0.18 * inner);
+                half edgeOpacity = 0.18 * inner;
                 half flow = 0.014 * sin(dot(positionInArea, float2(5.94, 3.51)))
                           + 0.012 * sin(dot(positionInArea, float2(2.97, -8.1)));
                 half fullOpacity = (0.28 + 0.17 * charge + flow * (1.0 - _SmoothFill))
@@ -257,9 +302,9 @@ Shader "AniWay/AnimalAttackTelegraph"
 
                 float2 cellUV = positionInArea / float2(0.161, 0.119);
                 float row = floor(cellUV.y);
-                float2 cell = abs(frac(cellUV + float2(row * 0.5, 0.0)) - 0.5);
-                float cellShape = max(0.95 * cell.x, 0.56 * cell.x + 0.83 * cell.y);
-                float cellAA = clamp(length(fwidth(cellUV)) * 0.17, 0.025, 0.17);
+                float2 scale = abs(frac(cellUV + float2(row * 0.5, 0.0)) - 0.5);
+                float cellShape = max(0.95 * scale.x, 0.56 * scale.x + 0.83 * scale.y);
+                const float cellAA = 0.025;
                 float cutout = 1.0 - smoothstep(0.20 - cellAA, 0.37 + cellAA, cellShape);
                 light *= 1.0 - 0.29 * cutout * glowCore * (1.0 - _SmoothFill);
                 half3 glow = WarningGlowTint * (light * mask * lightEnvelope);
@@ -285,7 +330,20 @@ Shader "AniWay/AnimalAttackTelegraph"
                 if (_DroneWarning > 0.5)
                     glow += DroneChargeGlow(positionInArea);
 
-                return half4(warning.rgb + glow, warning.a);
+                float body = max(warning.a, 0.0001);
+                half3 tint = warning.rgb / body;
+                body = Stepped(warning.a, 10.0, dither);
+                float shine = max(glow.r, max(glow.g, glow.b));
+                float cover = Stepped(shine, 9.0, dither);
+                glow *= cover / max(shine, 0.0001);
+                // 빛이 난 만큼 바닥을 덮는다. 더하기만 하면 밝은 모래 위에서 하얗게 날아간다.
+                half4 result = half4(tint * body, body) * (1.0 - cover) + half4(glow, cover);
+                // 차오르는 앞줄 두 칸: 언제 터지는지가 바닥 색과 상관없이 읽힌다
+                float front = mask * step(0.0, gap) * (1.0 - step(2.0 * PixelSize, gap)) * grows;
+                result = lerp(result, half4(_Body.rgb, 1.0), front * reveal * 0.60);
+                result = lerp(result, half4(_Body.rgb, 1.0), innerEdge * reveal * 0.88);
+                result = lerp(result, half4(EdgeShade, 1.0), outerEdge * reveal * 0.62);
+                return result;
             }
             ENDHLSL
         }

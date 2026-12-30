@@ -25,6 +25,7 @@ namespace AniWay
         private StageFarewellCutscene _farewellCutscene;
         private BossEntranceScene _bossEntrance;
         private int _cameraRoom = -1;
+        private int _warningRoom = -1;   // 공격 예고를 이 방의 바닥 안에만 그린다
         private Vector2 _view, _slideFrom;
         private float _viewHeight, _slideFromHeight;
         private float _slideStartedAt = float.NegativeInfinity;
@@ -90,6 +91,8 @@ namespace AniWay
         {
             _exitGuide?.Hide();
             EndBossEntrance();
+            _warningRoom = -1;
+            AttackTelegraph.LimitToFloor(default);
             for (int stage = 1; stage <= StageCount; stage++)
             {
                 BossRoomAt(stage).Exit.Approached -= OnBossExitApproached;
@@ -280,6 +283,11 @@ namespace AniWay
             _roomIndex = 0;
             for (int i = 1; i < _rooms.Length && position.x >= _rooms[i].transform.position.x - 0.5f; i++)
                 _roomIndex = i;
+            if (_roomIndex != _warningRoom)
+            {
+                _warningRoom = _roomIndex;
+                AttackTelegraph.LimitToFloor(CurrentRoom.Floor);
+            }
 
             if (!_swampTipShown && StageNumber == 2 && RoomInStage == 0 && _party.IsReady && !_party.IsGameOver)
                 _swampTipShown = ControlsGuide.TryShowSwampTip(_player.GetComponent<PlayerInputReader>());

@@ -28,6 +28,7 @@ namespace AniWay
         static readonly int BossPreviewProperty = Shader.PropertyToID("_BossPreview");
         static readonly int SmoothFillProperty = Shader.PropertyToID("_SmoothFill");
         static readonly int DroneWarningProperty = Shader.PropertyToID("_DroneWarning");
+        static readonly int RoomFloorProperty = Shader.PropertyToID("_RoomFloor");
 
         Element _animalWarningElement;
         bool _bossPreview;
@@ -47,6 +48,11 @@ namespace AniWay
         }
 
         internal void EnableDroneWarning() => _droneWarning = true;
+
+        /// <summary>지금 싸우는 방의 바닥(월드 좌표). 예고 그림이 벽 밖으로 뻗은 부분은 그리지 않는다 — 판정은 그대로다.
+        /// 크기가 0이면 자르지 않는다(방이 없는 시험 장면).</summary>
+        internal static void LimitToFloor(Rect floor) =>
+            Shader.SetGlobalVector(RoomFloorProperty, new Vector4(floor.xMin, floor.yMin, floor.xMax, floor.yMax));
 
         SpriteRenderer _lockOutline;
         MeshFilter _sectorFilter;
@@ -309,7 +315,11 @@ namespace AniWay
         internal static event System.Action<AttackTelegraph> AnyShown;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetEvents() => AnyShown = null;
+        static void ResetEvents()
+        {
+            AnyShown = null;
+            LimitToFloor(default);
+        }
 
         void Begin()
         {
