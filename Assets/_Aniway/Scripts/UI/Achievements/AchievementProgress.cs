@@ -18,7 +18,9 @@ namespace AniWay
         }
 
         internal static event Action<AchievementCatalog.Entry> Unlocked;
+#pragma warning disable CS0414   // 부르는 곳이 개발자 창뿐이라, 정식 빌드에서는 '쓰이지 않는다'는 경고가 난다
         internal static event Action Cleared;
+#pragma warning restore CS0414
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetEvents()
