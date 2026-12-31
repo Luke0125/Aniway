@@ -30,6 +30,7 @@
 - 버프 창은 처음 고를 때 `PlayerBuffs`가 프리팹에서 만든다. 자기 캔버스가 있어 HUD(정렬 20)보다 위(500)에 그려진다. 씬에 `EventSystem`만 있으면 된다(Stage01_Lab에는 있다).
 - 후보군은 스테이지마다 하나(Stage 번호)이고 PlayerBase의 **Pools**에 있다. 버프 창을 여는 곳은 `StageLabFlow` 하나다: 무한 모드의 전투 방은 `TryOpenRoomReward(스테이지, 방)`, 보스는 `TryOpenSelection(스테이지, …)`. 씬마다 연결할 것은 없다.
 - 투사체를 쏘는 기본 공격을 새로 만들면 `PlayerAttackBehaviour.FiresProjectile`을 true로 덮어쓴다 → 투사체 버프가 후보로 나온다. 특정 동물이나 스킬이 있어야 하는 버프를 새로 만들면 `PlayerBuffs.PartyCanUse`에 조건을 더한다.
+- 새 버프는 무한 모드에서 몇 번까지 받을지 Most Copies에 적는다. 두 번째부터 달라지는 것이 없으면 1이다. 효과 코드에서는 `PlayerBuffs.Find(종류)`가 돌려준 `BuffStack`의 값을 쓴다. `Data`의 Amount는 한 번 받았을 때의 값이라 쌓인 만큼이 빠진다.
 - 창 프리팹이나 그 스테이지 후보군이 비어 있으면 Console에 경고 한 줄을 남기고 바로 작별 창이 열린다.
 
 ## 3. 디자인 담당
@@ -39,4 +40,4 @@
 - 2스테이지 추천 동물 태그 자리: 카드 안 `RecommendTag`(꺼져 있음). 아직 비워 두었다.
 
 ## 4. 정보창(SFR-044, 나중에)
-- 얻은 버프는 `PlayerBuffs.Owned`, 지금 수치 글은 `PlayerBuffs.Describe(종류)`, 수치 자체는 `PlayerStatCalculator`에서 읽는다.
+- 얻은 버프는 `PlayerBuffs.Owned`(버프 한 가지에 한 칸인 `BuffStack`: 화면 이름 `ShownName`, 받은 횟수 `Count`, 지금 크기 `Amount`), 지금 수치 글은 `PlayerBuffs.Describe(종류)`, 수치 자체는 `PlayerStatCalculator`에서 읽는다.
