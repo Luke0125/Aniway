@@ -31,6 +31,7 @@ namespace AniWay
 
         public int Version;
         public RunMode Mode;
+        public int Level;              // 기본 모드의 난이도(StoryLevel). 난이도가 없던 때의 파일에는 이 칸이 없어서 0 = 보통이 된다
         public string[] Party, Foes;   // 동물의 AnimalId. 파티는 고른 순서(번호키 1·2·3)
 
         public int FirstSeed, Round, BestBefore;
@@ -81,6 +82,7 @@ namespace AniWay
             {
                 Version = CurrentVersion,
                 Mode = RunSetup.Mode,
+                Level = RunSetup.Level,
                 Party = RunSetup.Party.Select(animal => animal.AnimalId).ToArray(),
                 Foes = RunSetup.Foes.Select(animal => animal.AnimalId).ToArray(),
                 Round = EndlessRun.Round,
@@ -139,7 +141,7 @@ namespace AniWay
                 Statuses?.Length != size || Hp?.Length != size || Satiety?.Length != size || BossPurified?.Length != StageLabFlow.StageCount ||
                 Farewells == null || Buffs == null || Drops == null) return false;
             int rooms = StageLabFlow.StageCount * StageLabFlow.RoomsPerStage;
-            if (Round < 1 || Room < 0 || Room >= rooms || RewardRoom < -1 || RewardRoom > Room) return false;
+            if (Level < StoryLevel.Easy || Level > StoryLevel.Last || Round < 1 || Room < 0 || Room >= rooms || RewardRoom < -1 || RewardRoom > Room) return false;
             // 다음 스테이지에 들어섰으면 앞 스테이지는 마친 것이고, 넘지 않은 보스의 스테이지를 마칠 수는 없다
             if (FinishedStage < Room / StageLabFlow.RoomsPerStage || FinishedStage > (Room + 1) / StageLabFlow.RoomsPerStage) return false;
             return Statuses.Where((status, i) => status == PlayerAnimalStatus.Available && Hp[i] > 0).Any();

@@ -85,6 +85,8 @@ namespace AniWay
             }
             else
             {
+                // 난이도까지 적어도 여섯 줄이다: 난이도 · 시간 · 처치 · 정화 · 작별 둘
+                if (StoryLevel.ShownName.Length > 0) rows.Insert(0, (Words.Of("난이도"), StoryLevel.ShownName, ValueColor));
                 rows.Add((Words.Of("처치한 적"), result.Killed.ToString(), ValueColor));
                 rows.Add((Words.Of("정화한 적"), result.Purified.ToString(), ValueColor));
             }

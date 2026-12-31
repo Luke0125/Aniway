@@ -14,6 +14,25 @@
 최고 기록 {0}방,Most rooms cleared: {0},타이틀 화면
 기본 모드 · {0}스테이지 {1},"Story Mode · Stage {0}, {1}",타이틀 화면
 무한 모드 · {0}바퀴 {1},"Endless Mode · Loop {0}, {1}",타이틀 화면
+난이도,Difficulty,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+난이도 · {0},Difficulty · {0},"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+쉬움,Easy,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+보통,Normal,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+오염 {0}단계,Taint Level {0},"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+동물 고르기,Choose Animals,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+받는 피해가 줄어듭니다,You take less damage,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+처음이라면 이 난이도를 권합니다,Best for your first run,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+오염 구역이 더 빨리 번집니다,Tainted zones spread faster,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+포만감이 더 빨리 줄어듭니다,Fullness drains faster,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+웨이브마다 엘리트가 하나 더 나옵니다,One more elite in every wave,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+다음 웨이브가 더 빨리 옵니다,The next wave arrives sooner,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+보스가 덜 쉬고 더 오래 버팁니다,Bosses rest less and last longer,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+"적이 더 자주, 더 세게 공격합니다",Enemies attack more often and hit harder,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+앞 단계의 규칙도 모두 이어집니다,Rules from lower levels still apply,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+가장 빠른 기록 {0},Fastest run {0},"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+{0} · 가장 빠른 기록,{0} · Fastest run yet,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+집에 도착하면 오염 {0}단계가 열립니다,Get home to unlock Taint Level {0},"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
+오염 {0}단계가 열렸습니다,Taint Level {0} unlocked,"난이도(타이틀에서 고르고, 판의 기록에 이름을 적는다)"
 함께 탈출할 동물 셋을 고르세요,Choose three animals to escape with,동물 고르기 화면
 0 / 3 · 카드를 눌러 선택하세요,0 / 3 · Click the cards to choose,동물 고르기 화면
 카드를 눌러 선택하세요,Click the cards to choose,동물 고르기 화면
@@ -517,7 +536,7 @@ HP 회복 및 음식,HP and Food,도감의 전투
 오염 구역 −{0}칸,Tainted zones −{0},도감의 전투
 "화상 · 일정 시간 지속 피해, 다시 걸면 지속 시간 갱신",Burn · Damage over time; applying it again refreshes it,도감의 상태 효과
 넉백 · 적을 밀어 벽 충돌 시 추가 피해 / 보스 경직 게이지를 깎음,"Knockback · Pushes enemies, with extra damage against walls / Wears down the boss stagger gauge",도감의 상태 효과
-"중독 · 다시 걸면 중첩, 중첩이 쌓일수록 지속 피해 증가",Poison · Applying it again stacks it; more stacks deal more damage over time,도감의 상태 효과
+"중독 · 다시 걸면 중첩, 중첩이 쌓일수록 지속 피해 증가",Poison · Stacks when applied again; each stack deals more damage,도감의 상태 효과
 "젖음 · 일정 시간 적의 이동 속도 감소, 다시 걸면 지속 시간 갱신",Soaked · Slows enemies for a while; applying it again refreshes it,도감의 상태 효과
 속박 · 적을 제자리에 묶어 이동 제한 / 보스 경직 게이지를 깎음,Root · Holds enemies in place / Wears down the boss stagger gauge,도감의 상태 효과
 마비 · 적의 공격을 끊고 잠시 행동 정지 / 보스 경직 게이지를 깎음,Paralysis · Interrupts attacks and briefly stops enemies / Wears down the boss stagger gauge,도감의 상태 효과
@@ -555,11 +574,11 @@ HP 회복 및 음식,HP and Food,도감의 전투
 오염 구역,Tainted Zone,도감의 환경
 2·3스테이지,Stages 2-3,도감의 환경
 2스테이지 늪지대와 3스테이지 사막의 방 안 지면,"The ground of rooms in Stage 2, Swamp, and Stage 3, Desert",도감의 환경
-누적 플레이 시간 60초마다 생성 목표가 1칸 늘어납니다.,One more zone can appear for every 60 seconds you have played.,도감의 환경
+플레이 시간이 쌓일수록 생성 목표가 1칸씩 늘어납니다.,More zones appear the longer you play.,도감의 환경
 구역에 들어가면 이동 속도와 직접 공격 피해가 감소합니다.,"Inside a zone, your speed and direct attack damage are lower.",도감의 환경
 보스를 정화하면 생성되는 오염 구역 수를 줄일 수 있습니다.,Purify bosses to reduce the number of tainted zones.,도감의 환경
 엘리트 잡몹,Elite Enemies,도감의 환경
-2스테이지 늪지대와 3스테이지 사막의 전투 구역,"Battle rooms of Stage 2, Swamp, and Stage 3, Desert",도감의 환경
+늪과 사막의 전투 구역. 오염 3단계와 무한 모드 2바퀴부터 실험실에도 나옵니다.,Swamp and desert. Also the lab from Taint Level 3 and Endless loop 2.,도감의 환경
 일반 잡몹과 함께 전투에 등장합니다.,They join battles alongside normal enemies.,도감의 환경
 일반 잡몹보다 강화된 공격 패턴을 사용합니다.,Their attack patterns are stronger than those of normal enemies.,도감의 환경
 적 탭에서 엘리트를 선택하면 동물별 공격 패턴을 볼 수 있습니다.,Pick Elite in the Enemies tab to see each animal's attack patterns.,도감의 환경

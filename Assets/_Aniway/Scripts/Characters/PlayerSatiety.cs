@@ -51,7 +51,7 @@ namespace AniWay
 
             // 교대에 맞춰 이번 프레임의 조작 슬롯에만 빠른 소모율을 적용합니다.
             int activeSlot = _party.CurrentSlotIndex;
-            float drain = _buffs != null ? 1f - Mathf.Clamp01(_buffs.Total(BuffStat.SlowHunger)) : 1f;
+            float drain = (_buffs != null ? 1f - Mathf.Clamp01(_buffs.Total(BuffStat.SlowHunger)) : 1f) * RunDifficulty.Hunger;
             for (int i = 0; i < 3; i++)
             {
                 PlayerAnimalState animal = _party.GetState(i);

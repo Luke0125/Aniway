@@ -24,7 +24,7 @@ namespace AniWay
         private TMP_FontAsset _font;
         private TMP_Text _status;
         private Button _travelSwamp, _travelDesert, _nextRound, _skipMode, _stateLabels;
-        private Button _weakenMobs, _purifyMobs, _weakenBoss, _finishPillar, _finishBoss;
+        private Button _weakenMobs, _purifyMobs, _weakenBoss, _finishPillar, _finishBoss, _level;
         private BossBrain _boss;
         private bool _open, _confirmAchievementReset;
         private Button _resetAchievements;
@@ -139,6 +139,15 @@ namespace AniWay
             Refresh();
         }
 
+        // 다음 난이도로 바꾼다. 이미 나와 있는 적의 HP는 그대로이고, 나머지는 바로 바뀐다. 타이틀에서도 모두 고를 수 있게 열어 둔다
+        private void NextLevel()
+        {
+            RunSetup.SetMode(RunMode.Story, RunSetup.Level < StoryLevel.Last ? RunSetup.Level + 1 : StoryLevel.Easy);
+            RunDifficulty.EnterStage(_flow.StageNumber);
+            StoryLevel.OpenAllForDeveloper();
+            Refresh();
+        }
+
         private void ToggleProtection()
         {
             _protection.DeveloperInvulnerable = !_protection.DeveloperInvulnerable;
@@ -214,6 +223,7 @@ namespace AniWay
             if (_nextRound != null) _nextRound.interactable = _flow.CanSkipRoundForDeveloper;
             _skipMode.GetComponentInChildren<TMP_Text>().text = _flow.DeveloperSkipAsPurified ? "건너뛴 보스: 정화" : "건너뛴 보스: 처치";
             _stateLabels.GetComponentInChildren<TMP_Text>().text = EnemyStateLabels.Showing ? "상태 글자 F8: 켜짐" : "상태 글자 F8: 꺼짐";
+            _level.GetComponentInChildren<TMP_Text>().text = RunSetup.IsEndless ? "난이도 없음" : $"난이도: {StoryLevel.NameOf(RunSetup.Level)}";
             _weakenMobs.interactable = canWeaken;
             _purifyMobs.interactable = canPurify;
             bool bossAlive = _boss != null && _boss.Health.IsAlive;
@@ -277,9 +287,11 @@ namespace AniWay
             _weakenMobs = AddButton(panel, "현재 방 잡몹 약화", -125f, -144f, () => HandleMobs(false));
             _purifyMobs = AddButton(panel, "약해진 잡몹 정화", 125f, -144f, () => HandleMobs(true));
             _stateLabels = AddButton(panel, "", 375f, -144f, () => { EnemyStateLabels.Showing = !EnemyStateLabels.Showing; Refresh(); });
-            _weakenBoss = AddButton(panel, "보스 약화", -250f, -226f, () => DamageBoss(false));
-            _finishPillar = AddButton(panel, "기둥 하나 정화", 0f, -226f, () => { _boss.Pillars.CompleteNext(); Refresh(); });
-            _finishBoss = AddButton(panel, "약화된 보스 처치", 250f, -226f, () => DamageBoss(true));
+            _weakenBoss = AddButton(panel, "보스 약화", -375f, -226f, () => DamageBoss(false));
+            _finishPillar = AddButton(panel, "기둥 하나 정화", -125f, -226f, () => { _boss.Pillars.CompleteNext(); Refresh(); });
+            _finishBoss = AddButton(panel, "약화된 보스 처치", 125f, -226f, () => DamageBoss(true));
+            _level = AddButton(panel, "", 375f, -226f, NextLevel);
+            _level.interactable = !RunSetup.IsEndless;
             AddButton(panel, "결말 · 새로 지은 집", -250f, -308f, () => PreviewEnding(0));
             AddButton(panel, "결말 · 함께 사는 집", 0f, -308f, () => PreviewEnding(2));
             AddButton(panel, "결말 · 되찾은 집", 250f, -308f, () => PreviewEnding(3));

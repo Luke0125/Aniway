@@ -134,8 +134,8 @@ namespace AniWay
             AnyBurrowTravelStarted = null;
         }
 
-        // 격앙 때 패턴 사이 시간에 곱하는 값
-        float Haste => _enraged ? 1f / _settings.EnragedSpeed : 1f;
+        // 패턴 사이 시간에 곱하는 값. 격앙과 난이도가 줄인다
+        float Haste => (_enraged ? 1f / _settings.EnragedSpeed : 1f) / RunDifficulty.BossSpeed;
         internal float ReuseDuration(BossPatternData pattern) =>
             pattern.ReuseSeconds * (_enraged ? _settings.EnragedReuseMultiplier : 1f);
 

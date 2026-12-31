@@ -92,6 +92,8 @@ namespace AniWay
         bool IsWeakened => _health != null && _health.IsWeakened;
         // D17: 약해진 잡몹은 예고·회복·재사용 시간이 ×1/공격 속도로 길어진다(0.7 → 약 1.43배). 보스는 그대로
         float AttackTimeScale => IsWeakened && !_data.IsBoss ? 1f / _data.WeakenedAttackSpeed : 1f;
+        // 재사용 대기만 난이도에 따라 짧아진다. 예고와 회복 시간은 어느 난이도에서도 같다
+        float CooldownScale => AttackTimeScale * RunDifficulty.AttackInterval;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() => All.Clear();
@@ -208,7 +210,7 @@ namespace AniWay
             if (EliteEnemy.ChargesAgain(this, atk, startedAt, out float again)) yield return TelegraphAndPerform(atk, again, isFollowupCharge: true);
             _currentAttack = null;
             _currentIndex = -1;
-            _attacks.StartCooldown(index, atk.Cooldown * AttackTimeScale);   // 재사용 대기는 공격이 끝난 순간부터 센다
+            _attacks.StartCooldown(index, atk.Cooldown * CooldownScale);   // 재사용 대기는 공격이 끝난 순간부터 센다
 
             if (_pendingStun > 0f)                              // 돌진이 벽에 부딪힘 → 회복 대신 빈틈(행동 불가)
             {
@@ -384,7 +386,7 @@ namespace AniWay
         {
             if (_currentAttack != null && _currentIndex >= 0)
             {
-                _attacks.StartCooldown(_currentIndex, _currentAttack.Cooldown * AttackTimeScale);
+                _attacks.StartCooldown(_currentIndex, _currentAttack.Cooldown * CooldownScale);
                 _attackRestUntil = Mathf.Max(_attackRestUntil, resumeAt + _currentAttack.Recovery * AttackTimeScale);
             }
             CancelAttack();

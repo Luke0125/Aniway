@@ -6,8 +6,8 @@ namespace AniWay
     /// <summary>판의 규칙. Story = 기본 모드(세 스테이지를 지나 집으로 간다), Endless = 무한 모드(쓰러질 때까지 세 스테이지를 되풀이한다).</summary>
     public enum RunMode { Story, Endless }
 
-    /// <summary>이번 판의 선택 결과: 모드, 고른 동물 3마리(고른 순서 = 번호키 1·2·3)와 안 고른 3마리(이번 판의 적).
-    /// 모드는 타이틀이, 동물은 동물 선택 화면이 출발할 때 담고, 시작 방의 플레이어·적 코드가 읽는다. 씬이 바뀌어도 남는다(static).
+    /// <summary>이번 판의 선택 결과: 모드와 난이도, 고른 동물 3마리(고른 순서 = 번호키 1·2·3)와 안 고른 3마리(이번 판의 적).
+    /// 모드와 난이도는 타이틀이, 동물은 동물 선택 화면이 출발할 때 담고, 시작 방의 플레이어·적 코드가 읽는다. 씬이 바뀌어도 남는다(static).
     /// '다시 시작하기'를 위해 출발한 뒤에도 남겨 두고, 타이틀 화면에 들어오면 지운다.
     /// 비어 있으면(시작 씬을 바로 플레이) 받는 쪽은 Inspector 값을 그대로 쓴다.</summary>
     public static class RunSetup
@@ -26,16 +26,22 @@ namespace AniWay
         /// <summary>타이틀에서 고른 모드. '다시 시작하기'에도 그대로 쓴다. 씬을 바로 플레이하면 기본 모드.</summary>
         public static RunMode Mode { get; private set; }
         public static bool IsEndless => Mode == RunMode.Endless;
+        /// <summary>타이틀에서 고른 기본 모드의 난이도(StoryLevel). '다시 시작하기'에도 그대로 쓴다. 무한 모드와 씬을 바로 플레이할 때는 늘 보통.</summary>
+        public static int Level { get; private set; }
 
         // 플레이를 다시 시작할 때(도메인 다시 불러오기를 끈 경우 포함) 지난 판의 값이 남지 않게 한다
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
             Clear();
-            Mode = RunMode.Story;
+            SetMode(RunMode.Story, StoryLevel.Normal);
         }
 
-        public static void SetMode(RunMode mode) => Mode = mode;
+        public static void SetMode(RunMode mode, int level)
+        {
+            Mode = mode;
+            Level = mode == RunMode.Story ? level : StoryLevel.Normal;
+        }
 
         public static void Set(IList<PlayerAnimalData> party, IList<PlayerAnimalData> foes)
         {

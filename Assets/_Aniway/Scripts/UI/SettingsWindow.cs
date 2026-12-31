@@ -40,6 +40,9 @@ namespace AniWay
         SettingsSession _session;
         SettingsKeyList _keys;
 
+        /// <summary>◀ ▶ 버튼이 있는 줄. 타이틀의 난이도 고르기가 이 버튼을 복사해 쓴다.</summary>
+        internal VolumeStepper Arrows => _resolution;
+
         // 창은 꺼진 채로 시작하므로 처음 열 때(켜질 때) 한 번 연결한다
         void Awake()
         {

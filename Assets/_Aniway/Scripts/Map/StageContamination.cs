@@ -8,7 +8,7 @@ namespace AniWay
     [DefaultExecutionOrder(-75)]
     internal sealed class StageContamination : MonoBehaviour
     {
-        private const float SecondsPerZone = 60f;
+        private const float SecondsPerZone = 60f;   // 난이도에 따라 빨라진다(RunDifficulty.ContaminationSpeed)
         internal const int ZonesRemovedPerPurification = 3;
         private const int InitialPenaltyPercent = 25;
         internal const int MinimumPenaltyPercent = 15;
@@ -69,7 +69,7 @@ namespace AniWay
             }
 
             PenaltyPercent = Mathf.Max(MinimumPenaltyPercent, InitialPenaltyPercent - kills * PenaltyRemovedPerKill);
-            int target = Mathf.Max(0, Mathf.FloorToInt(seconds / SecondsPerZone) - purifications * ZonesRemovedPerPurification);
+            int target = Mathf.Max(0, Mathf.FloorToInt(seconds * RunDifficulty.ContaminationSpeed / SecondsPerZone) - purifications * ZonesRemovedPerPurification);
             if (!_rooms.TryGetValue(room, out _current))
             {
                 // 목표가 0일 때는 지형을 읽을 필요가 없습니다.

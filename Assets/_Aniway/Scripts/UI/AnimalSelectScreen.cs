@@ -88,8 +88,9 @@ namespace AniWay
                 _cards[i].SetOrder(order);
                 _cards[i].SetCorrupted(_animals[i], _palette, i + 1, _selection.IsFull && order == 0, _fieldGuide);
             }
+            string rule = RunSetup.IsEndless ? Words.Of("무한 모드") : StoryLevel.ShownName;
             if (_selectionCount != null)
-                _selectionCount.text = (RunSetup.IsEndless ? Words.Of("무한 모드") + " · " : "") + $"{_selection.Picked.Count} / {RunSetup.PartySize} · " +
+                _selectionCount.text = (rule.Length > 0 ? rule + " · " : "") + $"{_selection.Picked.Count} / {RunSetup.PartySize} · " +
                     Words.Of(_selection.IsFull ? "고르지 않은 동물은 이번 판의 적" : "카드를 눌러 선택하세요");
             _departButton.interactable = _selection.IsFull;
         }
@@ -118,7 +119,7 @@ namespace AniWay
         /// <summary>저장한 판을 이어서 시작한다(타이틀의 '이어하기'). 이 화면이 꺼져 있어도 부를 수 있다.</summary>
         internal void Continue(RunSnapshot run)
         {
-            RunSetup.SetMode(run.Mode);
+            RunSetup.SetMode(run.Mode, run.Level);
             run.HandOver();
             Depart(Find(run.Party), Find(run.Foes));
         }

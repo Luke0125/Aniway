@@ -168,7 +168,7 @@ namespace AniWay
             OnRoomCleared.Invoke();
         }
 
-        // 웨이브는 고리를 띄울 때 시작한다. 다음 고리 = '지금까지 나온 적을 모두 처리하고 2초'와 '현재 웨이브의 고리 후 30초' 중 먼저 오는 쪽.
+        // 웨이브는 고리를 띄울 때 시작한다. 다음 고리 = '지금까지 나온 적을 모두 처리하고 2초'와 '현재 웨이브의 고리 후 30초(난이도에 따라 짧아진다)' 중 먼저 오는 쪽.
         // 그때까지 기다리고, 등장 시각을 고리 시간 뒤로 정한다. 처리한 시각은 처음 0이 된 순간으로 고정한다
         IEnumerator WaitForWarnTime()
         {
@@ -183,7 +183,7 @@ namespace AniWay
 
         float NextWarningAt()
         {
-            float timeout = _waveStartedAt + _rules.NextWaveTimeout;
+            float timeout = _waveStartedAt + _rules.NextWaveTimeout * RunDifficulty.WaveWait;
             return _handledAt >= 0f ? Mathf.Min(timeout, _handledAt + _rules.NextWaveAfterHandled) : timeout;
         }
 

@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace AniWay
 {
-    /// <summary>타이틀 화면(SFR-033): 게임 시작 · 설정 · 업적 · 종료. 게임 시작을 누르면 같은 판에서 하던 판을 잇거나 새 판의 모드를 고른다(TitleStartMenu).
+    /// <summary>타이틀 화면(SFR-033): 게임 시작 · 설정 · 업적 · 종료. 게임 시작을 누르면 같은 판에서 하던 판을 잇거나 새 판의 모드와 난이도를 고른다(TitleStartMenu).
     /// 타이틀에 들어오면 지난 판의 선택(RunSetup)을 지운다.</summary>
     public class TitleScreen : MonoBehaviour
     {
@@ -28,7 +28,8 @@ namespace AniWay
             if (_achievementsButton != null) _achievementsButton.onClick.AddListener(AchievementUi.Open);
             _guide = FieldGuideWindow.Install((RectTransform)transform, Vector2.one, new Vector2(-51f, -48f), 54f);
             _select = _selectScreen.GetComponent<AnimalSelectScreen>();
-            _start = new TitleStartMenu(new[] { _startButton, _settingsButton, _achievementsButton, _quitButton }, ContinueRun, StartGame, Back);
+            _start = new TitleStartMenu(new[] { _startButton, _settingsButton, _achievementsButton, _quitButton }, _settingsWindow.Arrows,
+                ContinueRun, StartGame, Back);
         }
 
         void OnEnable()
@@ -68,10 +69,11 @@ namespace AniWay
             if (!SceneFader.IsBusy) _select.Continue(_saved);
         }
 
-        void StartGame(RunMode mode)
+        void StartGame(RunMode mode, int level)
         {
             if (SceneFader.IsBusy) return;
-            RunSetup.SetMode(mode);
+            RunSetup.SetMode(mode, level);
+            if (mode == RunMode.Story) StoryLevel.Chosen = level;
             SceneFader.Switch(() =>
             {
                 _selectScreen.SetActive(true);

@@ -54,7 +54,7 @@ namespace AniWay
         float _guardUntil;             // 막기가 끝나는 시각
         bool _leaving;                 // 쓰러짐·정화로 사라지는 중
         bool _weakenedOnce;            // 약해지는 순간(D17)을 이미 지났나
-        float _runHp = 1f;             // 나타난 순간의 무한 모드 HP 배율. 싸우는 도중에는 바뀌지 않는다
+        float _runHp = 1f;             // 나타난 순간의 HP 배율(RunDifficulty: 무한 모드의 바퀴, 오염 단계의 보스). 싸우는 도중에는 바뀌지 않는다
 
         public int Hp { get; private set; }
         internal RoomWaves WaveRoom { get; set; }
@@ -62,7 +62,7 @@ namespace AniWay
         public bool Invulnerable { get; set; }
         /// <summary>HP가 이 아래로는 내려가지 않는다. 보스가 35% 전환 지점에 쓰고, 평소에는 0이다.</summary>
         public int HpFloor { get; set; }
-        /// <summary>최대 HP = 데이터 HP × 난이도 HP 배율(반올림, 1스테이지 1.0). 보스에는 난이도 배율을 곱하지 않는다. 무한 모드의 배율(RunDifficulty)은 보스에도 곱한다.</summary>
+        /// <summary>최대 HP = 데이터 HP × 난이도 HP 배율(반올림, 1스테이지 1.0). 보스에는 스테이지 배율을 곱하지 않는다. 무한 모드의 바퀴 배율은 보스에도 곱하고, 보스의 배율(RunDifficulty.BossHp)은 보스에만 곱한다.</summary>
         public int MaxHp => Mathf.Max(1, Mathf.RoundToInt(_brain.Data.MaxHp * HpMultiplier));
         /// <summary>싸우는 중인가. 쓰러지거나 정화되기 시작하면 false — 더는 맞지도, 정화되지도 않는다.</summary>
         public bool IsAlive => Hp > 0 && !_leaving;
@@ -111,7 +111,7 @@ namespace AniWay
         {
             _brain = GetComponent<IEnemyBody>();
             _body = GetComponent<Collider2D>();
-            _runHp = RunDifficulty.Hp;
+            _runHp = RunDifficulty.Hp * (_brain.IsBoss ? RunDifficulty.BossHp : 1f);
             Hp = MaxHp;
         }
 

@@ -95,7 +95,7 @@ namespace AniWay
             { Name = name; Region = region; Location = location; Condition = condition; Effect = effect; Tip = tip; }
         }
 
-        private const string ContaminationCondition = "누적 플레이 시간 60초마다 생성 목표가 1칸 늘어납니다.";
+        private const string ContaminationCondition = "플레이 시간이 쌓일수록 생성 목표가 1칸씩 늘어납니다.";
         private const string ContaminationEffect = "구역에 들어가면 이동 속도와 직접 공격 피해가 감소합니다.";
         private const string ContaminationTip = "보스를 정화하면 생성되는 오염 구역 수를 줄일 수 있습니다.";
 
@@ -105,7 +105,7 @@ namespace AniWay
         {
             new("오염 구역", "2·3스테이지", "2스테이지 늪지대와 3스테이지 사막의 방 안 지면",
                 ContaminationCondition, ContaminationEffect, ContaminationTip),
-            new("엘리트 잡몹", "2·3스테이지", "2스테이지 늪지대와 3스테이지 사막의 전투 구역",
+            new("엘리트 잡몹", "2·3스테이지", "늪과 사막의 전투 구역. 오염 3단계와 무한 모드 2바퀴부터 실험실에도 나옵니다.",
                 "일반 잡몹과 함께 전투에 등장합니다.", "일반 잡몹보다 강화된 공격 패턴을 사용합니다.",
                 "적 탭에서 엘리트를 선택하면 동물별 공격 패턴을 볼 수 있습니다."),
             new("늪지대 웅덩이", "2스테이지 · 늪지대", "늪지대의 길과 방 둘레 물가",

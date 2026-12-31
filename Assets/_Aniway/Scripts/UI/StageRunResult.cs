@@ -27,7 +27,7 @@ namespace AniWay
         private bool _overScene;                     // 뒤에 결말 장면이 살아 움직이고 있다
         private CanvasGroup _appearing;
         private float _previousTimeScale;
-        private TMP_Text _endingTitle, _endingDescription, _endingLegacy;
+        private TMP_Text _endingTitle, _endingDescription, _endingLegacy, _levelNote;
 
         private static readonly (string title, string description, string legacy, Color32 color)[] EndingCopy =
         {
@@ -40,6 +40,8 @@ namespace AniWay
         internal float? ElapsedSeconds => _progress != null ? _progress.ElapsedSeconds : null;
         internal int Killed => _killed;
         internal int Purified => _purified;
+        /// <summary>'플레이 기록' 칸의 오른쪽 위에 금색으로 덧붙이는 한 줄: 새로 열린 난이도, 가장 빠른 기록, 이번 판의 난이도. 비어 있으면 적지 않는다.</summary>
+        internal string LevelNote { private get; set; } = "";
 
         /// <summary>씨앗 수에 맞는 결말 장면을 차리고, 이야기가 끝나면 받은 함수로 결과 창을 연다
         /// (참 = 장면을 뒤에 두고, 거짓 = 그림 배경으로). 차리지 못하면 거짓을 돌려준다. StageLabFlow가 넣는다.</summary>
@@ -142,6 +144,9 @@ namespace AniWay
                 AddCardText("총 플레이 시간", 58f, 270.5f, 148f, 21f, _bodyFont, true);
                 AddCardText("처치한 적", 58f, 298f, 148f, 21f, _bodyFont, true);
                 AddCardText("정화한 적", 58f, 325f, 148f, 21f, _bodyFont, true);
+                _levelNote = AddCardText("Level note", 229f, 237f, 186f, 22f, _headingFont);
+                _levelNote.alignment = TextAlignmentOptions.Right;
+                _levelNote.color = new Color32(255, 210, 138, 255);
 
                 foreach (TMP_Text record in _records)
                     if (_bodyFont != null) record.font = _bodyFont;
@@ -156,6 +161,7 @@ namespace AniWay
             _endingTitle.color = copy.color;
             _endingDescription.text = Words.Of(copy.description);
             _endingLegacy.text = Words.Of(copy.legacy);
+            _levelNote.text = LevelNote;
         }
 
         // Positions are measured in the original card artwork (359 × 422).

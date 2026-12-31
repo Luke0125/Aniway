@@ -99,9 +99,10 @@ namespace AniWay
         public void Refresh(bool[,] visited, float seconds)
         {
             int whole = Mathf.FloorToInt(seconds);
-            string cleared = RunSetup.IsEndless ? Words.Of("비운 방 {0}", _flow.ClearedRooms) + "   ·   " : "";
+            string first = RunSetup.IsEndless ? Words.Of("비운 방 {0}", _flow.ClearedRooms) : StoryLevel.ShownName;
+            if (first.Length > 0) first += "   ·   ";
             _place.text = $"{_flow.StagePlace}  ·  {_flow.CurrentRoom.DisplayName}";
-            _record.text = $"{cleared}{whole / 60:00}:{whole % 60:00}   ·   " +
+            _record.text = $"{first}{whole / 60:00}:{whole % 60:00}   ·   " +
                 $"{Words.Of("처치 {0}", _flow.Result.Killed)}   ·   {Words.Of("정화 {0}", _flow.Result.Purified)}";
             ShowRooms(visited);
             FitHeight(Mathf.Max(LeastRows, Mathf.Max(ShowGrowth(), ShowBuffs())));

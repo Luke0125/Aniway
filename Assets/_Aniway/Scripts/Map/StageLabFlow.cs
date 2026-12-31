@@ -211,7 +211,7 @@ namespace AniWay
         private bool IsUnderWay => _party.IsReady && !_party.IsGameOver && !IsRunComplete && !IsChoosingBuff &&
             !_farewell.IsSelecting && !_farewell.IsPresenting;
 
-        // 적과 보스의 세기는 스테이지마다 다릅니다(무한 모드). 스테이지의 첫 방에는 적이 없어서 들어선 뒤에 맞춰도 늦지 않습니다.
+        // 무한 모드의 바퀴와 기본 모드의 난이도에 맞춥니다. 스테이지의 첫 방에는 적이 없어서 들어선 뒤에 맞춰도 늦지 않습니다.
         private void MatchStrength()
         {
             if (_strengthStage == StageNumber) return;
@@ -318,6 +318,7 @@ namespace AniWay
             for (int stage = 1; stage <= StageCount; stage++)
                 if (Outcome(stage) == true) seeds++;
             _achievements.Finish(seeds, _result.ElapsedSeconds);
+            if (!DeveloperUsed && _result.ElapsedSeconds is float seconds) _result.LevelNote = StoryLevel.Finish(RunSetup.Level, seconds);
             _result.Open(seeds);
         }
 

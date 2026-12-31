@@ -54,8 +54,11 @@ namespace AniWay
             else _card.Draw(TitleCard.Ease(since / FadeIn) * (1f - TitleCard.Ease((since - FadeIn - Hold) / FadeOut)), since);
         }
 
-        private string Place() => RunSetup.IsEndless
-            ? $"{Words.Of("무한 모드")}  ·  {Words.Of("{0}바퀴", EndlessRun.Round)}"
-            : Words.Of("{0}스테이지", _flow.StageNumber);
+        private string Place()
+        {
+            if (RunSetup.IsEndless) return $"{Words.Of("무한 모드")}  ·  {Words.Of("{0}바퀴", EndlessRun.Round)}";
+            string stage = Words.Of("{0}스테이지", _flow.StageNumber), level = StoryLevel.ShownName;
+            return level.Length > 0 ? $"{level}  ·  {stage}" : stage;
+        }
     }
 }
