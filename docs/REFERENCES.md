@@ -435,3 +435,20 @@
 - 스팀 아이콘 규격: https://partner.steamgames.com/doc/store/assets/community
 - 맥 아이콘의 여백과 모서리(1024 안에 824, 둘레 100, 모서리 반지름 185.4): https://developer.apple.com/forums/thread/670578
 - 빌드에서는 아직 확인하지 않았다.
+
+## 방 배치와 길찾기 조사 (2026-12-31)
+
+- 생성형 AI: Anthropic Claude Code. 전투 방의 새 배치 18가지의 자리를 정하고, 코드와 그림과 검사를 만들었다. 배치의 그림 126장과 빛나는 버섯 숲의 웅덩이 그림 4장은 앞의 맵 그림을 그린 Python 코드(NumPy·Pillow)로 뽑았다. 새 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 길찾기를 고치기 전후와 새 배치는 게임 코드와 씬의 자리로 돌린 모의시험으로 확인했다. 모의시험의 물리 계산에는 Aether.Physics2D 2.2.0(MS-PL)을 썼다. 게임에는 들어가지 않는다.
+- 다른 게임이 방을 만드는 방식
+  - 아이작: https://www.boristhebrave.com/2020/09/12/dungeon-generation-in-binding-of-isaac/
+  - 엔터 더 건전: https://www.boristhebrave.com/2019/07/28/dungeon-generation-in-enter-the-gungeon
+  - 데드셀(만든 사람의 글): https://deepnight.net/tutorial/the-level-design-of-dead-cells-a-hybrid-approach/
+- 견주어 본 길찾기와 도구
+  - 거리 지도(flow field): https://www.redblobgames.com/pathfinding/tower-defense/
+  - Unity AI Navigation 2.0의 NavMesh Surface: https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html
+  - A* Pathfinding Project: https://arongranberg.com/astar/documentation/stable/graphtypes.html , https://arongranberg.com/astar/freevspro
+  - Rigidbody2D.Slide: https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rigidbody2d/slide
+  - Edgar for Unity: https://ondrejnepozitek.github.io/Edgar-Unity/docs/introduction
+- 쓴 Unity 기능: Collider2D.ClosestPoint https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/collider2d/closestpoint , Collider2D.Distance https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/collider2d/distance
+- Unity 실기 확인은 아직 하지 않았다.
