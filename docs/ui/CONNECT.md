@@ -11,6 +11,7 @@
 | `RunSetup.Party` | 고른 순서의 `PlayerAnimalData` 3개. 0번이 번호키 1이다(SFR-001) |
 | `RunSetup.Foes` | 안 고른 3개. 이번 판의 적 버전이 된다(SFR-019) |
 | `RunSetup.Mode`·`IsEndless` | 고른 모드. 규칙이나 글이 모드마다 다르면 `IsEndless`만 본다. `Clear()`는 모드를 지우지 않는다 |
+| `RunSetup.Level` | 고른 난이도(−1 쉬움, 0 보통, 1~6 오염 단계). 무한 모드에서는 늘 0. 화면에 적을 이름은 `StoryLevel.ShownName`(보통과 무한 모드에서는 빈 글), 규칙의 배율은 `RunDifficulty`에서 읽는다 |
 | `RunSetup.Clear()` | 타이틀 화면이 켜질 때 부른다. 출발한 뒤에는 '다시 시작하기'를 위해 남아 있다 |
 
 ## 2. 플레이어 담당
