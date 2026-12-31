@@ -88,7 +88,7 @@ namespace AniWay
             _panel.gameObject.SetActive(true);
             _scroll.StopMovement();
             _content.anchoredPosition = Vector2.zero;
-            _status.text = $"보유 버프 {_buffs.Owned.Count}개";
+            _status.text = $"보유 버프 {_buffs.Owned.Count}가지";
             RefreshRows();
         }
 
@@ -100,8 +100,8 @@ namespace AniWay
 
         private void Apply(BuffData buff)
         {
-            if (!_panel.gameObject.activeInHierarchy || _buffs.Owned.Contains(buff) || !_buffs.Add(buff)) return;
-            _status.text = $"{buff.DisplayName} 적용 · {buff.Description}";
+            if (!_panel.gameObject.activeInHierarchy || !_buffs.CanTakeMore(buff) || !_buffs.Add(buff)) return;
+            _status.text = $"{buff.DisplayName} 적용 · {buff.DescriptionAt(_buffs.CountOf(buff))}";
             RefreshRows();
         }
 
@@ -109,10 +109,10 @@ namespace AniWay
         {
             foreach (var row in _rows)
             {
-                bool owned = _buffs.Owned.Contains(row.Buff);
-                row.Button.interactable = !owned;
-                row.Button.GetComponentInChildren<TMP_Text>().text = owned
-                    ? $"{row.Buff.DisplayName} · 보유" : row.Buff.DisplayName;
+                int owned = _buffs.CountOf(row.Buff);
+                row.Button.interactable = _buffs.CanTakeMore(row.Buff);
+                row.Button.GetComponentInChildren<TMP_Text>().text = owned == 0 ? row.Buff.DisplayName
+                    : RunSetup.IsEndless ? $"{row.Buff.DisplayName} · {owned}/{row.Buff.MostCopies}" : $"{row.Buff.DisplayName} · 보유";
             }
         }
     }

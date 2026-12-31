@@ -13,6 +13,7 @@ namespace AniWay
         private SpriteRenderer _body;
         private CrownView _view;
         private CrownView.Kind _crown;
+        private int _slot = -1;   // 그 왕관을 쓴 동물의 칸
 
         internal static void Attach(PlayerPartyController party, PlayerFarewellController farewell)
         {
@@ -45,11 +46,17 @@ namespace AniWay
             Refresh();
         }
 
-        private void ReadHistory() => _crown = CrownView.After(_farewell.History, _farewell.History.Count);
+        private void ReadHistory()
+        {
+            _slot = _party.CurrentSlotIndex;
+            _crown = CrownView.After(_farewell.Gifts, _farewell.Gifts.Count, _slot);
+        }
 
         private void LateUpdate()
         {
-            if (_crown != CrownView.Kind.None) Refresh();
+            bool swapped = _slot != _party.CurrentSlotIndex;   // 무한 모드에서는 동물마다 쓰는 왕관이 다를 수 있습니다
+            if (swapped) ReadHistory();
+            if (swapped || _crown != CrownView.Kind.None) Refresh();
         }
 
         private void Refresh()

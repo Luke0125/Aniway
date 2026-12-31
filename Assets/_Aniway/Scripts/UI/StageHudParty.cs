@@ -59,7 +59,9 @@ namespace AniWay
         private PlayerFarewellController _farewell;
         private PlayerInputReader _input;
         private const int EndlessBuffSlots = 8;
+        private static readonly Color BuffTextColor = new Color(0.98f, 0.93f, 0.82f);
         private TMP_Text _moreBuffs;   // 칸이 모자랄 때 마지막 칸에 적는 '+N'(무한 모드)
+        private TMP_Text[] _buffCounts = new TMP_Text[0];   // 두 번 이상 받은 버프의 횟수. 부모는 글자 밑의 어두운 판(무한 모드)
 
         private void Awake()
         {
@@ -118,10 +120,20 @@ namespace AniWay
                 slot.anchoredPosition = corner + new Vector2(i / perColumn, i % perColumn) * step;
             }
             var last = (RectTransform)_buffIcons[_buffIcons.Length - 1].transform.parent;
-            _moreBuffs = UiLabels.Copy(_status, last, Vector2.zero, last.sizeDelta, 17f, new Color(0.98f, 0.93f, 0.82f), TextAlignmentOptions.Center);
+            _moreBuffs = UiLabels.Copy(_status, last, Vector2.zero, last.sizeDelta, 17f, BuffTextColor, TextAlignmentOptions.Center);
+            _buffCounts = System.Array.ConvertAll(_buffIcons, icon => BuildBuffCount((RectTransform)icon.transform.parent));
         }
 
-        // 두 줄에 다 넣지 못한 버프의 수. 마지막 칸을 '+N'에 내주므로 그 칸의 버프도 센다
+        // 칸의 오른쪽 아래 모서리에 걸치는 작은 숫자
+        private TMP_Text BuildBuffCount(RectTransform slot)
+        {
+            const float width = 18f, height = 17f;
+            Vector2 corner = new Vector2(slot.sizeDelta.x - 7f, 7f - slot.sizeDelta.y) * 0.5f;
+            Image plate = UiLabels.Fill(slot, corner, new Vector2(width, height), new Color(0.09f, 0.05f, 0.05f, 0.92f));
+            return UiLabels.Copy(_status, plate.transform, Vector2.zero, new Vector2(width, height), 15f, BuffTextColor, TextAlignmentOptions.Center);
+        }
+
+        // 두 줄에 다 넣지 못한 버프의 가짓수. 마지막 칸을 '+N'에 내주므로 그 칸의 버프도 센다
         private int HiddenBuffs => _moreBuffs != null && _buffs.Owned.Count > _buffIcons.Length
             ? _buffs.Owned.Count - _buffIcons.Length + 1 : 0;
 
@@ -141,8 +153,8 @@ namespace AniWay
                     if (HiddenBuffs > 0 && slot == _buffIcons.Length - 1)
                         return (Words.Of("버프 {0}개 더", HiddenBuffs),
                             Words.Of("{0} 키를 누르고 있으면 모두 보입니다.", HudKeyLabel.SpokenName(_input.KeyName("Player/Summary"))));
-                    BuffData buff = _buffs.Owned[slot];
-                    return (Words.Of(buff.DisplayName), buff.Description);
+                    BuffStack buff = _buffs.Owned[slot];
+                    return (buff.ShownName, buff.Description);
                 });
             }
             for (int i = 0; i < _habitIcons.Length; i++)
@@ -182,9 +194,9 @@ namespace AniWay
 
         private (string, string) HabitInfo(int slot)
         {
-            foreach (PlayerFarewellRecord record in _farewell.History)
+            foreach (PlayerFarewellRecord record in _farewell.Gifts)
             {
-                if (record.Method != PlayerAnimalStatus.Returned) continue;
+                if (record.Method != PlayerAnimalStatus.Returned || record.SlotIndex == _party.CurrentSlotIndex) continue;
                 if (slot-- != 0) continue;
                 AnimalCardData card = CardById(record.AnimalId);
                 return card == null ? default : (Words.Of(card.TraitName), Words.Of(card.TraitLine));
@@ -305,7 +317,9 @@ namespace AniWay
                 bool on = i < owned;
                 _buffIcons[i].transform.parent.gameObject.SetActive(on);
                 if (!on) continue;
-                if (hidden > 0 && i == _buffIcons.Length - 1)
+                bool more = hidden > 0 && i == _buffIcons.Length - 1;
+                ShowBuffCount(i, more ? 1 : _buffs.Owned[i].Count);
+                if (more)
                 {
                     _buffIcons[i].enabled = false;
                     continue;
@@ -314,6 +328,13 @@ namespace AniWay
                 _buffIcons[i].sprite = icon;
                 _buffIcons[i].enabled = icon != null;
             }
+        }
+
+        private void ShowBuffCount(int slot, int count)
+        {
+            if (slot >= _buffCounts.Length) return;
+            _buffCounts[slot].transform.parent.gameObject.SetActive(count > 1);
+            if (count > 1) _buffCounts[slot].SetText("{0}", count);
         }
 
         private AnimalCardData CardOf(PlayerAnimalData animal)
@@ -359,13 +380,14 @@ namespace AniWay
             _skillElement.transform.parent.gameObject.SetActive(icon != null);
         }
 
-        // 귀향으로 습성을 얻은 칸만 표시한다.
+        // 귀향으로 이어받은 습성만 표시한다. 지금 동물이 제가 남긴 것(무한 모드에서 돌아온 동물)이면 고유 습성이므로 뺀다.
         private void ShowHabits()
         {
             int shown = 0;
-            foreach (PlayerFarewellRecord record in _farewell.History)
+            foreach (PlayerFarewellRecord record in _farewell.Gifts)
             {
-                if (record.Method != PlayerAnimalStatus.Returned || shown >= _habitIcons.Length) continue;
+                if (record.Method != PlayerAnimalStatus.Returned || record.SlotIndex == _party.CurrentSlotIndex ||
+                    shown >= _habitIcons.Length) continue;
                 AnimalCardData card = CardById(record.AnimalId);
                 Image icon = _habitIcons[shown++];
                 icon.sprite = card != null ? card.TraitIcon : null;

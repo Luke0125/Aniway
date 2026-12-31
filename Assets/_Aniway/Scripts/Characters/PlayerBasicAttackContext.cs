@@ -46,10 +46,10 @@ namespace AniWay
         }
 
         internal bool TryPrepareRicochet(IDamageable previous, Vector2 impact, LayerMask targets, LayerMask walls,
-            ref DamageInfo damage, out Vector2 direction, out float range)
+            ref DamageInfo damage, ref int bouncesLeft, out Vector2 direction, out float range)
         {
             if (_buffs != null)
-                return _buffs.TryPrepareRicochet(previous, impact, targets, walls, ref damage, out direction, out range);
+                return _buffs.TryPrepareRicochet(previous, impact, targets, walls, ref damage, ref bouncesLeft, out direction, out range);
 
             direction = Vector2.zero;
             range = 0f;

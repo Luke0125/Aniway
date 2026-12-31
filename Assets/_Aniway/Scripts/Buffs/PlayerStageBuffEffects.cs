@@ -84,13 +84,18 @@ namespace AniWay
             return result;
         }
 
+        // 원래 탄이 맞으면 버프를 받은 횟수만큼 튕길 수 있고, 튕긴 탄은 남은 횟수(bouncesLeft)만큼 더 튕긴다.
+        // 피해는 처음 튕길 때 한 번만 줄어든다.
         internal bool TryPrepareRicochet(IDamageable previous, Vector2 impact, LayerMask targets, LayerMask walls,
-            ref DamageInfo damage, out Vector2 direction, out float range)
+            ref DamageInfo damage, ref int bouncesLeft, out Vector2 direction, out float range)
         {
             direction = Vector2.zero;
             range = 0f;
             var buff = _buffs.Find(BuffStat.Ricochet);
             if (buff == null) return false;
+            bool first = damage.IsBasicAttack;
+            int left = first ? buff.Count : bouncesLeft;
+            if (left <= 0) return false;
 
             HitScan.Circle(impact, buff.Radius, targets, _targets);
             float best = float.PositiveInfinity;
@@ -106,27 +111,35 @@ namespace AniWay
             }
             if (float.IsPositiveInfinity(best)) return false;
 
+            bouncesLeft = left - 1;
             range = buff.Radius;
+            if (!first) return true;
             damage.Amount = Mathf.Max(1, Mathf.RoundToInt(damage.Amount * buff.Amount));
             damage.AttackName = buff.DisplayName;
             damage.IsBasicAttack = false;
             return true;
         }
 
-        internal bool TryPrepareSplitShot(ref DamageInfo damage, out Quaternion turn)
+        /// <summary>원래 탄의 피해를 추가 탄의 것으로 바꾸고, 탄 한 발마다 함께 쏠 추가 탄의 수를 돌려준다. 방향은 SplitTurn이 정한다.</summary>
+        internal int PrepareSplitShots(ref DamageInfo damage)
         {
-            turn = Quaternion.identity;
             var buff = _buffs.Find(BuffStat.SplitShot);
-            if (buff == null) return false;
+            if (buff == null) return 0;
 
             int amount = Mathf.RoundToInt(damage.Amount * buff.Amount);
-            if (amount <= 0) return false;
+            if (amount <= 0) return 0;
 
-            turn = Quaternion.Euler(0f, 0f, buff.Angle);
             damage.Amount = amount;
             damage.AttackName = buff.DisplayName;
             damage.IsBasicAttack = false;
-            return true;
+            return buff.Count;
+        }
+
+        /// <summary>index번째 추가 탄이 원래 탄에서 벌어지는 각도. 왼쪽과 오른쪽을 번갈아 가며 한 칸씩 더 벌어진다.</summary>
+        internal Quaternion SplitTurn(int index)
+        {
+            float side = index % 2 == 0 ? 1f : -1f;
+            return Quaternion.Euler(0f, 0f, _buffs.Find(BuffStat.SplitShot).Angle * (index / 2 + 1) * side);
         }
 
         internal void FollowThrough(Vector2 origin, Vector2 direction, int basicDamage)
@@ -167,7 +180,7 @@ namespace AniWay
                 Pulse(buff, _movement.Position, Element.Water, _shieldPulseFx);
         }
 
-        private void Pulse(BuffData buff, Vector2 origin, Element element, FxSlot fx)
+        private void Pulse(BuffStack buff, Vector2 origin, Element element, FxSlot fx)
         {
             HitScan.Circle(origin, buff.Radius, _enemyLayers, _targets);
             Deal(buff, buff.BonusDamage, element);
@@ -175,7 +188,7 @@ namespace AniWay
         }
 
         // 추가 공격은 기본 공격 기록을 만들지 않으므로 다른 버프나 습성을 다시 부르지 않습니다.
-        private void Deal(BuffData buff, int damage, Element element)
+        private void Deal(BuffStack buff, int damage, Element element)
         {
             if (damage <= 0) return;
             var hit = new DamageInfo { Amount = damage, AttackName = buff.DisplayName, Element = element, Source = gameObject };

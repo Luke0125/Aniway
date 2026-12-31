@@ -16,8 +16,8 @@ MonoBehaviour:
   - 1
   - 1.15
   - 1.25
-  HpPerRound: 0.6
-  DamagePerRound: 0.25
+  HpGrowth: 1.6
+  DamageGrowth: 1.4
   ElitesPerRound: 1
   MostElites: 0.5
   HealWithoutBuff: 30

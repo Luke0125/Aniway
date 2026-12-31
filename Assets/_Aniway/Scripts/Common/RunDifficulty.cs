@@ -47,8 +47,8 @@ namespace AniWay
             EndlessRules rules = EndlessRules.Load();
             int past = EndlessRun.Round - 1;   // 이미 돈 바퀴 수
             float stageHp = rules.StageHp.Length > 0 ? rules.StageHp[Mathf.Clamp(stage - 1, 0, rules.StageHp.Length - 1)] : 1f;
-            Hp = stageHp * (1f + rules.HpPerRound * past);
-            Damage = 1f + rules.DamagePerRound * past;
+            Hp = stageHp * Mathf.Pow(rules.HpGrowth, past);
+            Damage = Mathf.Pow(rules.DamageGrowth, past);
             _extraElites = rules.ElitesPerRound * past;
             _mostElites = rules.MostElites;
         }

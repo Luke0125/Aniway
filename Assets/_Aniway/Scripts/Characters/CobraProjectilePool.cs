@@ -23,7 +23,7 @@ namespace AniWay
                 _pool = new ObjectPool<CobraVenomProjectile>(
                     () => Instantiate(_prefab, _root), p => p.gameObject.SetActive(true),
                     p => p.gameObject.SetActive(false), p => { if (p != null) Destroy(p.gameObject); },
-                    true, 4, 32);
+                    true, 4, 64);
             }
             _pool.Get().Launch(this, shot, position, direction, _targetLayers, _wallLayers);
             return true;

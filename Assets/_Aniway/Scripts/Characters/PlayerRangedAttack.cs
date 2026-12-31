@@ -59,8 +59,7 @@ namespace AniWay
             };
             // 추가 탄도 원래 탄과 같은 습성 기록과 폭발 반경을 사용합니다.
             var splitShot = shot;
-            Quaternion turn = Quaternion.identity;
-            bool split = _buffEffects != null && _buffEffects.TryPrepareSplitShot(ref splitShot.Damage, out turn);
+            int splits = _buffEffects != null ? _buffEffects.PrepareSplitShots(ref splitShot.Damage) : 0;
             int count = Mathf.Clamp(_attackData.ProjectileCount, 1, 32);
             float spread = Mathf.Clamp(_attackData.SpreadAngle, 0f, 360f);
             for (int i = 0; i < count; i++)
@@ -68,7 +67,8 @@ namespace AniWay
                 float angle = count == 1 ? 0f : -spread * 0.5f + spread * i / (count - 1);
                 Vector2 pelletDirection = Quaternion.Euler(0f, 0f, angle) * LastAttackDirection;
                 _pool.Fire(shot, LastAttackPosition, pelletDirection);
-                if (split) _pool.Fire(splitShot, LastAttackPosition, turn * pelletDirection);
+                for (int k = 0; k < splits; k++)
+                    _pool.Fire(splitShot, LastAttackPosition, _buffEffects.SplitTurn(k) * pelletDirection);
             }
             // 산탄이 여러 발이어도 입력의 반복 간격과 공격 알림은 한 번만 처리합니다.
             AttackPerformed?.Invoke();

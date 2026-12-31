@@ -253,12 +253,12 @@ Space · Enter · 클릭  건너뛰기,Space · Enter · Click  to skip,컷신
 음식 포만감 회복량,Fullness restored by food,버프 효과 (뒤에 수치가 붙는다)
 잡몹 정화 시 생존 동물 추가 회복,Purifying a regular enemy also heals every standing animal,버프 효과 (뒤에 수치가 붙는다)
 대시 재사용 대기,Dash cooldown,버프 효과 (뒤에 수치가 붙는다)
-기본 투사체마다 추가 탄환 1발,Each basic projectile fires 1 extra shot,버프 효과 (뒤에 수치가 붙는다)
+기본 투사체마다 추가 탄환 {0}발,Extra shots per basic projectile: {0},버프 효과 (뒤에 수치가 붙는다)
 근접 기본 공격 적중 시 전방 추가 베기,Melee basic hits add a slash ahead,버프 효과 (뒤에 수치가 붙는다)
 대시 충전을 하나씩 회복,Dashes recharge one by one,버프 효과 (뒤에 수치가 붙는다)
 스킬로 보호막을 얻으면 주변 공격 파동,Gaining a skill shield sends out a wave,버프 효과 (뒤에 수치가 붙는다)
 중독된 적에 기본 공격 적중 시 폭발,Basic hits on poisoned enemies explode,버프 효과 (뒤에 수치가 붙는다)
-기본 투사체가 가까운 다른 적에게 1회 튕김,Basic shots bounce once to a nearby enemy,버프 효과 (뒤에 수치가 붙는다)
+기본 투사체가 가까운 다른 적에게 {0}회 튕김,Basic shots bounce to nearby enemies: {0},버프 효과 (뒤에 수치가 붙는다)
 4초 내 같은 적에게 연속 적중,Hitting the same enemy again within 4s,버프 효과 (뒤에 수치가 붙는다)
 스킬로 적을 처치하면 해당 스킬의 재사용 대기 초기화,Defeating an enemy with a skill resets that skill's cooldown,버프 효과 (뒤에 수치가 붙는다)
 먼 거리 기본 투사체,Basic projectiles from afar,버프 효과 (뒤에 수치가 붙는다)
@@ -273,7 +273,7 @@ Space · Enter · 클릭  건너뛰기,Space · Enter · Click  to skip,컷신
 {0} · 피해 {1} · 반경 {2:0.#}m,{0} · Damage {1} · Radius {2:0.#}m,버프 수치
 {0} · 피해 {1} · 재사용 {2:0.#}초,{0} · Damage {1} · Cooldown {2:0.#}s,버프 수치
 {0} · 피해 {1} · {2:0.#}m,{0} · Damage {1} · {2:0.#}m,버프 수치
-{0} · 적중당 {1} · 최대 +{2:0%},{0} · {1} per hit · Up to +{2:0%},버프 수치
+{0} · 적중당 {1} · 최대 +{2},{0} · {1} per hit · Up to +{2},버프 수치
 {0} · {1:0.#}m 이상 · 피해 {2},{0} · Over {1:0.#}m · Damage {2},버프 수치
 {0} · {1:0.#}m · 피해 {2},{0} · {1:0.#}m · Damage {2},버프 수치
 {0} · {1} · 최대 {2} · {3:0.#}초,{0} · {1} · Up to {2} · {3:0.#}s,버프 수치
@@ -289,6 +289,10 @@ Space · Enter · 클릭  건너뛰기,Space · Enter · Click  to skip,컷신
 동물을 선택하세요,Choose an animal,작별 창
 선택한 동물의 고유 습성,The chosen animal's trait,작별 창
 떠난 동물은 이번 여정에 돌아오지 않습니다,A departed animal will not return on this journey,작별 창
+떠난 동물은 다음 바퀴에 돌아옵니다,A departed animal returns in the next loop,작별 창
+이미 이어받음,Already Inherited,작별 창
+함께 계속 가기,Go On Together,작별 창
+작별 - 이번에는 함께 갈 수도 있다,Farewell — You may stay together,작별 창
 작별을 완료할 수 없습니다. 동물과 방식을 다시 확인하세요.,The farewell could not be completed. Check your choices again.,작별 창
 습성 · {0},Trait · {0},작별 장면
 스킬 · {0},Skill · {0},작별 장면
@@ -513,6 +517,7 @@ ESC : 일시정지 / 변경 취소,ESC: Pause / Cancel,그림에 그려진 글
 *체력과 포만감*은 동물마다 따로입니다.\n지친 동물은 뒤로 물리고 다른 동물로 싸우세요.,*HP and Fullness* are separate for each animal.\nRest a tired one and fight with another.,도감의 규칙
 *쓰러지면* 다른 동물이 이어서 싸웁니다.\n쓰러진 동물은 보스를 이기면 다시 일어납니다.,"*If one falls*, another takes over.\nFallen animals get up again once you beat the boss.",도감의 규칙
 1·2스테이지의 보스를 이기면 한 마리와 작별합니다. *되돌릴 수 없습니다.*,After the Stage 1 and 2 bosses you part with one animal. *It cannot be undone.*,도감의 규칙
+1·2스테이지의 보스를 이기면 한 마리와 작별합니다. *다음 바퀴에 돌아옵니다.*,After the Stage 1 and 2 bosses you part with one animal. *It returns next loop.*,도감의 규칙
 떠난 동물의 *스킬*을 이어받습니다. ({0} 스킬 바꾸기)\n맞은 적에게 지금 동물의 속성 효과도 걸립니다.,You inherit its *skill*. ({0} to switch skills)\nIt also applies the current animal's element.,도감의 규칙
 떠난 동물의 *습성*을 남은 동물 모두가 이어받습니다.\n쓰러질 피해를 한 번 막는 축복도 하나 얻습니다.,Every remaining animal inherits its *trait*.\nYou also gain a Blessing that blocks one fatal blow.,도감의 규칙
 보스를 정화하면 씨앗을 얻습니다. *씨앗의 수*에 따라 결말이 달라집니다.,Purifying a boss earns a seed. The *number of seeds* decides the ending.,도감의 규칙

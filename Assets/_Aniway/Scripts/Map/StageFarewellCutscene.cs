@@ -73,7 +73,7 @@ namespace AniWay
         private readonly FarewellActor _leaving;
         private readonly List<FarewellActor> _survivors = new List<FarewellActor>(2);
         private readonly List<FarewellActor> _depth = new List<FarewellActor>(3);
-        private readonly CrownView.Kind _crownAfter;
+        private readonly CrownView.Kind[] _crownsAfter;   // 남은 동물마다
         private readonly Vector2 _outward, _start, _threshold, _beyond, _friends;
         private readonly SpriteRenderer _dim, _door, _trace;
         private readonly SpriteRenderer[] _lights, _rings, _auras;
@@ -91,7 +91,7 @@ namespace AniWay
 
         internal bool Finished { get; private set; }
 
-        internal StageFarewellCutscene(PlayerFarewellRecord record, IReadOnlyList<PlayerFarewellRecord> history,
+        internal StageFarewellCutscene(PlayerFarewellRecord record, IReadOnlyList<PlayerFarewellRecord> gifts,
             PlayerPartyController party, StageLabRoom room, Rect roomView, Rigidbody2D player, Camera camera, Canvas hud, Action giftArrived)
         {
             _data = FarewellSceneData.Load();
@@ -128,19 +128,21 @@ namespace AniWay
             bool towardFriends = _outward.x > 0f;
             _start = Spot(LeavingSpot);
             _leaving = new FarewellActor(party, chosen, _data, _root.transform, _start, towardFriends, flash);
+            // 이번 작별은 이미 기록의 끝에 들어 있다 → 빛이 닿기 전까지는 그것을 뺀 왕관을 쓴다
+            _leaving.Crown = CrownView.After(gifts, gifts.Count - 1, record.SlotIndex);
             bool pair = party.SurvivingCount == 2;
+            _crownsAfter = new CrownView.Kind[party.SurvivingCount];
             for (int i = 0; i < 3; i++)
-                if (party.IsPlayable(i))
-                    _survivors.Add(new FarewellActor(party, party.GetState(i).Data, _data, _root.transform,
-                        Spot(pair ? PairSpots[Mathf.Min(_survivors.Count, 1)] : SingleSpot), !towardFriends, flash));
+            {
+                if (!party.IsPlayable(i)) continue;
+                _crownsAfter[_survivors.Count] = CrownView.After(gifts, gifts.Count, i);
+                _survivors.Add(new FarewellActor(party, party.GetState(i).Data, _data, _root.transform,
+                    Spot(pair ? PairSpots[Mathf.Min(_survivors.Count, 1)] : SingleSpot), !towardFriends, flash)
+                    { Crown = CrownView.After(gifts, gifts.Count - 1, i) });
+            }
             _depth.Add(_leaving);
             _depth.AddRange(_survivors);
             foreach (FarewellActor friend in _survivors) _friends += friend.Ground / _survivors.Count;
-
-            // 이번 작별은 이미 기록의 끝에 들어 있다 → 빛이 닿기 전까지는 그것을 뺀 왕관을 쓴다
-            CrownView.Kind crownBefore = CrownView.After(history, history.Count - 1);
-            _crownAfter = CrownView.After(history, history.Count);
-            foreach (FarewellActor actor in _depth) actor.Crown = crownBefore;
 
             _dim = View("Dim", 12);
             _dim.sprite = _data.Dot;
@@ -388,7 +390,7 @@ namespace AniWay
                 FarewellSceneData.Show(_rings[i], _light.Arrive, since < 0f ? -1 : (int)(since / 0.07f));
                 _rings[i].transform.position = friend.Ground;
                 if (since < 0f) continue;
-                friend.Crown = _crownAfter;
+                friend.Crown = _crownsAfter[i];
                 friend.CrownAlpha = Ease((since - (_returning ? 0.1f : Swallow)) / 0.25f);
                 if (_returning)
                 {

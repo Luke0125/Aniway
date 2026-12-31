@@ -9,7 +9,7 @@ namespace AniWay
     /// HUD에는 그림만 있어서, 전투 중에 무엇을 가졌는지 글로 읽는 곳이 여기다. 값은 읽기만 한다.</summary>
     internal sealed class RunSummaryPanel
     {
-        private const int GrowthRows = 4;   // 왼쪽: 고유 스킬 1 + 작별로 얻은 스킬·습성 2 + 축복
+        private const int GrowthRows = 6;   // 왼쪽: 고유 스킬 1 + 두 동물에게서 이어받은 스킬과 습성(기본 모드 2, 무한 모드 4까지) + 축복
         private const int BuffRows = 8;     // 오른쪽: 버프. 이보다 많으면(무한 모드) 설명을 빼고 이름과 크기만 두 줄로 적는다
         private const int LeastRows = 2, DesignRows = 4;
         // 자리는 네 줄(DesignRows)이 찬 판(456)의 가운데가 0. 줄 수에 따라 판의 아래쪽만 늘거나 줄어든다
@@ -37,6 +37,7 @@ namespace AniWay
         private readonly HudSkin _skin;
         private readonly StageLabFlow _flow;
         private readonly StageHudParty _partyHud;
+        private readonly PlayerPartyController _party;
         private readonly PlayerSkillController _skills;
         private readonly PlayerBuffs _buffs;
         private readonly PlayerBlessings _blessings;
@@ -58,6 +59,7 @@ namespace AniWay
             _skin = skin;
             _flow = flow;
             _partyHud = partyHud;
+            _party = player.GetComponent<PlayerPartyController>();
             _skills = player.GetComponent<PlayerSkillController>();
             _buffs = player.GetComponent<PlayerBuffs>();
             _blessings = player.GetComponent<PlayerBlessings>();
@@ -166,7 +168,7 @@ namespace AniWay
             {
                 bool on = !many && i < count;
                 _buffRows[i].Root.SetActive(on);
-                if (on) Fill(_buffRows[i], _buffs.Owned[i].Icon, Words.Of(_buffs.Owned[i].DisplayName), "", _buffs.Owned[i].Description);
+                if (on) Fill(_buffRows[i], _buffs.Owned[i].Icon, _buffs.Owned[i].ShownName, "", _buffs.Owned[i].Description);
             }
             _noBuff.gameObject.SetActive(count == 0);
             return many ? ShowBuffCells(count) : count;
@@ -180,13 +182,13 @@ namespace AniWay
             float top = FirstRowY + (RowHeight - CellHeight) * 0.5f;
             for (int i = 0; i < count; i++)
             {
-                BuffData buff = _buffs.Owned[i];
+                BuffStack buff = _buffs.Owned[i];
                 Row cell = _buffCells[i];
                 ((RectTransform)cell.Root.transform).anchoredPosition = new Vector2(
                     ColumnGap + (CellWidth + 18f) * (i / perColumn), top - CellHeight * (i % perColumn));
                 cell.Icon.sprite = buff.Icon;
                 cell.Icon.enabled = buff.Icon != null;
-                cell.Name.text = Words.Of(buff.DisplayName);
+                cell.Name.text = buff.ShownName;
                 cell.Note.text = buff.AmountText;
             }
             return Mathf.CeilToInt(perColumn * CellHeight / RowHeight);
@@ -207,9 +209,9 @@ namespace AniWay
                     $"{Words.Of("포만감 {0:0.#}", _skills.GetSatietyCost(skill))}  ·  {(wait > 0f ? Words.Of("{0:0.0}초 뒤", wait) : Words.Of("준비됨"))}",
                     Words.Of(card.SkillLine));
             }
-            foreach (PlayerFarewellRecord record in _farewell.History)
+            foreach (PlayerFarewellRecord record in _farewell.Gifts)
             {
-                if (record.Method != PlayerAnimalStatus.Returned || row >= GrowthRows) continue;
+                if (record.Method != PlayerAnimalStatus.Returned || record.SlotIndex == _party.CurrentSlotIndex || row >= GrowthRows) continue;
                 AnimalCardData card = _partyHud.CardById(record.AnimalId);
                 if (card != null) Fill(_growthRows[row++], card.TraitIcon, Words.Of("{0}  (귀향)", Words.Of(card.TraitName)),
                     Words.Of("습성"), Words.Of(card.TraitLine));

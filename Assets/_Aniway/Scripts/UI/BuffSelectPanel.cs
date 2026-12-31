@@ -80,7 +80,7 @@ namespace AniWay
             {
                 bool shown = i < _offer.Count;
                 _cards[i].gameObject.SetActive(shown);
-                if (shown) _cards[i].Show(_offer[i], i == _selected, LivingRecommended(_offer[i]));
+                if (shown) _cards[i].Show(_offer[i], _buffs.CountOf(_offer[i]), i == _selected, LivingRecommended(_offer[i]));
             }
             _confirm.interactable = _selected >= 0;
         }

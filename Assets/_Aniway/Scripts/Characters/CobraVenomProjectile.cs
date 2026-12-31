@@ -71,7 +71,7 @@ namespace AniWay
                     ? PlayerSkillHitContext.Deal(_shot.SkillHit, victim, _shot.Damage)
                     : PlayerBasicAttackContext.ApplyDamage(_shot.BasicAttack, victim, _shot.Damage,
                         direct: isOriginal, projectileDistance: _traveled + distance));
-                if (accepted && isOriginal) TryRicochet(victim, _body.position + _direction * distance);
+                if (accepted && (isOriginal || _shot.BouncesLeft > 0)) TryRicochet(victim, _body.position + _direction * distance);
                 // 기본 공격 습성과 독니 사격의 중독을 구분해 한 번씩만 처리합니다.
                 if (accepted && victim.IsAlive && _shot.PoisonStacks > 0)
                 {
@@ -93,7 +93,7 @@ namespace AniWay
             // 독침 풀에서 다시 발사해 기본 독침과 같은 비행 연출을 씁니다.
             var bounce = _shot;
             if (!bounce.BasicAttack.TryPrepareRicochet(victim, impact, _targets, _walls,
-                ref bounce.Damage, out Vector2 direction, out bounce.Range)) return;
+                ref bounce.Damage, ref bounce.BouncesLeft, out Vector2 direction, out bounce.Range)) return;
             bounce.IgnoreTarget = victim;
             _pool.Fire(bounce, impact, direction);
         }

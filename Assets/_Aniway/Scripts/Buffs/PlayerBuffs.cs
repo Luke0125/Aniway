@@ -21,16 +21,20 @@ namespace AniWay
         [Tooltip("스테이지별 후보군. 각 후보군의 Stage 번호로 찾는다")]
         [SerializeField] private StageBuffPool[] _pools = new StageBuffPool[0];
 
-        private readonly List<BuffData> _owned = new List<BuffData>();
+        private readonly List<BuffStack> _owned = new List<BuffStack>();   // 받은 순서. 또 받은 버프는 횟수만 늘어난다
         private PlayerStatCalculator _stats;
         private PlayerPartyController _party;
         private readonly List<BuffData> _offer = new List<BuffData>();   // 이번에 보여 줄 후보
         private BuffSelectPanel _panel;
         private PlayerStageBuffEffects _effects;
 
-        internal BuffData Find(BuffStat stat) => _owned.Find(buff => buff.Stat == stat);
+        internal BuffStack Find(BuffStat stat) => _owned.Find(buff => buff.Stat == stat);
 
-        public IReadOnlyList<BuffData> Owned => _owned;
+        /// <summary>가진 버프. 같은 버프를 여러 번 받아도 한 칸이다.</summary>
+        public IReadOnlyList<BuffStack> Owned => _owned;
+        /// <summary>이 버프를 몇 번 받았는지.</summary>
+        internal int CountOf(BuffData buff) => StackOf(buff)?.Count ?? 0;
+        private BuffStack StackOf(BuffData buff) => _owned.Find(stack => stack.Data == buff);
         public bool IsChoosing => _panel != null && _panel.IsOpen;
 
         /// <summary>적용 코드가 연결된 수치 종류인지. 아니면 후보에 내지 않는다(보이기만 하고 적용 안 되는 버프가 없게).</summary>
@@ -84,7 +88,7 @@ namespace AniWay
             foreach (string buffName in names)
             {
                 BuffData buff = Array.Find(known, candidate => candidate.name == buffName);
-                if (buff != null) _owned.Add(buff);
+                if (buff != null) Take(buff);
                 else Debug.LogWarning($"[버프] 이어 가는 판에 적힌 '{buffName}'이 이 버전에 없어 뺍니다.", this);
             }
         }
@@ -139,9 +143,12 @@ namespace AniWay
             StageBuffPool.KeepRandom(_offer, count, RunSeed.Value == 0 ? new System.Random() : RunSeed.For(part));
         }
 
-        // 이미 가진 버프와, 받아도 아무것도 달라지지 않는 버프는 내지 않는다
+        // 더 받을 수 없는 버프와, 받아도 아무것도 달라지지 않는 버프는 내지 않는다
         private bool CanOffer(BuffData buff) =>
-            IsConnected(buff.Stat) && !_owned.Contains(buff) && PartyCanUse(buff.Stat);
+            IsConnected(buff.Stat) && CanTakeMore(buff) && PartyCanUse(buff.Stat);
+
+        /// <summary>이 버프를 한 번 더 받을 수 있는지. 기본 모드에서는 한 번씩이고, 무한 모드에서는 버프마다 정해진 횟수까지 쌓인다.</summary>
+        internal bool CanTakeMore(BuffData buff) => CountOf(buff) < (RunSetup.IsEndless ? buff.MostCopies : 1);
 
         // 투사체·근접 전용이거나 특정 스킬이 있어야 하는 버프가 있다. 동물이 떠나면 그 버프를 쓸 동물이 파티에 하나도 없을 수 있다.
         // 쓰러진 동물은 보스를 처리하면 돌아오므로 있는 것으로 센다.
@@ -169,14 +176,19 @@ namespace AniWay
         private static bool Stays(PlayerAnimalStatus status) =>
             status == PlayerAnimalStatus.Available || status == PlayerAnimalStatus.Defeated;
 
+        // 지난 바퀴에 포식으로 스킬을 이어받은 동물은, 이번 바퀴에 귀향했어도 스킬이 남아 있으므로 포식으로 센다(무한 모드).
         private int CountMembers(Func<PlayerAnimalSlot, PlayerAnimalStatus, bool> match)
         {
+            TryGetComponent(out PlayerFarewellController farewell);
             int count = 0;
             for (int i = 0; i < RunSetup.PartySize; i++)
             {
                 PlayerAnimalSlot slot = _party.GetSlot(i);
                 PlayerAnimalState state = _party.GetState(i);
-                if (slot != null && state != null && match(slot, state.Status)) count++;
+                if (slot == null || state == null) continue;
+                bool leftSkill = state.Status == PlayerAnimalStatus.Returned && farewell != null &&
+                    farewell.HasReceived(i, PlayerAnimalStatus.Consumed);
+                if (match(slot, leftSkill ? PlayerAnimalStatus.Consumed : state.Status)) count++;
             }
             return count;
         }
@@ -193,10 +205,18 @@ namespace AniWay
         {
             if (buff == null || !IsConnected(buff.Stat)) return false;
             string before = Describe(buff.Stat);
-            _owned.Add(buff);
+            BuffStack stack = Take(buff);
             Apply();
-            Debug.Log($"[버프] {buff.DisplayName} {buff.AmountText}: {before} → {Describe(buff.Stat)}", this);
+            Debug.Log($"[버프] {stack.ShownName} {stack.AmountText}: {before} → {Describe(buff.Stat)}", this);
             return true;
+        }
+
+        private BuffStack Take(BuffData buff)
+        {
+            BuffStack stack = StackOf(buff);
+            if (stack != null) stack.Count++;
+            else _owned.Add(stack = new BuffStack(buff));
+            return stack;
         }
 
         /// <summary>모두 지운다(시험용).</summary>
@@ -207,11 +227,11 @@ namespace AniWay
             Apply();
         }
 
-        /// <summary>같은 종류 버프의 크기를 더한 값. 예: 20% 두 개면 0.4</summary>
+        /// <summary>이 종류 버프의 크기. 여러 번 받았으면 쌓인 크기다(BuffData.AmountAt). 예: 20% 두 번이면 0.4. 없으면 0</summary>
         public float Total(BuffStat stat)
         {
             float sum = 0f;
-            foreach (BuffData buff in _owned)
+            foreach (BuffStack buff in _owned)
                 if (buff.Stat == stat) sum += buff.Amount;
             return sum;
         }

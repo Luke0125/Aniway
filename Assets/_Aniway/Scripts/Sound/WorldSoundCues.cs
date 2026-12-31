@@ -41,8 +41,14 @@ namespace AniWay
             if (_flow != null)
             {
                 StageLabFlow flow = _flow;
+                System.Action joined = () => Play(Data.Blessing);   // 무한 모드: 돌아온 동물의 빛이 닿아 합류하는 순간
                 flow.EndingReached += OnEnding;
-                UndoLater(() => flow.EndingReached -= OnEnding);
+                flow.CompanionJoined += joined;
+                UndoLater(() =>
+                {
+                    flow.EndingReached -= OnEnding;
+                    flow.CompanionJoined -= joined;
+                });
             }
             _health = player != null ? player.GetComponent<PlayerHealth>() : null;
             _nextHeartbeat = 0f;

@@ -13,10 +13,10 @@ namespace AniWay
         public float[] StageHp = { 1f, 1.15f, 1.25f };
 
         [Header("바퀴마다")]
-        [Tooltip("한 바퀴를 돌 때마다 적과 보스의 HP 배율에 더하는 값. 0.6이면 2바퀴 ×1.6, 3바퀴 ×2.2")]
-        [Min(0f)] public float HpPerRound = 0.6f;
-        [Tooltip("한 바퀴를 돌 때마다 플레이어가 받는 피해 배율에 더하는 값. 0.25면 2바퀴 ×1.25, 3바퀴 ×1.5")]
-        [Min(0f)] public float DamagePerRound = 0.25f;
+        [Tooltip("한 바퀴를 돌 때마다 적과 보스의 HP에 다시 곱하는 배율. 1.6이면 2바퀴 ×1.6, 3바퀴 ×2.56. 버프가 쌓이는 힘도 바퀴마다 곱으로 커져서, 더하는 배율로는 어느 바퀴부터 적이 따라오지 못한다")]
+        [Min(1f)] public float HpGrowth = 1.6f;
+        [Tooltip("한 바퀴를 돌 때마다 플레이어가 받는 피해에 다시 곱하는 배율. 1.4면 2바퀴 ×1.4, 3바퀴 ×1.96")]
+        [Min(1f)] public float DamageGrowth = 1.4f;
         [Tooltip("한 바퀴를 돌 때마다 웨이브마다 늘어나는 엘리트 수")]
         [Min(0)] public int ElitesPerRound = 1;
         [Tooltip("늘어난 엘리트가 한 웨이브에서 차지할 수 있는 가장 큰 비율")]

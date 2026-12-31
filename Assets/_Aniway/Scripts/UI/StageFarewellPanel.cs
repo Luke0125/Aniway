@@ -6,6 +6,11 @@ namespace AniWay
 {
     public sealed class StageFarewellPanel : MonoBehaviour
     {
+        private const float StayOffset = -420f;   // '함께 계속 가기'는 최종 확인의 왼쪽에 둔다
+        private static readonly Color StayTint = new Color(0.82f, 0.8f, 0.88f);         // 최종 확인보다 조금만 어둡게
+        private static readonly Color TitleColor = new Color(0.976f, 0.933f, 0.847f);   // 제목 그림의 글자와 같은 색
+        private const float TitleSize = 37f;
+
         [SerializeField] private PlayerPartyController _party;
         [SerializeField] private PlayerFarewellController _farewell;
         [SerializeField] private GameObject _panel;
@@ -23,6 +28,7 @@ namespace AniWay
 
         private int _slot = -1;
         private PlayerAnimalStatus? _method;
+        private Button _stay;   // 무한 모드의 둘째 바퀴부터 쓴다. 처음 필요할 때 만든다
 
         private void Awake()
         {
@@ -65,24 +71,42 @@ namespace AniWay
 
             for (int i = 0; i < _animalButtons.Length; i++)
             {
-                if (!_party.IsPlayable(i)) continue;
+                if (!_party.IsPlayable(i) || (_farewell.HasReceived(i, PlayerAnimalStatus.Consumed) &&
+                    _farewell.HasReceived(i, PlayerAnimalStatus.Returned))) continue;   // 이어받을 것이 남은 동물부터 보인다
                 _slot = i;
                 break;
             }
 
+            if (_farewell.CanStayTogether && _stay == null) BuildStayChoice();
             ShowNextRegion();
             Refresh();
+        }
+
+        // 떠나보내지 않아도 될 때: 제목 그림의 '한 마리와 작별해야 한다'를 다른 글로 바꾸고, 최종 확인을 복사해 왼쪽에 하나 더 둔다
+        private void BuildStayChoice()
+        {
+            _stay = Instantiate(_confirm, _confirm.transform.parent);
+            _stay.name = "StayTogether";
+            ((RectTransform)_stay.transform).anchoredPosition += new Vector2(StayOffset, 0f);
+            _stay.interactable = true;
+            _stay.image.color = StayTint;
+            _stay.onClick.AddListener(() => _farewell.TryStayTogether());
+            ScreenWords.Write(_stay.GetComponentInChildren<TMP_Text>(true), "함께 계속 가기");
+
+            if (_panel.transform.Find("Title") is not RectTransform title) return;
+            title.gameObject.SetActive(false);
+            ScreenWords.Write(UiLabels.Copy(_message, title.parent, title.anchoredPosition, new Vector2(title.sizeDelta.x, TitleSize * 1.5f),
+                TitleSize, TitleColor, TextAlignmentOptions.Center), "작별 - 이번에는 함께 갈 수도 있다");
         }
 
         private void ShowNextRegion()
         {
             if (_nextRegionCard == null || _nextRegionBoss == null || _nextRegionTerrain == null) return;
 
-            // 작별을 확정하기 전이라 완료 횟수는 현재 스테이지보다 하나 작습니다.
-            var (art, boss, terrain) = _farewell.CompletedStage switch
+            var (art, boss, terrain) = _farewell.SelectionStage switch
             {
-                0 => (_swampPreview, Words.Of("오염된 악어"), Words.Of("늪")),
-                1 => (_desertPreview, Words.Of("오염된 전갈"), Words.Of("사막")),
+                1 => (_swampPreview, Words.Of("오염된 악어"), Words.Of("늪")),
+                2 => (_desertPreview, Words.Of("오염된 전갈"), Words.Of("사막")),
                 _ => (null, "", ""),
             };
             _nextRegionCard.sprite = art;
@@ -95,6 +119,7 @@ namespace AniWay
         {
             if (!_farewell.IsSelecting || !_party.IsPlayable(slot)) return;
             _slot = slot;
+            if (_method.HasValue && _farewell.HasReceived(slot, _method.Value)) _method = null;
             Refresh();
         }
 
@@ -128,7 +153,9 @@ namespace AniWay
             ShowMethod(_consume, PlayerAnimalStatus.Consumed, hasAnimal, card);
             ShowMethod(_homecoming, PlayerAnimalStatus.Returned, hasAnimal, card);
             _confirm.interactable = hasAnimal && _method.HasValue;
-            ShowMessage(_confirm.interactable ? Words.Of("떠난 동물은 이번 여정에 돌아오지 않습니다") : "");
+            ShowMessage(!_confirm.interactable ? "" : Words.Of(RunSetup.IsEndless
+                ? "떠난 동물은 다음 바퀴에 돌아옵니다"
+                : "떠난 동물은 이번 여정에 돌아오지 않습니다"));
         }
 
         // 최종 확인 위의 한 줄. 글 길이에 맞춰 앞의 아이콘과 한 덩어리로 가운데에 놓는다. 빈 글이면 끈다
@@ -151,9 +178,10 @@ namespace AniWay
 
         private void ShowMethod(Button button, PlayerAnimalStatus method, bool hasAnimal, AnimalCardData card)
         {
-            button.interactable = hasAnimal;
+            bool received = hasAnimal && _farewell.HasReceived(_slot, method);   // 지난 바퀴에 이미 이어받은 것(무한 모드)
+            button.interactable = hasAnimal && !received;
             // 디자인 카드가 아이콘과 선택 테두리를 표시합니다.
-            if (button.TryGetComponent(out FarewellMethodView view)) view.Show(hasAnimal ? card : null, _method == method);
+            if (button.TryGetComponent(out FarewellMethodView view)) view.Show(hasAnimal ? card : null, _method == method, received);
             else button.image.color = _method == method ? new Color(.13f, .31f, .37f) : new Color(.10f, .14f, .18f);
         }
 

@@ -94,8 +94,8 @@ namespace AniWay
         {
             if (_buffs.Owned.Count == 0) return "없음";
             var names = new StringBuilder();
-            foreach (BuffData buff in _buffs.Owned)
-                names.Append(names.Length > 0 ? ", " : "").Append(buff.DisplayName);
+            foreach (BuffStack buff in _buffs.Owned)
+                names.Append(names.Length > 0 ? ", " : "").Append(buff.ShownName);
             return names.ToString();
         }
 
@@ -107,7 +107,7 @@ namespace AniWay
             string[] lines = (
                 "7 버프 창 · 8 다음 버프(⇧8 전부) · 9 수치를 Console에 · 0 모두 지우기 · − 동물 하나 쓰러뜨리기(마지막엔 게임 오버)\n" +
                 "fn+F1 적 만들기 · fn+F2 적 마비 · fn+F3 적 지우기\n" +
-                $"얻은 버프 {_buffs.Owned.Count}개: {OwnedNames()}\n" + StatLines()).Split('\n');
+                $"얻은 버프 {_buffs.Owned.Count}가지: {OwnedNames()}\n" + StatLines()).Split('\n');
             float width = 1000f * k;
             for (int i = 0; i < lines.Length; i++)
                 DebugGui.Text(new Rect(Screen.width - width - 20f * k, (20f + i * 28f) * k, width, 26f * k), lines[i], Color.white, _fontSize, TextAnchor.UpperRight);

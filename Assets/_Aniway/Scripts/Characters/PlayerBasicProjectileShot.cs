@@ -10,6 +10,7 @@ namespace AniWay
         public Color Color;
         public PlayerBasicAttackContext BasicAttack;
         internal IDamageable IgnoreTarget;
+        internal int BouncesLeft;   // 도탄으로 튕긴 탄이 앞으로 더 튕길 수 있는 횟수
         internal Element VisualElement;
     }
 }

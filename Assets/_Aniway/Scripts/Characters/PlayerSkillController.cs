@@ -22,6 +22,7 @@ namespace AniWay
         private PlayerStatCalculator _stats;
         private PlayerSkillBehaviour _lastUsedSkill;
         private PlayerPartyController _party;
+        private PlayerFarewellController _farewell;
         private readonly List<PlayerSkillBehaviour> _availableSkills = new List<PlayerSkillBehaviour>();
         public int SkillCount => _availableSkills.Count;
         public int SelectedIndex => _availableSkills.IndexOf(_skillBehaviour);
@@ -66,6 +67,7 @@ namespace AniWay
             _buffs = GetComponent<PlayerBuffs>();
             _stats = GetComponent<PlayerStatCalculator>();
             _party = GetComponent<PlayerPartyController>();
+            _farewell = GetComponent<PlayerFarewellController>();
             if (_skillBehaviour == null && _party == null)
             {
                 Debug.LogError("PlayerSkillController: 사용할 스킬 컴포넌트를 연결해 주세요.", this);
@@ -117,7 +119,7 @@ namespace AniWay
             if (native != null) _availableSkills.Add(native);
             if (_party != null)
                 for (int i = 0; i < 3; i++)
-                    if (_party.GetState(i) != null && _party.GetState(i).Status == PlayerAnimalStatus.Consumed)
+                    if (_party.GetState(i) != null && IsDevoured(i))
                     {
                         PlayerSkillBehaviour skill = _party.GetSlot(i).Skill;
                         if (skill != null && !_availableSkills.Contains(skill)) _availableSkills.Add(skill);
@@ -126,6 +128,10 @@ namespace AniWay
             _skillBehaviour = native;
             _lastUsedSkill = null;
         }
+
+        // 떠난 동물의 스킬입니다. 무한 모드에서 그 동물이 돌아온 뒤에도 이어받은 스킬은 남습니다.
+        private bool IsDevoured(int slot) => _party.GetState(slot).Status == PlayerAnimalStatus.Consumed ||
+            (_farewell != null && _farewell.HasReceived(slot, PlayerAnimalStatus.Consumed));
 
         public bool TryCycleSkill(bool previous = false)
         {

@@ -24,14 +24,15 @@ namespace AniWay
 
         public Button Button => GetComponent<Button>();
 
-        /// <summary>recommended: 추천 동물 중 지금 파티에서 살아 있는 동물의 그림(버프 창이 골라 준다).</summary>
-        public void Show(BuffData buff, bool selected, IReadOnlyList<Sprite> recommended)
+        /// <summary>owned: 이미 받은 횟수. 0이 아니면(무한 모드) 이름에 몇 번째인지, 설명에 달라지는 수치를 함께 적는다.
+        /// recommended: 추천 동물 중 지금 파티에서 살아 있는 동물의 그림(버프 창이 골라 준다).</summary>
+        public void Show(BuffData buff, int owned, bool selected, IReadOnlyList<Sprite> recommended)
         {
             _icon.sprite = buff.Icon;
             _icon.color = buff.Icon != null ? Color.white : _emptyIconColor;
-            _name.text = Words.Of(buff.DisplayName);
+            _name.text = BuffStack.NameAt(buff, owned + 1);
             _category.text = buff.CategoryName;
-            _description.text = buff.Description;
+            _description.text = owned > 0 ? buff.DescriptionOfNext(owned) : buff.Description;
             _selectedLook.SetActive(selected);
             for (int i = 0; i < _recommendSlots.Length; i++)
             {

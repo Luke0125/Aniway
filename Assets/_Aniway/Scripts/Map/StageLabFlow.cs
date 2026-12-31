@@ -30,6 +30,7 @@ namespace AniWay
         private StageFarewellCutscene _farewellCutscene;
         private StageEndingCutscene _ending;
         private System.Action<bool> _showResult;
+        private StageReunion _reunion;
         private BossEntranceScene _bossEntrance;
         private int _cameraRoom = -1;
         private int _warningRoom = -1;   // 공격 예고를 이 방의 바닥 안에만 그린다
@@ -81,6 +82,8 @@ namespace AniWay
         internal bool IsShowingBoss => _bossEntrance != null;
         /// <summary>결말 장면에서 빛이 친구에게 닿는 순간과 집이 깨어나는 순간(소리용).</summary>
         internal event System.Action<StageEndingCutscene.Moment> EndingReached;
+        /// <summary>무한 모드: 돌아온 동물의 빛이 플레이어에게 닿아 합류한 순간(소리용).</summary>
+        internal event System.Action CompanionJoined;
         public string StageName => Words.Of(StageNames[StageNumber - 1]);
         /// <summary>어디까지 왔는지: '2스테이지 늪'. 무한 모드에서는 '3바퀴  ·  늪'.</summary>
         internal string StagePlace => RunSetup.IsEndless
@@ -147,6 +150,20 @@ namespace AniWay
             _player.GetComponent<PlayerFoodPouch>().ContinueDrops(run.Drops);
             _rewardRoom = run.RewardRoom;
             _rewardAt = Time.time + RoomRewardDelay;
+            if (run.Reunited != null && run.Reunited.Length > 0)
+                _reunion = new StageReunion(run.Reunited, _party, _farewell.Gifts, _player.position, () => CompanionJoined?.Invoke());
+        }
+
+        // 지난 바퀴에 떠났던 동물이 첫 방에서 합류합니다. 다른 방으로 넘어가면 바로 끝냅니다.
+        private void TickReunion(Vector2 player)
+        {
+            if (_reunion != null && (_roomIndex > 0 || !_reunion.Tick(player))) EndReunion();
+        }
+
+        private void EndReunion()
+        {
+            _reunion?.Dispose();
+            _reunion = null;
         }
 
         // 저장한 판을 이어서 시작할 방: 지금 방의 싸움이 아직이면 그 앞 방. 지금 저장하면 안 되면 -1입니다.
@@ -239,6 +256,7 @@ namespace AniWay
             }
             _party.GameOver += ForgetRun;
             _farewell.Completed += OnFarewellCompleted;
+            _farewell.StayedTogether += FinishStage;
             _farewell.PlayPresentation = PlayFarewell;
             if (_result != null) _result.PlayEnding = PlayEnding;
         }
@@ -247,6 +265,7 @@ namespace AniWay
         {
             _exitGuide?.Hide();
             EndBossEntrance();
+            EndReunion();
             _warningRoom = -1;
             AttackTelegraph.LimitToFloor(default);
             for (int stage = 1; stage <= StageCount; stage++)
@@ -267,6 +286,7 @@ namespace AniWay
             _farewell.PlayPresentation = null;
             EndFarewell();
             _farewell.Completed -= OnFarewellCompleted;
+            _farewell.StayedTogether -= FinishStage;
         }
 
         // 보스가 나타난 방을 찾아 등장 장면을 시작합니다. 보스 방은 화면보다 넓어서 장면이 없으면 등장이 화면 밖에서 끝납니다.
@@ -421,8 +441,8 @@ namespace AniWay
 
         private static int StageOf(int room) => room / RoomsPerStage + 1;
 
-        // 1·2스테이지의 보스를 넘으면 한 번씩 작별합니다. 무한 모드의 둘째 바퀴부터는 이미 다 했습니다.
-        private bool FarewellDue(int stage) => stage < StageCount && _farewell.CompletedStage == stage - 1;
+        // 1·2스테이지의 보스를 넘으면 한 번씩 작별합니다. 무한 모드에서 이어받을 수 있는 것을 다 받았으면 작별 없이 함께 갑니다.
+        private bool FarewellDue(int stage) => stage < StageCount && _farewell.CompletedStage < stage && _farewell.HasGiftLeft;
 
         // 보스를 처리한 뒤: 회복 → 버프 선택 → 작별 → 문이 열립니다.
         private void OpenStageRewards(int stage)
@@ -456,7 +476,7 @@ namespace AniWay
             else StartNextRound();
         }
 
-        // 무한 모드: 사막을 넘으면 얻은 것을 그대로 들고 실험실부터 다시 시작합니다. 적은 더 강해집니다(EndlessRules).
+        // 무한 모드: 사막을 넘으면 얻은 것을 그대로 들고 실험실부터 다시 시작합니다. 떠난 동물이 돌아오고, 적은 더 강해집니다(EndlessRules).
         private void StartNextRound()
         {
             if (SceneFader.IsBusy) return;
@@ -476,7 +496,7 @@ namespace AniWay
             float left = room.Center.x - room.SizeWithWalls.x * .5f;
             float vertical = room.Center.y - room.transform.position.y + _verticalCameraMargin;
             var roomView = Rect.MinMaxRect(left, room.Center.y - vertical, right, room.Center.y + vertical);
-            _farewellCutscene = new StageFarewellCutscene(record, _farewell.History, _party, room, roomView, _player, _camera,
+            _farewellCutscene = new StageFarewellCutscene(record, _farewell.Gifts, _party, room, roomView, _player, _camera,
                 HudCanvas(), _farewell.AnnounceGift);
             return true;
         }
@@ -647,6 +667,7 @@ namespace AniWay
             if (_bossEntrance != null) _bossEntrance.Frame(area, _camera.aspect, ref view, ref height);
             _camera.orthographicSize = height;
             _camera.transform.position = new Vector3(view.x, view.y, _camera.transform.position.z);
+            TickReunion(position);
         }
 
         // 옆방으로 넘어가면 화면이 한 번에 바뀌지 않고, 앞 방을 비추던 자리에서 새 자리로 미끄러집니다.

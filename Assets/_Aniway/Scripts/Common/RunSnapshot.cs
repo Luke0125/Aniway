@@ -13,6 +13,7 @@ namespace AniWay
     internal sealed class RunSnapshot
     {
         internal const int CurrentVersion = 1;
+        private const int Full = 9999;   // 가득. 이어받는 쪽이 그 동물의 최대치로 자른다
 
         [Serializable]
         internal struct Farewell
@@ -20,6 +21,16 @@ namespace AniWay
             public int Stage, Slot;
             public string Animal;
             public PlayerAnimalStatus Method;
+
+            internal Farewell(PlayerFarewellRecord record)
+            {
+                Stage = record.Stage;
+                Slot = record.SlotIndex;
+                Animal = record.AnimalId;
+                Method = record.Method;
+            }
+
+            internal PlayerFarewellRecord ToRecord() => new PlayerFarewellRecord(Stage, Slot, Animal, Method);
         }
 
         [Serializable]
@@ -45,7 +56,9 @@ namespace AniWay
         public PlayerAnimalStatus[] Statuses;
         public int[] Hp;
         public float[] Satiety;
-        public Farewell[] Farewells;
+        public Farewell[] Farewells;       // 이번 바퀴의 작별
+        public Farewell[] PastFarewells;   // 지난 바퀴의 작별(무한 모드). 동물은 돌아왔지만 이어받은 것은 남아 있다. 이 칸이 없던 때의 파일에서는 비어 있다
+        public int[] Reunited;             // 이번 바퀴에 돌아온 동물의 칸. 첫 방에서 합류하는 모습(StageReunion)에만 쓴다
         public PlayerTraitKind Traits;
         public int Blessings, Food;
         public string[] Buffs;         // 버프 에셋의 이름. 얻은 순서
@@ -76,6 +89,7 @@ namespace AniWay
         internal static RunSnapshot Of(GameObject player, StageRunResult result)
         {
             var party = player.GetComponent<PlayerPartyController>();
+            var farewell = player.GetComponent<PlayerFarewellController>();
             var pouch = player.GetComponent<PlayerFoodPouch>();
             PlayerAnimalState[] animals = Enumerable.Range(0, RunSetup.PartySize).Select(party.GetState).ToArray();
             return new RunSnapshot
@@ -91,11 +105,13 @@ namespace AniWay
                 Statuses = animals.Select(animal => animal?.Status ?? PlayerAnimalStatus.Available).ToArray(),
                 Hp = animals.Select(animal => animal?.Hp ?? 0).ToArray(),
                 Satiety = animals.Select(animal => animal?.Satiety ?? 0f).ToArray(),
-                Farewells = player.GetComponent<PlayerFarewellController>().History.Select(record => new Farewell
-                    { Stage = record.Stage, Slot = record.SlotIndex, Animal = record.AnimalId, Method = record.Method }).ToArray(),
+                Farewells = farewell.History.Select(record => new Farewell(record)).ToArray(),
+                PastFarewells = farewell.Gifts.Take(farewell.Gifts.Count - farewell.History.Count)
+                    .Select(record => new Farewell(record)).ToArray(),
                 Traits = player.GetComponent<PlayerTraits>().InheritedTraits,
                 Blessings = player.GetComponent<PlayerBlessings>().Count,
-                Buffs = player.GetComponent<PlayerBuffs>().Owned.Select(buff => buff.name).ToArray(),
+                Buffs = player.GetComponent<PlayerBuffs>().Owned
+                    .SelectMany(buff => Enumerable.Repeat(buff.Data.name, buff.Count)).ToArray(),
                 Food = pouch.Count,
                 Drops = pouch.Drops.ToArray(),
                 Killed = result.Killed,
@@ -109,8 +125,7 @@ namespace AniWay
         internal void Restore(GameObject player, StageRunResult result)
         {
             player.GetComponent<PlayerPartyController>().ContinueRun(Statuses, Satiety, Slot);
-            player.GetComponent<PlayerFarewellController>().ContinueRun(Farewells.Select(farewell =>
-                new PlayerFarewellRecord(farewell.Stage, farewell.Slot, farewell.Animal, farewell.Method)).ToArray());
+            player.GetComponent<PlayerFarewellController>().ContinueRun(Records(Farewells), Records(PastFarewells));
             player.GetComponent<PlayerTraits>().SetInheritedTraits(Traits);
             player.GetComponent<PlayerBlessings>().ContinueRun(Blessings);
             player.GetComponent<PlayerBuffs>().ContinueRun(Buffs);
@@ -118,9 +133,23 @@ namespace AniWay
             result.ContinueRun(Killed, Purified, Seconds);
         }
 
-        /// <summary>무한 모드: 얻은 것과 기록은 그대로 들고 다음 바퀴의 첫 방에서 시작하게 고친다.</summary>
+        private static PlayerFarewellRecord[] Records(Farewell[] farewells) =>
+            farewells == null ? Array.Empty<PlayerFarewellRecord>() : farewells.Select(farewell => farewell.ToRecord()).ToArray();
+
+        /// <summary>무한 모드: 얻은 것과 기록은 그대로 들고 다음 바퀴의 첫 방에서 시작하게 고친다.
+        /// 떠난 동물은 HP와 포만감이 가득 찬 모습으로 돌아온다. 그 동물에게서 이어받은 스킬·습성·축복은 그대로 남는다.</summary>
         internal RunSnapshot ForNextRound()
         {
+            Reunited = Farewells.Select(farewell => farewell.Slot).ToArray();
+            for (int i = 0; i < Statuses.Length; i++)
+            {
+                if (Statuses[i] == PlayerAnimalStatus.Available) continue;
+                Statuses[i] = PlayerAnimalStatus.Available;
+                Hp[i] = Full;
+                Satiety[i] = Full;
+            }
+            PastFarewells = PastFarewells == null ? Farewells : PastFarewells.Concat(Farewells).ToArray();
+            Farewells = Array.Empty<Farewell>();
             Round++;
             Room = 0;
             RewardRoom = -1;

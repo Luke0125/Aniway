@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>동물이 머리에 쓴 왕관 그림. 어떤 왕관인지는 지금까지의 작별로 정해지고, 자리는 몸 그림의 프레임마다 머리를 따라간다.
+    /// <summary>동물이 머리에 쓴 왕관 그림. 어떤 왕관인지는 다른 동물에게서 이어받은 것으로 정해지고, 자리는 몸 그림의 프레임마다 머리를 따라간다.
     /// 플레이어의 몸(PlayerCrownDisplay)과 작별 장면의 몸(FarewellActor)이 같이 쓴다.</summary>
     internal sealed class CrownView
     {
@@ -44,24 +44,21 @@ namespace AniWay
             _visual.enabled = false;
         }
 
-        /// <summary>처음부터 count번째까지의 작별로 정해지는 왕관.</summary>
-        internal static Kind After(IReadOnlyList<PlayerFarewellRecord> history, int count)
+        /// <summary>처음부터 count번째까지의 작별로 정해지는 왕관. slot은 왕관을 쓸 동물의 칸이다.
+        /// 무한 모드에서는 떠났던 동물도 돌아와 왕관을 쓰는데, 제가 남긴 것은 세지 않는다.</summary>
+        internal static Kind After(IReadOnlyList<PlayerFarewellRecord> gifts, int count, int slot = -1)
         {
             int predation = 0, homecoming = 0;
-            for (int i = 0; i < count && i < history.Count; i++)
+            for (int i = 0; i < count && i < gifts.Count; i++)
             {
-                if (history[i].Method == PlayerAnimalStatus.Consumed) predation++;
-                else if (history[i].Method == PlayerAnimalStatus.Returned) homecoming++;
+                if (gifts[i].SlotIndex == slot) continue;
+                if (gifts[i].Method == PlayerAnimalStatus.Consumed) predation++;
+                else if (gifts[i].Method == PlayerAnimalStatus.Returned) homecoming++;
             }
-            return (predation, homecoming) switch
-            {
-                (1, 0) => Kind.Predation1,
-                (2, 0) => Kind.Predation2,
-                (0, 1) => Kind.Homecoming1,
-                (0, 2) => Kind.Homecoming2,
-                (1, 1) => Kind.Coexistence,
-                _ => Kind.None,
-            };
+            if (predation > 0 && homecoming > 0) return Kind.Coexistence;
+            if (predation > 0) return predation == 1 ? Kind.Predation1 : Kind.Predation2;
+            if (homecoming > 0) return homecoming == 1 ? Kind.Homecoming1 : Kind.Homecoming2;
+            return Kind.None;
         }
 
         internal void Hide()

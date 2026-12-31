@@ -72,7 +72,8 @@ namespace AniWay
                 if (victim != null)
                 {
                     bool isOriginal = _shot.Damage.IsBasicAttack;
-                    if (DealDamage(victim, direct: isOriginal, projectileDistance: _traveled + distance) && isOriginal)
+                    if (DealDamage(victim, direct: isOriginal, projectileDistance: _traveled + distance) &&
+                        (isOriginal || _shot.BouncesLeft > 0))
                         TryRicochet(victim, impact);
                     if (_shot.SplashRadius > 0f)
                     {
@@ -101,7 +102,7 @@ namespace AniWay
             // 원본의 외형과 폭발, 공격 당시의 습성을 그대로 이어 받습니다.
             var bounce = _shot;
             if (!bounce.BasicAttack.TryPrepareRicochet(victim, impact, _targets, _walls,
-                ref bounce.Damage, out Vector2 direction, out bounce.Range)) return;
+                ref bounce.Damage, ref bounce.BouncesLeft, out Vector2 direction, out bounce.Range)) return;
             bounce.IgnoreTarget = victim;
             _pool.Fire(bounce, impact, direction);
         }

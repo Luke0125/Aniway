@@ -49,8 +49,9 @@ namespace AniWay
 
         private void DrawFarewellRule(Vector2 at)
         {
-            Transform card = RuleCard(at, "작별",
-                Point("1·2스테이지의 보스를 이기면 한 마리와 작별합니다. *되돌릴 수 없습니다.*"));
+            Transform card = RuleCard(at, "작별", Point(RunSetup.IsEndless
+                ? "1·2스테이지의 보스를 이기면 한 마리와 작별합니다. *다음 바퀴에 돌아옵니다.*"
+                : "1·2스테이지의 보스를 이기면 한 마리와 작별합니다. *되돌릴 수 없습니다.*"));
             FarewellChoice(card, 128, "포식", _art.Menu.FarewellPillDevour, new Color32(255, 124, 121, 255),
                 Point("떠난 동물의 *스킬*을 이어받습니다. ({0} 스킬 바꾸기)\n맞은 적에게 지금 동물의 속성 효과도 걸립니다.", Key("Player/CycleSkill")));
             FarewellChoice(card, 228, "귀향", _art.Menu.FarewellPillReturn, new Color32(136, 213, 255, 255),

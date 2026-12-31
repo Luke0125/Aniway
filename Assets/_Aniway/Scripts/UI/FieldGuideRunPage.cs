@@ -99,7 +99,7 @@ namespace AniWay
 
             if (hasRun && _player.TryGetComponent(out PlayerFarewellController farewell))
             {
-                foreach (PlayerFarewellRecord entry in farewell.History)
+                foreach (PlayerFarewellRecord entry in farewell.Gifts)
                 {
                     AnimalCardData card = _art.Card(entry.AnimalId);
                     if (entry.Method == PlayerAnimalStatus.Returned)
@@ -114,8 +114,8 @@ namespace AniWay
             if (hasRun && _player.TryGetComponent(out PlayerBlessings blessings)) heldBlessings = blessings.Count;
             if (hasRun && _player.TryGetComponent(out PlayerBuffs playerBuffs))
             {
-                foreach (BuffData buff in playerBuffs.Owned)
-                    buffs.Add((buff.Icon, Words.Of(buff.DisplayName), buff.Description));
+                foreach (BuffStack buff in playerBuffs.Owned)
+                    buffs.Add((buff.Icon, buff.ShownName, buff.Description));
             }
 
             Panel(new Rect(147, 829, 1626, 138));

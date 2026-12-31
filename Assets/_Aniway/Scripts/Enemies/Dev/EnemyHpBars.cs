@@ -289,7 +289,7 @@ namespace AniWay
         {
             Vector2 at = _player.transform.position;   // Rigidbody2D가 붙은 루트 — 보간된 위치
             PlayerAnimalData animal = _party != null ? _party.CurrentState?.Data : null;
-            float above = _barAboveHead + (_farewell != null && _farewell.History.Count > 0 ? _crownRoom : 0f);
+            float above = _barAboveHead + (_farewell != null && _farewell.HasGiftFor(_party.CurrentSlotIndex) ? _crownRoom : 0f);
             // 발에서 잰 높이를 쓰면 스프라이트 프레임의 여백과 자세에 체력바가 끌려가지 않습니다.
             if (animal != null && animal.HealthBarHeadHeight > 0f)
                 return at + Vector2.up * (animal.HealthBarHeadHeight + above);
