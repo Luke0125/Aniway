@@ -4670,7 +4670,7 @@ Transform:
   m_GameObject: {fileID: 292595372}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20.5, y: 10.5, z: 0}
+  m_LocalPosition: {x: 22.25, y: 10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14592,6 +14592,7 @@ GameObject:
   m_Component:
   - component: {fileID: 912201836}
   - component: {fileID: 912201837}
+  - component: {fileID: 8905700013}
   m_Layer: 0
   m_Name: "03_\uC0AC\uB9C9_Battle_1"
   m_TagString: Untagged
@@ -16867,6 +16868,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1094512876}
   - component: {fileID: 1094512875}
+  - component: {fileID: 8905700001}
   m_Layer: 0
   m_Name: 02_Battle_1
   m_TagString: Untagged
@@ -19226,6 +19228,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1230317255}
   - component: {fileID: 1230317256}
+  - component: {fileID: 8905700015}
   m_Layer: 0
   m_Name: "03_\uC0AC\uB9C9_Battle_2"
   m_TagString: Untagged
@@ -19506,7 +19509,7 @@ Transform:
   m_GameObject: {fileID: 1253813988}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 19, y: 12.25, z: 0}
+  m_LocalPosition: {x: 22.5, y: 12.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21807,6 +21810,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1399011654}
   - component: {fileID: 1399011653}
+  - component: {fileID: 8905700002}
   m_Layer: 0
   m_Name: 03_Battle_2
   m_TagString: Untagged
@@ -24657,6 +24661,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1572061760}
   - component: {fileID: 1572061761}
+  - component: {fileID: 8905700009}
   m_Layer: 0
   m_Name: "02_\uB2AA_Battle_2"
   m_TagString: Untagged
@@ -29667,6 +29672,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1886536077}
   - component: {fileID: 1886536078}
+  - component: {fileID: 8905700005}
   m_Layer: 0
   m_Name: "02_\uB2AA_Battle_1"
   m_TagString: Untagged
@@ -36979,6 +36985,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: d0e55857ba54e6ff8b074dd59192275f, type: 3}
+    - target: {fileID: 610000, guid: 720cb77bd3e94adf920b7cd08d09d5d8, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.0887
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -89915,6 +89925,247 @@ MonoBehaviour:
   - {fileID: 21300007, guid: 9d488757017c25bba37a8fe623ed4eff, type: 3}
   _framesPerSecond: 8
   _firstFrame: 0
+--- !u!114 &8905700001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094512874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4894a7a37ca26549d0d5785ea1454a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.RoomLayouts
+  _grid: {fileID: 1876565700}
+  _seed: 1101
+  _first:
+  - {fileID: 171414545}
+  - {fileID: 1656916512}
+  - {fileID: 1052292861}
+  - {fileID: 8905200077}
+  - {fileID: 8905200081}
+  - {fileID: 8905200085}
+  - {fileID: 8905200089}
+  - {fileID: 8905200093}
+  _firstSpawnPoints: {fileID: 327603851}
+  _others:
+  - {fileID: 704683467251039785, guid: 4e8a4bcd759c7c1233c048e36e46ac6d, type: 3}
+  - {fileID: 999057029207709533, guid: aca83e45bec483651ec305afad2119bd, type: 3}
+  - {fileID: 1022896730618049403, guid: 6c3821730c4cca97c7d3d482bcfb3734, type: 3}
+--- !u!114 &8905700002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1399011652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4894a7a37ca26549d0d5785ea1454a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.RoomLayouts
+  _grid: {fileID: 54405263}
+  _seed: 1102
+  _first:
+  - {fileID: 200789777}
+  - {fileID: 775213942}
+  - {fileID: 1377365256}
+  - {fileID: 1413189445}
+  - {fileID: 2113601280}
+  - {fileID: 8905200135}
+  - {fileID: 8905200139}
+  - {fileID: 8905200143}
+  - {fileID: 8905200147}
+  - {fileID: 8905200151}
+  - {fileID: 8905200155}
+  - {fileID: 8905200159}
+  - {fileID: 8905200163}
+  - {fileID: 8905200167}
+  - {fileID: 8905200171}
+  _firstSpawnPoints: {fileID: 1567010679}
+  _others:
+  - {fileID: 184036785375189783, guid: 3719650eb3f045bc8ca48007f2caf12e, type: 3}
+  - {fileID: 759719931893028897, guid: c8c58468842d79e103bdd441a5082770, type: 3}
+  - {fileID: 298551800649128851, guid: 64101a55d98a0f15aa8a02e70487f174, type: 3}
+--- !u!1 &8905700003 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 2e56212783af459cbb78bdba75db4bab, type: 3}
+  m_PrefabInstance: {fileID: 5000000261}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8905700004 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 456df71969e64e2697b76f57e2e42ee6, type: 3}
+  m_PrefabInstance: {fileID: 5000000139}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8905700005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1886536076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4894a7a37ca26549d0d5785ea1454a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.RoomLayouts
+  _grid: {fileID: 699579464}
+  _seed: 1201
+  _first:
+  - {fileID: 8905600843}
+  - {fileID: 8905600845}
+  - {fileID: 8905700003}
+  - {fileID: 8905700004}
+  _firstSpawnPoints: {fileID: 1199854893}
+  _others:
+  - {fileID: 1123319298030400709, guid: 624fea7429d899472e042bb1bba9d100, type: 3}
+  - {fileID: 433209539486543233, guid: a025d64a5c362f94c8deccd746616234, type: 3}
+  - {fileID: 919051453507715515, guid: 55681a3c61aae8b22febf1840cbb6c0a, type: 3}
+--- !u!1 &8905700006 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 2e56212783af459cbb78bdba75db4bab, type: 3}
+  m_PrefabInstance: {fileID: 5000000195}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8905700007 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 456df71969e64e2697b76f57e2e42ee6, type: 3}
+  m_PrefabInstance: {fileID: 5000000141}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8905700008 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 456df71969e64e2697b76f57e2e42ee6, type: 3}
+  m_PrefabInstance: {fileID: 5000000143}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8905700009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1572061759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4894a7a37ca26549d0d5785ea1454a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.RoomLayouts
+  _grid: {fileID: 866987378}
+  _seed: 1202
+  _first:
+  - {fileID: 8905600847}
+  - {fileID: 8905600851}
+  - {fileID: 8905600849}
+  - {fileID: 8905700006}
+  - {fileID: 8905700007}
+  - {fileID: 8905700008}
+  - {fileID: 8905600402}
+  - {fileID: 8905600410}
+  - {fileID: 8905600426}
+  - {fileID: 8905600434}
+  - {fileID: 8905600450}
+  _firstSpawnPoints: {fileID: 416415005}
+  _others:
+  - {fileID: 275223770533337163, guid: ce131919b0bbc71ac53f8fd044e2abb2, type: 3}
+  - {fileID: 729907470985042063, guid: fa51df2219925f9ca6ae7775d478701b, type: 3}
+  - {fileID: 495658826815985215, guid: 9e41ced12568d230ec74345c4a8f3562, type: 3}
+--- !u!1 &8905700010 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 3d54f667c83a4f46b7eaf6010f8624ce, type: 3}
+  m_PrefabInstance: {fileID: 6000000287}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8905700011 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 755482dfbe1840f3b142b88adaea44e9, type: 3}
+  m_PrefabInstance: {fileID: 6000000289}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8905700012 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 0d3b0bc84bfc40c2a9c34f10c715eb1e, type: 3}
+  m_PrefabInstance: {fileID: 6000000293}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8905700013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912201835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4894a7a37ca26549d0d5785ea1454a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.RoomLayouts
+  _grid: {fileID: 28612674}
+  _seed: 1301
+  _first:
+  - {fileID: 8905700010}
+  - {fileID: 8905700011}
+  - {fileID: 8905700012}
+  - {fileID: 8905300578}
+  - {fileID: 929972442}
+  - {fileID: 8905300152}
+  - {fileID: 8905300156}
+  - {fileID: 8905300160}
+  - {fileID: 8905300164}
+  - {fileID: 8905300168}
+  - {fileID: 8905300172}
+  - {fileID: 8905300176}
+  - {fileID: 8905300180}
+  - {fileID: 8905300184}
+  - {fileID: 8905300188}
+  - {fileID: 8905300192}
+  - {fileID: 8905300196}
+  _firstSpawnPoints: {fileID: 661918954}
+  _others:
+  - {fileID: 982952625263907467, guid: d3c05d4d1e95274bf56a1ef2b3678486, type: 3}
+  - {fileID: 233185520394012911, guid: 26086b4ccfaa29cf33113d43c1560725, type: 3}
+  - {fileID: 955492671845211771, guid: 506c9e106b74fafa78c1d2fbb0b1d3c9, type: 3}
+--- !u!1 &8905700014 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 755482dfbe1840f3b142b88adaea44e9, type: 3}
+  m_PrefabInstance: {fileID: 6000000389}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8905700015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230317254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4894a7a37ca26549d0d5785ea1454a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.RoomLayouts
+  _grid: {fileID: 1378527054}
+  _seed: 1302
+  _first:
+  - {fileID: 5291902}
+  - {fileID: 130510852}
+  - {fileID: 337231551}
+  - {fileID: 8905300580}
+  - {fileID: 8905700014}
+  - {fileID: 8905300582}
+  - {fileID: 1010593133}
+  - {fileID: 8905300293}
+  - {fileID: 8905300297}
+  - {fileID: 8905300301}
+  - {fileID: 8905300305}
+  - {fileID: 8905300309}
+  - {fileID: 8905300313}
+  - {fileID: 8905300317}
+  - {fileID: 8905300321}
+  - {fileID: 8905300325}
+  - {fileID: 8905300329}
+  - {fileID: 8905300333}
+  - {fileID: 8905300337}
+  - {fileID: 8905300341}
+  - {fileID: 8905300345}
+  _firstSpawnPoints: {fileID: 187555529}
+  _others:
+  - {fileID: 1005879183400279627, guid: 5070214deeb85c8f7bf9ecd5808a8778, type: 3}
+  - {fileID: 39348736271876381, guid: 17bbb9ec61a89e6cb919d217d46778dd, type: 3}
+  - {fileID: 1143194225659842917, guid: 98a1283f74efd6246dde7007d9c41f99, type: 3}
 --- !u!1001 &820000000000
 PrefabInstance:
   m_ObjectHideFlags: 0

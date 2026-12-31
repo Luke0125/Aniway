@@ -56,6 +56,7 @@ namespace AniWay
                 return total;
             }
         }
+        internal int LargestWave => Mathf.Max(_waveCounts);
         /// <summary>이 방의 스테이지 배율(개발자 엘리트 창이 같은 배율로 부를 때 쓴다).</summary>
         internal EnemyDifficulty StageDifficulty => _stageDifficulty;
         int EliteCount => _stageDifficulty != null ? _stageDifficulty.EliteCountPerWave : 0;
@@ -93,6 +94,13 @@ namespace AniWay
             _foes = foes;
         }
 
+        /// <summary>방 배치가 바뀌면 그 배치의 생성 지점을 쓴다. 싸움이 시작되기 전에 부른다.</summary>
+        internal void UseSpawnPoints(Transform root)
+        {
+            _spawnPointRoot = root;
+            _candidates = ReadCandidates();
+        }
+
         Vector2[] ReadCandidates()
         {
             if (_spawnPointRoot == null) return new Vector2[0];
@@ -109,8 +117,7 @@ namespace AniWay
             if (_foes.Length != FoeKinds) return $"Foes는 {FoeKinds}칸이어야 한다";
             foreach (EnemyBrain foe in _foes)
                 if (foe == null) return "Foes에 빈 칸이 있다";
-            int largest = Mathf.Max(_waveCounts);
-            if (_candidates.Length < largest) return $"생성 지점이 {largest}개 이상 있어야 한다(지금 {_candidates.Length}개)";
+            if (_candidates.Length < LargestWave) return $"생성 지점이 {LargestWave}개 이상 있어야 한다(지금 {_candidates.Length}개)";
             return null;
         }
 

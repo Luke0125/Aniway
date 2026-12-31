@@ -106,7 +106,7 @@ namespace AniWay
             RaycastHit2D wall = Physics2D.CircleCast(_rb.position, _radius, _dir, step.magnitude, _shot.WallLayers);
             if (wall.collider != null)
             {
-                EnemyMoveLog.BlockedShot(_shot.AttackName, _rb.position);
+                EnemyMoveLog.BlockedShot(_shot.AttackName, wall.point);
                 Finish(wall.point);
                 return;
             }

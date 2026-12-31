@@ -22,7 +22,7 @@ namespace AniWay
         [SerializeField] private StageRunResult _result;
         [SerializeField] private Sprite _exitGuideArrow;
         [SerializeField] private Sprite _exitGuideFirefly;
-        [Tooltip("0이면 판마다 새로 뽑습니다. Console에 적힌 '이번 판의 시드'를 넣으면 같은 판(적 구성, 보스의 공격 순서, 버프 후보)이 다시 나옵니다. 무한 모드의 다음 바퀴도 이 시드에서 이어집니다. 버그를 확인한 뒤에는 0으로 되돌려 주세요.")]
+        [Tooltip("0이면 판마다 새로 뽑습니다. Console에 적힌 '이번 판의 시드'를 넣으면 같은 판(방 배치, 적 구성, 보스의 공격 순서, 버프 후보)이 다시 나옵니다. 무한 모드의 다음 바퀴도 이 시드에서 이어집니다. 버그를 확인한 뒤에는 0으로 되돌려 주세요.")]
         [SerializeField, Min(0)] private int _fixedSeed;
 
         private PlayerPartyController _party;

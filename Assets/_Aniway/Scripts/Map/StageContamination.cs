@@ -111,6 +111,16 @@ namespace AniWay
             _current.RetryAt = Time.time + 0.25f;
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>개발자 창이 장애물 배치를 바꾼 방: 놓인 구역을 치우고, 다음에 자리를 다시 찾는다.</summary>
+        internal void ForgetForDeveloper(StageLabRoom room)
+        {
+            if (!_rooms.Remove(room, out RoomZones zones)) return;
+            foreach (ContaminationZone zone in zones.Zones) Destroy(zone.gameObject);
+            if (_current == zones) _current = null;
+        }
+#endif
+
         // 움직이는 그림이 없으면 빈 배열이라 멈춘 그림만 보입니다.
         private static Sprite[] LoadFrames(string path)
         {

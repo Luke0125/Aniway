@@ -24,11 +24,12 @@ namespace AniWay
         private TMP_FontAsset _font;
         private TMP_Text _status;
         private Button _travelSwamp, _travelDesert, _nextRound, _skipMode, _stateLabels;
-        private Button _weakenMobs, _purifyMobs, _weakenBoss, _finishPillar, _finishBoss, _level;
+        private Button _weakenMobs, _purifyMobs, _weakenBoss, _finishPillar, _finishBoss, _level, _layout;
         private BossBrain _boss;
         private bool _open, _confirmAchievementReset;
         private Button _resetAchievements;
         private int _menuStage;
+        private int _layoutNumber;   // 전투 방에 맞춰 둔 배치 번호. 0이면 이번 판의 시드대로
         private float _previousTimeScale;
 
         internal void Connect(StageLabFlow flow, StageLabRoom[] rooms, Rigidbody2D body)
@@ -148,6 +149,23 @@ namespace AniWay
             Refresh();
         }
 
+        // 모든 전투 방을 다음 번호의 배치로 바꾼다. 걸릴 만한 곳이 있으면 Console에 경고로 나온다. 싸우는 중인 방은 그대로 둔다
+        private void NextLayout()
+        {
+            int most = 1;
+            foreach (StageLabRoom room in _rooms)
+                if (room.TryGetComponent(out RoomLayouts layouts)) most = Mathf.Max(most, layouts.Count);
+            _layoutNumber = (_layoutNumber + 1) % (most + 1);
+            foreach (StageLabRoom room in _rooms)
+            {
+                if (room.IsFighting || !room.TryGetComponent(out RoomLayouts layouts)) continue;
+                layouts.PlaceForDeveloper(_layoutNumber);
+                _flow.Contamination.ForgetForDeveloper(room);
+                if (room == _flow.CurrentRoom) _flow.MovePlayer(room);   // 서 있던 자리에 장애물이 놓일 수 있다
+            }
+            Refresh();
+        }
+
         private void ToggleProtection()
         {
             _protection.DeveloperInvulnerable = !_protection.DeveloperInvulnerable;
@@ -224,6 +242,7 @@ namespace AniWay
             _skipMode.GetComponentInChildren<TMP_Text>().text = _flow.DeveloperSkipAsPurified ? "건너뛴 보스: 정화" : "건너뛴 보스: 처치";
             _stateLabels.GetComponentInChildren<TMP_Text>().text = EnemyStateLabels.Showing ? "상태 글자 F8: 켜짐" : "상태 글자 F8: 꺼짐";
             _level.GetComponentInChildren<TMP_Text>().text = RunSetup.IsEndless ? "난이도 없음" : $"난이도: {StoryLevel.NameOf(RunSetup.Level)}";
+            _layout.GetComponentInChildren<TMP_Text>().text = _layoutNumber == 0 ? "방 배치: 시드대로" : $"방 배치: 모두 {_layoutNumber}번";
             _weakenMobs.interactable = canWeaken;
             _purifyMobs.interactable = canPurify;
             bool bossAlive = _boss != null && _boss.Health.IsAlive;
@@ -292,9 +311,10 @@ namespace AniWay
             _finishBoss = AddButton(panel, "약화된 보스 처치", 125f, -226f, () => DamageBoss(true));
             _level = AddButton(panel, "", 375f, -226f, NextLevel);
             _level.interactable = !RunSetup.IsEndless;
-            AddButton(panel, "결말 · 새로 지은 집", -250f, -308f, () => PreviewEnding(0));
-            AddButton(panel, "결말 · 함께 사는 집", 0f, -308f, () => PreviewEnding(2));
-            AddButton(panel, "결말 · 되찾은 집", 250f, -308f, () => PreviewEnding(3));
+            AddButton(panel, "결말 · 새로 지은 집", -375f, -308f, () => PreviewEnding(0));
+            AddButton(panel, "결말 · 함께 사는 집", -125f, -308f, () => PreviewEnding(2));
+            AddButton(panel, "결말 · 되찾은 집", 125f, -308f, () => PreviewEnding(3));
+            _layout = AddButton(panel, "", 375f, -308f, NextLayout);
             _resetAchievements = AddButton(panel, "업적 기록 지우기", -260f, -396f, ResetAchievements);
             AddButton(panel, "닫기 · F11", 0f, -396f, Close);
             _buffPicker = new StageDeveloperBuffPicker(this, panel, _body.GetComponent<PlayerBuffs>());
