@@ -476,6 +476,12 @@ namespace AniWay
             if (!isActiveAndEnabled || !IsReady || IsGameOver || _switching || SwappedThisFrame ||
                 !_input.isActiveAndEnabled || _input.GameplayBlocked || CurrentState == null || !CurrentState.IsPlayable ||
                 index == CurrentSlotIndex || !IsPlayable(index) || ManualCooldownRemaining > 0f) return false;
+            // 물을 건너는 도중에 바꾸면 이동이 끊겨 출발한 물가로 되돌아갑니다. 누른 것을 기억해 두었다가 건너편에 내리면 바꿉니다.
+            if (_movement.IsCrossingWater)
+            {
+                _input.HoldSwap();
+                return false;
+            }
             return SwapTo(index, false);
         }
 

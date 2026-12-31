@@ -59,6 +59,8 @@ namespace AniWay
         internal void UseDash() => _dashPressedAt = float.NegativeInfinity;
         internal void UseSkill() => _skillPressedAt = float.NegativeInfinity;
         internal void UseSwap() => _swapPressedAt = float.NegativeInfinity;
+        // 지금은 바꿀 수 없지만 곧 바꿀 교대입니다. 방금 누른 것으로 쳐서 기억을 이어 갑니다.
+        internal void HoldSwap() => _swapPressedAt = Time.time;
         internal float EarlyPressSeconds => _earlyPressSeconds;
         private bool IsFresh(float pressedAt) => Time.time - pressedAt <= _earlyPressSeconds;
 

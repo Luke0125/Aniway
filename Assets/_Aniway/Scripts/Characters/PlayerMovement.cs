@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace AniWay
@@ -15,16 +14,11 @@ namespace AniWay
         private LayerMask _enemyLayers;
         private LayerMask _originalExcludes;
         private bool _ignoringMotionLayers;
-        private bool _crossingSwamp;
+        private SwampShore _shore;
+        private bool _ignoringSwamp;
+        private bool _crossingWater;
+        private Vector2 _landing;
         private Vector2 _lastDryPosition;
-        private ContactFilter2D _swampFilter;
-        private ContactFilter2D _wallFilter;
-        private readonly List<Collider2D> _swampOverlaps = new();
-        private readonly List<RaycastHit2D> _wallHits = new();
-        private const float ShoreClearance = 0.02f;
-        private const float ShoreContactProbe = 0.1f;
-        private const float ShoreProbeStep = 0.05f;
-        private const float ShoreSearchPrecision = 0.001f;
         private PlayerInputReader _input;
         private PlayerStatCalculator _stats;
         private WindStepTrait _windStep;   // 대시 2연속 습성의 대시 뒤 잠깐 빨라짐
@@ -48,6 +42,8 @@ namespace AniWay
         public Vector2 Velocity => _body != null ? _body.linearVelocity : Vector2.zero;
         public bool IsPerformingAction => _motionOwner != null;
         public bool IsInvulnerable => IsPerformingAction && _motionInvulnerable;
+        /// <summary>물을 건너는 이동 중인가. 끝날 때까지 켜져 있다.</summary>
+        internal bool IsCrossingWater => IsPerformingAction && _crossingWater;
         internal float RemainingMotionTime => Mathf.Max(0f, _remainingTime);
         public float RemainingMotionDistance => RemainingMotionTime * _motionSpeed;
         // 벽에 막힌 거리나 입력 없이 밀려난 거리는 이동 습성에 더하지 않습니다.
@@ -72,10 +68,7 @@ namespace AniWay
             _body = GetComponent<Rigidbody2D>();
             _bodyCollider = GetComponent<Collider2D>();
             _enemyLayers = LayerMask.GetMask("Enemy");
-            _swampFilter.SetLayerMask(SwampTerrain.Mask);
-            _swampFilter.useTriggers = false;
-            _wallFilter.SetLayerMask(LayerMask.GetMask("Wall"));
-            _wallFilter.useTriggers = false;
+            if (_bodyCollider != null && SwampTerrain.Mask != 0) _shore = new SwampShore(_body, _bodyCollider);
             _input = GetComponent<PlayerInputReader>();
             _stats = GetComponent<PlayerStatCalculator>();
             _windStep = GetComponent<WindStepTrait>();
@@ -95,9 +88,10 @@ namespace AniWay
         }
 
         // 대시와 이후의 이동 스킬이 같은 몸체를 동시에 움직이지 않게 합니다.
-        // swampReach: 물을 건널지 정할 때 쓰는 거리(0이면 distance). 습성으로 짧아진 대시도 기본 대시로 건너지는 물은 건너편까지 갑니다.
-        public bool TryStartMotion(MonoBehaviour owner, Vector2 direction, float distance,
-            float duration, bool invulnerable, bool passThroughEnemies = false, bool passThroughSwamp = false, float swampReach = 0f)
+        // 물 위에서 끝나게 되면 swamp에 따라 물가까지 더 가거나 덜 갑니다. 속도는 그대로이므로 넓은 물은 그만큼 오래 걸립니다.
+        // waterSpeed: 물을 건너느라 더 가는 거리의 속도. 습성으로 짧고 느려진 대시도 넓은 물을 보통 대시만큼 빠르게 건넙니다.
+        public bool TryStartMotion(MonoBehaviour owner, Vector2 direction, float distance, float duration, bool invulnerable,
+            bool passThroughEnemies = false, SwampCrossing swamp = SwampCrossing.Blocked, float waterSpeed = 0f)
         {
             if (!isActiveAndEnabled || !_input.isActiveAndEnabled || _input.GameplayBlocked || IsPerformingAction ||
                 (BossEffects != null && BossEffects.BlocksMovement) ||
@@ -113,11 +107,18 @@ namespace AniWay
             _remainingTime = duration;
             _motionInvulnerable = invulnerable;
             int excluded = passThroughEnemies ? _enemyLayers.value : 0;
-            if (passThroughSwamp && _bodyCollider != null && SwampTerrain.Mask != 0)
+            if (swamp != SwampCrossing.Blocked && _shore != null)
             {
-                _remainingTime = ResolveSwampDistance(distance, Mathf.Max(distance, swampReach), out _lastDryPosition) / _motionSpeed;
+                float landing = _shore.Resolve(swamp, ref _motionDirection, distance, out _lastDryPosition, out _crossingWater);
+                _remainingTime = landing / _motionSpeed;
+                if (landing > distance && waterSpeed > _motionSpeed)
+                {
+                    _remainingTime = duration + (landing - distance) / waterSpeed;
+                    _motionSpeed = landing / _remainingTime;
+                }
+                _landing = Position + _motionDirection * landing;
                 excluded |= SwampTerrain.Mask;
-                _crossingSwamp = true;
+                _ignoringSwamp = true;
             }
             if (_bodyCollider != null && excluded != 0)
             {
@@ -128,69 +129,6 @@ namespace AniWay
             _body.linearVelocity = Vector2.zero;
             MotionStarted?.Invoke(owner);
             return true;
-        }
-
-        private bool OverlapsSwamp(Vector2 position) =>
-            _bodyCollider.Overlap(position, _body.rotation, _swampFilter, _swampOverlaps) > 0;
-
-        // reach: 건널지 정하는 거리. requested(실제 대시 거리)보다 길면, 목표점이 물 위일 때 reach 대시로 건너지는 물인지 보고 건너편 물가에 내려 줍니다.
-        private float ResolveSwampDistance(float requested, float reach, out Vector2 lastDryPosition)
-        {
-            Vector2 start = Position;
-            lastDryPosition = start;
-            float nearLimit = 0f;
-            // 걸어서 물가에 붙으면 물리 판정상 몸체가 물에 조금 겹칠 수 있습니다.
-            // 이때만 출발점 바로 뒤의 땅을 찾아 중간점 계산과 이동 취소에 씁니다.
-            if (OverlapsSwamp(start) && TryFindDryDistance(start, 0f, -ShoreContactProbe, out float dryOffset))
-            {
-                nearLimit = dryOffset;
-                lastDryPosition = start + _motionDirection * dryOffset;
-            }
-
-            if (!OverlapsSwamp(start + _motionDirection * requested)) return requested;
-            if (!TryFindDryDistance(start, requested, nearLimit, out float nearShore)) return 0f;
-
-            // 가까운 물가부터 목표점까지 들어간 거리만큼 더 찾습니다.
-            // 그 안에서 반대 물가가 나오면 목표점은 웅덩이 중간 이상입니다.
-            // 목표점은 reach 기준: reach 대시가 건너편 땅에 닿거나(reach ≥ 건너편) 웅덩이 절반을 넘으면 건넙니다.
-            float farLimit = reach + (reach - nearShore) + ShoreSearchPrecision;
-            if (TryFindDryDistance(start, requested, farLimit, out float farShore))
-            {
-                float landing = farShore + ShoreClearance;
-                if (!OverlapsSwamp(start + _motionDirection * landing) &&
-                    _bodyCollider.Cast(_motionDirection, _wallFilter, _wallHits, landing) == 0)
-                    return landing;
-            }
-
-            float stop = Mathf.Max(0f, nearShore - ShoreClearance);
-            return OverlapsSwamp(start + _motionDirection * stop) ? Mathf.Max(0f, nearShore) : stop;
-        }
-
-        private bool TryFindDryDistance(Vector2 start, float wetDistance, float limit, out float dryDistance)
-        {
-            int probes = Mathf.Max(1, Mathf.CeilToInt(Mathf.Abs(limit - wetDistance) / ShoreProbeStep));
-            float lastWet = wetDistance;
-            for (int i = 1; i <= probes; i++)
-            {
-                float probe = Mathf.Lerp(wetDistance, limit, i / (float)probes);
-                if (OverlapsSwamp(start + _motionDirection * probe))
-                {
-                    lastWet = probe;
-                    continue;
-                }
-
-                // 마지막으로 물에 겹친 지점과 땅 사이를 좁혀 몸체가 들어갈 물가를 찾습니다.
-                dryDistance = probe;
-                while (Mathf.Abs(dryDistance - lastWet) > ShoreSearchPrecision)
-                {
-                    float middle = (dryDistance + lastWet) * 0.5f;
-                    if (OverlapsSwamp(start + _motionDirection * middle)) lastWet = middle;
-                    else dryDistance = middle;
-                }
-                return true;
-            }
-            dryDistance = 0f;
-            return false;
         }
 
         // 준비 중에도 같은 이동 소유자를 사용해 몸체를 제자리에 고정합니다.
@@ -227,7 +165,7 @@ namespace AniWay
             SampleControlledMovement();
             if (IsPerformingAction)
             {
-                if (_crossingSwamp && !OverlapsSwamp(Position)) _lastDryPosition = Position;
+                if (_ignoringSwamp && !_shore.Overlaps(Position)) _lastDryPosition = Position;
                 if (!_motionOwner.isActiveAndEnabled || !_input.isActiveAndEnabled)
                 {
                     EndMotion(false);
@@ -287,15 +225,19 @@ namespace AniWay
                 if (_bodyCollider != null) _bodyCollider.excludeLayers = _originalExcludes;
                 _ignoringMotionLayers = false;
             }
-            if (_crossingSwamp)
+            if (_ignoringSwamp)
             {
-                // 교대 등으로 도중에 끊기거나 벽에 막혔다면 마지막으로 밟은 땅으로 돌아갑니다.
-                if (_bodyCollider != null && OverlapsSwamp(Position))
+                // 도중에 끊기거나 벽에 막혔다면 마지막으로 밟은 땅으로 돌아갑니다.
+                // 물가를 비스듬히 스치며 내리면 계산 오차로 물에 닿기도 합니다. 내릴 자리에 거의 다 왔으면 그 자리에 둡니다.
+                if (_bodyCollider != null && _shore.Overlaps(Position))
                 {
-                    _body.position = _lastDryPosition;
-                    transform.position = _lastDryPosition;
+                    bool arrived = (Position - _landing).sqrMagnitude < 0.01f && !_shore.Overlaps(_landing);
+                    Vector2 ground = arrived ? _landing : _lastDryPosition;
+                    _body.position = ground;
+                    transform.position = ground;
                 }
-                _crossingSwamp = false;
+                _ignoringSwamp = false;
+                _crossingWater = false;
             }
             if (_body != null) _body.linearVelocity = Vector2.zero;
             if (owner != null)

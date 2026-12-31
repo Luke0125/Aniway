@@ -10,6 +10,7 @@ namespace AniWay
         private const float SpotGap = 0.6f;     // 등장 자리와 장애물 사이. 가장 큰 몸(코뿔소·거북이) 상자의 모서리가 발밑 기준점에서 0.6m다
         private const float Touching = 0.12f;   // 이만큼 붙어 있으면 이어진 벽으로 친다
         private const float WalkGap = 2f;       // 이보다 좁은 틈은 지도의 칸(1m)과 어긋나면 길이 안 생겨, 밀려 들어간 적이 갇힌다
+        private const float LandingGap = 1.6f;  // 웅덩이 둘레에 비워 둘 땅. 몸이 가장 긴 동물(대각선 1.27m)이 물가에서 0.2m 들어가 내려도 남는 너비
 
         /// <summary>고칠 곳을 한 줄씩. 없으면 빈 목록. 길찾기 격자가 벽을 읽은 뒤에 부른다.</summary>
         internal static List<string> Find(StageLabRoom room, NavGrid grid, List<Collider2D> obstacles, Transform spots)
@@ -53,6 +54,11 @@ namespace AniWay
                     int j = obstacles.IndexOf(other);
                     if (j >= 0 && j <= i) continue;   // 장애물끼리는 한 번만 잰다
                     ColliderDistance2D between = obstacles[i].Distance(other);
+                    if (between.isValid && between.distance < LandingGap && (IsPool(obstacles[i]) || IsPool(other)))
+                    {
+                        problems.Add($"{obstacles[i].name}와 {(j >= 0 ? other.name : "벽")} 사이 {Local(room, between.pointA)}이 {between.distance:0.00}m뿐이라 대시로 물을 건너와 내릴 땅이 모자란다 — {LandingGap}m 이상 띄운다");
+                        continue;
+                    }
                     if (!between.isValid || between.distance <= Touching || between.distance >= WalkGap) continue;
                     // 가장 가까운 두 점은 장애물의 끝일 때가 많다 → 틈을 따라 앞뒤를 다 보고, 둘 다 길이면 좁아도 지나다닐 수 있는 틈이다
                     Vector2 middle = (between.pointA + between.pointB) * 0.5f;
@@ -62,6 +68,8 @@ namespace AniWay
                 }
             }
         }
+
+        private static bool IsPool(Collider2D solid) => (SwampTerrain.Mask & (1 << solid.gameObject.layer)) != 0;
 
         private static string Local(StageLabRoom room, Vector2 at)
         {
