@@ -12,6 +12,7 @@ namespace AniWay
     public class NavGrid : MonoBehaviour
     {
         const int Unreached = -1;   // 아직 숫자가 없는 칸(막힌 칸, 닿을 수 없는 칸)
+        const float LineReach = 0.05f; // 칸 가운데를 잇는 줄에서 이만큼 안이면 줄 위로 친다(m)
 
         [Tooltip("격자가 덮는 넓이(m). 이 오브젝트 위치가 가운데")]
         [SerializeField] Vector2 _size = new Vector2(24f, 14f);
@@ -37,6 +38,7 @@ namespace AniWay
         int _cols, _rows;
         Vector2 _origin;                   // 격자 왼쪽 아래 모서리(월드 좌표)
         bool[] _blocked;                   // 칸 번호 = x + y × _cols
+        NavRegions _regions;               // 이어진 칸끼리의 묶음(플레이어 곁의 외딴 칸을 가려낸다)
         int[] _wallSteps;                  // 칸마다 벽까지 거리(칸 수): 막힌 칸 0, 그 둘레 1, 그다음 2 …
         readonly Dictionary<int, int[]> _fields = new Dictionary<int, int[]>();          // 필요한 벽까지 거리 → 칸마다 플레이어까지 걸음 수
         readonly Dictionary<int, Vector2Int> _goals = new Dictionary<int, Vector2Int>(); // 필요한 벽까지 거리 → 그 지도를 만든 플레이어 칸
@@ -75,6 +77,9 @@ namespace AniWay
                     _blocked[x + y * _cols] = Physics2D.OverlapBox(CenterOf(x, y), box, 0f, blockedLayers) != null;
 
             ComputeWallSteps();
+            var open = new bool[_wallSteps.Length];
+            for (int i = 0; i < open.Length; i++) open[i] = _wallSteps[i] >= 1;
+            _regions = new NavRegions(open, _cols);
             _fields.Clear();                                                // 거리 지도는 다음에 새로 만든다
             _goals.Clear();
         }
@@ -128,6 +133,13 @@ namespace AniWay
         public int StepsAt(int x, int y, int wallSteps = 1) => DistAt(x, y, wallSteps);
         public Vector2 CellCenter(int x, int y) => CenterOf(x, y);
         public Vector2Int CellAt(Vector2 p) => CellOf(p);
+        /// <summary>두 자리에 모두 몸이 설 수 있고 서로 걸어서 오갈 수 있는가(방 배치 검사용).</summary>
+        public bool IsConnected(Vector2 a, Vector2 b)
+        {
+            if (!Contains(a) || !Contains(b)) return false;
+            Vector2Int from = CellOf(a), to = CellOf(b);
+            return _regions.AreJoined(from.x + from.y * _cols, to.x + to.y * _cols);
+        }
 
         public bool Contains(Vector2 p)
         {
@@ -177,7 +189,8 @@ namespace AniWay
             _queue.Enqueue(i);
         }
 
-        // 지도의 출발 칸 = 플레이어 칸. 몸이 안 들어가는 칸이면 둘레를 넓혀 가며 몸이 들어가는 가장 가까운 칸을 쓴다
+        // 지도의 출발 칸 = 플레이어 칸. 몸이 안 들어가는 칸이면 둘레를 넓혀 가며 몸이 들어가는 가장 가까운 칸을 쓴다.
+        // 잡몹의 지도(1)에서는 외딴 칸을 건너뛴다. 넓은 지도(보스)는 숫자가 없는 칸에서 좁은 지도로 바꿔 타므로 그대로 둔다
         bool TryFindStart(Vector2Int goal, int wallSteps, out int start)
         {
             start = -1;
@@ -191,6 +204,7 @@ namespace AniWay
                     for (int dx = -ring; dx <= ring; dx++)
                     {
                         if (Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)) != ring || !Fits(goal.x + dx, goal.y + dy, wallSteps)) continue;
+                        if (wallSteps == 1 && _regions.IsPocket(goal.x + dx + (goal.y + dy) * _cols)) continue;
                         int distance = dx * dx + dy * dy;
                         if (distance >= bestDistance) continue;
                         bestDistance = distance;
@@ -202,7 +216,8 @@ namespace AniWay
         }
 
         /// <summary>from에서 다음에 갈 칸의 가운데. away = false면 숫자가 가장 작은 이웃(다가가기), true면 가장 큰 이웃(물러나기).
-        /// 대각선은 양옆 두 칸에도 몸이 들어갈 때만 간다(벽 모서리에 끼지 않게). 갈 칸이 없으면 false.</summary>
+        /// 대각선은 양옆 두 칸에도 몸이 들어갈 때만 간다(벽 모서리에 끼지 않게). 갈 칸이 없으면 false.
+        /// 몸 크기를 주면 거기까지 벽에 안 걸리는지도 본다. 다가가다 모서리에 걸리면 칸 가운데를 잇는 줄 위로 먼저 비켜선다.</summary>
         public bool TryGetStep(Vector2 from, bool away, out Vector2 next, int wallSteps = 1,
             LayerMask obstacles = default, float radius = 0f, float margin = 0f)
         {
@@ -211,25 +226,46 @@ namespace AniWay
             Vector2Int c = CellOf(from);
             int here = DistAt(c.x, c.y, wallSteps);
             // 내 칸에 숫자가 없으면(몸이 안 들어가는 칸에 서 있으면) 숫자가 있는 이웃 아무 데나 낫다
-            int best = here != Unreached ? here : (away ? int.MinValue : int.MaxValue);
-            bool found = false;
+            int none = here != Unreached ? here : (away ? int.MinValue : int.MaxValue);
+            int best = none, bestCorner = none;
+            Vector2 corner = from;                                          // 더 가까운 칸인데 모서리에 걸리는 칸
+            // 칸 하나에 온전히 들어가는 몸인가. 더 큰 몸(보스)은 벽에 비비며 넘지 못하니 원이 걸리면 안 간다
+            bool small = obstacles.value != 0 && WallStepsFor(radius + margin) <= wallSteps;
             for (int i = 0; i < Neighbors.Length; i++)
             {
                 Vector2Int step = Neighbors[i];
                 int nx = c.x + step.x, ny = c.y + step.y;
                 int d = DistAt(nx, ny, wallSteps);
-                if (d == Unreached || !Fits(nx, ny, wallSteps)) continue;
-                if (step.x != 0 && step.y != 0 && (!Fits(c.x + step.x, c.y, wallSteps) || !Fits(c.x, c.y + step.y, wallSteps))) continue;
-                if (away ? d > best : d < best)
+                if (d == Unreached || !Fits(nx, ny, wallSteps) || (away ? d <= best : d >= best)) continue;
+                bool tight = step.x != 0 && step.y != 0 && (!Fits(c.x + step.x, c.y, wallSteps) || !Fits(c.x, c.y + step.y, wallSteps));
+                if (tight && here != Unreached) continue;                   // 숫자가 없는 칸에 밀려 들어갔을 때만 비스듬히라도 빠져나온다
+                Vector2 candidate = CenterOf(nx, ny);
+                bool clear = !tight && (obstacles.value == 0 || (small
+                    ? WallCheck.IsClearForBody(from, candidate, radius, margin, obstacles)
+                    : WallCheck.IsClear(from, candidate, radius, margin, obstacles)));
+                if (clear)
                 {
-                    Vector2 candidate = CenterOf(nx, ny);
-                    if (obstacles.value != 0 && !WallCheck.IsClear(from, candidate, radius, margin, obstacles)) continue;
                     best = d;
                     next = candidate;
-                    found = true;
+                }
+                else if (small && !away && d < bestCorner && WallCheck.IsThinClear(from, candidate, radius, obstacles))
+                {
+                    bestCorner = d;
+                    corner = candidate;
                 }
             }
-            return found;
+            if (best != none) return true;
+            if (bestCorner == none) return false;
+            next = here != Unreached ? OntoLine(from, CenterOf(c.x, c.y), corner) : corner;
+            return true;
+        }
+
+        // 내 칸 가운데와 다음 칸 가운데를 잇는 줄 위면 다음 칸으로, 벗어나 있으면 줄 위의 가장 가까운 자리로
+        static Vector2 OntoLine(Vector2 from, Vector2 center, Vector2 cell)
+        {
+            Vector2 line = cell - center;
+            Vector2 foot = center + line * Mathf.Clamp01(Vector2.Dot(from - center, line) / line.sqrMagnitude);
+            return Vector2.Distance(from, foot) > LineReach ? foot : cell;
         }
 
         Vector2Int CellOf(Vector2 p) =>
@@ -251,50 +287,6 @@ namespace AniWay
             return field;
         }
 
-        // 씬 창에서 이 오브젝트를 고르면 그린다(플레이 중): 빨강 = 막힌 칸, 파랑이 진할수록 플레이어에 가까운 칸,
-        // 흰 선 = 그 칸에서 다음에 갈 칸 쪽, 숫자 = 플레이어까지 걸음 수
-        void OnDrawGizmosSelected()
-        {
-            Gizmos.color = Color.white;
-            Gizmos.DrawWireCube(transform.position, new Vector3(_size.x, _size.y, 0f));
-            if (_blocked == null) return;
-
-            int[] dist = FieldFor(1);                                       // 가장 작은 몸의 지도를 보여 준다
-            int max = 1;
-            for (int i = 0; i < dist.Length; i++) max = Mathf.Max(max, dist[i]);
-            Vector3 cell = new Vector3(_cellSize, _cellSize, 0f) * 0.92f;
-            for (int y = 0; y < _rows; y++)
-            {
-                for (int x = 0; x < _cols; x++)
-                {
-                    int i = x + y * _cols;
-                    Vector2 c = CenterOf(x, y);
-                    if (_blocked[i])
-                    {
-                        Gizmos.color = new Color(1f, 0.25f, 0.2f, 0.45f);
-                        Gizmos.DrawCube(c, cell);
-                        continue;
-                    }
-                    if (dist[i] == Unreached) continue;
-                    float near = 1f - (float)dist[i] / max;
-                    Gizmos.color = new Color(0.2f, 0.55f, 1f, 0.08f + 0.4f * near);
-                    Gizmos.DrawCube(c, cell);
-                    if (TryGetStep(c, false, out Vector2 next))
-                    {
-                        Gizmos.color = Color.white;
-                        Gizmos.DrawLine(c, Vector2.Lerp(c, next, 0.45f));
-                    }
-                    if (_showNumbers) DrawNumber(c, dist[i]);
-                }
-            }
-        }
-
-        // 글자는 에디터 기능(Handles)으로만 그릴 수 있어서, 게임 빌드에서는 아무것도 하지 않는다
-        static void DrawNumber(Vector2 at, int number)
-        {
-#if UNITY_EDITOR
-            UnityEditor.Handles.Label(at, number.ToString());
-#endif
-        }
+        void OnDrawGizmosSelected() => NavGridGizmos.Draw(this, _size, _showNumbers);
     }
 }

@@ -11,6 +11,7 @@ namespace AniWay
     {
         readonly Collider2D _body;
         readonly LayerMask _wallLayers;
+        readonly LayerMask _shotWalls;   // 탄을 막는 벽만(물은 걸음만 막는다)
         readonly EnemyData _data;
         readonly EnemyStuckWatch _stuck = new EnemyStuckWatch();
         readonly EnemyRescue _rescue = new EnemyRescue();
@@ -19,13 +20,16 @@ namespace AniWay
         float _fieldOnlyUntil;  // 끼이면 이 시각까지 곧장 가기를 끈다
         bool _pursuing;
         bool _blockedChase;
+        readonly Vector2 _center; // 루트에서 몸 상자 가운데까지. 납작한 동물은 상자가 아래로 치우쳐 있어 길은 상자 가운데로 찾는다
         readonly bool _noRescue; // 보스가 부르는 드론(GuardDroneVisual)은 끼임 구조를 하지 않는다
 
         public EnemyChase(Collider2D body, LayerMask wallLayers, EnemyData data)
         {
             _body = body;
             _wallLayers = wallLayers;
+            _shotWalls = wallLayers.value & ~SwampTerrain.Mask;
             _data = data;
+            _center = body != null ? Vector2.Scale(body.offset, body.transform.lossyScale) : Vector2.zero;
             _noRescue = body != null && body.TryGetComponent(out GuardDroneVisual _);
         }
 
@@ -36,19 +40,20 @@ namespace AniWay
             _pursuing = !canAttack;
             _blockedChase = false;
             float d = Vector2.Distance(position, target);
+            Vector2 center = position + _center;
             if (canAttack && canRetreat && _data.RetreatDistance > 0f && d < _data.RetreatDistance &&
                 Physics2D.Linecast(position, target, _wallLayers).collider == null)
             {
-                if (TryStepAlongField(position, target, true, out Vector2 back)) return back * speed;
+                if (TryStepAlongField(center, target, true, out Vector2 back)) return back * speed;
                 return _grid == null ? -facing * speed : Vector2.zero;   // 격자가 없으면 그냥 뒤로, 구석이면 그 자리
             }
             if (canAttack) return Vector2.zero;
-            if (CanGoStraight(position, target, d)) return facing * speed;
-            if (TryStepAlongField(position, target, false, out Vector2 step)) return step * speed;
+            if (CanGoStraight(position, target, facing, d)) return facing * speed;
+            if (TryStepAlongField(center, target, false, out Vector2 step)) return step * speed;
             // A player can hug a bank closer than the enemy's center can fit.
             // Follow as far as the body can go when the field reaches its last cell.
-            Vector2 near = Vector2.MoveTowards(position, target, speed * Time.fixedDeltaTime);
-            if (WallCheck.IsClear(position, near, _data.BodyRadius, 0f, _wallLayers))
+            Vector2 near = center + facing * Mathf.Min(d, speed * Time.fixedDeltaTime);
+            if (WallCheck.IsClearForBody(center, near, _data.BodyRadius, 0f, _wallLayers))
                 return facing * speed;
             _blockedChase = true;
             return Vector2.zero;
@@ -58,10 +63,11 @@ namespace AniWay
         public bool Rescue(Rigidbody2D rb, Transform player, bool walking, bool moving)
         {
             Vector2 position = rb.position;
+            Vector2 center = position + _center;
             var rules = _data.MoveRules;
             bool pressingWall = moving && _body != null && _body.IsTouchingLayers(_wallLayers);
             bool counting = !_noRescue && walking && player != null && _pursuing && (_blockedChase || pressingWall);
-            if (!_rescue.Due(position, counting, rules) || !FindGrid(position)) return false;
+            if (!_rescue.Due(position, counting, rules) || !FindGrid(center)) return false;
 
             Vector2 target = player.position;
             Vector2 spot = position;
@@ -69,9 +75,10 @@ namespace AniWay
             for (int clearance = WallSteps(); clearance >= 1 && !found; clearance--)
             {
                 _grid.UpdateField(target, clearance);
-                found = EnemyRescue.TryFindSpot(_grid, position, clearance, rules.RescueSearchCells,
+                found = EnemyRescue.TryFindSpot(_grid, center, clearance, rules.RescueSearchCells,
                     p => IsOpenSpot(p, target), out spot);
             }
+            if (found) spot -= _center;   // 몸 가운데가 칸 가운데에 오게
             EnemyMoveLog.Rescued(_data.DisplayName, position, spot, found);
             if (found) EnemyRescue.MoveBody(rb, spot);
             return found;
@@ -101,19 +108,21 @@ namespace AniWay
         }
 
         // 멈출 자리까지 몸 크기의 원이 안 걸리면 곧장 간다. 그 뒤는 걸어가지 않으니 보지 않는다
-        bool CanGoStraight(Vector2 position, Vector2 target, float distance)
+        bool CanGoStraight(Vector2 position, Vector2 target, Vector2 facing, float distance)
         {
             if (Time.time < _fieldOnlyUntil) return false;
             float approach = distance > _data.StopDistance ? distance - _data.StopDistance : distance;
-            Vector2 stopPoint = Vector2.MoveTowards(position, target, approach);
-            return WallCheck.IsClear(position, stopPoint, _data.BodyRadius, _data.MoveRules.BodyClearance, _wallLayers);
+            Vector2 stop = position + facing * approach;
+            // 멈출 자리에서 플레이어가 벽에 가리면 거기 서 봐야 못 쏜다. 그때 곧장 가면 다가갔다 돌아갔다를 되풀이한다
+            if (Physics2D.Linecast(stop, target, _shotWalls).collider != null) return false;
+            return WallCheck.IsClear(position + _center, stop + _center, _data.BodyRadius, _data.MoveRules.BodyClearance, _wallLayers);
         }
 
         // 거리 지도에서 다음 칸 쪽 방향(길이 1). away면 플레이어에게서 멀어지는 쪽. 격자가 없거나 갈 칸이 없으면 false
-        bool TryStepAlongField(Vector2 position, Vector2 target, bool away, out Vector2 dir)
+        bool TryStepAlongField(Vector2 center, Vector2 target, bool away, out Vector2 dir)
         {
             dir = Vector2.zero;
-            if (!FindGrid(position)) return false;
+            if (!FindGrid(center)) return false;
             var rules = _data.MoveRules;
             int wallSteps = WallSteps();
             // The coarse grid can reject a narrow bank even when the real body fits.
@@ -121,9 +130,9 @@ namespace AniWay
             for (int clearance = wallSteps; clearance >= 1; clearance--)
             {
                 _grid.UpdateField(target, clearance);
-                if (!_grid.TryGetStep(position, away, out Vector2 next, clearance,
+                if (!_grid.TryGetStep(center, away, out Vector2 next, clearance,
                         _wallLayers, _data.BodyRadius, rules.BodyClearance)) continue;
-                dir = (next - position).normalized;
+                dir = (next - center).normalized;
                 if (dir != Vector2.zero) return true;
             }
             return false;

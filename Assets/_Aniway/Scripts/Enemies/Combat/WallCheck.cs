@@ -20,6 +20,26 @@ namespace AniWay
             return Physics2D.CircleCast(from, radius, dir, length, walls).collider == null;
         }
 
+        // 몸이 벽에 붙었을 때 쓰는 가는 원: 몸 반지름의 이만큼. 가장 납작한 몸 상자(오리너구리)보다도 가늘어 벽에 겹치지 않는다
+        const float HugWidth = 0.3f;
+
+        /// <summary>몸 확인: IsClear와 같지만, 출발부터 벽에 겹치면 몸 가운데의 가는 원으로 다시 본다.
+        /// 적의 몸 상자는 원보다 좁거나 납작해서, 벽에 붙으면 원은 벽 안으로 들어간다. 원으로만 보면 어느 쪽으로도 못 가는 것이 된다.
+        /// 가는 원이 지나가면 가도 된다 — 모서리에 살짝 스치는 것은 마찰 없는 몸이 미끄러져 넘는다.</summary>
+        public static bool IsClearForBody(Vector2 from, Vector2 to, float radius, float margin, LayerMask walls)
+        {
+            if (IsClear(from, to, radius, margin, walls)) return true;
+            return IsHugging(from, radius, walls) && IsThinClear(from, to, radius, walls);
+        }
+
+        /// <summary>몸 가운데의 가는 원이 지나가는지만 본다.</summary>
+        public static bool IsThinClear(Vector2 from, Vector2 to, float radius, LayerMask walls) =>
+            IsClear(from, to, radius * HugWidth, 0f, walls);
+
+        // 이 자리에서 이미 몸 크기의 원이 벽에 겹쳐 있나
+        static bool IsHugging(Vector2 at, float radius, LayerMask walls) =>
+            Physics2D.OverlapCircle(at, radius, walls) != null;
+
         /// <summary>탄 확인: IsClear와 같지만, 벽보다 targets 층의 몸에 먼저 닿으면 통과다.
         /// 플레이어 자리(to)는 발끝이라 벽에 붙으면 끝점 둘레가 벽에 걸리지만, 실제 탄은 그 전에 몸에 맞는다.</summary>
         public static bool ReachesBody(Vector2 from, Vector2 to, float radius, float margin, LayerMask walls, LayerMask targets)
