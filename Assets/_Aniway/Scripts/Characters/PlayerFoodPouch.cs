@@ -24,6 +24,8 @@ namespace AniWay
         public int Count { get; private set; }
         public int Capacity => _data != null ? _data.Capacity : 0;
         internal event System.Action PurifiedFoodCollected;
+        /// <summary>음식을 먹은 순간(북극곰이 냄새를 맡는다).</summary>
+        internal event System.Action Eaten;
 
         private void Awake()
         {
@@ -129,6 +131,7 @@ namespace AniWay
                 _shield.Grant(shieldAmount, overflowBuff.Cooldown, this);
             }
             Count--;
+            Eaten?.Invoke();
         }
 
         private void OnDestroy()

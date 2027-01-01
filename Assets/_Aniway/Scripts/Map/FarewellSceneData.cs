@@ -71,7 +71,7 @@ namespace AniWay
         [Header("같이 쓰는 그림")]
         [Tooltip("열린 문에서 바닥으로 비치는 빛(흰색). 색은 문 너머의 맵을 따른다")]
         public Sprite DoorLight;
-        [Tooltip("문 너머의 맵마다 빛의 색. StageMap의 차례(실험실, 늪, 사막, 숲)")]
+        [Tooltip("문 너머의 맵마다 빛의 색. StageMap의 차례(실험실, 늪, 사막, 숲, 설산)")]
         public Color[] DoorColors = new Color[0];
         [Tooltip("방을 어둡게 덮을 때 늘려 쓰는 흰 점")]
         public Sprite Dot;

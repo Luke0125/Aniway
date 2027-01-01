@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2326551d0aea20fa1675a3ae78802edf, type: 3}
+  m_Name: Pattern_Bear_Rush
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.BearRushPattern
+  PatternName: "\uBE59\uD310 \uB3CC\uC9C4"
+  Motion: Rush
+  Telegraph: 1
+  Active: 0.25
+  ReuseSeconds: 4
+  Recover: 1.2
+  Weight: 3
+  PreferNear: 0
+  PreferFar: 1
+  HiddenRange: -1
+  MaxRange: -1
+  RunMotion: Run
+  Speed: 11
+  MinimumLength: 4.5
+  MaximumLength: 9
+  PastTarget: 3
+  IceLengthMultiplier: 1.5
+  SkidLength: 1.6
+  HitDamage: 22
+  LaneWidth: 2
+  PushDistance: 3
+  PushSeconds: 0.35
+  CrashMotion: Crash
+  CrashSeconds: 0.42
+  CrashRunUp: 2
+  DazeSeconds: 1.2
+  CrashShakeSeconds: 0.35
+  CrashShakeAmplitude: 0.2
+  FollowUp: {fileID: 11400000, guid: c8fece774d20a8afa5d10ffc62724275, type: 2}
+  HeadReach: 1.35
+  FeetDepth: 0.42
+  Ice: {fileID: 11400000, guid: 8b1beac72f8f11e002c50134f6e3c95d, type: 2}
+  SprayArt:
+    Prefab: {fileID: 1113914798777858573, guid: de66a82e4cfd7305468b7ce68f010e5a, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  PuffArt:
+    Prefab: {fileID: 1394655990841764742, guid: de1dd3addd1c0579a29563706c3b5592, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  PuffGap: 0.08
+  CrashArt:
+    Prefab: {fileID: 1691158117040145498, guid: 5cbc43f8ec0e602196241002a3491a2d, type: 3}
+    Scale: 1
+    ArtWidth: 0

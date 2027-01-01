@@ -15,10 +15,11 @@ namespace AniWay
         private const float SmallHeight = 96f, LineHeight = -78f;
         private const float OneLineWidth = 1000f, TwoLineWidth = 860f;   // 두 줄로 쓸 때는 오른쪽에 선 보스와 닿지 않게 더 좁게
         private const float HalfLine = 62f;
-        // 맵마다 작은 글과 줄의 색(StageMap의 번호 순서): 실험실 청록 · 늪 연두 · 사막 모래 · 숲 새잎
+        // 맵마다 작은 글과 줄의 색(StageMap의 번호 순서): 실험실 청록 · 늪 연두 · 사막 모래 · 숲 새잎 · 설산 얼음
         private static readonly Color32[] MapColors =
         {
-            new Color32(126, 226, 232, 255), new Color32(188, 222, 142, 255), new Color32(240, 196, 122, 255), new Color32(203, 224, 139, 255)
+            new Color32(126, 226, 232, 255), new Color32(188, 222, 142, 255), new Color32(240, 196, 122, 255), new Color32(203, 224, 139, 255),
+            new Color32(184, 216, 255, 255)
         };
 
         private readonly bool _centered;

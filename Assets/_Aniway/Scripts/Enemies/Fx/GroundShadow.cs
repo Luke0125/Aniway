@@ -27,7 +27,7 @@ namespace AniWay
         private static readonly (string name, int width, int sideWidth, int foot, int sideFoot, int reach)[] Bosses =
         {
             ("Researcher", 50, 42, -21, -21, 0), ("Crocodile", 60, 88, -12, -12, 0), ("Scorpion", 76, 80, -5, -1, 8),
-            ("BirdOfParadise", 46, 44, -20, -20, 0)
+            ("BirdOfParadise", 46, 44, -20, -20, 0), ("PolarBear", 60, 92, -30, -26, 0)
         };
         // 드론은 떠 있으므로 몸보다 낮은 바닥에 작게
         private const int DroneWidth = 22, DroneFoot = -26;

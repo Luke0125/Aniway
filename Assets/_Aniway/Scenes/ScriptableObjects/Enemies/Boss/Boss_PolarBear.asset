@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d85adeb3714a14df8a8f508abcd812e5, type: 3}
+  m_Name: Boss_PolarBear
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossData
+  IntroSeconds: 1.6
+  KeepMin: 1.6
+  KeepMax: 4.5
+  StrafeFlipMin: 1.4
+  StrafeFlipMax: 2.4
+  StrafeLookAhead: 0.8
+  MoveMin: 0.45
+  MoveMax: 0.8
+  KeepSlack: 0.5
+  ChaseUntilVisible: 0
+  ScorpionCloseInDelay: 0
+  Patterns:
+  - {fileID: 11400000, guid: deab43c4afdafcdf4ce6b2c991ba37ad, type: 2}
+  - {fileID: 11400000, guid: 37594528a63ddb97d9319a03e16bf437, type: 2}
+  - {fileID: 11400000, guid: 284891fe1981cfb141d37a8fe6b5ad06, type: 2}
+  - {fileID: 11400000, guid: c8fece774d20a8afa5d10ffc62724275, type: 2}
+  TailCombo: {fileID: 0}
+  PriorityPattern: {fileID: 11400000, guid: ec8cfbdbdad91aaae9ab9119578be34b, type: 2}
+  AllowRepeatWhenAlone: 1
+  NearDistance: 3.5
+  FarDistance: 7
+  PreferMultiplier: 2
+  Seed: 61
+  TransitionSeconds: 1
+  EnragedSpeed: 1.1
+  EnragedReuseMultiplier: 1
+  TransitionClearsHazards: 1
+  EnragedDamageReduction: 0.5
+  StaggerCancelsPattern: 1
+  StaggerClearsHazards: 0
+  StaggerMark: {x: 1.1, y: 0.6}
+  ProjectileSpeedMultiplier: 1
+  PillarPrefab: {fileID: 4742948066912967216, guid: 243ea0a589acaefa97a0c4a92cd8b572, type: 3}
+  PillarPurifySeconds: 5
+  PillarDecayPerSecond: 0.07
+  PillarRadius: 0.45
+  Purification: {fileID: 11400000, guid: 5fd41f6d31fe4e2ba29a71be369e6df6, type: 2}
+  SpotRules: {fileID: 11400000, guid: 8fc4e6904c6fa4b07babed57dd432313, type: 2}
+  Fx: {fileID: 11400000, guid: 1af6861f98d7b5172d8710a624b786e2, type: 2}

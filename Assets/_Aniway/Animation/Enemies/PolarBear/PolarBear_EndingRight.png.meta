@@ -1,0 +1,968 @@
+fileFormatVersion: 2
+guid: 8407127e1a32505cd1dd8cef5cc4c553
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef8a917ad847f738fb64e4e3dac5c3a1
+      internalID: 1643914952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_01
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 994707c0f9a3600a1aa23efc5d0f74c3
+      internalID: 1318421534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_02
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a52d40a6f1f2a5707c8b286fdf7dde14
+      internalID: 1705470671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_03
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c2378addb02773f0120c16d35086071
+      internalID: 788292308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_04
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91d9ef9103091601c19945ebb3411f25
+      internalID: 1907001826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_05
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fe4dcd0eeff75d1b92331b1052e8b38
+      internalID: 2114106396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_06
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d133b6332f95831308eac4ebdbaad0ef
+      internalID: 1066686102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_07
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6493fc97aa1754254655aed70c14790
+      internalID: 924289371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_08
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fc00e746bfd2f9ab1363c720000154b
+      internalID: 1736837044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_09
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f771ed4163bded52ee6be10c841640a
+      internalID: 737922385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_10
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a6bebda52ea3fe30901b927797cd884
+      internalID: 1532517366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_11
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53c037d50fe7f9e1852da1d2a7a0e97a
+      internalID: 941427332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_12
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9d28deb9fe921f7ca44b332f268ebef
+      internalID: 1674617875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_13
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6a6752159849a9879549fe08ccc713e
+      internalID: 773614386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_14
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0417c5962ed80126246cbc9e8dabd459
+      internalID: 532461953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_15
+      rect:
+        serializedVersion: 2
+        x: 1905
+        y: 212
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e0cf6b86c699f4d37e9a63b63d0fb57
+      internalID: 400901609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5d5a33ad07d70e9339b18c65918527b
+      internalID: 1909802032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_17
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93c246b7ee49b9589ce673f74d04f341
+      internalID: 1942052826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_18
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24bccfe8b007eb4bb88bacfec4f5dca8
+      internalID: 1412139624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_19
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7aac5606b506e006f3c3ce59bdeabe6
+      internalID: 199486717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_20
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c301f41142f27e5c605dafd958fc6eba
+      internalID: 2069390659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_21
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d9e95264385257e7eb004b06b948a39
+      internalID: 1771520030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_22
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2a1f2da4d3e92efb17cd661c326f7ea
+      internalID: 140971068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_23
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bec7c5497d6df6b8cae2123e0dc7b91
+      internalID: 1190215126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_24
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe86adfc1a0efd547af3a07783d3193a
+      internalID: 1627873612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_25
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a5c98053bdf3b5295f182a5c8605fcb
+      internalID: 381517962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_26
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f3a948adcf60ea97c60fda736833a02
+      internalID: 435143934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_27
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f40599811b9224acf92d0ec89a243825
+      internalID: 1107257997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_28
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39f517c658eb99c573881df8a4c22b2f
+      internalID: 703168126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_29
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8141427c3a10bbb9f2cb95aab900018
+      internalID: 1185679413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_30
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edfb4436dfefd4adec300c0989e5b925
+      internalID: 1854444181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_31
+      rect:
+        serializedVersion: 2
+        x: 1905
+        y: 106
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b87d30c7ac1bfe9a04c2df53b91fade1
+      internalID: 1709069675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97886cd4e318e9a62616707470651887
+      internalID: 274549353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_33
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 0
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b6f07c11af91978ce030d39e12898ca
+      internalID: 813474827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_34
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 0
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ca5a50889b8c72aa3859fe61de061fa
+      internalID: 1496604565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_35
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 0
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d8ad725c50e43afc91e7093a3646018
+      internalID: 1244297496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_EndingRight_36
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 0
+        width: 127
+        height: 106
+      alignment: 9
+      pivot: {x: 0.40944882, y: 0.33962264}
+      border: {x: 4, y: 10, z: 27, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 467579322435bee34bbeb10c13b85d1b
+      internalID: 1973173134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9c21efa59010dd0761606e6ee400f76e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PolarBear_EndingRight_00: 1643914952
+      PolarBear_EndingRight_01: 1318421534
+      PolarBear_EndingRight_02: 1705470671
+      PolarBear_EndingRight_03: 788292308
+      PolarBear_EndingRight_04: 1907001826
+      PolarBear_EndingRight_05: 2114106396
+      PolarBear_EndingRight_06: 1066686102
+      PolarBear_EndingRight_07: 924289371
+      PolarBear_EndingRight_08: 1736837044
+      PolarBear_EndingRight_09: 737922385
+      PolarBear_EndingRight_10: 1532517366
+      PolarBear_EndingRight_11: 941427332
+      PolarBear_EndingRight_12: 1674617875
+      PolarBear_EndingRight_13: 773614386
+      PolarBear_EndingRight_14: 532461953
+      PolarBear_EndingRight_15: 400901609
+      PolarBear_EndingRight_16: 1909802032
+      PolarBear_EndingRight_17: 1942052826
+      PolarBear_EndingRight_18: 1412139624
+      PolarBear_EndingRight_19: 199486717
+      PolarBear_EndingRight_20: 2069390659
+      PolarBear_EndingRight_21: 1771520030
+      PolarBear_EndingRight_22: 140971068
+      PolarBear_EndingRight_23: 1190215126
+      PolarBear_EndingRight_24: 1627873612
+      PolarBear_EndingRight_25: 381517962
+      PolarBear_EndingRight_26: 435143934
+      PolarBear_EndingRight_27: 1107257997
+      PolarBear_EndingRight_28: 703168126
+      PolarBear_EndingRight_29: 1185679413
+      PolarBear_EndingRight_30: 1854444181
+      PolarBear_EndingRight_31: 1709069675
+      PolarBear_EndingRight_32: 274549353
+      PolarBear_EndingRight_33: 813474827
+      PolarBear_EndingRight_34: 1496604565
+      PolarBear_EndingRight_35: 1244297496
+      PolarBear_EndingRight_36: 1973173134
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

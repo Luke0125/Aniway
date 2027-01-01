@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b208dceac2485095df9311be027d47, type: 3}
+  m_Name: Pattern_Bear_Roar
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.BearRoarPattern
+  PatternName: "\uD3EC\uD6A8"
+  Motion: Bellow
+  Telegraph: 1
+  Active: 0.5
+  ReuseSeconds: 7
+  Recover: 1.2
+  Weight: 2
+  PreferNear: 1
+  PreferFar: 0
+  HiddenRange: -1
+  MaxRange: 5.5
+  HitDamage: 12
+  Radius: 5
+  PushDistance: 3.4
+  PushSeconds: 0.4
+  BreathArt:
+    Prefab: {fileID: 1531315585704573926, guid: cef2d5016605684a8c72c247e11df89d, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  Mouth:
+    Side: {x: 1.5, y: -0.05}
+    Front: {x: 0.05, y: -0.4}
+    Back: {x: 0, y: 0.75}
+  GustArt:
+  - {fileID: 309347436, guid: 90c9bbd09450b2ff4a6d764b14ef5eff, type: 3}
+  - {fileID: 1323108143, guid: 90c9bbd09450b2ff4a6d764b14ef5eff, type: 3}
+  - {fileID: 1567367575, guid: 90c9bbd09450b2ff4a6d764b14ef5eff, type: 3}
+  - {fileID: 1629051242, guid: 90c9bbd09450b2ff4a6d764b14ef5eff, type: 3}
+  - {fileID: 1879189883, guid: 90c9bbd09450b2ff4a6d764b14ef5eff, type: 3}
+  - {fileID: 348358182, guid: 90c9bbd09450b2ff4a6d764b14ef5eff, type: 3}
+  - {fileID: 1549564690, guid: 90c9bbd09450b2ff4a6d764b14ef5eff, type: 3}
+  - {fileID: 782735800, guid: 90c9bbd09450b2ff4a6d764b14ef5eff, type: 3}
+  - {fileID: 1721466485, guid: 90c9bbd09450b2ff4a6d764b14ef5eff, type: 3}
+  GustSeconds: 0.42
+  ShakeSeconds: 0.4
+  ShakeAmplitude: 0.12

@@ -181,10 +181,12 @@ namespace AniWay
             ShowAnimalShape(AnimalShape.Line, length * 0.5f, width * 0.5f, smoothFill: smoothFill);
         }
 
-        /// <summary>origin에서 dir 방향 ±halfAngle, 반지름 radius인 부채꼴.</summary>
-        public void ShowSector(Vector2 origin, Vector2 dir, float radius, float halfAngle)
+        /// <summary>origin에서 dir 방향 ±halfAngle, 반지름 radius인 부채꼴. followBody가 거짓이면 몸이 움직여도 그 자리에 남는다.</summary>
+        public void ShowSector(Vector2 origin, Vector2 dir, float radius, float halfAngle, bool followBody = true)
         {
             Begin();
+            _pinned = !followBody;
+            _pinnedPoint = origin;
             BuildSector(radius, halfAngle);
             _sectorRenderer.transform.SetPositionAndRotation(origin, Quaternion.Euler(0f, 0f, MathUtil.AngleOf(dir)));
             _sectorRenderer.enabled = true;

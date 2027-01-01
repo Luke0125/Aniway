@@ -187,6 +187,12 @@ namespace AniWay
             }
 
             bool controllable = _input.isActiveAndEnabled && !_input.GameplayBlocked;
+            if (BossEffects != null && BossEffects.IsPushed)
+            {
+                // 밀려나는 것은 조작이 아니므로 이동 습성의 거리에 더하지 않습니다.
+                _body.linearVelocity = controllable ? BossEffects.PushVelocity : Vector2.zero;
+                return;
+            }
             if (BossEffects != null && BossEffects.IsCharmed)
             {
                 // 홀려서 걷는 것은 조작이 아니므로 이동 습성의 거리에 더하지 않습니다.
@@ -204,7 +210,17 @@ namespace AniWay
             float attackSpeed = _attacks != null && _attacks.IsHoldingBasicAttack
                 ? Mathf.Clamp01(_movementData.BasicAttackMoveMultiplier) : 1f;
             float dashBoost = _windStep != null ? _windStep.MoveSpeedMultiplier : 1f;
-            ApplyControlledVelocity(direction * (_stats.CalculateMoveSpeed(baseSpeed) * statusSpeed * attackSpeed * dashBoost));
+            Vector2 velocity = direction * (_stats.CalculateMoveSpeed(baseSpeed) * statusSpeed * attackSpeed * dashBoost);
+            if (BossEffects != null && BossEffects.IsOnIce(out float grip)) Slide(velocity, grip);
+            else ApplyControlledVelocity(velocity);
+        }
+
+        // 빙판 위에서는 빠르기와 방향이 천천히 바뀝니다. 손을 뗀 채 미끄러진 거리는 이동 습성에 더하지 않습니다.
+        private void Slide(Vector2 wanted, float grip)
+        {
+            Vector2 velocity = Vector2.MoveTowards(_body.linearVelocity, wanted, grip * Time.fixedDeltaTime);
+            if (wanted != Vector2.zero) ApplyControlledVelocity(velocity);
+            else _body.linearVelocity = velocity;
         }
 
         private void ApplyControlledVelocity(Vector2 velocity)

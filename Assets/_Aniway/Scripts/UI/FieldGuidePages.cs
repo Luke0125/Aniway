@@ -206,7 +206,7 @@ namespace AniWay
             }
 
             FieldGuideEntries.Terrain entry = entries[_terrain];
-            Color color = contamination || eliteEntry ? Purple : _terrain == FieldGuideEntries.SwampPool ? Mint : entry.Map == StageMap.Forest ? Leaf : Gold;
+            Color color = contamination || eliteEntry ? Purple : _terrain == FieldGuideEntries.SwampPool ? Mint : entry.Map.HasValue ? RegionColor(entry.Map.Value) : Gold;
             Heading(entry.Name, entry.Region, color, contamination || eliteEntry ? 177 : 240);
             if (contamination)
             {

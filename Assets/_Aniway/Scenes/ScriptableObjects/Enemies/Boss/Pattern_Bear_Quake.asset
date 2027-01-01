@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23bb19d076b368bd3082ff5b4e3236a6, type: 3}
+  m_Name: Pattern_Bear_Quake
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.BearQuakePattern
+  PatternName: "\uCDA9\uACA9\uD30C"
+  Motion: Stomp
+  Telegraph: 0.9
+  Active: 0.15
+  ReuseSeconds: 5
+  Recover: 1.9
+  Weight: 2
+  PreferNear: 0
+  PreferFar: 0
+  HiddenRange: -1
+  MaxRange: 7.5
+  HitDamage: 16
+  Radius: 7
+  Sectors: 3
+  HalfAngle: 27
+  Speed: 8
+  Band: 0.8
+  Stomps: 2
+  EnragedStomps: 3
+  NextWarning: 0.65
+  SlamArt:
+    Prefab: {fileID: 1087624949211861692, guid: c8785a8b1c9a9341484ba977bda69867, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  Paws:
+    Side: {x: 0.85, y: -0.5}
+    Front: {x: 0, y: -0.65}
+    Back: {x: 0, y: 0.15}
+  SpikeArt:
+  - {fileID: 1145985573, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 113050920, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1011762884, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1459781561, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 302572488, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1317042303, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1858777980, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1224223964, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1505888324, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1038712631, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 438306395, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1247295603, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 979268207, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 928076168, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1825433349, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1159696586, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 91314830, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  - {fileID: 1888295181, guid: e78b738361f93ca0d6c3cbc4d915bb2e, type: 3}
+  ShakeSeconds: 0.25
+  ShakeAmplitude: 0.16

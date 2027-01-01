@@ -58,6 +58,7 @@ namespace AniWay
             }
             _status = GetComponent<EnemyStatus>();
             _status.SetBaseColor(_fx.BodyColor);
+            _status.TintScale = _fx.StatusTint;
             PlayerKeyBindings.Changed += RefreshPromptWords;
             ScreenWords.Keep(this, RefreshPromptWords);
             HitFxData hitFx = HitFxData.Load();

@@ -46,7 +46,7 @@ namespace AniWay
                 return;
             }
             Label(card, name, new Rect(12, 202, width - 24, 46), 34, Cream, TextAlignmentOptions.Center);
-            Pill(boss.Region, x + (width - pillWidth) * .5f, top + 249, pillWidth, RegionColor(boss.Map));
+            Pill(boss.Region, x + (width - pillWidth) * .5f, top + 249, pillWidth, RegionColor(boss.Map), centered: true);
         }
 
         private static Color RegionColor(StageMap map) => map switch
@@ -54,6 +54,7 @@ namespace AniWay
             StageMap.Lab => new Color32(185, 220, 233, 255),
             StageMap.Swamp => Mint,
             StageMap.Forest => Leaf,
+            StageMap.Snow => Ice,
             _ => Gold
         };
 

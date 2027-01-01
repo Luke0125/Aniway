@@ -28,7 +28,9 @@ namespace AniWay
         public SoundSlot Voice = new SoundSlot();
         [Tooltip("등장할 때 땅에서 솟는 소리. 비우면 내지 않는다")]
         public SoundSlot Emerge = new SoundSlot();
-        [Tooltip("습성 동작의 소리(극락조의 무대 쓸기). 비우면 내지 않는다")]
+        [Tooltip("습성 동작의 소리(극락조의 무대 쓸기, 북극곰의 냄새 맡기). 비우면 내지 않는다")]
         public SoundSlot Habit = new SoundSlot();
+        [Tooltip("달리다가 벽에 부딪히는 소리(북극곰). 비우면 내지 않는다")]
+        public SoundSlot WallHit = new SoundSlot();
     }
 }

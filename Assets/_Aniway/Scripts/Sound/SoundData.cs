@@ -18,9 +18,9 @@ namespace AniWay
 
         [Header("배경 음악")]
         public AudioClip MusicTitle;
-        public AudioClip MusicLab, MusicSwamp, MusicDesert, MusicForest, MusicBoss, MusicEnding;
+        public AudioClip MusicLab, MusicSwamp, MusicDesert, MusicForest, MusicSnow, MusicBoss, MusicEnding;
         [Tooltip("싸울 때만 위의 곡에 얹는 소리(북). 위의 곡과 길이가 똑같아야 한다. 비우면 얹지 않는다. 보스 곡은 보스가 격앙한 동안 얹는다")]
-        public AudioClip FightLab, FightSwamp, FightDesert, FightForest, FightBoss;
+        public AudioClip FightLab, FightSwamp, FightDesert, FightForest, FightSnow, FightBoss;
         [Tooltip("배경 음악 기본 크기(효과음보다 작게)")]
         [Range(0f, 1f)] public float MusicVolume = 0.45f;
         [Tooltip("곡을 바꿀 때 엇갈려 바꾸는 시간(초)")]
@@ -168,6 +168,7 @@ namespace AniWay
         internal SoundSlot VoiceOf(EnemyData boss) => VoicesOf(boss)?.Voice;
         internal SoundSlot EmergeOf(EnemyData boss) => VoicesOf(boss)?.Emerge;
         internal SoundSlot HabitOf(EnemyData boss) => VoicesOf(boss)?.Habit;
+        internal SoundSlot WallHitOf(EnemyData boss) => VoicesOf(boss)?.WallHit;
 
         private BossVoiceSounds VoicesOf(EnemyData boss)
         {

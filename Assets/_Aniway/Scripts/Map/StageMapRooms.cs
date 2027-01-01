@@ -29,6 +29,7 @@ namespace AniWay
                 int first = (stage - 1) * StageLabFlow.RoomsPerStage;
                 for (int i = 0; i < StageLabFlow.RoomsPerStage; i++) rooms[first + i].gameObject.SetActive(false);
                 if (StageMaps.First(stage) == StageMap.Swamp) HideSwampTiles();
+                if (StageMaps.First(stage) == StageMap.Desert) StopDesertSorting();
                 StageMapRooms placed = Instantiate(prefab, parent);
                 placed.name = prefab.name;
                 for (int i = 0; i < StageLabFlow.RoomsPerStage; i++) rooms[first + i] = placed._rooms[i];
@@ -43,6 +44,13 @@ namespace AniWay
         {
             var tiles = FindFirstObjectByType<SwampAuthoredTilemap>();
             if (tiles != null) tiles.gameObject.SetActive(false);
+        }
+
+        // 사막의 앞뒤 정렬은 방 네 개의 자리를 통째로 맡는다. 같은 자리에 놓이는 새 맵의 그림까지 바꾸지 않게 쉬게 한다
+        private static void StopDesertSorting()
+        {
+            var sorting = FindFirstObjectByType<DesertDepthSorting>();
+            if (sorting != null) sorting.enabled = false;
         }
     }
 }

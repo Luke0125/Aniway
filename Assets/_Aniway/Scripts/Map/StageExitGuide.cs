@@ -20,6 +20,12 @@ namespace AniWay
             (new Color32(149, 102, 56, 215), new Color32(208, 156, 94, 241));
         private static readonly (Color Base, Color Peak) ForestPalette =
             (new Color32(216, 178, 74, 205), new Color32(255, 234, 158, 244));
+        // 눈밭은 밝아서 밝은 색이 묻힌다 → 짙은 파랑
+        private static readonly (Color Base, Color Peak) SnowPalette =
+            (new Color32(38, 92, 158, 215), new Color32(66, 142, 212, 245));
+        // 북극곰의 굴은 바닥이 짙은 얼음이다 → 눈밭과 반대로 밝은 하늘색
+        private static readonly (Color Base, Color Peak) IcePalette =
+            (new Color32(122, 198, 236, 200), new Color32(212, 244, 255, 245));
 
         private readonly GameObject _root;
         private readonly SpriteRenderer[] _arrows = new SpriteRenderer[ArrowCount];
@@ -81,14 +87,15 @@ namespace AniWay
             }
 
             float age = now - _shownAt;
-            DrawTrail(player, (Vector2)exit.transform.position - player, PaletteOf(map), age);
+            DrawTrail(player, (Vector2)exit.transform.position - player, PaletteOf(map, room.Boss != null), age);
         }
 
-        private static (Color Base, Color Peak) PaletteOf(StageMap map) => map switch
+        private static (Color Base, Color Peak) PaletteOf(StageMap map, bool bossRoom) => map switch
         {
             StageMap.Swamp => SwampPalette,
             StageMap.Desert => DesertPalette,
             StageMap.Forest => ForestPalette,
+            StageMap.Snow => bossRoom ? IcePalette : SnowPalette,
             _ => LabPalette
         };
 

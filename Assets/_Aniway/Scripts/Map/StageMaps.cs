@@ -5,9 +5,9 @@ namespace AniWay
     internal static class StageMaps
     {
         // 모두 StageMap의 차례
-        private static readonly string[] Names = { "실험실", "늪", "사막", "숲" };
-        private static readonly int[] Stages = { 1, 2, 3, 2 };
-        private static readonly string[] Bosses = { "연구원", "오염된 악어", "오염된 전갈", "오염된 극락조" };
+        private static readonly string[] Names = { "실험실", "늪", "사막", "숲", "설산" };
+        private static readonly int[] Stages = { 1, 2, 3, 2, 3 };
+        private static readonly string[] Bosses = { "연구원", "오염된 악어", "오염된 전갈", "오염된 극락조", "오염된 북극곰" };
 
         internal static int Count => Names.Length;
         internal static string NameOf(StageMap map) => Words.Of(Names[(int)map]);

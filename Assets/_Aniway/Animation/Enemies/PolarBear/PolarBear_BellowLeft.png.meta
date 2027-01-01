@@ -1,0 +1,485 @@
+fileFormatVersion: 2
+guid: b3fcc4a7d86e5aa2061b2645d17729dc
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a07f0bcfdb9f6c55913915cfe395f8c7
+      internalID: 1962890995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_01
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 308eb861479284c56011f4c9f02f17a9
+      internalID: 741797087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_02
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe52bc8f5b5517bac9c6a6bb4114e6e8
+      internalID: 545419983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_03
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17af7d6649b63fe485eb6b5be76bfe51
+      internalID: 1143080706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_04
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c75d8d3e73854106768a3069f90ba05
+      internalID: 614030212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_05
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 264831241563065005faffe6821075b8
+      internalID: 241682369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_06
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a02c09082290e0e30822e5c299940af
+      internalID: 1279612018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_07
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aca98322b9b12262b190ec98f386bee6
+      internalID: 1381474704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_08
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d596e0150778810cf06eca8ed05129cc
+      internalID: 1646340091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_09
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5267a38b1557c82dbde75734ef6e3e51
+      internalID: 1047583355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_10
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df0bbef5c23469d4f2ee4d85bfbcb03e
+      internalID: 1684462871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_11
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1676c4f0850f688b2d2db8261a84117b
+      internalID: 314186111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_12
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06c40240748c62f71978f7a80626ba5f
+      internalID: 1177803220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_13
+      rect:
+        serializedVersion: 2
+        x: 1677
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61d780d5cc5c491db861ea0593236f72
+      internalID: 1784795376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_14
+      rect:
+        serializedVersion: 2
+        x: 1806
+        y: 102
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28ec8fd828e16f78543b3e0bc9d1febf
+      internalID: 747938984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolarBear_BellowLeft_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 129
+        height: 102
+      alignment: 9
+      pivot: {x: 0.60465116, y: 0.31372549}
+      border: {x: 30, y: 6, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99d8c9174d39b9db70c8d603b37f7b58
+      internalID: 333122745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 275b9609516ef09c9a4a7eefd9e8e26a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PolarBear_BellowLeft_00: 1962890995
+      PolarBear_BellowLeft_01: 741797087
+      PolarBear_BellowLeft_02: 545419983
+      PolarBear_BellowLeft_03: 1143080706
+      PolarBear_BellowLeft_04: 614030212
+      PolarBear_BellowLeft_05: 241682369
+      PolarBear_BellowLeft_06: 1279612018
+      PolarBear_BellowLeft_07: 1381474704
+      PolarBear_BellowLeft_08: 1646340091
+      PolarBear_BellowLeft_09: 1047583355
+      PolarBear_BellowLeft_10: 1684462871
+      PolarBear_BellowLeft_11: 314186111
+      PolarBear_BellowLeft_12: 1177803220
+      PolarBear_BellowLeft_13: 1784795376
+      PolarBear_BellowLeft_14: 747938984
+      PolarBear_BellowLeft_15: 333122745
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

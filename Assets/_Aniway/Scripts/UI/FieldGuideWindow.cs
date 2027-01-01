@@ -15,6 +15,7 @@ namespace AniWay
         private static readonly Color Purple = new Color32(232, 177, 242, 255);
         private static readonly Color Mint = new Color32(171, 233, 201, 255);
         private static readonly Color Leaf = new Color32(203, 224, 139, 255);
+        private static readonly Color Ice = new Color32(164, 204, 255, 255);
         private static readonly Color Bronze = new Color32(111, 75, 52, 255);
         private static readonly Color Shade = new Color32(31, 21, 21, 255);
 
@@ -304,13 +305,14 @@ namespace AniWay
             Art(_body, "Illustration", area, sprite);
         }
 
-        private void Pill(string text, float x, float y, float width, Color color, Sprite icon = null)
+        private void Pill(string text, float x, float y, float width, Color color, Sprite icon = null, bool centered = false)
         {
             var plate = Plate(_body, "Badge", new Rect(x, y, width, 43));
             if (icon != null) Art(plate.transform, "Icon", new Rect(10, 9, 26, 25), icon, true);
             TMP_Text label = Label(plate.transform, text, new Rect(icon != null ? 31 : 3, 0, width - (icon != null ? 37 : 6), 43), 26,
                 color, TextAlignmentOptions.Center);
             UiLabels.WidenPlate(label, plate.rectTransform, 18f);
+            if (centered) plate.rectTransform.anchoredPosition += Vector2.left * (plate.rectTransform.sizeDelta.x - width) * .5f;   // 번역한 글이 길어 넓어진 만큼
         }
 
         private void Heading(string title, string badge, Color color, float badgeWidth, Sprite icon = null)

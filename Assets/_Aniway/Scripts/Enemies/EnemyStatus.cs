@@ -57,6 +57,8 @@ namespace AniWay
         public bool IsControlled => IsRooted || Time.time < _paralyzeUntil;
         /// <summary>걷는 속도에 곱하는 값(젖음이면 0.3). 돌진 속도에는 곱하지 않는다(초기값).</summary>
         public float MoveSpeedMultiplier => Time.time < _wetUntil ? _rules.WetMoveMultiplier : 1f;
+        /// <summary>효과 색을 몸에 섞는 정도(Tint Strength)에 곱하는 값. 흰 몸처럼 색이 쉽게 물드는 보스가 줄인다.</summary>
+        internal float TintScale { get; set; } = 1f;
 
         void Awake()
         {
@@ -330,7 +332,7 @@ namespace AniWay
             int shown = -1;
             for (int i = 0; i < _appliedAt.Length; i++)
                 if (IsActive((StatusEffect)i, now) && (shown < 0 || _appliedAt[i] > _appliedAt[shown])) shown = i;
-            Color c = shown < 0 ? _baseColor : Color.Lerp(_baseColor, ColorOf((StatusEffect)shown), _rules.TintStrength);
+            Color c = shown < 0 ? _baseColor : Color.Lerp(_baseColor, ColorOf((StatusEffect)shown), _rules.TintStrength * TintScale);
             c.a = _body.color.a;
             _body.color = c;
         }

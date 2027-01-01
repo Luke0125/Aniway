@@ -113,7 +113,7 @@ namespace AniWay
         internal float EnragedDamageReduction => IsEnraged && !IsPermanentlyStunned
             ? _settings.EnragedDamageReduction : 0f;
         public bool IsPermanentlyStunned => Current == State.Stunned;
-        /// <summary>습성 동작(극락조의 무대 쓸기)을 하는 중인가. 경직이나 전환으로 끊기면 바로 꺼진다 → 습성 쪽은 이 값을 보고 그림을 치운다.</summary>
+        /// <summary>습성 동작(극락조의 무대 쓸기, 북극곰의 예민한 코)을 하는 중인가. 경직이나 전환으로 끊기면 바로 꺼진다 → 습성 쪽은 이 값을 보고 그림을 치운다.</summary>
         internal bool IsInHabit { get; private set; }
         /// <summary>직접 받는 피해에 곱하는 값. 습성이 빈틈을 만드는 동안만 1보다 크고, 하던 일이 끊기면 1로 돌아간다.</summary>
         internal float DamageTakenMultiplier { get; set; } = 1f;
@@ -130,8 +130,10 @@ namespace AniWay
         /// <summary>한 패턴 안에서 이어지는 공격이 나간 순간(엇갈린 집게의 두 번째, 꼬리 찍기의 두 번째·세 번째…). 숫자는 몇 번째 타격인지(2부터).</summary>
         internal static event Action<BossBrain, BossPatternData, int> AnyFollowUpPerformed;
         internal static event Action<BossBrain, BossAreaPattern> AnyBurrowTravelStarted;
-        /// <summary>습성 동작이 시작된 순간(극락조가 무대를 쓸기 시작할 때). 소리가 듣는다.</summary>
+        /// <summary>습성 동작이 시작된 순간(극락조가 무대를 쓸기 시작할 때, 북극곰이 냄새를 맡을 때). 소리가 듣는다.</summary>
         internal static event Action<BossBrain> AnyHabitAct;
+        /// <summary>달리다가 벽에 부딪힌 순간(북극곰). 소리가 듣는다.</summary>
+        internal static event Action<BossBrain> AnyWallHit;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetAttackFxEvents()
@@ -141,6 +143,7 @@ namespace AniWay
             AnyFollowUpPerformed = null;
             AnyBurrowTravelStarted = null;
             AnyHabitAct = null;
+            AnyWallHit = null;
         }
 
         // 패턴 사이 시간에 곱하는 값. 격앙과 난이도가 줄인다
@@ -637,7 +640,7 @@ namespace AniWay
             }
         }
 
-        /// <summary>습성(극락조의 무대 쓸기): 하던 이동이나 공격을 끊고 routine을 한 뒤 평소의 흐름으로 돌아간다.
+        /// <summary>습성(극락조의 무대 쓸기, 북극곰의 예민한 코): 하던 이동이나 공격을 끊고 routine을 한 뒤 평소의 흐름으로 돌아간다.
         /// 등장·전환·경직·기절 중이거나 이미 습성 동작을 하고 있으면 아무 일도 하지 않고 false를 돌려준다.</summary>
         internal bool TryStartHabit(IEnumerator routine)
         {
@@ -659,7 +662,10 @@ namespace AniWay
 
         internal void ReportHabitAct() => AnyHabitAct?.Invoke(this);
 
-        /// <summary>습성으로 달리는 동안 플레이어의 몸을 지나친다(서로 밀지 않는다). 습성이 끊기면 저절로 되돌아간다.</summary>
+        /// <summary>달리다가 벽에 부딪혔다고 알린다(소리가 듣는다).</summary>
+        internal void ReportWallHit() => AnyWallHit?.Invoke(this);
+
+        /// <summary>습성이나 돌진으로 달리는 동안 플레이어의 몸을 지나친다(서로 밀지 않는다). 도중에 끊기면 저절로 되돌아간다.</summary>
         internal void PassThroughTarget(bool pass)
         {
             if (_passedBody != null) Physics2D.IgnoreCollision(_body, _passedBody, false);
@@ -673,6 +679,12 @@ namespace AniWay
             if (_motion == null) return;
             _motionDirection = FacingOf(facing);
             _motion.Pose(action, _motionDirection, LooksLeft, seconds);
+        }
+
+        /// <summary>보이던 동작을 끝내고 걷기·대기로 돌아간다(북극곰이 벽에 닿지 않고 멈췄을 때).</summary>
+        internal void EndPose()
+        {
+            if (_motion != null) _motion.Stop();
         }
 
         /// <summary>경직(EnemyStatus가 게이지가 찼을 때 부른다). 하던 패턴을 끊는다. 돌고 있는 장치와 드론은 그대로다(데이터로 바꿀 수 있다).</summary>

@@ -166,6 +166,7 @@ namespace AniWay
                 StageMap.Lab => _data.MusicLab,
                 StageMap.Swamp => _data.MusicSwamp,
                 StageMap.Forest => _data.MusicForest,
+                StageMap.Snow => _data.MusicSnow,
                 _ => _data.MusicDesert
             };
         }
@@ -206,6 +207,7 @@ namespace AniWay
                 : music == _data.MusicSwamp ? _data.FightSwamp
                 : music == _data.MusicDesert ? _data.FightDesert
                 : music == _data.MusicForest ? _data.FightForest
+                : music == _data.MusicSnow ? _data.FightSnow
                 : music == _data.MusicBoss ? _data.FightBoss : null;
             if (layer == null || Mathf.Abs(layer.length - music.length) <= LengthTolerance) return layer;
             Debug.LogWarning($"MusicPlayer: {layer.name}의 길이({layer.length:0.###}초)가 {music.name}({music.length:0.###}초)과 달라 얹지 않는다", layer);

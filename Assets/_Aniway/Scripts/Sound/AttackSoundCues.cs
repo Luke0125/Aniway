@@ -21,6 +21,7 @@ namespace AniWay
             BossBrain.AnyAttackPerformed += OnBossAttacked;
             BossBrain.AnyFollowUpPerformed += OnBossFollowedUp;
             BossBrain.AnyHabitAct += OnBossHabit;
+            BossBrain.AnyWallHit += OnBossWallHit;
             BossGroundZone.AnyMudBurst += OnMudBurst;
             UndoLater(() =>
             {
@@ -31,6 +32,7 @@ namespace AniWay
                 BossBrain.AnyAttackPerformed -= OnBossAttacked;
                 BossBrain.AnyFollowUpPerformed -= OnBossFollowedUp;
                 BossBrain.AnyHabitAct -= OnBossHabit;
+                BossBrain.AnyWallHit -= OnBossWallHit;
                 BossGroundZone.AnyMudBurst -= OnMudBurst;
             });
         }
@@ -48,6 +50,7 @@ namespace AniWay
                 if (sounds.Pattern is BossDevicePattern device && device.ShotPrefab != null) _byShot[device.ShotPrefab] = sounds;
                 if (sounds.Pattern is BossGasPattern gas && gas.Can != null) _byLob[gas.Can] = sounds;
                 if (sounds.Pattern is BossAreaPattern area && area.Lob != null) _byLob[area.Lob] = sounds;
+                if (sounds.Pattern is BearAvalanchePattern avalanche && avalanche.Lump != null) _byLob[avalanche.Lump] = sounds;
             }
         }
 
@@ -104,6 +107,8 @@ namespace AniWay
         }
 
         void OnBossHabit(BossBrain boss) => PlayAt(Data.HabitOf(boss.Data), boss.Position);
+
+        void OnBossWallHit(BossBrain boss) => PlayAt(Data.WallHitOf(boss.Data), boss.Position);
 
         void OnMudBurst(BossGroundZone zone, BossAreaPattern pattern) =>
             PlayAt(Data.SoundsOf(pattern)?.Second, zone.transform.position);

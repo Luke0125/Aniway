@@ -42,6 +42,8 @@ namespace AniWay
 
         [Header("몸 색 — 오염 색(탁한 초록회색). 상태 효과 색은 이 위에 섞인다")]
         public Color BodyColor = new Color(0.47f, 0.55f, 0.42f);
+        [Tooltip("상태 효과의 색을 몸에 섞는 정도(StatusRules의 Tint Strength)에 곱한다. 흰 몸은 줄여야 한다 — 그대로 두면 불이 붙은 흰 곰이 갈색 곰으로 보인다")]
+        [Range(0f, 1f)] public float StatusTint = 1f;
 
         [Header("35% 순간(1초 무적 전환)")]
         [Tooltip("무적인 동안 흰 덮개가 이 간격(초)으로 켜졌다 꺼진다. 0.17보다 짧으면 1초에 3번 넘게 번쩍여 빛에 민감한 사람에게 위험하다")]
