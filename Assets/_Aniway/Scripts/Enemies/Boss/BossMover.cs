@@ -9,6 +9,7 @@ namespace AniWay
         readonly BossData _settings;
         readonly EnemyData _data;
         readonly LayerMask _walls;
+        readonly LayerMask _targets;
         readonly System.Random _rng;
         static readonly Vector2Int NoCell = new Vector2Int(int.MinValue, int.MinValue);
 
@@ -19,11 +20,12 @@ namespace AniWay
         float _strafeSign = 1f;
         float _nextFlip;
 
-        public BossMover(BossData settings, EnemyData data, LayerMask walls, System.Random rng)
+        public BossMover(BossData settings, EnemyData data, LayerMask walls, LayerMask targets, System.Random rng)
         {
             _settings = settings;
             _data = data;
             _walls = walls;
+            _targets = targets;
             _rng = rng;
         }
 
@@ -50,9 +52,9 @@ namespace AniWay
             return Strafe(position, toward, target) * speed;
         }
 
-        // 몸 폭의 직선으로 플레이어까지 막힌 데가 없나(곧장 다가갈 때와 같은 확인)
+        // 몸 폭의 직선으로 플레이어 몸까지 막힌 데가 없나(패턴을 고를 때와 같은 확인). 플레이어가 벽에 붙어 있어도 몸이 먼저 닿으면 보인다
         bool Sees(Vector2 from, Vector2 target) =>
-            WallCheck.IsClear(from, target, _data.BodyRadius, _data.MoveRules.BodyClearance, _walls);
+            WallCheck.ReachesBody(from, target, _data.BodyRadius, _data.MoveRules.BodyClearance, _walls, _targets);
 
         // 벽이 안 가리면 곧장, 가리면 거리 지도를 따라간다.
         // 넓은 지도(몸 등급만큼 벽에서 떨어진 칸)를 먼저 쓰고, 거기서 더 갈 칸이 없으면 좁은 지도(벽 옆 칸까지)로

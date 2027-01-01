@@ -40,8 +40,8 @@ namespace AniWay
         static bool IsHugging(Vector2 at, float radius, LayerMask walls) =>
             Physics2D.OverlapCircle(at, radius, walls) != null;
 
-        /// <summary>탄 확인: IsClear와 같지만, 벽보다 targets 층의 몸에 먼저 닿으면 통과다.
-        /// 플레이어 자리(to)는 발끝이라 벽에 붙으면 끝점 둘레가 벽에 걸리지만, 실제 탄은 그 전에 몸에 맞는다.</summary>
+        /// <summary>탄과 보스의 눈: IsClear와 같지만, 벽보다 targets 층의 몸에 먼저 닿으면 통과다.
+        /// 플레이어 자리(to)는 발끝이라 벽에 붙으면 끝점 둘레가 벽에 걸리지만, 실제 탄과 보스의 몸은 그 전에 플레이어 몸에 닿는다.</summary>
         public static bool ReachesBody(Vector2 from, Vector2 to, float radius, float margin, LayerMask walls, LayerMask targets)
         {
             Vector2 delta = to - from;

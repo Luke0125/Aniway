@@ -27,8 +27,13 @@ namespace AniWay
         public override bool CanUse(BossBrain boss)
         {
             Vector2 offset = boss.TargetPosition - boss.Position;
-            return offset.magnitude >= MinimumDistance &&
-                Vector2.Distance(boss.Position, EndPoint(boss, boss.Position, offset)) > LaneWidth;
+            if (offset.magnitude < MinimumDistance) return false;
+            float length = Vector2.Distance(boss.Position, EndPoint(boss, boss.Position, offset));
+            if (length <= LaneWidth) return false;
+            // 몸은 벽 앞에서 멈추고 줄도 거기서 끝난다 → 벽에 붙은 동물에게 닿지 않는 줄이면 다른 공격을 고른다
+            var reached = new List<IDamageable>();
+            HitScan.Box(boss.Position, offset, length, LaneWidth, boss.TargetLayers, reached);
+            return reached.Count > 0;
         }
 
         public override BossCast ShowTelegraph(BossBrain boss)

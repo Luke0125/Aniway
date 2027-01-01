@@ -174,7 +174,7 @@ namespace AniWay
             GroundShadow.Follow(_sprite);
             if (_motionAnimator != null) _motion = new BossMotion(_motionAnimator, _sprite);
             Rng = RunSeed.For(_settings.Seed);
-            _mover = new BossMover(_settings, _data, GroundObstacleLayers, Rng);
+            _mover = new BossMover(_settings, _data, GroundObstacleLayers, _targetLayers, Rng);
             _chooser = new BossPatternChooser(Rng);
             if (_settings.ScorpionCloseInDelay > 0f)
             {

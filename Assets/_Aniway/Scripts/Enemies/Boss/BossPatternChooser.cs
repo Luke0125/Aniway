@@ -11,7 +11,7 @@ namespace AniWay
         BossPatternData _last;
         readonly Dictionary<BossPatternData, float> _lastUsedAt = new Dictionary<BossPatternData, float>();
         float _distance;   // 이번에 고를 때 플레이어까지 거리
-        bool _hidden;      // 이번에 고를 때 보스 몸 폭의 직선이 막혀 있었나
+        bool _hidden;      // 이번에 고를 때 보스 몸 폭의 직선이 플레이어 몸에 닿기 전에 막혀 있었나
 
         public void MarkUsed(BossPatternData pattern)
         {
@@ -29,8 +29,9 @@ namespace AniWay
             BossData data = boss.Settings;
             if (Forced != null) return Forced.CanUse(boss) ? Forced : null;
             _distance = distance;
-            _hidden = !WallCheck.IsClear(boss.Position, boss.TargetPosition, boss.Data.BodyRadius,
-                boss.Data.MoveRules.BodyClearance, boss.GroundObstacleLayers);
+            // 플레이어 자리는 발끝이라, 벽에 붙어 선 플레이어를 가려진 것으로 치지 않으려면 몸에 먼저 닿는지를 봐야 한다
+            _hidden = !WallCheck.ReachesBody(boss.Position, boss.TargetPosition, boss.Data.BodyRadius,
+                boss.Data.MoveRules.BodyClearance, boss.GroundObstacleLayers, boss.TargetLayers);
             BossPatternData picked = IsUsable(data.PriorityPattern, boss, _last)
                 ? data.PriorityPattern : Draw(boss, distance, data, _last);
             if (picked == null && data.AllowRepeatWhenAlone) picked = Draw(boss, distance, data, null);

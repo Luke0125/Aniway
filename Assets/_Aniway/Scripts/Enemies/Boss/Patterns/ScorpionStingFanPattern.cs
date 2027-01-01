@@ -28,7 +28,7 @@ namespace AniWay
 
         public override bool CanUse(BossBrain boss) =>
             ShotPrefab != null && Vector2.Distance(boss.Position, boss.TargetPosition) >= MinimumDistance &&
-            WallCheck.IsClear(boss.Position, boss.TargetPosition, ShotPrefab.Radius, 0f, boss.WallLayers);
+            WallCheck.ReachesBody(boss.Position, boss.TargetPosition, ShotPrefab.Radius, 0f, boss.WallLayers, boss.TargetLayers);
 
         public override BossCast ShowTelegraph(BossBrain boss)
         {
