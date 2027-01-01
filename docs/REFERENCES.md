@@ -419,7 +419,7 @@
 
 ## 새 배경 음악 (2026-12-30)
 
-- 배경 음악 여섯 곡의 열 파일(`Audio/Music`의 `bgm_*.ogg` 전부)은 Anthropic Claude Code가 가락과 화음, 북 장단을 짓고 직접 쓴 Python 코드(NumPy·SciPy)로 모든 소리를 합성한 것이다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다. 느낌은 개발자가 들어 보고 골랐다.
+- 배경 음악 여섯 곡의 열 파일(`Audio/Music`의 `bgm_*.ogg` 가운데 숲의 곡을 뺀 전부)은 Anthropic Claude Code가 가락과 화음, 북 장단을 짓고 직접 쓴 Python 코드(NumPy·SciPy)로 모든 소리를 합성한 것이다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다. 느낌은 개발자가 들어 보고 골랐다.
 - 스팀에 출시할 때는 음악을 AI로 만들었다고 적어야 한다(그림과 효과음도 같다).
 - Unity 실기 확인은 아직 하지 않았다.
 
@@ -452,3 +452,23 @@
   - Edgar for Unity: https://ondrejnepozitek.github.io/Edgar-Unity/docs/introduction
 - 쓴 Unity 기능: Collider2D.ClosestPoint https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/collider2d/closestpoint , Collider2D.Distance https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/collider2d/distance
 - Unity 실기 확인은 아직 하지 않았다.
+
+## 2스테이지 숲 배경 (2027-01-01)
+
+- 생성형 AI: Anthropic Claude Code. 숲 네 방의 바닥·둘레의 숲·문, 통나무·그루터기·가시덤불·선돌·꽃바위, 보스 방의 기둥, 오염 구역, 움직이는 잎과 빛을 pixelcore 0.4.0(MIT, https://github.com/xikhar/pixelcore)으로 코드로 그려 48 PPU 픽셀 그림으로 뽑았다. 전투 방의 배치 여섯 가지, 작별 창의 다음 지역 그림, 도감 그림은 그 그림을 Python 코드(NumPy·Pillow)로 이어 붙인 것이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 스테이지마다 두 맵 가운데 하나가 나오는 방식은 Slay the Spire 2가 막마다 다른 모습의 막을 섞는 것을 참고했다: https://megacrit.com/news/2025-9-11-neowsletter-issue-14/
+- Unity 실기 확인은 아직 하지 않았다.
+
+## 오염된 극락조의 그림과 이펙트 (2027-01-01)
+
+- 생성형 AI: Anthropic Claude Code. 극락조의 몸 42장(575프레임)과 이펙트 11장을 직접 쓴 Python 코드(NumPy·Pillow)로 그렸다. 입체로 짠 뼈대를 48 PPU 픽셀 그림으로 뽑는 방식이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 구애의 춤에서 변하는 모습은 실제 어깨걸이극락조의 구애를 본떴다. 개발자가 보여 준 그림은 어떤 순서로 변하는지 보는 데만 썼고, 그림 파일은 저장소에 넣지 않았다.
+- 망토를 타원으로 펼치고 웃는 얼굴처럼 보이는 춤: https://www.macaulaylibrary.org/2018/04/18/smooth-dance-moves-confirm-new-bird-of-paradise-species/
+- 습성 '무대 쓸기'는 춤추기 전에 땅의 잎을 치워 무대를 만드는 극락조(Wahnes's parotia)에서 가져왔다: https://www.nationalgeographic.com/animals/article/animals-birds-courtship-mating
+- Unity 실기 확인은 아직 하지 않았다.
+
+## 극락조의 소리와 숲의 음악 (2027-01-01)
+
+- 생성형 AI: Anthropic Claude Code. 효과음 15개(`Audio/Sfx/bird_*.ogg`)는 위 '새 효과음'의 CC0 묶음 아홉 개에서 고른 녹음 33개를 직접 쓴 Python 코드(NumPy·SciPy)로 자르고 겹쳐 만들었다. 쓴 묶음은 100 CC0 SFX, 100 CC0 SFX #2, Swishes Sound Pack, 50 RPG sound effects, RPG Sound Pack, 75 CC0 breaking / falling / hit SFX, 80 CC0 RPG SFX, 80 CC0 creture SFX #2, 40 CC0 water / splash / slime SFX다. 극락조의 울음과 모자란 층은 합성했다.
+- 숲의 곡 두 파일(`bgm_forest.ogg`·`bgm_forest_fight.ogg`)은 다른 곡과 같은 방법으로 모든 소리를 합성했다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다.
+- 새 소리와 곡은 아직 아무도 들어 보고 고르지 않았다. Unity 실기 확인도 아직 하지 않았다.
