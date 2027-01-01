@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -6,6 +7,7 @@ using UnityEngine.UI;
 namespace AniWay
 {
     /// <summary>플레이어나 보스가 화면 끝 UI 칸 뒤에 들어가면 그 칸을 반투명(40%)하게 한다.
+    /// 기절한 보스나 기둥 위의 정화 안내 글자가 칸 뒤로 들어가도 흐려진다(글자는 세상 안에 있어서 칸이 위에 그려진다).
     /// 웨이브 판은 잡몹의 몸이나 머리 위 HP 막대가 겹쳐도 흐려진다.
     /// 구역 8개 — 보스 체력바 · 기둥 칸 · 웨이브 띠 · 왼쪽 위 여정 칸 · 오른쪽 위 방 순서 표시 · 파티 칸 · 첫 판 안내 카드 · 스킬 칸(큰 원·대시·습성·다음 스킬).
     /// 매 프레임 몸 그림의 화면 사각형과 구역 사각형이 겹치는지 보고, 겹친 구역 안의 그림·글자(Graphic)만 0.15초 동안 흐리게 바꾼다.
@@ -28,6 +30,8 @@ namespace AniWay
         PlayerPartyController _player;
         StageLabFlow _flow;
         EnemyHpBars _enemyHpBars;
+        BossBrain _boss;         // 지금 방의 보스. 바뀔 때만 안내 글자를 다시 찾는다
+        TextMeshPro _prompt;
         int _waveZone = -1;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -90,15 +94,17 @@ namespace AniWay
             if (_zones.Count == 0 || _player == null) return;
             Camera cam = Camera.main;
             if (cam == null) return;
+            FindBoss();
             Rect player = BodyRect(cam, _player.BodyRenderer);
-            Rect boss = BodyRect(cam, CurrentBossBody());
+            Rect boss = BodyRect(cam, _boss != null ? _boss.BodySprite : null);
+            Rect prompt = PromptRect(cam);
             float step = Time.unscaledDeltaTime / FadeSeconds * (1f - CoveredAlpha);
             _zoneRects.Clear();
             for (int i = 0; i < _zones.Count; i++)
             {
                 Rect zone = ZoneRect(_zones[i]);
                 _zoneRects.Add(zone);
-                bool covered = zone.width > 0f && (Hits(zone, player) || Hits(zone, boss) ||
+                bool covered = zone.width > 0f && (Hits(zone, player) || Hits(zone, boss) || Hits(zone, prompt) ||
                     (i == _waveZone && WaveOverlapsEnemy(cam, zone)));
                 _alpha[i] = Mathf.MoveTowards(_alpha[i], covered ? CoveredAlpha : 1f, step);
             }
@@ -153,10 +159,21 @@ namespace AniWay
             return any ? union : default;
         }
 
-        SpriteRenderer CurrentBossBody()
+        void FindBoss()
         {
             BossRoom room = _flow != null && _flow.CurrentRoom != null ? _flow.CurrentRoom.Boss : null;
-            return room != null && room.Boss != null ? room.Boss.BodySprite : null;
+            BossBrain boss = room != null ? room.Boss : null;
+            if (boss == _boss) return;
+            _boss = boss;
+            _prompt = boss != null && boss.TryGetComponent(out BossFeedback feedback) ? feedback.Prompt : null;
+        }
+
+        // 떠 있는 안내 글자의 화면 사각형(픽셀). 글자가 없거나 아직 그려지지 않았으면 크기 0
+        Rect PromptRect(Camera cam)
+        {
+            if (_prompt == null || !_prompt.isActiveAndEnabled || _prompt.textInfo.characterCount == 0) return default;
+            Bounds text = _prompt.textBounds;   // 글자 상자 안에서 잰 값
+            return WorldRect(cam, _prompt.transform.TransformPoint(text.min), _prompt.transform.TransformPoint(text.max));
         }
 
         // 몸 그림의 화면 사각형(픽셀). 그림이 없거나 꺼져 있으면 크기 0
@@ -164,7 +181,12 @@ namespace AniWay
         {
             if (body == null || !body.enabled) return default;
             Bounds bounds = BodyBounds.Of(body);
-            Vector2 min = cam.WorldToScreenPoint(bounds.min), max = cam.WorldToScreenPoint(bounds.max);
+            return WorldRect(cam, bounds.min, bounds.max);
+        }
+
+        static Rect WorldRect(Camera cam, Vector3 from, Vector3 to)
+        {
+            Vector2 min = cam.WorldToScreenPoint(from), max = cam.WorldToScreenPoint(to);
             return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
         }
     }

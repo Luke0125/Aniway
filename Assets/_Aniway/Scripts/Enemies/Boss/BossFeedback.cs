@@ -41,6 +41,9 @@ namespace AniWay
         float _flashUntil;
         bool _finished;
 
+        /// <summary>기절한 보스나 가까운 기둥 위에 뜨는 안내 글자. 화면 끝 UI가 글자를 덮는지 볼 때 쓴다(HudOcclusionFade).</summary>
+        public TextMeshPro Prompt => _prompt;
+
         void Awake()
         {
             _boss = GetComponent<BossBrain>();
