@@ -324,6 +324,7 @@
 | 묶음 | 만든 사람 | 주소 |
 |---|---|---|
 | 80 CC0 RPG SFX | rubberduck | https://opengameart.org/content/80-cc0-rpg-sfx |
+| 30 CC0 SFX loops (2027-01-01에 더함) | rubberduck | https://opengameart.org/content/30-cc0-sfx-loops |
 | 100 CC0 SFX | rubberduck | https://opengameart.org/content/100-cc0-sfx |
 | 100 CC0 SFX #2 | rubberduck | https://opengameart.org/content/100-cc0-sfx-2 |
 | 75 CC0 breaking / falling / hit SFX | rubberduck | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx |
@@ -419,7 +420,7 @@
 
 ## 새 배경 음악 (2026-12-30)
 
-- 배경 음악 여섯 곡의 열 파일(`Audio/Music`의 `bgm_*.ogg` 가운데 숲의 곡을 뺀 전부)은 Anthropic Claude Code가 가락과 화음, 북 장단을 짓고 직접 쓴 Python 코드(NumPy·SciPy)로 모든 소리를 합성한 것이다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다. 느낌은 개발자가 들어 보고 골랐다.
+- 배경 음악 여섯 곡의 열 파일(`Audio/Music`의 `bgm_*.ogg` 가운데 숲과 설산의 곡을 뺀 전부)은 Anthropic Claude Code가 가락과 화음, 북 장단을 짓고 직접 쓴 Python 코드(NumPy·SciPy)로 모든 소리를 합성한 것이다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다. 느낌은 개발자가 들어 보고 골랐다.
 - 스팀에 출시할 때는 음악을 AI로 만들었다고 적어야 한다(그림과 효과음도 같다).
 - Unity 실기 확인은 아직 하지 않았다.
 
@@ -471,4 +472,21 @@
 
 - 생성형 AI: Anthropic Claude Code. 효과음 15개(`Audio/Sfx/bird_*.ogg`)는 위 '새 효과음'의 CC0 묶음 아홉 개에서 고른 녹음 33개를 직접 쓴 Python 코드(NumPy·SciPy)로 자르고 겹쳐 만들었다. 쓴 묶음은 100 CC0 SFX, 100 CC0 SFX #2, Swishes Sound Pack, 50 RPG sound effects, RPG Sound Pack, 75 CC0 breaking / falling / hit SFX, 80 CC0 RPG SFX, 80 CC0 creture SFX #2, 40 CC0 water / splash / slime SFX다. 극락조의 울음과 모자란 층은 합성했다.
 - 숲의 곡 두 파일(`bgm_forest.ogg`·`bgm_forest_fight.ogg`)은 다른 곡과 같은 방법으로 모든 소리를 합성했다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다.
+- 새 소리와 곡은 아직 아무도 들어 보고 고르지 않았다. Unity 실기 확인도 아직 하지 않았다.
+
+## 3스테이지 설산 배경 (2027-01-01)
+
+- 생성형 AI: Anthropic Claude Code. 설산 네 방의 바닥·둘레의 눈 덮인 숲과 얼음벽·문, 바위·얼음 결정·얼음 기둥·통나무·나무, 보스 방의 기둥, 오염 구역, 날리는 깃발과 얼음의 반짝임을 pixelcore 0.4.0(MIT, https://github.com/xikhar/pixelcore)으로 코드로 그려 48 PPU 픽셀 그림으로 뽑았다. 전투 방의 배치 여섯 가지, 작별 창의 다음 지역 그림, 도감 그림은 그 그림을 Python 코드(NumPy·Pillow)로 이어 붙인 것이다. 날리는 눈송이는 게임 코드(`SnowFall`)가 그린다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- Unity 실기 확인은 아직 하지 않았다.
+
+## 오염된 북극곰의 그림과 이펙트 (2027-01-01)
+
+- 생성형 AI: Anthropic Claude Code. 북극곰의 몸 42장(521프레임)과 이펙트 17장을 직접 쓴 Python 코드(NumPy·Pillow)로 그렸다. 극락조처럼 입체로 짠 뼈대를 48 PPU 픽셀 그림으로 뽑는 방식이다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 습성 '예민한 코'는 팀의 예전 설계에서 가져왔다.
+- Unity 실기 확인은 아직 하지 않았다.
+
+## 북극곰의 소리와 설산의 음악 (2027-01-01)
+
+- 생성형 AI: Anthropic Claude Code. 효과음 21개(`Audio/Sfx/bear_*.ogg`)는 위 '새 효과음'의 CC0 묶음 열세 개에서 고른 녹음 51개를 직접 쓴 Python 코드(NumPy·SciPy)로 자르고 겹쳐 만들었다. 쓴 묶음은 75 CC0 breaking / falling / hit SFX, 100 CC0 SFX, 100 CC0 SFX #2, 100 CC0 metal and wood SFX, 50 RPG sound effects, RPG Sound Pack, 80 CC0 RPG SFX, 80 CC0 creature SFX, 80 CC0 creture SFX #2, Swishes Sound Pack, 25 CC0 mud SFX, 25 CC0 bang / firework SFX, 30 CC0 SFX loops다. 북극곰의 울음에는 합성한 층을 더했다.
+- 설산의 곡 두 파일(`bgm_snow.ogg`·`bgm_snow_fight.ogg`)은 다른 곡과 같은 방법으로 모든 소리를 합성했다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다.
 - 새 소리와 곡은 아직 아무도 들어 보고 고르지 않았다. Unity 실기 확인도 아직 하지 않았다.

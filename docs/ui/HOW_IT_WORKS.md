@@ -412,14 +412,14 @@ StageHud (캔버스 순서 0 — 작별 20·버프 500·일시정지 600 아래)
 
 - **열기:** 게임 중에는 U 키, 타이틀 오른쪽 위와 일시정지 창에서는 물음표 단추. 창과 탭은 `FieldGuideWindow`, 쪽마다의 내용은 `FieldGuidePages` · `FieldGuideRunPage` · `FieldGuideRulesPage`, 글은 `FieldGuideEntries`에 있다. 모두 코드로 만들고 1920×1080 기준 자리를 쓴다.
 - **그림:** `UI/Resources/FieldGuide`. 여러 장을 세로로 이어 붙인 그림은 `_art.Illustration(이름, 순서, 개수)`가 같은 높이로 잘라 쓴다(순서는 `Catalog`의 동물 순서). 48px = 1m인 게임 그림을 3배(동물·적·엘리트)나 2배(보스·환경·전투)로 키워 놓았으므로 화면에서 더 늘이거나 줄이지 않는다. 맵이나 동물 그림이 바뀌면 이 그림도 다시 만든다.
-- **맵이 열리기 전(2027-01-01):** 보스 쪽은 네 칸이고, 아직 열리지 않은 맵의 보스는 검은 모습과 여는 방법만 보인다(`FieldGuideBossPage`, 그림은 `BossesLocked`). 환경 쪽은 모르는 맵의 지형을 아예 보이지 않고 남은 칸을 넓게 나눈다. 열렸는지는 `MapUnlocks`에 묻는다. 맵을 더하면 `FieldGuideEntries.Bosses`와 `Terrains`에 한 칸씩, `Bosses`·`BossesLocked`·`Terrain`·`TerrainThumbs` 그림에 한 줄씩 더한다.
+- **맵이 열리기 전(2027-01-01):** 보스 쪽은 다섯 칸이고, 아직 열리지 않은 맵의 보스는 검은 모습과 여는 방법만 보인다(`FieldGuideBossPage`, 그림은 `BossesLocked`). 환경 쪽은 모르는 맵의 지형을 아예 보이지 않고 남은 칸을 넓게 나눈다. 열렸는지는 `MapUnlocks`에 묻는다. 맵을 더하면 `FieldGuideEntries.Bosses`와 `Terrains`에 한 칸씩, `Bosses`·`BossesLocked`·`Terrain`·`TerrainThumbs` 그림에 한 줄씩 더한다.
 - **키 이름:** 설명 글에 키를 적을 때는 `_art.KeyName("Player/EatFood")`처럼 조작 설정에서 읽는다. 타이틀에서 연 도감에는 플레이어가 없어서 `Catalog`의 Controls 칸을 쓴다.
 - **탭을 더할 때:** `FieldGuideEntries.Tabs`, `FieldGuideWindow.Page`, `TabIcons.png`(34×34를 세로로)의 순서와 개수를 같이 맞춘다.
 
 ## 12. 업적과 컴퓨터에 남는 기록 (2026-12-30)
 
 - **업적:** 타이틀과 일시정지 창의 업적 버튼이 `AchievementUi`를 연다. 조건과 그림은 `AchievementCatalog` 에셋에 있고, 한 판에서 세는 것은 `AchievementRun`, 저장은 `AchievementProgress`가 한다. 개발자 창을 쓴 판에서는 오르지 않는다.
-- **열린 맵(2027-01-01):** 악어를 정화하면 `MapUnlocks`가 숲을 열고, 업적과 같은 자리에 '새 맵이 열렸습니다'가 뜬다(`AchievementUi.OnMapOpened`, 그림은 `Resources/MapIcon<맵>`). 여러 알림이 겹치면 차례로 뜬다. 업적과 같은 방식으로 컴퓨터에 남고, '업적 기록 지우기'를 누르면 함께 지워진다.
+- **열린 맵(2027-01-01):** 악어를 정화하면 숲, 전갈을 정화하면 설산을 `MapUnlocks`가 열고, 업적과 같은 자리에 '새 맵이 열렸습니다'가 뜬다(`AchievementUi.OnMapOpened`, 그림은 `Resources/MapIcon<맵>`). 여러 알림이 겹치면 차례로 뜬다. 업적과 같은 방식으로 컴퓨터에 남고, '업적 기록 지우기'를 누르면 함께 지워진다.
 - **하던 판:** 싸움이 끝날 때마다 저장되고 타이틀의 이어하기로 이어진다. 저장하면 왼쪽 위 여정 판 아래에 '저장됨'이 1.8초 뜬다(`StageHudProgress`). 무엇을 언제 저장하는지는 `docs/map/CONNECT.md`의 "저장과 이어하기"에 있다.
 - **난이도:** 열린 오염 단계, 마지막에 고른 난이도, 난이도마다 가장 빠른 시간을 `StoryLevel`이 저장한다. 집에 도착하면 결과 창의 '플레이 기록' 칸 오른쪽 위에 금색으로 한 줄이 뜬다(`StageRunResult.LevelNote`): 새 단계가 열림, 가장 빠른 기록, 또는 이번 판의 난이도. 보통에서 새로 알릴 것이 없으면 아무것도 뜨지 않는다.
 - **어디에 남나:** 업적, 열린 맵, 첫 판 안내, 무한 모드 최고 기록, 난이도의 기록은 빌드 파일이 아니라 컴퓨터마다 남는다(PlayerPrefs). 하던 판은 같은 컴퓨터의 게임 데이터 폴더에 파일 하나로 남는다. 처음 받은 사람은 늘 빈 기록으로 시작하고, 새 버전으로 바꿔도 하던 기록은 이어진다.
