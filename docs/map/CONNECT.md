@@ -43,7 +43,7 @@ RoomWaves의 Roster는 두 방 모두 EnemyRoster를 사용합니다. 방마다 
 **맵을 하나 더 만들 때.**
 1. `StageMap`의 끝에 번호를 더합니다. 저장과 기록에 번호가 남으므로 있던 번호는 바꾸지 않습니다.
 2. `StageMaps`의 이름, 스테이지, 보스 칸을 채웁니다.
-3. 대신할 맵과 같은 자리에 방 네 개를 놓고, 뿌리에 `StageMapRooms`를 붙인 프리팹 `StageMap<이름>`을 만듭니다. 문의 `_linkPassage`는 끕니다.
+3. 대신할 맵과 같은 자리에 방 네 개를 놓고, 뿌리에 `StageMapRooms`를 붙인 프리팹 `StageMap<이름>`을 만듭니다. 문의 `_linkPassage`는 끕니다. 방의 왼쪽은 앞 방의 오른쪽 벽이 막으므로, 마지막 방의 오른쪽에도 벽을 세웁니다. 없으면 다음 스테이지의 첫 방에서 맵 밖으로 나갈 수 있습니다.
 4. 그림을 준비합니다: `Contamination<이름>`·`Contamination<이름>Flow`(오염 구역), `MapCard<이름>`(작별 창의 다음 지역), `MapIcon<이름>`(열렸다는 알림). 모두 `Resources` 폴더에 둡니다.
 5. 문의 사이 그림은 `DoorMotionData`에, 문 너머의 빛 색은 `FarewellSceneData`의 Door Colors에 한 칸씩 더합니다.
 6. 이름 카드의 색(`TitleCard.MapColors`), 길 안내 화살표의 색(`StageExitGuide`), 배경 음악(`SoundData`), 도감(`FieldGuideEntries`), 번역(`Words.csv`)을 채웁니다.
@@ -71,6 +71,7 @@ RoomWaves의 Roster는 두 방 모두 EnemyRoster를 사용합니다. 방마다 
 - 늪 네 방의 바닥, 물, 숲은 방마다 한 장으로 그린 `Swamp_Background`입니다. 충돌 상자가 없고 그리는 차례는 −14입니다. 이웃한 방의 그림은 1m 겹치고 서로 같아야 합니다. 한 방의 가장자리만 바꾸지 않습니다.
 - 물과 이끼 타일맵 다섯 장은 그림(TilemapRenderer)만 껐습니다. `SwampDeepWaterBorder`가 타일 칸으로 깊은 물의 충돌을 만들고 오염 구역도 땅 타일에서 자리를 고르므로, 타일 칸과 타일맵의 자리는 바꾸지 않습니다.
 - `SwampDeepWaterBorder`는 실행할 때 `Floor`, `Wall surface`, `Swamp_MossFloor`·`MudFloor`·`ForestRoom`·`SolidWallCore`·`ThickWall`로 시작하는 그림을 숨깁니다. 새 그림에는 이 이름을 쓰지 않습니다.
+- 늪의 `Wall_*` 콜라이더도 실행할 때 꺼지고, 땅 타일의 가장자리를 따라 만든 물가가 대신 막습니다. 이 물가는 마지막 통로의 끝(x 215)에서 끊깁니다. 그래서 3스테이지 첫 방의 왼쪽은 악어 둥지에 있는 `PassageEnd_Lower`·`PassageEnd_Upper`가 막습니다. 이 둘의 이름을 `Wall_`로 시작하게 바꾸지 않습니다. 실행할 때 함께 꺼져서 맵 밖으로 나갈 수 있게 됩니다.
 - 뿌리, 웅덩이, 통나무, 돌무더기, 그루터기, 바위 20개는 자리·크기·충돌 모양이 그대로이고 그림만 물건마다 따로 있습니다. 빛나는 버섯 숲의 오른쪽 웅덩이만 충돌 모양을 11cm 위로 올렸습니다. 아래의 통나무와 사이에 길이 생기지 않던 자리입니다. 그림의 PPU를 물체 크기에 맞췄으므로 크기를 바꾸면 점 크기가 배경과 달라집니다. 그림자는 배경에 함께 그려서, 자리를 옮기면 배경도 다시 뽑아야 합니다.
 - 부들, 고사리, 빛나는 버섯, 문턱 그림은 배경에 함께 그려서 이전 물체의 그림을 껐습니다. 다시 켜면 두 번 보입니다.
 - 물결, 반딧불, 수련처럼 움직이는 부분은 방 루트의 `Ambient` 아래에 있습니다. 그리는 차례는 −13이고, 충돌 상자는 없습니다. 웅덩이와 일부 장애물 8개에도 `AmbientFrames`가 붙어 있습니다.
