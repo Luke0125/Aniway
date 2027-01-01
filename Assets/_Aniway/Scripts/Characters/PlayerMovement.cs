@@ -186,7 +186,15 @@ namespace AniWay
                 }
             }
 
-            Vector2 direction = _input.isActiveAndEnabled && !_input.GameplayBlocked ? _input.MoveInput : Vector2.zero;
+            bool controllable = _input.isActiveAndEnabled && !_input.GameplayBlocked;
+            if (BossEffects != null && BossEffects.IsCharmed)
+            {
+                // 홀려서 걷는 것은 조작이 아니므로 이동 습성의 거리에 더하지 않습니다.
+                _body.linearVelocity = controllable ? BossEffects.CharmVelocity(Position) : Vector2.zero;
+                return;
+            }
+
+            Vector2 direction = controllable ? _input.MoveInput : Vector2.zero;
             // 공통 몸체는 현재 조작 중인 동물의 기본 속도를 읽습니다.
             PlayerAnimalState animal = _party != null ? _party.CurrentState : null;
             float animalSpeed = animal != null ? animal.Data.MoveSpeed : 0f;

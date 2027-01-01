@@ -163,7 +163,7 @@ namespace AniWay
             var toast = ArtBox(root.transform, "AchievementToast", "30_Toast_Panel_Assembled_Completed", 0, -91, 740, 135);
             toast.rectTransform.anchorMin = toast.rectTransform.anchorMax = new Vector2(.5f, 1f);
             var toastIcon = Picture(toast.transform, "Icon", null, -291, 0, 58, 58);
-            Label(toast.transform, font, "업적 달성!", 0, 23, 375, 36, 29);
+            var toastTitle = Label(toast.transform, font, "업적 달성!", 0, 23, 375, 36, 29);
             var toastName = Label(toast.transform, font, "", 0, -21, 370, 39, 25);
 
             var ui = new SerializedObject(root.AddComponent<AchievementUi>());
@@ -171,7 +171,8 @@ namespace AniWay
                 ("_close",close),("_confirm",confirm),("_scroll",scroll),("_row",row),("_detailIcon",detailIcon),
                 ("_detailTitle",detailTitle),("_detailCondition",detailCondition),("_detailStatus",detailStatus),
                 ("_statusBadge",statusBadge),("_lockedBadge",Part("10_Status_Plate_Empty")),("_completedBadge",Part("11_Status_Plate_Completed")),
-                ("_progressText",progressText),("_progressFill",progressFill),("_toastIcon",toastIcon),("_toastName",toastName));
+                ("_progressText",progressText),("_progressFill",progressFill),("_toastIcon",toastIcon),
+                ("_toastTitle",toastTitle),("_toastName",toastName));
             window.gameObject.SetActive(false);
             toast.gameObject.SetActive(false);
             EnemyTestPrefabBuilder.EnsureFolder(Path.GetDirectoryName(ViewPath).Replace('\\','/'));

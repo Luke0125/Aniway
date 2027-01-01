@@ -20,6 +20,7 @@ namespace AniWay
             BossBrain.AnyTelegraphed += OnBossWarned;
             BossBrain.AnyAttackPerformed += OnBossAttacked;
             BossBrain.AnyFollowUpPerformed += OnBossFollowedUp;
+            BossBrain.AnyHabitAct += OnBossHabit;
             BossGroundZone.AnyMudBurst += OnMudBurst;
             UndoLater(() =>
             {
@@ -29,6 +30,7 @@ namespace AniWay
                 BossBrain.AnyTelegraphed -= OnBossWarned;
                 BossBrain.AnyAttackPerformed -= OnBossAttacked;
                 BossBrain.AnyFollowUpPerformed -= OnBossFollowedUp;
+                BossBrain.AnyHabitAct -= OnBossHabit;
                 BossGroundZone.AnyMudBurst -= OnMudBurst;
             });
         }
@@ -100,6 +102,8 @@ namespace AniWay
             if (sounds == null) return;
             PlayAt(strike >= 3 && !sounds.Third.IsEmpty ? sounds.Third : sounds.Second, boss.Position);
         }
+
+        void OnBossHabit(BossBrain boss) => PlayAt(Data.HabitOf(boss.Data), boss.Position);
 
         void OnMudBurst(BossGroundZone zone, BossAreaPattern pattern) =>
             PlayAt(Data.SoundsOf(pattern)?.Second, zone.transform.position);

@@ -1,0 +1,968 @@
+fileFormatVersion: 2
+guid: a7449375b2c697bfb4bee00578dee5a8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a043eeec8d70fddd128d86119863933
+      internalID: 1632340820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_01
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef226abd2da6fa17779169b307adbaaf
+      internalID: 908922316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_02
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89420bb69cf967a3c4bba4b25e3df2a3
+      internalID: 1251088154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_03
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dce1ab213a6bbc1699a4c13754a9b8e
+      internalID: 179443017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_04
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8090fb391d8e09ec70ab530181757663
+      internalID: 1300356043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_05
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35c06c943c45dbd1e7c01ea66dd19216
+      internalID: 668654101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_06
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61c660319c6a96dc18b9b957ce2fdc71
+      internalID: 934390396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_07
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e560db6109d22d66faef6cc75e3f74e
+      internalID: 1168494018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_08
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6858360078daafa6a42d6d01b5d34aa4
+      internalID: 8199751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_09
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b654f82f76648e8c3cb411ca4d92891
+      internalID: 152841889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_10
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f282743f57eafe842d6dbfb3b92f3b08
+      internalID: 1012557705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_11
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 330
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1733b7cd6feb8adde98809d3f527a242
+      internalID: 1849064933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f789cebb0296f4b24dcd8cb2fd0afeb8
+      internalID: 1528362600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_13
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 419410cf9f09b92fbcd5983369df9c6a
+      internalID: 655010020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_14
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9d90ff171675da0013c0b63b5e43d74
+      internalID: 473391252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_15
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c29bda84b8519c06d34fc9875be672a5
+      internalID: 209514640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_16
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1502fd6696e728b9f709a0213bafc8b9
+      internalID: 256945077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_17
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97d0a25bc3c916eff54b782316a2cbea
+      internalID: 1112186444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_18
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c7544975e0cf6cd90c777844b93cde5
+      internalID: 663626966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_19
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea6833aed6cfe4bb6f3eb0d5c341c4af
+      internalID: 1479342348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_20
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8716b071bd632c4d796865f295a3144
+      internalID: 1706265917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_21
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47fc79fbf64009780e39697df0199af6
+      internalID: 719923639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_22
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34207b9f2be50052b5c7562ec315080a
+      internalID: 1763157402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_23
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 220
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d8a323f875909ee5a96dbde9f831faa
+      internalID: 1356582735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b0be88e44b94208576897cc835f381c
+      internalID: 1722666746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_25
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c43479fceca237accddd460f60f36d4
+      internalID: 1412738010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_26
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3da8d95219f760bf80f22fc080baa94b
+      internalID: 901065629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_27
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f54bdf4af9385420f6b794ef784c566a
+      internalID: 1201885581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_28
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3ba8a6c97a9574a4e69a8e1fa257492
+      internalID: 1061510958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_29
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e299aaa05e7c5561b79240c0cc4f8ef2
+      internalID: 1289466330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_30
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11cb748b8690a856cbb3c276aa34d9bf
+      internalID: 551304221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_31
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aac66375c4116b5afc7a294f18d25334
+      internalID: 285420625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_32
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0c2b39e1fc206d029577f1cc16001da
+      internalID: 1129981327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_33
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fadab065a8a5b0f31d0bb4b0f73ee704
+      internalID: 1550326563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_34
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9da9c11374f90d1e5bfc97317d1e59c7
+      internalID: 170372449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_35
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 110
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cb82623ced1e815164b29f7651ac6a2
+      internalID: 2136565265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SceneRight_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 163
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.32727273}
+      border: {x: 32, y: 10, z: 35, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbe6f08a2a38dce551beeb63261c1985
+      internalID: 1413117769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 557f7469701db761f9dafe3fe298b0a7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BirdOfParadise_SceneRight_00: 1632340820
+      BirdOfParadise_SceneRight_01: 908922316
+      BirdOfParadise_SceneRight_02: 1251088154
+      BirdOfParadise_SceneRight_03: 179443017
+      BirdOfParadise_SceneRight_04: 1300356043
+      BirdOfParadise_SceneRight_05: 668654101
+      BirdOfParadise_SceneRight_06: 934390396
+      BirdOfParadise_SceneRight_07: 1168494018
+      BirdOfParadise_SceneRight_08: 8199751
+      BirdOfParadise_SceneRight_09: 152841889
+      BirdOfParadise_SceneRight_10: 1012557705
+      BirdOfParadise_SceneRight_11: 1849064933
+      BirdOfParadise_SceneRight_12: 1528362600
+      BirdOfParadise_SceneRight_13: 655010020
+      BirdOfParadise_SceneRight_14: 473391252
+      BirdOfParadise_SceneRight_15: 209514640
+      BirdOfParadise_SceneRight_16: 256945077
+      BirdOfParadise_SceneRight_17: 1112186444
+      BirdOfParadise_SceneRight_18: 663626966
+      BirdOfParadise_SceneRight_19: 1479342348
+      BirdOfParadise_SceneRight_20: 1706265917
+      BirdOfParadise_SceneRight_21: 719923639
+      BirdOfParadise_SceneRight_22: 1763157402
+      BirdOfParadise_SceneRight_23: 1356582735
+      BirdOfParadise_SceneRight_24: 1722666746
+      BirdOfParadise_SceneRight_25: 1412738010
+      BirdOfParadise_SceneRight_26: 901065629
+      BirdOfParadise_SceneRight_27: 1201885581
+      BirdOfParadise_SceneRight_28: 1061510958
+      BirdOfParadise_SceneRight_29: 1289466330
+      BirdOfParadise_SceneRight_30: 551304221
+      BirdOfParadise_SceneRight_31: 285420625
+      BirdOfParadise_SceneRight_32: 1129981327
+      BirdOfParadise_SceneRight_33: 1550326563
+      BirdOfParadise_SceneRight_34: 170372449
+      BirdOfParadise_SceneRight_35: 2136565265
+      BirdOfParadise_SceneRight_36: 1413117769
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

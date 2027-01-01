@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace AniWay
@@ -44,6 +45,15 @@ namespace AniWay
 
         /// <summary>실제 공격. 예고가 끝난 순간 한 번 부른다.</summary>
         public abstract void Perform(BossBrain boss, BossCast cast);
+
+        /// <summary>첫 타격 뒤에 이어지는 동작. 없으면 null이고, 두뇌가 Active만큼 기다린다.</summary>
+        internal virtual IEnumerator FinishSequence(BossBrain boss, BossCast cast) => null;
+
+        /// <summary>예고 안쪽을 seconds 동안 채운다. 보통은 모두 한꺼번에 꽉 찬다. 차례로 나가는 공격(극락조의 꼬리)은 나가는 순서대로 다르게 채운다.</summary>
+        internal virtual void FillTelegraphs(BossBrain boss, float seconds) => boss.FillTelegraphs(seconds);
+
+        /// <summary>공격이 나갈 때 예고를 치운다. 차례로 나가는 공격은 아직 안 나간 쪽을 남긴다.</summary>
+        internal virtual void HideTelegraphs(BossBrain boss) => boss.HideTelegraphs();
 
         // 탄 값 묶음. 보스 공격에는 난이도 배율을 곱하지 않는다. 탄속만 보스마다 정한 배율을 곱한다
         protected ProjectileShot MakeShot(BossBrain boss, int damage, float speed, float range) => new ProjectileShot

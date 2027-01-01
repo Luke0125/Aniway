@@ -32,6 +32,9 @@ namespace AniWay
         /// <summary>남은 싸움이 없는 방인지: 시작 방, 비운 전투 방, 보스를 넘은 방.</summary>
         internal bool IsPassed => _waves != null ? _waves.IsCleared : _boss == null || IsBossHandled;
 
+        /// <summary>들어오는 문을 다시 잇는다. 앞 스테이지의 맵이 바뀌면 그 보스 방의 문으로 들어온다(StageMapRooms).</summary>
+        internal void ConnectEntrance(StageLabExit entrance) => _entrance = entrance;
+
         public void LockDoors()
         {
             CloseEntrance();

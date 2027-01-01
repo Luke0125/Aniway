@@ -1,0 +1,876 @@
+fileFormatVersion: 2
+guid: 4b7ba435d0232fcc1c53f52fee230ba4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2263f699bd460ca483a3d9e03a4ac2a9
+      internalID: 1337663890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_01
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 989fa3a006ece3f337cdbe585c876f18
+      internalID: 54022728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_02
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfa85e57bf8445b9c8be3ac890a666dd
+      internalID: 253467682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_03
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fb72dd51996bbfeec8511a88c8269e8
+      internalID: 790667028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_04
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd94fb5c3ea70b19541086bcd333251f
+      internalID: 1432121105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_05
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4be0725f00d5c424901505125ef6b4aa
+      internalID: 840129881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_06
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 938ee9600c76fe6ef8dee5d57745e3dc
+      internalID: 1518850435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_07
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0584ce5fcefed4cb01f8a154181a84b
+      internalID: 905680514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_08
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 496a6e041f34745f1562fa273d4e7424
+      internalID: 1136096346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_09
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 654050df597bbd45f580f2504ee587d0
+      internalID: 1148431911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_10
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bd71f48dd1156154ff382c485364ce8
+      internalID: 36225708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_11
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 226
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 491bdea9a6d5ac6bab27740da4da71a7
+      internalID: 880558863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26500afe59ace3533e84cf8e55a20a82
+      internalID: 1489917456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_13
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 078513b1a232f4870e8da545585689c9
+      internalID: 1373198637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_14
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8194634939298ff38f63d613b2050dde
+      internalID: 717155292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_15
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dbebed6d09fdc5165536c96e4a8dc77
+      internalID: 835342337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_16
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ae1a2aa48615a6a7d351703495501c2
+      internalID: 2035707480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_17
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b50da02325f6a1084836fd974fbef298
+      internalID: 866306268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_18
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f9e0e59a1eae75a1df04fd832309330
+      internalID: 2140305220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_19
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b61acb7c434d66defa0bb9c94200044
+      internalID: 224292755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_20
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fe47bbb9b45915d55fa0ad2737fb606
+      internalID: 1757136625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_21
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e825e5ac3852321cac5a380931a16d58
+      internalID: 1072758220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_22
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b335fc0e5c43aad12ed73dce1dd9b563
+      internalID: 88632493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_23
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 113
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9abe50cfb68626a3e35fad9e0bd704ae
+      internalID: 299759053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29424a878eedfc01db7767d7ca0f6c05
+      internalID: 2141489342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_25
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 0
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 733f1fb3f866bf10a73d284ac435877a
+      internalID: 2117491622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_26
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 0
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 504d8d7c9a0a94e6b8d8c8e6d2950a85
+      internalID: 481574956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_27
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 0
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12e9b8601271f009f9b686b715a70e72
+      internalID: 670158421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_28
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 0
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f5b56d3f590a8a9d6858d5ae5c0be7d
+      internalID: 1227245734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_29
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 0
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e089582b9a3d89a9ee3b972d141c029f
+      internalID: 23555655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_30
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 0
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d35369d6aba620d338f17a62f171097
+      internalID: 2029940580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_31
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 0
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddf125a9648a695a56f74b4bddf68ed9
+      internalID: 1261379395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_DanceBack_32
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 0
+        width: 162
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27433628}
+      border: {x: 33, y: 5, z: 33, w: 12}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa171dfee2c2cdcf9bbafed522a3facf
+      internalID: 1389351923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7da98f1a000ab4a0365b7b8d1503c40d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BirdOfParadise_DanceBack_00: 1337663890
+      BirdOfParadise_DanceBack_01: 54022728
+      BirdOfParadise_DanceBack_02: 253467682
+      BirdOfParadise_DanceBack_03: 790667028
+      BirdOfParadise_DanceBack_04: 1432121105
+      BirdOfParadise_DanceBack_05: 840129881
+      BirdOfParadise_DanceBack_06: 1518850435
+      BirdOfParadise_DanceBack_07: 905680514
+      BirdOfParadise_DanceBack_08: 1136096346
+      BirdOfParadise_DanceBack_09: 1148431911
+      BirdOfParadise_DanceBack_10: 36225708
+      BirdOfParadise_DanceBack_11: 880558863
+      BirdOfParadise_DanceBack_12: 1489917456
+      BirdOfParadise_DanceBack_13: 1373198637
+      BirdOfParadise_DanceBack_14: 717155292
+      BirdOfParadise_DanceBack_15: 835342337
+      BirdOfParadise_DanceBack_16: 2035707480
+      BirdOfParadise_DanceBack_17: 866306268
+      BirdOfParadise_DanceBack_18: 2140305220
+      BirdOfParadise_DanceBack_19: 224292755
+      BirdOfParadise_DanceBack_20: 1757136625
+      BirdOfParadise_DanceBack_21: 1072758220
+      BirdOfParadise_DanceBack_22: 88632493
+      BirdOfParadise_DanceBack_23: 299759053
+      BirdOfParadise_DanceBack_24: 2141489342
+      BirdOfParadise_DanceBack_25: 2117491622
+      BirdOfParadise_DanceBack_26: 481574956
+      BirdOfParadise_DanceBack_27: 670158421
+      BirdOfParadise_DanceBack_28: 1227245734
+      BirdOfParadise_DanceBack_29: 23555655
+      BirdOfParadise_DanceBack_30: 2029940580
+      BirdOfParadise_DanceBack_31: 1261379395
+      BirdOfParadise_DanceBack_32: 1389351923
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -69,8 +69,9 @@ namespace AniWay
         public ElementArt[] Elements = new ElementArt[0];
 
         [Header("같이 쓰는 그림")]
-        [Tooltip("열린 문에서 바닥으로 비치는 빛(흰색). 색은 스테이지마다 입힌다")]
+        [Tooltip("열린 문에서 바닥으로 비치는 빛(흰색). 색은 문 너머의 맵을 따른다")]
         public Sprite DoorLight;
+        [Tooltip("문 너머의 맵마다 빛의 색. StageMap의 차례(실험실, 늪, 사막, 숲)")]
         public Color[] DoorColors = new Color[0];
         [Tooltip("방을 어둡게 덮을 때 늘려 쓰는 흰 점")]
         public Sprite Dot;
@@ -107,8 +108,8 @@ namespace AniWay
             return new ElementArt();
         }
 
-        internal Color DoorColor(int stage) =>
-            DoorColors.Length > 0 ? DoorColors[Mathf.Clamp(stage - 1, 0, DoorColors.Length - 1)] : Color.white;
+        internal Color DoorColor(StageMap map) =>
+            DoorColors.Length > 0 ? DoorColors[Mathf.Clamp((int)map, 0, DoorColors.Length - 1)] : Color.white;
 
         /// <summary>frames의 index번째 그림. 넘치면 마지막 그림, 비어 있으면 null.</summary>
         internal static Sprite Frame(Sprite[] frames, int index) =>

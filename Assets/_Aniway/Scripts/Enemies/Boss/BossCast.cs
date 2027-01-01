@@ -12,5 +12,7 @@ namespace AniWay
         public Vector2 Dir;
         internal Vector2? StepDestination;
         public readonly List<Vector2> Spots = new List<Vector2>();
+        /// <summary>이번 공격에 이미 걸린 대상. 여러 번 나누어 나가는 공격에 두 번 맞지 않게 한다.</summary>
+        internal readonly HashSet<IDamageable> Struck = new HashSet<IDamageable>();
     }
 }

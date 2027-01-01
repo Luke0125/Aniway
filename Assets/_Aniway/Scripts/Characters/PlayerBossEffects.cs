@@ -20,16 +20,22 @@ namespace AniWay
         private float _rollBleedNextAt;
         private int _rollBleedDamage;
         private GameObject _rollSource;
+        private const float CharmStopDistance = 1.2f;
+        private float _charmUntil, _charmSpeed;
+        private GameObject _charmSource;
         private readonly List<BossGroundZone> _mudZones = new List<BossGroundZone>();
         private readonly float[] _poisonUntil = new float[RunSetup.PartySize];
         private readonly float[] _poisonNext = new float[RunSetup.PartySize];
         private readonly int[] _poisonStacks = new int[RunSetup.PartySize];
 
         public bool BlocksMovement => Time.time < Mathf.Max(_rollUntil, Mathf.Max(_rootUntil, _launchUntil));
-        public bool BlocksAttack => Time.time < _launchUntil;
+        public bool BlocksAttack => IsLaunched || IsCharmed;
         public bool BlocksSkill => BlocksAttack || HasSilence;
         internal bool HasSilence => Time.time < _silenceUntil;
         internal bool HasDeathRoll => Time.time < _rollUntil;
+        private bool IsLaunched => Time.time < _launchUntil;
+        /// <summary>극락조에게 홀려 그쪽으로 걸어가는 중인가. 공격과 스킬을 쓸 수 없고, 대시나 교대로 풀린다.</summary>
+        internal bool IsCharmed => Time.time < _charmUntil && _charmSource != null;
         public float MoveMultiplier
         {
             get
@@ -39,6 +45,13 @@ namespace AniWay
                 var zone = MudAtFeet();
                 return zone != null ? Mathf.Min(speed, zone.SpeedMultiplier) : speed;
             }
+        }
+
+        /// <summary>홀린 동안의 걸음(m/초). 홀린 쪽 바로 앞에서는 멈춘다.</summary>
+        internal Vector2 CharmVelocity(Vector2 from)
+        {
+            Vector2 toward = (Vector2)_charmSource.transform.position - from;
+            return toward.magnitude > CharmStopDistance ? toward.normalized * (_charmSpeed * MoveMultiplier) : Vector2.zero;
         }
 
         internal void AddMudZone(BossGroundZone zone) => _mudZones.Add(zone);
@@ -66,10 +79,16 @@ namespace AniWay
             if (_visual != null) _visualBase = _visual.localPosition;
         }
 
-        private void OnEnable() => _party.Swapped += OnSwap;
+        private void OnEnable()
+        {
+            _party.Swapped += OnSwap;
+            _movement.MotionStarted += OnMotionStarted;
+        }
+
         private void OnDisable()
         {
             _party.Swapped -= OnSwap;
+            _movement.MotionStarted -= OnMotionStarted;
             if (_visualLifted && _visual != null) _visual.localPosition = _visualBase;
             _visualLifted = false;
         }
@@ -77,7 +96,7 @@ namespace AniWay
         private void LateUpdate()
         {
             if (_visual == null) return;
-            if (BlocksAttack)
+            if (IsLaunched)
             {
                 float t = Mathf.InverseLerp(_launchStartedAt, _launchUntil, Time.time);
                 _visual.localPosition = _visualBase + Vector3.up * (Mathf.Sin(t * Mathf.PI) * _liftHeight);
@@ -93,8 +112,23 @@ namespace AniWay
         private void OnSwap(int oldIndex, int newIndex, bool automatic)
         {
             ClearDeathRoll();
+            ClearCharm();
             _silenceUntil = 0f;
             _rootUntil = 0f;
+        }
+
+        // 홀린 동안 시작할 수 있는 이동은 대시뿐입니다. 대시하면 정신을 차립니다.
+        private void OnMotionStarted(MonoBehaviour owner) => ClearCharm();
+
+        internal void ClearCharmFrom(GameObject source)
+        {
+            if (_charmSource == source) ClearCharm();
+        }
+
+        private void ClearCharm()
+        {
+            _charmUntil = 0f;
+            _charmSource = null;
         }
 
         internal void ClearDeathRollFrom(GameObject source)
@@ -111,11 +145,12 @@ namespace AniWay
         }
 
         // tick: 장판처럼 시간마다 주는 피해면 true → 맞음이 아니라 정화를 끊지 않는다(PlayerHealth.TakeTickDamage)
-        internal static void Hit(IDamageable target, DamageInfo damage, BossPlayerEffect effect,
+        // 반환값: 맞았나. 대시 무적이나 보호막으로 피했으면 false
+        internal static bool Hit(IDamageable target, DamageInfo damage, BossPlayerEffect effect,
             float seconds, float secondary, bool applyOnZeroDamage = false, bool tick = false,
             int deathRollBleedDamage = 0)
         {
-            if (!(target is PlayerHealth health) || !health.IsAlive) return;
+            if (!(target is PlayerHealth health) || !health.IsAlive) return false;
             var status = health.GetComponent<PlayerBossEffects>();
             int slot = status != null ? status._party.CurrentSlotIndex : -1;
             bool accepted = damage.Amount > 0 ? (tick ? health.TakeTickDamage(damage) : health.TakeDamage(damage))
@@ -123,6 +158,7 @@ namespace AniWay
             if (accepted && effect != BossPlayerEffect.None && status != null &&
                 slot == status._party.CurrentSlotIndex && health.IsAlive)
                 status.Apply(effect, seconds, secondary, deathRollBleedDamage, damage.Source);
+            return accepted;
         }
 
         private void Apply(BossPlayerEffect effect, float seconds, float secondary, int deathRollBleedDamage, GameObject source)
@@ -154,6 +190,11 @@ namespace AniWay
                 case BossPlayerEffect.Silence:
                     _silenceUntil = Mathf.Max(_silenceUntil, until);
                     _rootUntil = Mathf.Max(_rootUntil, Time.time + secondary);
+                    break;
+                case BossPlayerEffect.Charm:
+                    _charmUntil = until;
+                    _charmSpeed = secondary;
+                    _charmSource = source;
                     break;
                 case BossPlayerEffect.Poison:
                     int slot = _party.CurrentSlotIndex;
@@ -210,6 +251,7 @@ namespace AniWay
             Append(text, Words.Of("진흙"), mud != null ? Mathf.Max(mud.EndsAt, _mudUntil) : _mudUntil);
             Append(text, Words.Of("데스롤 · 교대로 해제"), _rollUntil);
             if (_rollBleedDamage > 0) Append(text, Words.Of("출혈 · 교대로 해제"), _rollUntil);
+            if (IsCharmed) Append(text, Words.Of("유혹 · 대시나 교대로 해제"), _charmUntil);
             Append(text, Words.Of("띄워 올림"), _launchUntil);
             Append(text, Words.Of("스킬 봉인 · 교대로 해제"), _silenceUntil);
             Append(text, Words.Of("속박"), _rootUntil);

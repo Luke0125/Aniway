@@ -131,6 +131,7 @@ namespace AniWay
             // 막기 중이면 피해를 줄인다(반올림). 예: 10 × 0.2 = 2
             bool guarded = IsGuarding;
             float multiplier = PlayerSatiety.DamageMultiplierFrom(info.Source) * (guarded ? _guardMultiplier : 1f);
+            if (_brain is BossBrain opened) multiplier *= opened.DamageTakenMultiplier;   // 습성으로 빈틈을 보이는 동안
             int amount = multiplier == 1f ? info.Amount : Mathf.RoundToInt(info.Amount * multiplier);
             ApplyDirectDamage(ApplyBossDefense(amount), info.AttackName, guarded, info.Element, info.Source);
             if (info.IsBasicAttack && amount > 0 && IsAlive && _brain is BossBrain boss)

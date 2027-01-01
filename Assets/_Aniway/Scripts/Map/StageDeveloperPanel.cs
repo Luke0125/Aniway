@@ -24,7 +24,7 @@ namespace AniWay
         private TMP_FontAsset _font;
         private TMP_Text _status;
         private Button _travelSwamp, _travelDesert, _nextRound, _skipMode, _stateLabels;
-        private Button _weakenMobs, _purifyMobs, _weakenBoss, _finishPillar, _finishBoss, _level, _layout;
+        private Button _weakenMobs, _purifyMobs, _weakenBoss, _finishPillar, _finishBoss, _level, _layout, _maps;
         private BossBrain _boss;
         private bool _open, _confirmAchievementReset;
         private Button _resetAchievements;
@@ -166,6 +166,13 @@ namespace AniWay
             Refresh();
         }
 
+        // 다음에 시작하는 판의 맵: 기록대로 → 새 맵 → 처음 맵. '스테이지 다시 시작'을 누르면 그 맵으로 시작한다
+        private void NextMaps()
+        {
+            StageRoute.ForcedForDeveloper = StageRoute.ForcedForDeveloper switch { null => true, true => false, _ => (bool?)null };
+            Refresh();
+        }
+
         private void ToggleProtection()
         {
             _protection.DeveloperInvulnerable = !_protection.DeveloperInvulnerable;
@@ -235,7 +242,7 @@ namespace AniWay
                 canPurify |= health.CanBePurified;
             }
 
-            _resetAchievements.GetComponentInChildren<TMP_Text>().text = _confirmAchievementReset ? "한 번 더 눌러 삭제" : "업적 기록 지우기";
+            _resetAchievements.GetComponentInChildren<TMP_Text>().text = _confirmAchievementReset ? "한 번 더 눌러 삭제" : "업적·맵 기록 지우기";
             _travelSwamp.interactable = _flow.CanTravelForDeveloper(2);
             _travelDesert.interactable = _flow.CanTravelForDeveloper(3);
             if (_nextRound != null) _nextRound.interactable = _flow.CanSkipRoundForDeveloper;
@@ -243,6 +250,8 @@ namespace AniWay
             _stateLabels.GetComponentInChildren<TMP_Text>().text = EnemyStateLabels.Showing ? "상태 글자 F8: 켜짐" : "상태 글자 F8: 꺼짐";
             _level.GetComponentInChildren<TMP_Text>().text = RunSetup.IsEndless ? "난이도 없음" : $"난이도: {StoryLevel.NameOf(RunSetup.Level)}";
             _layout.GetComponentInChildren<TMP_Text>().text = _layoutNumber == 0 ? "방 배치: 시드대로" : $"방 배치: 모두 {_layoutNumber}번";
+            _maps.GetComponentInChildren<TMP_Text>().text = StageRoute.ForcedForDeveloper switch
+                { null => "다음 판 맵: 기록대로", true => "다음 판 맵: 새 맵", _ => "다음 판 맵: 처음 맵" };
             _weakenMobs.interactable = canWeaken;
             _purifyMobs.interactable = canPurify;
             bool bossAlive = _boss != null && _boss.Health.IsAlive;
@@ -294,8 +303,8 @@ namespace AniWay
 
             Text(panel, RunSetup.IsEndless ? "전투 생략 · 방 보상 버프는 자동, 보스 버프와 작별은 직접 선택" : "전투 생략 · 버프와 작별은 직접 선택", 75f, 38f, 25f);
             if (RunSetup.IsEndless) _nextRound = AddButton(panel, "다음 바퀴로", -375f, 26f, SkipRound);
-            _travelSwamp = AddButton(panel, "2스테이지 · 늪", -125f, 26f, () => TravelToStage(2));
-            _travelDesert = AddButton(panel, "3스테이지 · 사막", 125f, 26f, () => TravelToStage(3));
+            _travelSwamp = AddButton(panel, $"2스테이지 · {StageRoute.NameOf(2)}", -125f, 26f, () => TravelToStage(2));
+            _travelDesert = AddButton(panel, $"3스테이지 · {StageRoute.NameOf(3)}", 125f, 26f, () => TravelToStage(3));
             _skipMode = AddButton(panel, "", 375f, 26f, () => { _flow.DeveloperSkipAsPurified = !_flow.DeveloperSkipAsPurified; Refresh(); });
 
             AddButton(panel, "HP·포만감 회복", -375f, -62f, RestoreParty);
@@ -315,15 +324,20 @@ namespace AniWay
             AddButton(panel, "결말 · 함께 사는 집", -125f, -308f, () => PreviewEnding(2));
             AddButton(panel, "결말 · 되찾은 집", 125f, -308f, () => PreviewEnding(3));
             _layout = AddButton(panel, "", 375f, -308f, NextLayout);
-            _resetAchievements = AddButton(panel, "업적 기록 지우기", -260f, -396f, ResetAchievements);
-            AddButton(panel, "닫기 · F11", 0f, -396f, Close);
+            _resetAchievements = AddButton(panel, "", -375f, -396f, ResetAchievements);
+            _maps = AddButton(panel, "", -125f, -396f, NextMaps);
+            AddButton(panel, "닫기 · F11", 375f, -396f, Close);
             _buffPicker = new StageDeveloperBuffPicker(this, panel, _body.GetComponent<PlayerBuffs>());
-            AddButton(panel, "버프 직접 선택", 260f, -396f, _buffPicker.Open).interactable = _buffPicker.HasCandidates;
+            AddButton(panel, "버프 직접 선택", 125f, -396f, _buffPicker.Open).interactable = _buffPicker.HasCandidates;
         }
 
         private void ResetAchievements()
         {
-            if (_confirmAchievementReset) AchievementProgress.ClearForDeveloper();
+            if (_confirmAchievementReset)
+            {
+                AchievementProgress.ClearForDeveloper();
+                MapUnlocks.ClearForDeveloper();
+            }
             _confirmAchievementReset = !_confirmAchievementReset;
             Refresh();
         }

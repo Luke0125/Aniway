@@ -1,4 +1,4 @@
 namespace AniWay
 {
-    public enum BossPlayerEffect { None, Mud, DeathRoll, Launch, Silence, Poison }
+    public enum BossPlayerEffect { None, Mud, DeathRoll, Launch, Silence, Poison, Charm }
 }

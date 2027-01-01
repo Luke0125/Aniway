@@ -136,10 +136,14 @@ namespace AniWay
                 AttackName = _shot.AttackName,
                 Source = _shot.Source,
             };
-            if (_shot.BossEffect != BossPlayerEffect.None)
-                PlayerBossEffects.Hit(target, damage, _shot.BossEffect, _shot.BossEffectSeconds, 0f);
-            else
-                target.TakeDamage(damage);
+            // 함께 쏜 탄이 이미 맞힌 대상이면 피해 없이 사라진다
+            if (_shot.Struck == null || !_shot.Struck.Contains(target))
+            {
+                bool hit = _shot.BossEffect != BossPlayerEffect.None
+                    ? PlayerBossEffects.Hit(target, damage, _shot.BossEffect, _shot.BossEffectSeconds, 0f)
+                    : target.TakeDamage(damage);
+                if (hit) _shot.Struck?.Add(target);
+            }
             if (!_flying) return;
             HitTarget = true;
             Finish(contact);

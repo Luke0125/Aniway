@@ -161,12 +161,13 @@ namespace AniWay
                 if (_bossStarted && !room.IsBossHandled) return _data.MusicBoss;
                 if (room.IsBossHandled && _flow.StageNumber >= LastStage && !RunSetup.IsEndless) return _data.MusicEnding;   // 무한 모드에는 결말이 없다
             }
-            switch (_flow.StageNumber)
+            return _flow.Map switch
             {
-                case 1: return _data.MusicLab;
-                case 2: return _data.MusicSwamp;
-                default: return _data.MusicDesert;
-            }
+                StageMap.Lab => _data.MusicLab,
+                StageMap.Swamp => _data.MusicSwamp,
+                StageMap.Forest => _data.MusicForest,
+                _ => _data.MusicDesert
+            };
         }
 
         // 방이 바뀌면 그 방의 보스가 시작되는 알림을 듣는다(보스 방이 아니면 null)
@@ -204,6 +205,7 @@ namespace AniWay
                 : music == _data.MusicLab ? _data.FightLab
                 : music == _data.MusicSwamp ? _data.FightSwamp
                 : music == _data.MusicDesert ? _data.FightDesert
+                : music == _data.MusicForest ? _data.FightForest
                 : music == _data.MusicBoss ? _data.FightBoss : null;
             if (layer == null || Mathf.Abs(layer.length - music.length) <= LengthTolerance) return layer;
             Debug.LogWarning($"MusicPlayer: {layer.name}의 길이({layer.length:0.###}초)가 {music.name}({music.length:0.###}초)과 달라 얹지 않는다", layer);

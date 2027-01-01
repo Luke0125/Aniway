@@ -139,6 +139,13 @@ namespace AniWay
             return gauge > 0f && AddGauge(request, gauge);
         }
 
+        /// <summary>몸에 걸린 화상·젖음·중독을 그 자리에서 끝낸다. 모아 둔 지속 피해는 버린다. 경직 게이지는 그대로다.</summary>
+        internal void ShakeOff()
+        {
+            _burnUntil = _wetUntil = _poisonUntil = 0f;
+            _burnCarry = _poisonCarry = 0f;
+        }
+
         // 지속 피해: 초당 피해를 프레임마다 소수점까지 모아 두었다가, 0.5초마다(효과가 끝날 때도) 정수 부분만 HP에서 뺀다
         void Update()
         {

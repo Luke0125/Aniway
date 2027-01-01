@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f654a3aee2e618565b80c68e6d7ea2dc, type: 3}
+  m_Name: Pattern_Bird_Whip
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.BirdWhipPattern
+  PatternName: "\uCCA0\uC0AC \uAF2C\uB9AC \uCC44\uCC0D"
+  Motion: Whip
+  Telegraph: 0.85
+  Active: 0.2
+  ReuseSeconds: 3
+  Recover: 0.7
+  Weight: 3
+  PreferNear: 1
+  PreferFar: 0
+  HiddenRange: -1
+  MaxRange: 3.8
+  StrokeArt:
+    Prefab: {fileID: 1254270065991682764, guid: f3eac226f86cf8df8bb8d9c97f2fb6e0, type: 3}
+    Scale: 1
+    ArtWidth: 3.4
+  HitDamage: 18
+  Radius: 3.4
+  HalfAngle: 32
+  Angles:
+  - -60
+  - 0
+  - 60
+  StrokeGap: 0.12

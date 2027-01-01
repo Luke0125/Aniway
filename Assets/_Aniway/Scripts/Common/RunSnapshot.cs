@@ -45,6 +45,7 @@ namespace AniWay
         public int Level;              // 기본 모드의 난이도(StoryLevel). 난이도가 없던 때의 파일에는 이 칸이 없어서 0 = 보통이 된다
         public string[] Party, Foes;   // 동물의 AnimalId. 파티는 고른 순서(번호키 1·2·3)
 
+        public int[] Maps;             // 스테이지마다 나오는 맵(StageMap). 이 칸이 없던 때의 파일에서는 비어 있고, 그때는 첫 맵들이다
         public int FirstSeed, Round, BestBefore;
         public int Room;               // 이어서 시작할 방(0부터). 이 방까지는 모두 지나온 방이다
         public int RewardRoom;         // 비웠지만 아직 보상을 고르지 않은 방(무한 모드). 없으면 -1
@@ -99,6 +100,7 @@ namespace AniWay
                 Level = RunSetup.Level,
                 Party = RunSetup.Party.Select(animal => animal.AnimalId).ToArray(),
                 Foes = RunSetup.Foes.Select(animal => animal.AnimalId).ToArray(),
+                Maps = StageRoute.ToSave(),
                 Round = EndlessRun.Round,
                 BestBefore = EndlessRun.BestBefore,
                 Slot = party.CurrentSlotIndex,
@@ -150,6 +152,7 @@ namespace AniWay
             }
             PastFarewells = PastFarewells == null ? Farewells : PastFarewells.Concat(Farewells).ToArray();
             Farewells = Array.Empty<Farewell>();
+            Maps = StageRoute.NextRound();
             Round++;
             Room = 0;
             RewardRoom = -1;
@@ -168,7 +171,7 @@ namespace AniWay
             if (Version != CurrentVersion || Party?.Length != size || Foes?.Length != size ||
                 Party.Concat(Foes).Distinct().Count() != size * 2 ||
                 Statuses?.Length != size || Hp?.Length != size || Satiety?.Length != size || BossPurified?.Length != StageLabFlow.StageCount ||
-                Farewells == null || Buffs == null || Drops == null) return false;
+                Farewells == null || Buffs == null || Drops == null || !StageRoute.IsUsable(Maps)) return false;
             int rooms = StageLabFlow.StageCount * StageLabFlow.RoomsPerStage;
             if (Level < StoryLevel.Easy || Level > StoryLevel.Last || Round < 1 || Room < 0 || Room >= rooms || RewardRoom < -1 || RewardRoom > Room) return false;
             // 다음 스테이지에 들어섰으면 앞 스테이지는 마친 것이고, 넘지 않은 보스의 스테이지를 마칠 수는 없다

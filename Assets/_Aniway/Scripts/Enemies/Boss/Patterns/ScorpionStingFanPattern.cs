@@ -4,7 +4,7 @@ using UnityEngine;
 namespace AniWay
 {
     [CreateAssetMenu(menuName = "AniWay/적/전갈 패턴/부채꼴 독침")]
-    public sealed class ScorpionStingFanPattern : ScorpionSequencePattern
+    public sealed class ScorpionStingFanPattern : BossSequencePattern
     {
         public EnemyProjectile ShotPrefab;
         public FxSlot FlightArt;

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96444a8997593fd08f21e302ca6768a6, type: 3}
+  m_Name: Pattern_Bird_Dance
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.BirdDancePattern
+  PatternName: "\uAD6C\uC560\uC758 \uCDA4"
+  Motion: Dance
+  Telegraph: 1.5
+  Active: 0.2
+  ReuseSeconds: 6
+  Recover: 0.8
+  Weight: 3
+  PreferNear: 0
+  PreferFar: 0
+  HiddenRange: -1
+  MaxRange: -1
+  LightArt:
+    Prefab: {fileID: 1852473465227221485, guid: df002e21b749e70082f6695a51efef42, type: 3}
+    Scale: 1
+    ArtWidth: 2.75
+  BurstArt:
+    Prefab: {fileID: 1654000110659414300, guid: df84019d47496c53db9c98c0477038d8, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  Lights: 4
+  EnragedLights: 6
+  Radius: 1.4
+  RingDistance: 3.3
+  Gap: 0.3
+  HitDamage: 12
+  CharmSeconds: 1.5
+  CharmSpeed: 2.4
+  StareSeconds: 0.5
+  FollowUp: {fileID: 11400000, guid: 87c9789dcbe9edf2018b1f6abe65b55c, type: 2}
+  FollowDelay: 1.1

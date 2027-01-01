@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -190,19 +191,22 @@ namespace AniWay
         {
             Split();
             FieldGuideEntries.Terrain[] entries = FieldGuideEntries.Terrains;
-            // 큰 그림의 첫 두 칸은 늪과 사막의 오염 구역이다. 엘리트 그림만 따로 있다.
-            const int illustrationCount = 5;
+            int illustrationCount = entries.Length;   // 큰 그림의 첫 두 칸은 늪과 사막의 오염 구역이다. 엘리트 그림만 따로 있다
             bool eliteEntry = _terrain == FieldGuideEntries.EliteMob;
             bool contamination = _terrain == FieldGuideEntries.Contamination;
+            int known = entries.Count(item => item.IsKnown);
+            float step = Mathf.Min(132f, 660f / known), y = 281f;   // 칸이 늘면 줄 높이를 줄여 한 화면에 모두 보인다
             for (int i = 0; i < entries.Length; i++)
             {
+                if (!entries[i].IsKnown) continue;
                 int row = i;
                 ChooseRow(entries[i].Name, entries[i].Region, _art.Illustration("TerrainThumbs", i, illustrationCount),
-                    new Rect(171, 281 + i * 132, 351, 113), _terrain == i, () => { _terrain = row; DrawPage(); });
+                    new Rect(171, y, 351, step - 19f * step / 132f), _terrain == i, () => { _terrain = row; DrawPage(); });
+                y += step;
             }
 
             FieldGuideEntries.Terrain entry = entries[_terrain];
-            Color color = contamination || eliteEntry ? Purple : _terrain == FieldGuideEntries.SwampPool ? Mint : Gold;
+            Color color = contamination || eliteEntry ? Purple : _terrain == FieldGuideEntries.SwampPool ? Mint : entry.Map == StageMap.Forest ? Leaf : Gold;
             Heading(entry.Name, entry.Region, color, contamination || eliteEntry ? 177 : 240);
             if (contamination)
             {
@@ -234,42 +238,6 @@ namespace AniWay
             Label(row, title, new Rect(32, 0, 210, area.height), 29, color);
             Art(row, "Divider", new Rect(254, 12, 1, area.height - 24), null, tint: Bronze);
             Label(row, value, new Rect(278, 0, area.width - 305, area.height), 26, Soft, bold: false);
-        }
-
-        private void DrawBosses()
-        {
-            Panel(new Rect(147, 249, 1626, 718));
-            string[] names = FieldGuideEntries.BossNames;
-            for (int i = 0; i < names.Length; i++)
-            {
-                float x = 176 + i * 530;
-                Plate(_body, names[i], new Rect(x, 277, 508, 285));
-                Banner(new Rect(x + 12, 289, 484, 208), _art.Illustration("Bosses", i, names.Length));
-                Label(_body, names[i], new Rect(x + 22, 501, 230, 56), 37, Cream);
-                Pill(FieldGuideEntries.BossRegions[i], x + 256, 508, 240, i == 0 ? new Color32(185, 220, 233, 255) : i == 1 ? Mint : Gold);
-            }
-
-            Plate(_body, "공통 기믹", new Rect(176, 580, 1568, 356));
-            Label(_body, "공통 기믹", new Rect(204, 589, 500, 53), 37, Gold);
-            Rule(_body, 201, 644, 1518);
-            Mechanic(659, "오염 기둥과 정화", "보스가 약해져 격앙에 들어가면 오염 기둥 3개가 나타납니다.\n기둥을 모두 정화하면 보스가 기절하고, 본체를 정화할 수 있습니다.",
-                _art.Pillar, Purple);
-            Mechanic(747, "격앙과 피해 감소", "격앙 상태에서는 보스가 받는 피해가 감소합니다.", _art.Defense, Gold);
-            Mechanic(835, "경직 게이지", "기본 공격과 속박·마비·넉백으로 경직 게이지를 깎습니다.\n모두 닳으면 보스가 2초 동안 경직되고, 다음 게이지는 더 깁니다.", null, Gold);
-        }
-
-        private void Mechanic(float y, string title, string text, Sprite icon, Color color)
-        {
-            Transform row = Plate(_body, title, new Rect(198, y, 1524, 78)).transform;
-            if (icon != null) Art(row, "Icon", new Rect(25, 11, 56, 56), icon, true);
-            else
-            {
-                Plate(row, "Empty gauge", new Rect(26, 35, 53, 14));
-                Art(row, "Empty gauge track", new Rect(30, 40, 45, 4), null, tint: Bronze);
-            }
-            Label(row, title, new Rect(99, 0, 315, 78), 31, color);
-            Art(row, "Divider", new Rect(436, 15, 1, 48), null, tint: Bronze);
-            Label(row, text, new Rect(466, 3, 1032, 72), 27, Soft, bold: false);
         }
 
         private void DrawCombat()

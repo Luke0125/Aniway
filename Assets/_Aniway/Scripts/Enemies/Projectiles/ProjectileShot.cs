@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace AniWay
@@ -20,5 +21,6 @@ namespace AniWay
         public Transform Target;               // 유도할 대상. 직진이면 비어도 된다
         public FxSlot FlightArt;
         public FxSlot ImpactArt;
+        internal HashSet<IDamageable> Struck;  // 함께 쏜 탄들이 나눠 쓰는, 이미 맞힌 대상. 비우면 탄마다 따로 피해를 준다
     }
 }

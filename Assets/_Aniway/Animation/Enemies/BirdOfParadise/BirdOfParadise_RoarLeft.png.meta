@@ -1,0 +1,393 @@
+fileFormatVersion: 2
+guid: e99bd4aa84a5e9a7755871f3a48d5cbd
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1995ccb4813d7ecd5d18a059b94f9cd
+      internalID: 501901893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_01
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e989e36c4381fde7e6869e7bb90d00f
+      internalID: 1706162755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_02
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bbfdc4a4da1ec091197e3805fc736bf
+      internalID: 1855669708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_03
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a0d11e77ab2254750438f40fb2ad516
+      internalID: 731551779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_04
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b41f5c8c46f472f1d0a80378cfdeff94
+      internalID: 1649083924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_05
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16f5efc7e3324e4a3b9388dfaca16d41
+      internalID: 1257505689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_06
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d1f979f91fa38c5e392b8ca4d506d00
+      internalID: 1433369168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_07
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f235e227eb0f3a5ec2fdee7bf687eb2
+      internalID: 1143139250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_08
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6e358888d96bccf71527f008f78dc0a
+      internalID: 1973276280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_09
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acb1d39472f46ab45689bd103bee15dd
+      internalID: 2007518679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_10
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68f42d26d972d79628cf866617c7beb3
+      internalID: 1013248186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_RoarLeft_11
+      rect:
+        serializedVersion: 2
+        x: 1661
+        y: 0
+        width: 151
+        height: 100
+      alignment: 9
+      pivot: {x: 0.54966887, y: 0.26}
+      border: {x: 35, y: 0, z: 20, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f12dd325302f57aa6bfeebb51777a47
+      internalID: 617093591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 786a43879e34c1bdec0f07f491e7d05e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BirdOfParadise_RoarLeft_00: 501901893
+      BirdOfParadise_RoarLeft_01: 1706162755
+      BirdOfParadise_RoarLeft_02: 1855669708
+      BirdOfParadise_RoarLeft_03: 731551779
+      BirdOfParadise_RoarLeft_04: 1649083924
+      BirdOfParadise_RoarLeft_05: 1257505689
+      BirdOfParadise_RoarLeft_06: 1433369168
+      BirdOfParadise_RoarLeft_07: 1143139250
+      BirdOfParadise_RoarLeft_08: 1973276280
+      BirdOfParadise_RoarLeft_09: 2007518679
+      BirdOfParadise_RoarLeft_10: 1013248186
+      BirdOfParadise_RoarLeft_11: 617093591
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

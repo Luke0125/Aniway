@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AniWay
 {
     [CreateAssetMenu(menuName = "AniWay/적/전갈 패턴/꼬리 세 번 찍기")]
-    public sealed class ScorpionTailStompPattern : ScorpionSequencePattern
+    public sealed class ScorpionTailStompPattern : BossSequencePattern
     {
         public FxSlot ImpactArt;
         public FxSlot SecondImpactArt;

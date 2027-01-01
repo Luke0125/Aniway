@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AniWay
 {
     [CreateAssetMenu(menuName = "AniWay/적/전갈 패턴/모래 가르기")]
-    public sealed class ScorpionSandRidgePattern : ScorpionSequencePattern
+    public sealed class ScorpionSandRidgePattern : BossSequencePattern
     {
         // 둔덕과 결정은 그림을 늘리지 않고 줄을 따라 여러 개 세웁니다.
         const float MoundSpacing = 0.62f;

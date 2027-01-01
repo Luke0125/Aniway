@@ -79,7 +79,7 @@ namespace AniWay
         private static string Describe(RunSnapshot run)
         {
             int stage = run.Room / StageLabFlow.RoomsPerStage, seconds = Mathf.FloorToInt(run.Seconds);
-            string stageName = Words.Of(StageLabFlow.StageNames[stage]);
+            string stageName = StageMaps.NameOf(StageRoute.Saved(run.Maps, stage + 1));
             string where = run.Mode == RunMode.Endless
                 ? Words.Of("무한 모드 · {0}바퀴 {1}", run.Round, stageName)
                 : run.Level == StoryLevel.Normal

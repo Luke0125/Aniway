@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace AniWay
 {
-    /// <summary>무한 모드의 바퀴와 최고 기록. 사막을 넘으면 StageLabFlow가 스테이지 씬을 다시 불러 다음 바퀴를 시작하고, 얻은 것은 RunSnapshot이 들고 간다.</summary>
+    /// <summary>무한 모드의 바퀴와 최고 기록. 세 번째 보스를 넘으면 StageLabFlow가 스테이지 씬을 다시 불러 다음 바퀴를 시작하고, 얻은 것은 RunSnapshot이 들고 간다.</summary>
     internal static class EndlessRun
     {
         private const string BestKey = ProgressKey.Prefix + "Endless.BestRooms";

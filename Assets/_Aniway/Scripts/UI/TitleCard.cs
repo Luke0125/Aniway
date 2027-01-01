@@ -12,15 +12,19 @@ namespace AniWay
     {
         private const float Slide = 46f;
         private const float TextLeft = 150f;
-        // 스테이지마다 작은 글과 줄의 색: 실험실 청록 · 늪 연두 · 사막 모래
-        private static readonly Color32[] StageColors =
+        private const float SmallHeight = 96f, LineHeight = -78f;
+        private const float OneLineWidth = 1000f, TwoLineWidth = 860f;   // 두 줄로 쓸 때는 오른쪽에 선 보스와 닿지 않게 더 좁게
+        private const float HalfLine = 62f;
+        // 맵마다 작은 글과 줄의 색(StageMap의 번호 순서): 실험실 청록 · 늪 연두 · 사막 모래 · 숲 새잎
+        private static readonly Color32[] MapColors =
         {
-            new Color32(126, 226, 232, 255), new Color32(188, 222, 142, 255), new Color32(240, 196, 122, 255)
+            new Color32(126, 226, 232, 255), new Color32(188, 222, 142, 255), new Color32(240, 196, 122, 255), new Color32(203, 224, 139, 255)
         };
 
         private readonly bool _centered;
         private readonly float _lineWidth;
         private readonly RectTransform _card, _line;
+        private readonly TextMeshProUGUI _small, _big;
         private readonly CanvasGroup _group;
         private readonly Texture2D _shade;
         private readonly float _y;
@@ -49,17 +53,29 @@ namespace AniWay
             shade.texture = _shade;
             shade.raycastTarget = false;
 
-            Color accent = StageColors[Mathf.Clamp(stage - 1, 0, StageColors.Length - 1)];
-            Text("Small", font, 34f, small, new Vector2(TextLeft, 96f)).color = accent;
-            Text("Big", font, 104f, big, new Vector2(TextLeft - 6f, 10f));   // 큰 글자는 왼쪽 여백이 있어 줄과 맞추려고 조금 당긴다
+            Color accent = MapColors[(int)StageRoute.Of(stage)];
+            _small = Text("Small", font, 34f, small, new Vector2(TextLeft, SmallHeight));
+            _small.color = accent;
+            _big = Text("Big", font, 104f, big, new Vector2(TextLeft - 6f, 10f));   // 큰 글자는 왼쪽 여백이 있어 줄과 맞추려고 조금 당긴다
 
             var bar = new GameObject("Line", typeof(RectTransform)).AddComponent<Image>();
             bar.color = accent;
             bar.raycastTarget = false;
             if (note != null) Text("Note", font, 30f, note, new Vector2(TextLeft, -116f));
             _line = bar.rectTransform;
-            Place(_line, _card, new Vector2(side, 0.5f), new Vector2(side, 0.5f), new Vector2(centered ? 0f : TextLeft, -78f), new Vector2(0f, 6f));
+            Place(_line, _card, new Vector2(side, 0.5f), new Vector2(side, 0.5f), new Vector2(centered ? 0f : TextLeft, LineHeight), new Vector2(0f, 6f));
+            if (!centered) ScreenWords.Keep(_card, SpreadForLongName);
             Draw(0f, 0f);
+        }
+
+        // 한 줄에 안 들어가는 긴 이름(영어)은 두 줄로 쓰고, 위의 작은 글과 아래의 줄을 반 줄씩 벌린다
+        private void SpreadForLongName()
+        {
+            bool twoLines = _big.GetPreferredValues(_big.text).x > OneLineWidth;
+            float away = twoLines ? HalfLine : 0f;
+            _big.rectTransform.sizeDelta = new Vector2(twoLines ? TwoLineWidth : OneLineWidth, _big.rectTransform.sizeDelta.y);
+            _small.rectTransform.anchoredPosition = new Vector2(TextLeft, SmallHeight + away);
+            _line.anchoredPosition = new Vector2(TextLeft, LineHeight - away);
         }
 
         /// <param name="shown">보이는 정도(0~1)</param>
@@ -87,7 +103,7 @@ namespace AniWay
                 size > 50f ? FontStyles.Bold : FontStyles.Normal);
             label.rectTransform.pivot = new Vector2(side, 0.5f);
             label.rectTransform.anchoredPosition = _centered ? new Vector2(0f, position.y) : position;
-            label.rectTransform.sizeDelta = new Vector2(1000f, size * 1.5f);
+            label.rectTransform.sizeDelta = new Vector2(OneLineWidth, size * 1.5f);
             label.alignment = _centered ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
             ScreenWords.Keep(label, () => label.text = words());
             return label;

@@ -91,8 +91,10 @@ namespace AniWay
         internal readonly struct Terrain
         {
             internal readonly string Name, Region, Location, Condition, Effect, Tip;
-            internal Terrain(string name, string region, string location, string condition, string effect, string tip)
-            { Name = name; Region = region; Location = location; Condition = condition; Effect = effect; Tip = tip; }
+            internal readonly StageMap? Map;   // 나중에 열리는 맵의 것이면 그 맵이 열린 뒤부터 보인다
+            internal Terrain(string name, string region, string location, string condition, string effect, string tip, StageMap? map = null)
+            { Name = name; Region = region; Location = location; Condition = condition; Effect = effect; Tip = tip; Map = map; }
+            internal bool IsKnown => !Map.HasValue || MapUnlocks.IsOpen(Map.Value);
         }
 
         private const string ContaminationCondition = "플레이 시간이 쌓일수록 생성 목표가 1칸씩 늘어납니다.";
@@ -103,9 +105,9 @@ namespace AniWay
 
         internal static readonly Terrain[] Terrains =
         {
-            new("오염 구역", "2·3스테이지", "2스테이지 늪지대와 3스테이지 사막의 방 안 지면",
+            new("오염 구역", "2·3스테이지", "2스테이지와 3스테이지의 방 안 지면",
                 ContaminationCondition, ContaminationEffect, ContaminationTip),
-            new("엘리트 잡몹", "2·3스테이지", "늪과 사막의 전투 구역. 오염 3단계와 무한 모드 2바퀴부터 실험실에도 나옵니다.",
+            new("엘리트 잡몹", "2·3스테이지", "2·3스테이지. 오염 3단계와 무한 모드 2바퀴부터는 실험실에도 나옵니다.",
                 "일반 잡몹과 함께 전투에 등장합니다.", "일반 잡몹보다 강화된 공격 패턴을 사용합니다.",
                 "적 탭에서 엘리트를 선택하면 동물별 공격 패턴을 볼 수 있습니다."),
             new("늪지대 웅덩이", "2스테이지 · 늪지대", "늪지대의 방 안",
@@ -116,10 +118,26 @@ namespace AniWay
                 "매복 예고로 장판이 깜빡이면 폭발 범위에서 벗어나세요."),
             new("모래 파도", "3스테이지 · 사막", "사막의 오염된 전갈 보스 방",
                 "보스전 중 벽 쪽에서 잠깐 예고한 뒤 방을 가로질러 이동합니다.", "움직이는 모래 능선에 닿으면 피해를 받습니다.",
-                "앞쪽 모래 알갱이로 방향을 읽고 능선의 경로를 피하세요.")
+                "앞쪽 모래 알갱이로 방향을 읽고 능선의 경로를 피하세요."),
+            new("극락조의 무대", "2스테이지 · 숲", "숲의 오염된 극락조 보스 방",
+                "무대가 반짝일 때 그 위에서 스킬을 쓰면 극락조가 치우러 옵니다.", "치우는 동안 공격을 멈추고, 받는 피해가 늘어납니다.",
+                "분신 셋 가운데 발밑에 그림자가 있는 쪽이 진짜입니다.", StageMap.Forest)
         };
 
-        internal static readonly string[] BossNames = { "연구원", "오염된 악어", "오염된 전갈" };
-        internal static readonly string[] BossRegions = { "1스테이지 · 실험실", "2스테이지 · 늪지대", "3스테이지 · 사막" };
+        internal readonly struct Boss
+        {
+            internal readonly StageMap Map;
+            internal readonly string Region, HowToOpen;   // HowToOpen: 나중에 열리는 맵의 보스만
+            internal Boss(StageMap map, string region, string howToOpen = null) { Map = map; Region = region; HowToOpen = howToOpen; }
+        }
+
+        // 보스 탭의 차례
+        internal static readonly Boss[] Bosses =
+        {
+            new(StageMap.Lab, "1스테이지 · 실험실"),
+            new(StageMap.Swamp, "2스테이지 · 늪지대"),
+            new(StageMap.Forest, "2스테이지 · 숲", "오염된 악어를 정화하면\n만날 수 있습니다."),
+            new(StageMap.Desert, "3스테이지 · 사막")
+        };
     }
 }

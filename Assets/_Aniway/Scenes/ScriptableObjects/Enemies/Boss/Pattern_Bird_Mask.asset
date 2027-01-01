@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 966ab0067407ccfcc38bdc79883d2d7d, type: 3}
+  m_Name: Pattern_Bird_Mask
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.BirdMaskPattern
+  PatternName: "\uAC00\uBA74 \uBD84\uC2E0"
+  Motion: Mask
+  Telegraph: 1
+  Active: 0.3
+  ReuseSeconds: 26
+  Recover: 1
+  Weight: 3
+  PreferNear: 0
+  PreferFar: 0
+  HiddenRange: -1
+  MaxRange: -1
+  BelowHp: 0.65
+  SmokeArt:
+    Prefab: {fileID: 1731435050235520437, guid: e5c21b9cad548f45552b0816bfc2a534, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  PopArt:
+    Prefab: {fileID: 1068836768866047631, guid: 13196748e91adb2df9eb5e0021c74766, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  SwapAt: 0.1
+  ShowSeconds: 0.5
+  CircleSeconds: 5
+  CircleRadius: 4
+  CircleSpeed: 3.2
+  FoundStagger: 1.5
+  Feathers: {fileID: 11400000, guid: ed3e4ed11a90cc71c5404a61d618c3c7, type: 2}
+  FeatherCount: 3
+  FeatherSideAngle: 14
+  FeatherDamage: 10
+  PopWarning: 0.6
+  FinaleWarning: 0.7

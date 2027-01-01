@@ -12,6 +12,8 @@ namespace AniWay
     [DefaultExecutionOrder(220)]
     public sealed class StageHudCombat : MonoBehaviour
     {
+        private const float BossNameWidth = 320f, BossNameShift = 6f;   // 이름판은 그림의 가운데보다 6칸 오른쪽에 있다
+
         [SerializeField] private StageLabFlow _flow;
         [SerializeField] private GameObject _player;
         [SerializeField] private Camera _camera;
@@ -61,6 +63,11 @@ namespace AniWay
             _purification = _player.GetComponent<PlayerPurification>();
             _canvas = _banner.GetComponentInParent<Canvas>().rootCanvas;
             _stageTitle = new StageTitle(_canvas.transform, _bannerText.font);
+            // 보스 이름은 늘 한 줄: 긴 이름(영어)은 접히지 않고 글자가 작아진다. 이름판 안쪽 너비까지 쓴다
+            _bossName.textWrappingMode = TextWrappingModes.NoWrap;
+            RectTransform name = _bossName.rectTransform;
+            name.sizeDelta = new Vector2(BossNameWidth, name.sizeDelta.y);
+            name.anchoredPosition = new Vector2(BossNameShift, name.anchoredPosition.y);
             if (_edgeMarks.Length == 0) return;
             // 화면 밖 표시와 같은 묶음, 같은 그리기 순서에 코드로 만든다
             var layer = (RectTransform)_edgeMarks[0].transform.parent;

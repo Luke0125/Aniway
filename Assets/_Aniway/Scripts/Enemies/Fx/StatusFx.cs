@@ -4,14 +4,14 @@ namespace AniWay
 {
     internal enum StatusFxKind
     {
-        Heal, SlowMud, SlowCorruption, Burn, Wet, Stun, Knockback, AttackDown, SatietyDepleted, Blessing, PurifyChannel, PurifyFade
+        Heal, SlowMud, SlowCorruption, Burn, Wet, Stun, Knockback, AttackDown, SatietyDepleted, Blessing, PurifyChannel, PurifyFade, Charm
     }
 
     /// <summary>상태 효과 그림을 꺼내 보여 준다. 그림은 동물과 같은 크기 기준(1m = 48픽셀)으로 그렸으므로 늘리지 않고 제 크기로 쓴다.
     /// 몸이 두 배인 보스는 크게 그린 그림(이름 끝이 Big)을 쓰고, 그림을 1.3배로 키운 엘리트만 몸과 같은 배율로 키운다.</summary>
     internal static class StatusFx
     {
-        private static readonly FxSlot[] Slots = new FxSlot[((int)StatusFxKind.PurifyFade + 1) * 2];
+        private static readonly FxSlot[] Slots = new FxSlot[((int)StatusFxKind.Charm + 1) * 2];
 
         /// <summary>big은 보스용 큰 그림이다. 화상·젖음·기절·정화에만 있다.</summary>
         internal static FxSlot Get(StatusFxKind kind, bool big = false)

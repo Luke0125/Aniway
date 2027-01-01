@@ -37,17 +37,7 @@ namespace AniWay
         {
             if (_boss.Room == null || _settings == null || _settings.GrainSprite == null ||
                 (_settings.FrontArt == null && _settings.RidgeSprite == null)) { enabled = false; return; }
-            var room = _boss.Room.GetComponentInParent<StageLabRoom>();
-            if (room != null)
-            {
-                Vector2 min = room.transform.position;
-                _floor = new Rect(min, (room.Center - min) * 2f);
-            }
-            else
-            {
-                Bounds b = _boss.Room.GetComponent<BoxCollider2D>().bounds;
-                _floor = new Rect(b.min, b.size);
-            }
+            _floor = _boss.Room.Floor;
 
             _random = RunSeed.For(_boss.Settings.Seed + 137);
             _view = ScorpionSandWaveView.Create(_boss.Room.transform, _settings);

@@ -33,12 +33,15 @@ namespace AniWay
             boss.Health.SetHpRatio(tenth / 10f);
         }
 
+        // 평소의 패턴 다음에는 먼저 고르는 패턴(극락조의 가면 분신)도 고를 수 있다
         void NextForced(BossBrain boss)
         {
             BossPatternData[] patterns = boss.Settings.Patterns;
-            _forcedIndex++;
-            if (_forcedIndex >= patterns.Length) _forcedIndex = -1;
-            boss.Chooser.Forced = _forcedIndex >= 0 ? patterns[_forcedIndex] : null;
+            BossPatternData priority = boss.Settings.PriorityPattern;
+            int last = priority != null && System.Array.IndexOf(patterns, priority) < 0 ? patterns.Length : patterns.Length - 1;
+            _forcedIndex = _forcedIndex < last ? _forcedIndex + 1 : -1;
+            if (_forcedIndex < 0) boss.Chooser.Forced = null;
+            else boss.Chooser.Forced = _forcedIndex < patterns.Length ? patterns[_forcedIndex] : priority;
         }
     }
 }

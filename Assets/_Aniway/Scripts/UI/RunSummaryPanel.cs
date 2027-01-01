@@ -134,7 +134,7 @@ namespace AniWay
                 TMP_Text label = UiLabels.Copy(_source, _content, new Vector2(center, StageNameY), new Vector2(240f, 28f), 19f,
                     SoftColor, TextAlignmentOptions.Center);
                 int index = stage;
-                ScreenWords.Keep(label, () => label.text = Words.Of("{0}스테이지 {1}", index + 1, Words.Of(StageLabFlow.StageNames[index])));
+                ScreenWords.Keep(label, () => label.text = Words.Of("{0}스테이지 {1}", index + 1, StageRoute.NameOf(index + 1)));
                 _stageNames[stage] = label;
             }
         }

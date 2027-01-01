@@ -12,7 +12,6 @@ namespace AniWay
         private const float RoomRewardDelay = 0.8f;     // 방을 비운 뒤 보상 창까지(무한 모드). 마지막 적이 사라지고 문이 열리는 것을 봅니다
         private const float RoomSlideSeconds = 0.45f;   // 옆방으로 넘어갈 때 화면이 미끄러지는 시간
         private const float MaxRoomSlide = 30f;         // 이보다 멀리 옮기면(개발자 이동) 바로 바꾼다
-        internal static readonly string[] StageNames = { "실험실", "늪", "사막" };
 
         [SerializeField] private StageLabRoom[] _rooms;
         [SerializeField] private Rigidbody2D _player;
@@ -22,7 +21,7 @@ namespace AniWay
         [SerializeField] private StageRunResult _result;
         [SerializeField] private Sprite _exitGuideArrow;
         [SerializeField] private Sprite _exitGuideFirefly;
-        [Tooltip("0이면 판마다 새로 뽑습니다. Console에 적힌 '이번 판의 시드'를 넣으면 같은 판(방 배치, 적 구성, 보스의 공격 순서, 버프 후보)이 다시 나옵니다. 무한 모드의 다음 바퀴도 이 시드에서 이어집니다. 버그를 확인한 뒤에는 0으로 되돌려 주세요.")]
+        [Tooltip("0이면 판마다 새로 뽑습니다. Console에 적힌 '이번 판의 시드'를 넣으면 같은 판(맵, 방 배치, 적 구성, 보스의 공격 순서, 버프 후보)이 다시 나옵니다. 무한 모드의 다음 바퀴도 이 시드에서 이어집니다. 버그를 확인한 뒤에는 0으로 되돌려 주세요.")]
         [SerializeField, Min(0)] private int _fixedSeed;
 
         private PlayerPartyController _party;
@@ -84,7 +83,9 @@ namespace AniWay
         internal event System.Action<StageEndingCutscene.Moment> EndingReached;
         /// <summary>무한 모드: 돌아온 동물의 빛이 플레이어에게 닿아 합류한 순간(소리용).</summary>
         internal event System.Action CompanionJoined;
-        public string StageName => Words.Of(StageNames[StageNumber - 1]);
+        public string StageName => StageRoute.NameOf(StageNumber);
+        /// <summary>지금 지나는 맵.</summary>
+        internal StageMap Map => StageRoute.Of(StageNumber);
         /// <summary>어디까지 왔는지: '2스테이지 늪'. 무한 모드에서는 '3바퀴  ·  늪'.</summary>
         internal string StagePlace => RunSetup.IsEndless
             ? $"{Words.Of("{0}바퀴", EndlessRun.Round)}  ·  {StageName}"
@@ -107,7 +108,9 @@ namespace AniWay
             int seed = IsContinued ? _carried.FirstSeed : _fixedSeed;
             RunSeed.Begin(seed > 0 ? seed + pastRounds : 0);
             _firstSeed = RunSeed.Value - pastRounds;
-            Debug.Log($"[판] 이번 판의 시드 {_firstSeed}{(RunSetup.IsEndless ? $" · 무한 모드 {EndlessRun.Round}바퀴" : "")} — StageLabFlow의 Fixed Seed에 넣으면 같은 판이 다시 나옵니다.", this);
+            StageRoute.Begin(_carried);
+            StageMapRooms.Place(_rooms, transform);
+            Debug.Log($"[판] 이번 판의 시드 {_firstSeed}{(RunSetup.IsEndless ? $" · 무한 모드 {EndlessRun.Round}바퀴" : "")} · {StageRoute.Of(1)}-{StageRoute.Of(2)}-{StageRoute.Of(3)} — StageLabFlow의 Fixed Seed에 넣으면 같은 판이 다시 나옵니다.", this);
             if (IsContinued) _roomIndex = _carried.Room;
             MatchStrength();
             _party = _player.GetComponent<PlayerPartyController>();
@@ -235,6 +238,7 @@ namespace AniWay
             if (StageNumber > _strengthStage) _saveDue = true;   // 새 판의 첫 방과 새 스테이지의 첫 방(보스 방으로 되돌아온 것은 아닙니다)
             _strengthStage = StageNumber;
             RunDifficulty.EnterStage(StageNumber);
+            if (!DeveloperUsed) MapUnlocks.Visit(Map);
         }
 
         private void OnEnable()
@@ -244,7 +248,7 @@ namespace AniWay
                 BossRoomAt(stage).Exit.Approached += OnBossExitApproached;
                 BossRoomAt(stage).Boss.OnBossStarted.AddListener(OnBossStarted);
                 BossRoomAt(stage).Boss.OnBossKilled.AddListener(MarkSaveDue);
-                BossRoomAt(stage).Boss.OnBossPurified.AddListener(MarkSaveDue);
+                BossRoomAt(stage).Boss.OnBossPurified.AddListener(OnBossPurified);
             }
             for (int i = 0; i < _rooms.Length; i++)
             {
@@ -273,7 +277,7 @@ namespace AniWay
                 BossRoomAt(stage).Exit.Approached -= OnBossExitApproached;
                 BossRoomAt(stage).Boss.OnBossStarted.RemoveListener(OnBossStarted);
                 BossRoomAt(stage).Boss.OnBossKilled.RemoveListener(MarkSaveDue);
-                BossRoomAt(stage).Boss.OnBossPurified.RemoveListener(MarkSaveDue);
+                BossRoomAt(stage).Boss.OnBossPurified.RemoveListener(OnBossPurified);
             }
             foreach (var (waves, cleared) in _battleRooms)
                 if (waves != null) waves.OnRoomCleared.RemoveListener(cleared);
@@ -302,6 +306,13 @@ namespace AniWay
                 _bossEntrance = new BossEntranceScene(boss, stage, room, this, _player, HudCanvas());
                 return;
             }
+        }
+
+        // 보스를 정화하면 그 스테이지의 다른 맵이 열립니다. 개발자 창을 쓴 판은 업적처럼 기록하지 않습니다.
+        private void OnBossPurified()
+        {
+            MarkSaveDue();
+            if (!DeveloperUsed) MapUnlocks.OnBossPurified(Map);
         }
 
         private void EndBossEntrance()
@@ -476,7 +487,7 @@ namespace AniWay
             else StartNextRound();
         }
 
-        // 무한 모드: 사막을 넘으면 얻은 것을 그대로 들고 실험실부터 다시 시작합니다. 떠난 동물이 돌아오고, 적은 더 강해집니다(EndlessRules).
+        // 무한 모드: 세 번째 보스를 넘으면 얻은 것을 그대로 들고 실험실부터 다시 시작합니다. 떠난 동물이 돌아오고, 적은 더 강해집니다(EndlessRules).
         private void StartNextRound()
         {
             if (SceneFader.IsBusy) return;
@@ -599,7 +610,7 @@ namespace AniWay
                 else if (outcome == false) killed++;
             }
             float seconds = (_result?.ElapsedSeconds ?? 0f) - _roundStartedAt;   // 오염 구역은 바퀴마다 처음부터 늘어납니다
-            _contamination.Refresh(CurrentRoom, StageNumber, seconds, killed, purified, IsRunComplete || _party.IsGameOver);
+            _contamination.Refresh(CurrentRoom, StageNumber, Map, seconds, killed, purified, IsRunComplete || _party.IsGameOver);
         }
 
         private void LateUpdate()
@@ -631,12 +642,12 @@ namespace AniWay
                 AttackTelegraph.LimitToFloor(CurrentRoom.Floor);
             }
 
-            if (!_swampTipShown && StageNumber == 2 && RoomInStage == 0 && _party.IsReady && !_party.IsGameOver)
+            if (!_swampTipShown && Map == StageMap.Swamp && RoomInStage == 0 && _party.IsReady && !_party.IsGameOver)
                 _swampTipShown = ControlsGuide.TryShowSwampTip(_player.GetComponent<PlayerInputReader>());
             if (_saveDue) SaveIfSafe();
 
             RefreshContamination();
-            _exitGuide?.Refresh(CurrentRoom, _roomIndex, StageNumber, position, IsUnderWay);
+            _exitGuide?.Refresh(CurrentRoom, _roomIndex, Map, position, IsUnderWay);
 
             // Switch only the camera after an open exit is crossed. Gameplay/HUD
             // room selection retains its original floor-based transition point.

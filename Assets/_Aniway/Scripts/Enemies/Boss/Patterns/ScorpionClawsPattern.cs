@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AniWay
 {
     [CreateAssetMenu(menuName = "AniWay/적/전갈 패턴/엇갈리는 집게")]
-    public sealed class ScorpionClawsPattern : ScorpionSequencePattern
+    public sealed class ScorpionClawsPattern : BossSequencePattern
     {
         public FxSlot LeftArt;
         public FxSlot RightArt;

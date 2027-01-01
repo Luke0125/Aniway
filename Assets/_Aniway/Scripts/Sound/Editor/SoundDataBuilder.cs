@@ -63,21 +63,28 @@ namespace AniWay
             ("Pattern_Scorpion_StingFan", new[] { ("Strike", "scorp_sting"), ("Second", "scorp_sting") }),
             ("Pattern_Scorpion_SandRidge", new[] { ("Strike", "scorp_dig"), ("Second", "scorp_erupt") }),
             ("Pattern_Scorpion_TailStomp", new[] { ("Strike", "scorp_stomp"), ("Second", "scorp_stomp"), ("Third", "scorp_stomp_heavy") }),
+            ("Pattern_Bird_Fan", new[] { ("Strike", "bird_fan"), ("Second", "bird_fan") }),
+            ("Pattern_Bird_Whip", new[] { ("Strike", "bird_whip"), ("Second", "bird_whip") }),
+            ("Pattern_Bird_Dance", new[] { ("Warn", "bird_dance"), ("Strike", "bird_charm") }),
+            ("Pattern_Bird_Mask", new[] { ("Strike", "bird_smoke"), ("Second", "bird_pop") }),
         };
 
-        // 보스(Enemies/이름.asset) → 목소리 파일, 등장할 때 땅속에서 솟는 소리 파일(솟지 않으면 null)
-        static readonly (string boss, string voice, string emerge)[] BossVoices =
+        // 보스(Enemies/이름.asset) → 목소리 파일, 등장할 때 땅속에서 솟는 소리 파일(솟지 않으면 null), 습성 동작의 소리 파일(없으면 null)
+        static readonly (string boss, string voice, string emerge, string habit)[] BossVoices =
         {
-            ("Enemy_Researcher", "researcher_alarm", null), ("Enemy_Crocodile", "croc_roar", "croc_emerge"), ("Enemy_Scorpion", "scorp_hiss", "scorp_erupt"),
+            ("Enemy_Researcher", "researcher_alarm", null, null), ("Enemy_Crocodile", "croc_roar", "croc_emerge", null),
+            ("Enemy_Scorpion", "scorp_hiss", "scorp_erupt", null), ("Enemy_BirdOfParadise", "bird_cry", null, "bird_sweep"),
         };
 
         // 배경 음악 칸 → 파일(Audio/Music/이름.ogg)
         static readonly (string field, string file)[] Music =
         {
             ("MusicTitle", "bgm_title"), ("MusicLab", "bgm_lab"), ("MusicSwamp", "bgm_swamp"),
-            ("MusicDesert", "bgm_desert"), ("MusicBoss", "bgm_boss"), ("MusicEnding", "bgm_ending"),
+            ("MusicDesert", "bgm_desert"), ("MusicForest", "bgm_forest"),
+            ("MusicBoss", "bgm_boss"), ("MusicEnding", "bgm_ending"),
             ("FightLab", "bgm_lab" + FightSuffix), ("FightSwamp", "bgm_swamp" + FightSuffix),
-            ("FightDesert", "bgm_desert" + FightSuffix), ("FightBoss", "bgm_boss" + FightSuffix),
+            ("FightDesert", "bgm_desert" + FightSuffix), ("FightForest", "bgm_forest" + FightSuffix),
+            ("FightBoss", "bgm_boss" + FightSuffix),
         };
 
         [MenuItem("AniWay/" + Title)]
@@ -179,11 +186,12 @@ namespace AniWay
         static int LinkBossVoices(SerializedProperty voices)
         {
             int linked = 0;
-            foreach (var (boss, voice, emerge) in BossVoices)
+            foreach (var (boss, voice, emerge, habit) in BossVoices)
             {
-                SerializedProperty item = FindOrAdd(voices, "Boss", $"{EnemyFolder}/{boss}.asset", "Voice", "Emerge");
+                SerializedProperty item = FindOrAdd(voices, "Boss", $"{EnemyFolder}/{boss}.asset", "Voice", "Emerge", "Habit");
                 linked += LinkSlot(item.FindPropertyRelative("Voice"), voice, boss);
                 if (emerge != null) linked += LinkSlot(item.FindPropertyRelative("Emerge"), emerge, boss + ".Emerge");
+                if (habit != null) linked += LinkSlot(item.FindPropertyRelative("Habit"), habit, boss + ".Habit");
             }
             return linked;
         }

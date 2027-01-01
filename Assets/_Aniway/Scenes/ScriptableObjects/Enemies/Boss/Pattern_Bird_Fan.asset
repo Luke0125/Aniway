@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32b5edaf7c6b94187163465f4b11f97, type: 3}
+  m_Name: Pattern_Bird_Fan
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.BirdFanPattern
+  PatternName: "\uAE43\uD138 \uBD80\uCC44"
+  Motion: Fan
+  Telegraph: 0.7
+  Active: 0.15
+  ReuseSeconds: 0
+  Recover: 0.45
+  Weight: 2
+  PreferNear: 0
+  PreferFar: 1
+  HiddenRange: -1
+  MaxRange: 11
+  ShotPrefab: {fileID: 515427525016267792, guid: 9782704e52ed2e99275ec74023e36715, type: 3}
+  Count: 7
+  SideAngle: 20
+  ShotSpeed: 10
+  ShotRange: 11
+  Damage: 14
+  HitsOnce: 1
+  MuzzleOffset: 0.7
+  LineLength: 8
+  LineWidth: 0.2
+  FlightArt:
+    Prefab: {fileID: 1200510109462114317, guid: 44953d51ffdeaaa6c7bf28a73c2832af, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  ImpactArt:
+    Prefab: {fileID: 1628776751758314161, guid: 76f71a9ba6070d1974e39cb9b8318aa7, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  SecondCount: 5
+  SecondSideAngle: 13.3
+  SecondWarning: 0.6

@@ -14,6 +14,7 @@ namespace AniWay
         private static readonly Color Gold = new Color32(255, 210, 138, 255);
         private static readonly Color Purple = new Color32(232, 177, 242, 255);
         private static readonly Color Mint = new Color32(171, 233, 201, 255);
+        private static readonly Color Leaf = new Color32(203, 224, 139, 255);
         private static readonly Color Bronze = new Color32(111, 75, 52, 255);
         private static readonly Color Shade = new Color32(31, 21, 21, 255);
 
@@ -322,9 +323,9 @@ namespace AniWay
         {
             Button row = Press(_body, title, rect, _art.Image(selected ? "RowSelected" : "Row"), _art.Image("RowHover"), action, sliced: true);
             Art(row.transform, "Portrait", new Rect(13, 8, 78, rect.height - 16), icon, true);
-            Label(row.transform, title, new Rect(109, detail == null ? 0 : 11, rect.width - 129, detail == null ? rect.height : 50),
+            Label(row.transform, title, new Rect(109, detail == null ? 0 : rect.height * .1f, rect.width - 137, rect.height * (detail == null ? 1f : .44f)),
                 30, selected ? Gold : Cream);
-            if (detail != null) Label(row.transform, detail, new Rect(109, 59, rect.width - 129, 36), 23, Soft, bold: false);
+            if (detail != null) Label(row.transform, detail, new Rect(109, rect.height * .52f, rect.width - 129, rect.height * .32f), 23, Soft, bold: false);
             if (selected)
             {
                 Image mark = Art(row.transform, "Selected", new Rect(rect.width - 20, rect.height * .5f - 3, 6, 6), null, tint: Gold);

@@ -18,6 +18,8 @@ namespace AniWay
             (new Color32(164, 200, 125, 184), new Color32(222, 244, 174, 238));
         private static readonly (Color Base, Color Peak) DesertPalette =
             (new Color32(149, 102, 56, 215), new Color32(208, 156, 94, 241));
+        private static readonly (Color Base, Color Peak) ForestPalette =
+            (new Color32(216, 178, 74, 205), new Color32(255, 234, 158, 244));
 
         private readonly GameObject _root;
         private readonly SpriteRenderer[] _arrows = new SpriteRenderer[ArrowCount];
@@ -56,7 +58,7 @@ namespace AniWay
             _root.SetActive(false);
         }
 
-        internal void Refresh(StageLabRoom room, int roomIndex, int stage, Vector2 player, bool canShow)
+        internal void Refresh(StageLabRoom room, int roomIndex, StageMap map, Vector2 player, bool canShow)
         {
             _furthestRoom = Mathf.Max(_furthestRoom, roomIndex);
             StageLabExit exit = room.Exit;
@@ -78,10 +80,17 @@ namespace AniWay
                 _root.SetActive(true);
             }
 
-            var palette = stage == 3 ? DesertPalette : stage == 2 ? SwampPalette : LabPalette;
             float age = now - _shownAt;
-            DrawTrail(player, (Vector2)exit.transform.position - player, palette, age);
+            DrawTrail(player, (Vector2)exit.transform.position - player, PaletteOf(map), age);
         }
+
+        private static (Color Base, Color Peak) PaletteOf(StageMap map) => map switch
+        {
+            StageMap.Swamp => SwampPalette,
+            StageMap.Desert => DesertPalette,
+            StageMap.Forest => ForestPalette,
+            _ => LabPalette
+        };
 
         private void DrawTrail(Vector2 player, Vector2 toExit, (Color Base, Color Peak) palette, float age)
         {

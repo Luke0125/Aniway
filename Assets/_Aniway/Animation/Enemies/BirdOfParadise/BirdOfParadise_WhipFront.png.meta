@@ -1,0 +1,577 @@
+fileFormatVersion: 2
+guid: 971a9a9fa0f26e82394b4a8118b566e3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 100
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caf575632d7f6e5f4a6b696fa12499ad
+      internalID: 254523055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_01
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 100
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb58169c8c413c0cefbbc8ccfc7b162d
+      internalID: 1394855978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_02
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 100
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2919b2f910fd71bfdf1f050b55f4923a
+      internalID: 430035616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_03
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 100
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33fe85d8dd29ea1a9f3db26bd6b19180
+      internalID: 1019389190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_04
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 100
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 626606409068c3ba435a72e00ed95c9e
+      internalID: 2083630618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_05
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 100
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e98c3ea393a21e639a2307260295ad1b
+      internalID: 440472911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_06
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 100
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e66a027b23c0d45df160f3599e91aa8e
+      internalID: 1288153943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_07
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 100
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33cd2fc84a8afc8e9268a3d9cf4c3ce5
+      internalID: 2018139318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_08
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 100
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9861c2a4758b29ee24c1661b55a87530
+      internalID: 1798882647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_09
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 100
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb0bce007f672aa53c18f9646f5a7e15
+      internalID: 1410257926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9139c5fdad98854d7c3b3bd9b101a5d7
+      internalID: 669583286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_11
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 0
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05d01dfd83bddaf429f2d14730062e18
+      internalID: 1917532968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_12
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 0
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64fb627d8604144e4547438c0e11740f
+      internalID: 283513798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_13
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 0
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e031a990658367325e33c7dc3cc0f1a
+      internalID: 1229201943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_14
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 0
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dea5878174efbde7fca10b543260a0c
+      internalID: 1429610086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_15
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 0
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b68015f422413949c0701536679950d4
+      internalID: 1237575733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_16
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 0
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf3601aa3cc5099c8b6568e8140b0678
+      internalID: 785822081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_17
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 0
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15d29d939c9764c953e74560763b7b3b
+      internalID: 618084475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_18
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 0
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdce40f48d98aba48ad884dc5197ccf8
+      internalID: 411285260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_WhipFront_19
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 0
+        width: 188
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28}
+      border: {x: 46, y: 2, z: 46, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d7f25a435d3b4cc5a140eb6952827ac
+      internalID: 1569759059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b39c593988b460fc16034945a4c2038d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BirdOfParadise_WhipFront_00: 254523055
+      BirdOfParadise_WhipFront_01: 1394855978
+      BirdOfParadise_WhipFront_02: 430035616
+      BirdOfParadise_WhipFront_03: 1019389190
+      BirdOfParadise_WhipFront_04: 2083630618
+      BirdOfParadise_WhipFront_05: 440472911
+      BirdOfParadise_WhipFront_06: 1288153943
+      BirdOfParadise_WhipFront_07: 2018139318
+      BirdOfParadise_WhipFront_08: 1798882647
+      BirdOfParadise_WhipFront_09: 1410257926
+      BirdOfParadise_WhipFront_10: 669583286
+      BirdOfParadise_WhipFront_11: 1917532968
+      BirdOfParadise_WhipFront_12: 283513798
+      BirdOfParadise_WhipFront_13: 1229201943
+      BirdOfParadise_WhipFront_14: 1429610086
+      BirdOfParadise_WhipFront_15: 1237575733
+      BirdOfParadise_WhipFront_16: 785822081
+      BirdOfParadise_WhipFront_17: 618084475
+      BirdOfParadise_WhipFront_18: 411285260
+      BirdOfParadise_WhipFront_19: 1569759059
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

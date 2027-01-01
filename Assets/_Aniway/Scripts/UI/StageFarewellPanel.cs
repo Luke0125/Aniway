@@ -103,16 +103,16 @@ namespace AniWay
         {
             if (_nextRegionCard == null || _nextRegionBoss == null || _nextRegionTerrain == null) return;
 
-            var (art, boss, terrain) = _farewell.SelectionStage switch
+            StageMap map = StageRoute.Of(_farewell.SelectionStage + 1);   // 작별은 다음 스테이지가 있을 때만 한다
+            _nextRegionCard.sprite = map switch
             {
-                1 => (_swampPreview, Words.Of("오염된 악어"), Words.Of("늪")),
-                2 => (_desertPreview, Words.Of("오염된 전갈"), Words.Of("사막")),
-                _ => (null, "", ""),
+                StageMap.Swamp => _swampPreview,
+                StageMap.Desert => _desertPreview,
+                _ => Resources.Load<Sprite>(StageMaps.CardName(map)),
             };
-            _nextRegionCard.sprite = art;
-            _nextRegionCard.gameObject.SetActive(art != null);
-            _nextRegionBoss.text = boss;
-            _nextRegionTerrain.text = Words.Of("다음 지형 · {0}", terrain);
+            _nextRegionCard.gameObject.SetActive(_nextRegionCard.sprite != null);
+            _nextRegionBoss.text = StageMaps.BossOf(map);
+            _nextRegionTerrain.text = Words.Of("다음 지형 · {0}", StageMaps.NameOf(map));
         }
 
         private void SelectAnimal(int slot)

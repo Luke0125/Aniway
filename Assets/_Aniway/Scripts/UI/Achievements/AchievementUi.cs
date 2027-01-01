@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -8,6 +9,7 @@ using UnityEngine.UI;
 
 namespace AniWay
 {
+    /// <summary>업적 창과, 화면 위에 잠깐 뜨는 알림(업적 달성, 새 맵).</summary>
     // PauseMenu가 ESC를 먼저 읽도록 해 업적창을 닫을 때 일시정지가 함께 풀리지 않게 합니다.
     [DefaultExecutionOrder(50)]
     public sealed class AchievementUi : MonoBehaviour
@@ -19,11 +21,11 @@ namespace AniWay
         [SerializeField] AchievementRow _row;
         [SerializeField] Image _detailIcon, _statusBadge, _progressFill, _toastIcon;
         [SerializeField] Sprite _lockedBadge, _completedBadge;
-        [SerializeField] TMP_Text _detailTitle, _detailCondition, _detailStatus, _progressText, _toastName;
+        [SerializeField] TMP_Text _detailTitle, _detailCondition, _detailStatus, _progressText, _toastTitle, _toastName;
 
         static AchievementUi _instance;
         static AchievementRun _run;
-        readonly Queue<AchievementCatalog.Entry> _queued = new();
+        readonly Queue<(Sprite Icon, string Title, Func<string> Text)> _queued = new();   // Text는 언어가 바뀌면 다시 읽는다
         readonly List<AchievementRow> _rows = new();
         GameObject _previousSelection;
         float _toastRemaining;
@@ -66,6 +68,7 @@ namespace AniWay
         {
             AchievementProgress.Unlocked += OnUnlocked;
             AchievementProgress.Cleared += OnCleared;
+            MapUnlocks.Opened += OnMapOpened;
             SceneManager.activeSceneChanged += OnSceneChanged;
         }
 
@@ -73,6 +76,7 @@ namespace AniWay
         {
             AchievementProgress.Unlocked -= OnUnlocked;
             AchievementProgress.Cleared -= OnCleared;
+            MapUnlocks.Opened -= OnMapOpened;
             SceneManager.activeSceneChanged -= OnSceneChanged;
         }
 
@@ -142,8 +146,15 @@ namespace AniWay
 
         void OnUnlocked(AchievementCatalog.Entry entry)
         {
-            _queued.Enqueue(entry);
+            _queued.Enqueue((entry.ColorIcon, "업적 달성!", () => Words.Of(entry.Title)));
             if (IsOpen) Select(_selected);
+            ShowNextToast();
+        }
+
+        void OnMapOpened(StageMap map)
+        {
+            _queued.Enqueue((Resources.Load<Sprite>(StageMaps.IconName(map)), "새 맵이 열렸습니다",
+                () => Words.Of("{0}스테이지 · {1}", StageMaps.StageOf(map), StageMaps.NameOf(map))));
             ShowNextToast();
         }
 
@@ -170,9 +181,10 @@ namespace AniWay
         {
             if (_queued.Count == 0 || _toastRemaining > 0f || IsOpen || SceneFader.IsBusy || CutscenePlayer.IsPlaying ||
                 (_run != null && !_run.CanShowToast)) return;
-            var entry = _queued.Dequeue();
-            _toastIcon.sprite = entry.ColorIcon;
-            ScreenWords.Write(_toastName, entry.Title);
+            var notice = _queued.Dequeue();
+            _toastIcon.sprite = notice.Icon;
+            ScreenWords.Write(_toastTitle, notice.Title);
+            ScreenWords.Keep(_toastName, () => _toastName.text = notice.Text());
             _toastRemaining = 2.5f;
             _toast.SetActive(true);
             UiSounds.Achievement();

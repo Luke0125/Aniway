@@ -12,7 +12,7 @@ namespace AniWay
         private PlayerSatiety _satiety;
         private PlayerBossEffects _bossEffects;
         private PlayerStatCalculator _stats;
-        private StatusFxLoop _mud, _corruption, _attackDown, _hunger;
+        private StatusFxLoop _mud, _corruption, _attackDown, _hunger, _charm;
         private FrameFx _healFx, _blessingFx;
         private BlessingScreenFx _blessingScreen;
         private bool _healPending;
@@ -100,8 +100,9 @@ namespace AniWay
             SpriteRenderer body = _party != null ? _party.BodyRenderer : null;
             bool hungry = _party != null && _party.IsReady && _satiety != null && _satiety.isActiveAndEnabled
                 && _satiety.Current <= 0f;
-            if (!mud && !contamination && !hungry && !_mud.IsVisible && !_corruption.IsVisible &&
-                !_attackDown.IsVisible && !_hunger.IsVisible) return;
+            bool charmed = _bossEffects != null && _bossEffects.isActiveAndEnabled && _bossEffects.IsCharmed;
+            if (!mud && !contamination && !hungry && !charmed && !_mud.IsVisible && !_corruption.IsVisible &&
+                !_attackDown.IsVisible && !_hunger.IsVisible && !_charm.IsVisible) return;
 
             Vector2 foot = FeetOf(body);
             Bounds bounds = body != null && body.sprite != null ? BodyBounds.Of(body) :
@@ -121,6 +122,7 @@ namespace AniWay
             float top = body != null && body.sprite != null ? BodyBounds.HeadY(body) : bounds.max.y;
             Vector2 icon = new Vector2(bounds.max.x + 0.08f, top + 0.08f);
             _attackDown.Refresh(StatusFxKind.AttackDown, contamination, Player, icon, 1f, 1f, sortRelativeTo: body);
+            _charm.Refresh(StatusFxKind.Charm, charmed, Player, new Vector2(bounds.center.x, top + 0.06f), 1f, 1f, sortRelativeTo: body);
         }
 
         private void StopLoops()
@@ -129,6 +131,7 @@ namespace AniWay
             _corruption.Stop(Player);
             _attackDown.Stop(Player);
             _hunger.Stop(Player);
+            _charm.Stop(Player);
         }
     }
 }

@@ -24,6 +24,8 @@ namespace AniWay
         float _endsAt;
         float _holdUntil;     // …Hold를 끝낼 시각
         bool _holding;
+        bool _lingering;      // …Hold 그림이 나오는 중
+        float _endLength;     // 그 뒤에 붙는 …End의 길이
         bool _playing;
 
         /// <summary>지금 그림의 방향. 한쪽만 그린 그림이면 부탁한 방향과 다를 수 있다.</summary>
@@ -33,6 +35,15 @@ namespace AniWay
         {
             _animator = animator;
             _body = body;
+        }
+
+        /// <summary>네 방향 가운데 가장 가까운 쪽. 방향이 없으면 지금 보는 쪽.</summary>
+        internal static BossFacing FacingOf(Vector2 way, BossFacing current)
+        {
+            if (way.sqrMagnitude <= 0.0001f) return current;
+            return Mathf.Abs(way.x) > Mathf.Abs(way.y)
+                ? (way.x < 0f ? BossFacing.Left : BossFacing.Right)
+                : (way.y > 0f ? BossFacing.Back : BossFacing.Front);
         }
 
         /// <summary>준비 동작. seconds(예고 시간)에 맞춰 늘여 보여 주고, 공격이 나갈 때까지 마지막 자세로 버틴다.</summary>
@@ -50,8 +61,13 @@ namespace AniWay
             else Stop();   // 준비 동작만 있고 타격 그림이 없으면 준비 자세로 굳지 않게 한다
         }
 
-        /// <summary>타격 뒤 이어지는 그림(…Hold)이 있으면 이 시각에 딱 맞춰 마무리한다. 회복이 시작될 때 부른다.</summary>
-        internal void HoldUntil(float time) => _holdUntil = time;
+        /// <summary>타격 뒤 이어지는 그림(…Hold)이 있으면 이 시각에 딱 맞춰 마무리한다. 회복이 시작될 때 부른다.
+        /// 이미 버티는 중이면(극락조가 홀린 동물을 노려볼 때) 새 시각에 맞춰 다시 잡는다.</summary>
+        internal void HoldUntil(float time)
+        {
+            _holdUntil = time;
+            if (_lingering) _endsAt = time - _endLength;
+        }
 
         /// <summary>공격이 아닌 동작을 seconds 동안 보여 준다. 되풀이하는 그림이면 그대로 되풀이하고, 아니면 길이를 맞춘다.</summary>
         internal void Pose(string action, BossFacing facing, bool left, float seconds)
@@ -96,11 +112,14 @@ namespace AniWay
             {
                 string strike = _action;
                 AnimationClip end = Find(strike + EndSuffix, Facing, out _, out _);
-                float leaveAt = _holdUntil - (end != null ? end.length : 0f);
+                float endLength = end != null ? end.length : 0f;
+                float leaveAt = _holdUntil - endLength;
                 if (Time.time < leaveAt && Begin(strike, HoldSuffix, Facing, left, 0f, leaveAt))
                 {
                     _action = strike;      // 끝나면 …End를 찾을 수 있게 타격 이름을 그대로 둔다
                     _holding = true;
+                    _lingering = true;     // 버티는 동안 HoldUntil이 다시 오면 끝나는 때를 옮긴다
+                    _endLength = endLength;
                     return true;
                 }
                 if (end != null && Time.time < _holdUntil) return Begin(strike, EndSuffix, Facing, left, _holdUntil - Time.time, _holdUntil);
@@ -112,7 +131,7 @@ namespace AniWay
         /// <summary>동작을 끊는다. 다음 그림(걷기·대기나 새 동작)은 부른 쪽이 정한다.</summary>
         internal void Stop()
         {
-            _playing = _holding = false;
+            _playing = _holding = _lingering = false;
             _next = null;
             _holdUntil = 0f;
             _animator.speed = 1f;
@@ -126,7 +145,7 @@ namespace AniWay
             if (clip == null) return false;
 
             _next = null;
-            _holding = false;
+            _holding = _lingering = false;
             _playing = true;
             _action = action + suffix;
             _endsAt = endsAt > 0f ? endsAt : Time.time + clip.length;

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3cb4d6ae717f6d905501d2e033e2ce, type: 3}
+  m_Name: BirdStageHabit
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.BirdStageHabitData
+  StageRadius: 4
+  FirstDelay: 3
+  Cooldown: 15
+  AlarmMotion: Alarm
+  AlarmSeconds: 0.32
+  RushMotion: Dash
+  RushSpeed: 11
+  StopDistance: 1.35
+  RushLimit: 1.6
+  SweepMotion: Sweep
+  SweepSeconds: 2
+  DamageTaken: 1.3
+  MessArt:
+    Prefab: {fileID: 1976001789859739527, guid: 8773c783a5cc8309beb8aeac4b4b3eca, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  MessKinds: 3
+  DustArt:
+    Prefab: {fileID: 1868683856137766548, guid: 39b0cc28f0b8533b7f0ccc081dd7a7ac, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  CleanArt:
+    Prefab: {fileID: 1053648253897361775, guid: 39a05ff572aa174a1f88ff9396ba21a2, type: 3}
+    Scale: 1
+    ArtWidth: 0
+  SparkleGap: 1.6

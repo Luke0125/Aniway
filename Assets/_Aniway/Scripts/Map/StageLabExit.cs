@@ -18,6 +18,10 @@ namespace AniWay
 
         [SerializeField] private bool _linkPassage;
 
+        [Tooltip("통로가 긴 맵에서 통로의 다음 방 쪽 끝에 하나 더 세운 문. 첫 문과 함께 열리고 닫힌다. 없으면 비워 둔다")]
+        [SerializeField] private BoxCollider2D _farBlocker;
+        [SerializeField] private SpriteRenderer _farMarker;
+
         private StageLabExit _passageOwner;
         private readonly List<StageLabExit> _passageDoors = new List<StageLabExit>();
         private readonly List<SpriteRenderer> _passageMarkers = new List<SpriteRenderer>();
@@ -127,7 +131,7 @@ namespace AniWay
             {
                 if (IsOpen == open)
                 {
-                    SetMarker(_marker, open, open ? _openSprite : _closedSprite);
+                    ShowGates(open);
                     return;
                 }
                 ApplyOpenState(open);
@@ -168,7 +172,7 @@ namespace AniWay
             _passageOwner.FindPassage();
             var owner = _passageOwner;
             // Boss rewards still gate passage: show the open art without releasing blockers.
-            if (owner._marker != null) owner.SetMarker(owner._marker, true, owner._openSprite);
+            owner.ShowGates(true);
             foreach (var marker in owner._passageMarkers)
                 if (marker != null) owner.SetMarker(marker, true, owner._openSprite);
         }
@@ -178,11 +182,17 @@ namespace AniWay
             IsOpen = open;
             LooksOpen = open;
             if (_blocker != null) _blocker.enabled = !open;
-            if (_marker != null)
-            {
-                _marker.enabled = !open || !_hideOpenMarker;
-                SetMarker(_marker, open, open ? _openSprite : _closedSprite);
-            }
+            if (_farBlocker != null) _farBlocker.enabled = !open;
+            if (_marker != null) _marker.enabled = !open || !_hideOpenMarker;
+            ShowGates(open);
+        }
+
+        // 이 문의 그림(통로 양끝에 문이 있으면 둘 다)을 열린 모습이나 닫힌 모습으로 바꿉니다.
+        private void ShowGates(bool open)
+        {
+            Sprite sprite = open ? _openSprite : _closedSprite;
+            if (_marker != null) SetMarker(_marker, open, sprite);
+            if (_farMarker != null) SetMarker(_farMarker, open, sprite);
         }
 
         private void SetMarker(SpriteRenderer marker, bool open, Sprite sprite)

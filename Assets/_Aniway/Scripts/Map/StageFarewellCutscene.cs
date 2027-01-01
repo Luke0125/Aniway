@@ -150,7 +150,7 @@ namespace AniWay
             _door.sprite = _returning ? _data.DoorLight : null;
             _door.flipX = _outward.x < 0f;
             _door.transform.position = door + _outward * DoorInset;
-            _doorColor = _data.DoorColor(record.Stage);
+            _doorColor = _data.DoorColor(StageRoute.Of(record.Stage + 1));   // 작별은 다음 스테이지가 있을 때만 한다
             _trace = View("Trace", 13);
             _trace.transform.position = _start;
             _lights = Views("Light", 60);

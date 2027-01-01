@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace AniWay
@@ -27,8 +28,9 @@ namespace AniWay
         readonly BossPillarSet _pillars = new BossPillarSet();
         readonly BossHazards _hazards = new BossHazards();
         readonly EnemyStuckWatch _stuck = new EnemyStuckWatch();
+        readonly List<FrameFx> _warningArt = new List<FrameFx>();   // 예고와 함께 치우는 그림(극락조의 조명)
         Rigidbody2D _rb;
-        Collider2D _body;
+        Collider2D _body, _passedBody;   // _passedBody: 습성으로 지나치는 중인 플레이어의 몸
         EnemyHealth _health;
         EnemyStatus _status;
         BossMover _mover;
@@ -111,6 +113,10 @@ namespace AniWay
         internal float EnragedDamageReduction => IsEnraged && !IsPermanentlyStunned
             ? _settings.EnragedDamageReduction : 0f;
         public bool IsPermanentlyStunned => Current == State.Stunned;
+        /// <summary>습성 동작(극락조의 무대 쓸기)을 하는 중인가. 경직이나 전환으로 끊기면 바로 꺼진다 → 습성 쪽은 이 값을 보고 그림을 치운다.</summary>
+        internal bool IsInHabit { get; private set; }
+        /// <summary>직접 받는 피해에 곱하는 값. 습성이 빈틈을 만드는 동안만 1보다 크고, 하던 일이 끊기면 1로 돌아간다.</summary>
+        internal float DamageTakenMultiplier { get; set; } = 1f;
         public int PillarCount => _pillars.Count;
         public float PillarProgress(int index) => _pillars.ProgressOf(index);
         internal Vector2 PillarPosition(int index) => _pillars.PositionOf(index);
@@ -124,6 +130,8 @@ namespace AniWay
         /// <summary>한 패턴 안에서 이어지는 공격이 나간 순간(엇갈린 집게의 두 번째, 꼬리 찍기의 두 번째·세 번째…). 숫자는 몇 번째 타격인지(2부터).</summary>
         internal static event Action<BossBrain, BossPatternData, int> AnyFollowUpPerformed;
         internal static event Action<BossBrain, BossAreaPattern> AnyBurrowTravelStarted;
+        /// <summary>습성 동작이 시작된 순간(극락조가 무대를 쓸기 시작할 때). 소리가 듣는다.</summary>
+        internal static event Action<BossBrain> AnyHabitAct;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetAttackFxEvents()
@@ -132,6 +140,7 @@ namespace AniWay
             AnyAttackPerformed = null;
             AnyFollowUpPerformed = null;
             AnyBurrowTravelStarted = null;
+            AnyHabitAct = null;
         }
 
         // 패턴 사이 시간에 곱하는 값. 격앙과 난이도가 줄인다
@@ -289,14 +298,7 @@ namespace AniWay
             _motionPlayed = false;
         }
 
-        // 네 방향 가운데 가장 가까운 쪽. 방향이 없으면 지금 보는 쪽
-        BossFacing FacingOf(Vector2 facing)
-        {
-            if (facing.sqrMagnitude <= 0.0001f) return _motionDirection;
-            return Mathf.Abs(facing.x) > Mathf.Abs(facing.y)
-                ? (facing.x < 0f ? BossFacing.Left : BossFacing.Right)
-                : (facing.y > 0f ? BossFacing.Back : BossFacing.Front);
-        }
+        BossFacing FacingOf(Vector2 facing) => BossMotion.FacingOf(facing, _motionDirection);
 
         // 옆모습 하나만 그린 동작을 왼쪽으로 뒤집을지. 옆을 보고 있었으면 그쪽, 아니면 플레이어가 있는 쪽
         bool LooksLeft => _motionDirection == BossFacing.Left ||
@@ -436,7 +438,7 @@ namespace AniWay
             }
             else yield return AttackStep(pattern);
 
-            bool fullRecovery = pattern is ScorpionSequencePattern sequence && sequence.KeepsFullRecovery;
+            bool fullRecovery = pattern is BossSequencePattern sequence && sequence.KeepsFullRecovery;
             float recoverySeconds = fullRecovery ? recover : recover * Haste;
             if (fullRecovery) _fullRecoveryUntil = Time.time + recoverySeconds;
             Current = State.Recover;
@@ -459,24 +461,25 @@ namespace AniWay
             // 앞 타격에서 바로 이어지는 공격은 앞 타격의 그림이 끝까지 보이게 준비 동작을 넣지 않는다
             if (!comboTelegraph.HasValue) PlayWindup(pattern.Motion, telegraphSeconds);
             BossCast cast = pattern.ShowTelegraph(this);
-            FillTelegraphs(telegraphSeconds + pattern.HitDelay);   // 예고 안쪽이 실제로 맞는 순간에 한 번 꽉 차게(가스통은 그 뒤 떨어질 자리 원이 이어서 찬다)
+            pattern.FillTelegraphs(this, telegraphSeconds + pattern.HitDelay);   // 예고 안쪽이 실제로 맞는 순간에 한 번 꽉 차게(가스통은 그 뒤 떨어질 자리 원이 이어서 찬다)
             AnyTelegraphed?.Invoke(this, pattern, cast, telegraphSeconds);
             if (pattern is BossAreaPattern area && area.Burrow)
                 yield return BurrowTelegraph(area, cast, telegraphSeconds);
             else if (pattern is BossAreaPattern step && cast.StepDestination.HasValue)
                 yield return ForwardStep(cast.StepDestination.Value, telegraphSeconds, step.StepSeconds);
             else if (telegraphSeconds > 0f) yield return new WaitForSeconds(telegraphSeconds);
-            HideTelegraphs();
+            pattern.HideTelegraphs(this);
 
             Current = State.Attack;
             pattern.Perform(this, cast);
             if (!IsBurrowed) PlayStrike(pattern.Motion);   // 아직 땅속이면 솟는 순간에 패턴이 부른다(모래 가르기)
             _strikes = 1;
             AnyAttackPerformed?.Invoke(this, pattern, cast);
-            if (pattern is ScorpionSequencePattern sequence)
+            IEnumerator rest = pattern.FinishSequence(this, cast);
+            if (rest != null)
             {
-                yield return sequence.FinishSequence(this, cast);
-                if (!sequence.KeepsFullRecovery && _sequencePose != null) _sequencePose.Clear();
+                yield return rest;
+                if (_sequencePose != null && !(pattern is BossSequencePattern { KeepsFullRecovery: true })) _sequencePose.Clear();
             }
             else if (waitForActive) yield return new WaitForSeconds(pattern.Active);
         }
@@ -487,12 +490,41 @@ namespace AniWay
             _attackFacing = facing;
         }
 
-        internal void EndSequenceWarning()
+        internal void EndSequenceWarning(bool report = true)
         {
             HideTelegraphs();
             Current = State.Attack;
-            AnyFollowUpPerformed?.Invoke(this, CurrentPattern, ++_strikes);
+            if (report) ReportFollowUp();
         }
+
+        /// <summary>한 패턴 안에서 이어지는 타격이 나갔다고 알린다(소리가 듣는다).</summary>
+        internal void ReportFollowUp() => AnyFollowUpPerformed?.Invoke(this, CurrentPattern, ++_strikes);
+
+        /// <summary>한 패턴 안에서 다른 패턴의 공격이 나갔다고 알린다(분신이 던지는 깃털 부채의 소리).</summary>
+        internal void ReportAttack(BossPatternData pattern, BossCast cast) => AnyAttackPerformed?.Invoke(this, pattern, cast);
+
+        /// <summary>타격 뒤 이어지는 그림(…Hold)을 회복에 들어가기 전부터 seconds 동안 버티게 한다. 그림이 없으면 아무 일도 없다.</summary>
+        internal void HoldStrikePose(float seconds)
+        {
+            if (_motion != null) _motion.HoldUntil(Time.time + seconds);
+        }
+
+        /// <summary>지금 공격에 이어서 next를 예고부터 한다(홀린 동물에게 이어 쓰는 꼬리 채찍). FinishSequence 안에서 부른다.</summary>
+        internal IEnumerator FollowWith(BossPatternData next) => AttackStep(next);
+
+        /// <summary>이어지는 공격 안에서 facing 쪽을 보고 걷는 그림으로 몸을 옮긴다. 멈출 때는 StopSequenceWalk를 부른다.</summary>
+        internal void WalkSequenceBody(Vector2 position, Vector2 facing)
+        {
+            if (!_stepping && _motion != null) _motion.Stop();   // 앞 타격의 그림이 남아 있으면 걷는 그림으로 바로 바꾼다
+            _stepping = true;
+            _attackFacing = facing;
+            MoveSequenceBody(position);
+        }
+
+        internal void StopSequenceWalk() => _stepping = false;
+
+        /// <summary>공격 안에서 보는 쪽을 바꾼다. 다음에 시작하는 동작부터 그쪽으로 그린다.</summary>
+        internal void TurnTo(Vector2 facing) => _attackFacing = facing;
 
         internal void MoveSequenceBody(Vector2 position)
         {
@@ -603,6 +635,44 @@ namespace AniWay
                 if (_burrowEffect != null) _burrowEffect.ShowTravelRipple(progress);
                 yield return null;
             }
+        }
+
+        /// <summary>습성(극락조의 무대 쓸기): 하던 이동이나 공격을 끊고 routine을 한 뒤 평소의 흐름으로 돌아간다.
+        /// 등장·전환·경직·기절 중이거나 이미 습성 동작을 하고 있으면 아무 일도 하지 않고 false를 돌려준다.</summary>
+        internal bool TryStartHabit(IEnumerator routine)
+        {
+            bool free = Current == State.Move || Current == State.Telegraph || Current == State.Attack || Current == State.Recover;
+            if (!free || IsInHabit || IsBurrowed) return false;
+            InterruptAll();
+            StartCoroutine(HabitRoutine(routine));
+            return true;
+        }
+
+        IEnumerator HabitRoutine(IEnumerator routine)
+        {
+            IsInHabit = true;
+            Current = State.Recover;
+            yield return routine;
+            IsInHabit = false;
+            yield return MainLoop();
+        }
+
+        internal void ReportHabitAct() => AnyHabitAct?.Invoke(this);
+
+        /// <summary>습성으로 달리는 동안 플레이어의 몸을 지나친다(서로 밀지 않는다). 습성이 끊기면 저절로 되돌아간다.</summary>
+        internal void PassThroughTarget(bool pass)
+        {
+            if (_passedBody != null) Physics2D.IgnoreCollision(_body, _passedBody, false);
+            _passedBody = pass && Target != null ? Target.GetComponent<Collider2D>() : null;
+            if (_passedBody != null) Physics2D.IgnoreCollision(_body, _passedBody, true);
+        }
+
+        /// <summary>습성 동작의 그림을 facing 쪽으로 seconds 동안 보인다.</summary>
+        internal void PlayPose(string action, Vector2 facing, float seconds)
+        {
+            if (_motion == null) return;
+            _motionDirection = FacingOf(facing);
+            _motion.Pose(action, _motionDirection, LooksLeft, seconds);
         }
 
         /// <summary>경직(EnemyStatus가 게이지가 찼을 때 부른다). 하던 패턴을 끊는다. 돌고 있는 장치와 드론은 그대로다(데이터로 바꿀 수 있다).</summary>
@@ -763,12 +833,26 @@ namespace AniWay
             HideTelegraphs();
             CurrentPattern = null;
             _pendingStagger = 0f;
+            IsInHabit = false;
+            PassThroughTarget(false);
+            DamageTakenMultiplier = 1f;
+            // 홀리던 쪽이 멈추면 홀린 동물도 풀려난다
+            if (Target != null && Target.TryGetComponent(out PlayerBossEffects effects)) effects.ClearCharmFrom(gameObject);
         }
 
-        void HideTelegraphs()
+        internal void HideTelegraphs()
         {
             foreach (AttackTelegraph telegraph in _telegraphs)
                 if (telegraph != null) telegraph.Hide();
+            foreach (FrameFx art in _warningArt)
+                if (art != null) art.Stop();
+            _warningArt.Clear();
+        }
+
+        /// <summary>예고가 끝나거나 끊길 때 예고와 함께 치울 그림을 맡긴다.</summary>
+        internal void KeepWhileWarning(FrameFx art)
+        {
+            if (art != null) _warningArt.Add(art);
         }
 
         /// <summary>지금 패턴의 예고를 시작한 뒤 지난 시간(초). 던진 가스통의 떨어질 자리 원이 예고에서 찬 만큼 이어서 차게 넘긴다.</summary>

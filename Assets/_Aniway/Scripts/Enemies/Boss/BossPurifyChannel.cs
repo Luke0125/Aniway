@@ -106,7 +106,7 @@ namespace AniWay
 
         // 잡몹 정화의 조건과 같다
         bool CanChannel() =>
-            _health.IsAlive && (_movement.BossEffects == null || !_movement.BossEffects.BlocksMovement) && _input.isActiveAndEnabled && _movement.isActiveAndEnabled && !_party.SwappedThisFrame && !_input.AttackHeld &&
+            _health.IsAlive && (_movement.BossEffects == null || !(_movement.BossEffects.BlocksMovement || _movement.BossEffects.IsCharmed)) && _input.isActiveAndEnabled && _movement.isActiveAndEnabled && !_party.SwappedThisFrame && !_input.AttackHeld &&
             _input.MoveInput == Vector2.zero && !_movement.IsPerformingAction && (_skills == null || !_skills.IsBusy) &&
             (_purification == null || !_purification.IsChanneling);
 

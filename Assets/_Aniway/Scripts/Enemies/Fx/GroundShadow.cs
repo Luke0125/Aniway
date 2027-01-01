@@ -26,7 +26,8 @@ namespace AniWay
         // 보스는 옆모습과 앞뒤 모습의 너비가 다르다. foot은 몸 기준점에서 발끝까지의 높이, reach는 앞다리가 그보다 더 앞(아래)으로 나온 길이(픽셀)
         private static readonly (string name, int width, int sideWidth, int foot, int sideFoot, int reach)[] Bosses =
         {
-            ("Researcher", 50, 42, -21, -21, 0), ("Crocodile", 60, 88, -12, -12, 0), ("Scorpion", 76, 80, -5, -1, 8)
+            ("Researcher", 50, 42, -21, -21, 0), ("Crocodile", 60, 88, -12, -12, 0), ("Scorpion", 76, 80, -5, -1, 8),
+            ("BirdOfParadise", 46, 44, -20, -20, 0)
         };
         // 드론은 떠 있으므로 몸보다 낮은 바닥에 작게
         private const int DroneWidth = 22, DroneFoot = -26;

@@ -29,10 +29,7 @@ namespace AniWay
         private PlayerStatCalculator _stats;
         private Tilemap _swampFloor;
         private RoomZones _current;
-        private Sprite _swampSprite;
-        private Sprite _desertSprite;
-        private Sprite[] _swampFrames;
-        private Sprite[] _desertFrames;
+        private readonly Dictionary<StageMap, (Sprite Still, Sprite[] Flow)> _art = new();
         private ContactFilter2D _playerFilter;
         private ContactFilter2D _terrainFilter;
         private bool _wasInside;
@@ -51,7 +48,7 @@ namespace AniWay
             _terrainFilter.SetLayerMask(LayerMask.GetMask("Wall", "Water"));
         }
 
-        internal void Refresh(StageLabRoom room, int stage, float seconds, int kills, int purifications, bool runEnded)
+        internal void Refresh(StageLabRoom room, int stage, StageMap map, float seconds, int kills, int purifications, bool runEnded)
         {
             if (runEnded)
             {
@@ -76,7 +73,7 @@ namespace AniWay
                 if (target == 0) return;
                 _current = new RoomZones();
                 _rooms.Add(room, _current);
-                CollectCandidates(room, stage, _current.Candidates);
+                CollectCandidates(room, map, _current.Candidates);
             }
 
             List<ContaminationZone> zones = _current.Zones;
@@ -96,12 +93,7 @@ namespace AniWay
             }
 
             if (zones.Count >= target || Time.time < _current.RetryAt) return;
-            Sprite sprite = stage == 2
-                ? (_swampSprite ??= Resources.Load<Sprite>("ContaminationSwamp"))
-                : (_desertSprite ??= Resources.Load<Sprite>("ContaminationDesert"));
-            Sprite[] frames = stage == 2
-                ? (_swampFrames ??= LoadFrames("ContaminationSwampFlow"))
-                : (_desertFrames ??= LoadFrames("ContaminationDesertFlow"));
+            (Sprite sprite, Sprite[] frames) = ArtOf(map);
             foreach (Rect area in _current.Candidates)
             {
                 if (OverlapsPlayer(area) || zones.Exists(zone => zone.Area.Overlaps(area))) continue;
@@ -121,6 +113,15 @@ namespace AniWay
         }
 #endif
 
+        // 맵마다 바닥색에 맞춘 그림이 따로 있습니다(Resources의 Contamination + 맵 이름).
+        private (Sprite Still, Sprite[] Flow) ArtOf(StageMap map)
+        {
+            if (_art.TryGetValue(map, out var art)) return art;
+            art = (Resources.Load<Sprite>($"Contamination{map}"), LoadFrames($"Contamination{map}Flow"));
+            _art.Add(map, art);
+            return art;
+        }
+
         // 움직이는 그림이 없으면 빈 배열이라 멈춘 그림만 보입니다.
         private static Sprite[] LoadFrames(string path)
         {
@@ -129,16 +130,23 @@ namespace AniWay
             return frames;
         }
 
-        private void CollectCandidates(StageLabRoom room, int stage, List<Rect> candidates)
+        private void CollectCandidates(StageLabRoom room, StageMap map, List<Rect> candidates)
         {
-            Tilemap floor;
-            if (stage == 2)
-            {
-                if (_swampFloor == null)
-                    _swampFloor = FindFirstObjectByType<SwampAuthoredTilemap>()?.LandTiles;
-                floor = _swampFloor;
-            }
-            else floor = room.GetComponentInChildren<DesertRoomTiles>()?.FloorTiles;
+            if (map == StageMap.Swamp || map == StageMap.Desert) CollectTiledCandidates(room, FloorTilesOf(room, map), candidates);
+            else CollectOpenCandidates(room, candidates);
+            Shuffle(candidates, RunSeed.For(((Vector2)room.transform.position).GetHashCode()));
+        }
+
+        private Tilemap FloorTilesOf(StageLabRoom room, StageMap map)
+        {
+            if (map == StageMap.Desert) return room.GetComponentInChildren<DesertRoomTiles>()?.FloorTiles;
+            if (_swampFloor == null)
+                _swampFloor = FindFirstObjectByType<SwampAuthoredTilemap>()?.LandTiles;
+            return _swampFloor;
+        }
+
+        private void CollectTiledCandidates(StageLabRoom room, Tilemap floor, List<Rect> candidates)
+        {
             if (floor == null) return;
 
             Vector2 roomMin = room.transform.position;
@@ -155,14 +163,29 @@ namespace AniWay
                 Vector2 b = floor.CellToWorld(cell + new Vector3Int(ZoneSize, ZoneSize, 0));
                 if (a.x < roomMin.x - 0.001f || a.y < roomMin.y - 0.001f ||
                     b.x > roomMax.x + 0.001f || b.y > roomMax.y + 0.001f) continue;
-                var area = Rect.MinMaxRect(a.x, a.y, b.x, b.y);
-                if (Physics2D.OverlapBox(area.center, area.size - Vector2.one * 0.002f, 0f, _terrainFilter, _overlaps) > 0 ||
-                    room.OverlapsDoor(area) || OverlapsPillar(room.Boss, area)) continue;
-                candidates.Add(area);
+                AddIfFree(room, Rect.MinMaxRect(a.x, a.y, b.x, b.y), candidates);
             }
+        }
 
-            // 이번 판의 시드와 방의 자리로 난수를 따로 만들어, 전투의 난수에는 관여하지 않습니다.
-            System.Random random = RunSeed.For(roomMin.GetHashCode());
+        // 바닥이 그림 한 장이고 방 전체가 걸을 수 있는 땅인 맵: 1m 칸에 맞춰 모두 살핍니다.
+        private void CollectOpenCandidates(StageLabRoom room, List<Rect> candidates)
+        {
+            Rect floor = room.Floor;
+            for (float y = floor.yMin; y + ZoneSize <= floor.yMax + 0.001f; y++)
+            for (float x = floor.xMin; x + ZoneSize <= floor.xMax + 0.001f; x++)
+                AddIfFree(room, new Rect(x, y, ZoneSize, ZoneSize), candidates);
+        }
+
+        private void AddIfFree(StageLabRoom room, Rect area, List<Rect> candidates)
+        {
+            if (Physics2D.OverlapBox(area.center, area.size - Vector2.one * 0.002f, 0f, _terrainFilter, _overlaps) > 0 ||
+                room.OverlapsDoor(area) || OverlapsPillar(room.Boss, area)) return;
+            candidates.Add(area);
+        }
+
+        // 이번 판의 시드와 방의 자리로 난수를 따로 만들어, 전투의 난수에는 관여하지 않습니다.
+        private static void Shuffle(List<Rect> candidates, System.Random random)
+        {
             for (int i = candidates.Count - 1; i > 0; i--)
             {
                 int j = random.Next(i + 1);

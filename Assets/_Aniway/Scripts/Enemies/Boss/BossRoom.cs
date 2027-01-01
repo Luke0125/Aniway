@@ -44,6 +44,22 @@ namespace AniWay
         internal float PillarRadius => _bossPrefab.Settings.PillarRadius;
         public Vector2[] DroneSpots { get; private set; }
 
+        /// <summary>이 방의 바닥(월드 좌표). 방이 없는 시험 씬에서는 이 상자다.</summary>
+        internal Rect Floor
+        {
+            get
+            {
+                var room = GetComponentInParent<StageLabRoom>();
+                if (room == null)
+                {
+                    Bounds box = GetComponent<BoxCollider2D>().bounds;
+                    return new Rect(box.min, box.size);
+                }
+                Vector2 min = room.transform.position;
+                return new Rect(min, (room.Center - min) * 2f);
+            }
+        }
+
         void Awake()
         {
             GetComponent<BoxCollider2D>().isTrigger = true;   // 몸을 막지 않고, 들어온 것만 안다
