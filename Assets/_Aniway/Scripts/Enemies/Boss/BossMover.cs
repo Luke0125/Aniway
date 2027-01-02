@@ -29,14 +29,14 @@ namespace AniWay
             _rng = rng;
         }
 
-        public Vector2 Velocity(Vector2 position, Vector2 target, float speed, float? closeInRange = null)
+        public Vector2 Velocity(Vector2 position, Vector2 target, float speed, bool enraged = false, float? closeInRange = null)
         {
             Vector2 toTarget = target - position;
             float distance = toTarget.magnitude;
             if (distance < 0.0001f) return Vector2.zero;
             Vector2 toward = toTarget / distance;
             // 거리를 지키는 중이면 여유만큼 더 멀어져야 다시 다가간다(경계에서 다가가기·옆걸음을 오가며 떨지 않게)
-            float keepMax = closeInRange ?? (_settings.KeepMax + (_keeping ? _settings.KeepSlack : 0f));
+            float keepMax = closeInRange ?? (_settings.FarthestKept(enraged) + (_keeping ? _settings.KeepSlack : 0f));
             // 근접 보스는 장애물에 가려 있으면 거리를 지키지 않고 길을 따라 계속 다가간다
             bool hidden = _settings.ChaseUntilVisible && !Sees(position, target);
             if (distance > keepMax || hidden)
@@ -48,7 +48,7 @@ namespace AniWay
             }
             if (closeInRange.HasValue) return Vector2.zero;
             _keeping = true;
-            if (distance < _settings.KeepMin && IsFree(position, -toward)) return -toward * speed;
+            if (distance < _settings.NearestKept(enraged) && IsFree(position, -toward)) return -toward * speed;
             return Strafe(position, toward, target) * speed;
         }
 

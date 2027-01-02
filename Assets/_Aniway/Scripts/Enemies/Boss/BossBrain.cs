@@ -41,6 +41,7 @@ namespace AniWay
         bool _enraged;
         int _strikes;   // 지금 패턴에서 나간 타격 수(이어지는 공격 알림에 쓴다)
         BossBurrowEffect _burrowEffect;
+        BossFlight _flight;             // 나는 공격이 있는 보스만 생긴다
         Vector2 _burrowOrigin;
         BossMotion _motion;             // 공격·약해짐·기절 동작. Animator가 없으면 null
         BossFacing _motionDirection;
@@ -94,6 +95,7 @@ namespace AniWay
         public Vector2 TargetPosition => Target != null ? (Vector2)Target.position : Position;
         internal ScorpionAttackPose SequencePose => _sequencePose != null ? _sequencePose
             : (_sequencePose = gameObject.AddComponent<ScorpionAttackPose>());
+        internal BossFlight Flight => _flight != null ? _flight : (_flight = gameObject.AddComponent<BossFlight>());
 
         // 다른 담당이 읽는 값(읽기 전용)
         public bool IsBoss => true;
@@ -230,7 +232,7 @@ namespace AniWay
         {
             bool walking = Current == State.Move && Target != null;
             Vector2 v = walking
-                ? _mover.Velocity(Position, TargetPosition, _data.MoveSpeed * _status.MoveSpeedMultiplier, CloseInRange())
+                ? _mover.Velocity(Position, TargetPosition, _data.MoveSpeed * _status.MoveSpeedMultiplier, _enraged, CloseInRange())
                 : Vector2.zero;
             RigidbodyUtil.SetVelocity(_rb, v);
             WatchStuck(walking && v.sqrMagnitude > 0f);
@@ -453,20 +455,23 @@ namespace AniWay
 
         bool CanContinueCombo => _pendingStagger <= 0f && Target != null;
 
-        IEnumerator AttackStep(BossPatternData pattern, float? comboTelegraph = null, bool waitForActive = true)
+        // comboTelegraph = 준비 동작 없이 바로 이어지는 공격의 예고, warning = 준비 동작은 하되 예고만 바꿔 쓸 때
+        IEnumerator AttackStep(BossPatternData pattern, float? comboTelegraph = null, bool waitForActive = true, float? warning = null)
         {
             CurrentPattern = pattern;
             _chooser.MarkUsed(pattern);
             Current = State.Telegraph;
             _attackFacing = pattern is BossTailSweepPattern ? RenderedFacing : TargetPosition - Position;
             _telegraphStartedAt = Time.time;
-            float telegraphSeconds = comboTelegraph ?? pattern.TelegraphSeconds;
+            float telegraphSeconds = comboTelegraph ?? warning ?? pattern.TelegraphSeconds;
             // 앞 타격에서 바로 이어지는 공격은 앞 타격의 그림이 끝까지 보이게 준비 동작을 넣지 않는다
-            if (!comboTelegraph.HasValue) PlayWindup(pattern.Motion, telegraphSeconds);
+            if (!comboTelegraph.HasValue) PlayWindup(pattern.Motion, pattern.WindupSeconds(telegraphSeconds));
             BossCast cast = pattern.ShowTelegraph(this);
             pattern.FillTelegraphs(this, telegraphSeconds + pattern.HitDelay);   // 예고 안쪽이 실제로 맞는 순간에 한 번 꽉 차게(가스통은 그 뒤 떨어질 자리 원이 이어서 찬다)
             AnyTelegraphed?.Invoke(this, pattern, cast, telegraphSeconds);
-            if (pattern is BossAreaPattern area && area.Burrow)
+            IEnumerator during = pattern.DuringTelegraph(this, cast, telegraphSeconds);
+            if (during != null) yield return during;
+            else if (pattern is BossAreaPattern area && area.Burrow)
                 yield return BurrowTelegraph(area, cast, telegraphSeconds);
             else if (pattern is BossAreaPattern step && cast.StepDestination.HasValue)
                 yield return ForwardStep(cast.StepDestination.Value, telegraphSeconds, step.StepSeconds);
@@ -512,8 +517,10 @@ namespace AniWay
             if (_motion != null) _motion.HoldUntil(Time.time + seconds);
         }
 
-        /// <summary>지금 공격에 이어서 next를 예고부터 한다(홀린 동물에게 이어 쓰는 꼬리 채찍). FinishSequence 안에서 부른다.</summary>
-        internal IEnumerator FollowWith(BossPatternData next) => AttackStep(next);
+        /// <summary>지금 공격에 이어서 next를 예고부터 한다(극락조가 내려앉은 뒤의 꼬리 채찍). FinishSequence 안에서 부른다.
+        /// warning을 주면 next의 예고 대신 그만큼 알린다(0.4초보다 짧아지지 않는다).</summary>
+        internal IEnumerator FollowWith(BossPatternData next, float warning = 0f) =>
+            AttackStep(next, warning: warning > 0f ? Mathf.Max(EnemyAttackData.MinTelegraph, warning) : (float?)null);
 
         /// <summary>이어지는 공격 안에서 facing 쪽을 보고 걷는 그림으로 몸을 옮긴다. 멈출 때는 StopSequenceWalk를 부른다.</summary>
         internal void WalkSequenceBody(Vector2 position, Vector2 facing)
@@ -840,6 +847,7 @@ namespace AniWay
             if (IsBurrowed && Physics2D.OverlapCircle(Position, _data.BodyRadius, GroundObstacleLayers) != null)
                 SetBodyPosition(_burrowOrigin);
             SetBurrow(false);
+            if (_flight != null) _flight.Land();
             if (_burrowEffect != null) _burrowEffect.Cancel();   // 등장하며 솟는 도중에 끊겨도 몸이 보이게
             if (_motion != null) _motion.Stop();   // SetBurrow가 되돌린 재생 빠르기까지 원래대로
             HideTelegraphs();

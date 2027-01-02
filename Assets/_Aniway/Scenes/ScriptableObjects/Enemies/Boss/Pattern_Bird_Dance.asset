@@ -14,15 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BirdDancePattern
   PatternName: "\uAD6C\uC560\uC758 \uCDA4"
   Motion: Dance
-  Telegraph: 1.5
+  Telegraph: 1.4
   Active: 0.2
-  ReuseSeconds: 6
+  ReuseSeconds: 7
   Recover: 0.8
-  Weight: 3
+  Weight: 2
   PreferNear: 0
   PreferFar: 0
   HiddenRange: -1
   MaxRange: -1
+  WhilePurifying: 1
+  HitDamage: 12
+  CharmSeconds: 1.5
+  CharmSpeed: 2.4
+  StareSeconds: 0.5
+  FollowUp: {fileID: 11400000, guid: 87c9789dcbe9edf2018b1f6abe65b55c, type: 2}
+  FollowAlways: 0
+  FollowDelay: 1.1
   LightArt:
     Prefab: {fileID: 1852473465227221485, guid: df002e21b749e70082f6695a51efef42, type: 3}
     Scale: 1
@@ -36,9 +44,3 @@ MonoBehaviour:
   Radius: 1.4
   RingDistance: 3.3
   Gap: 0.3
-  HitDamage: 12
-  CharmSeconds: 1.5
-  CharmSpeed: 2.4
-  StareSeconds: 0.5
-  FollowUp: {fileID: 11400000, guid: 87c9789dcbe9edf2018b1f6abe65b55c, type: 2}
-  FollowDelay: 1.1

@@ -14,16 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BearQuakePattern
   PatternName: "\uCDA9\uACA9\uD30C"
   Motion: Stomp
-  Telegraph: 0.9
+  Telegraph: 0.8
   Active: 0.15
   ReuseSeconds: 5
-  Recover: 1.9
+  Recover: 1.4
   Weight: 2
   PreferNear: 0
   PreferFar: 0
   HiddenRange: -1
   MaxRange: 7.5
-  HitDamage: 16
+  WhilePurifying: 0.5
+  HitDamage: 18
   Radius: 7
   Sectors: 3
   HalfAngle: 27
@@ -31,7 +32,7 @@ MonoBehaviour:
   Band: 0.8
   Stomps: 2
   EnragedStomps: 3
-  NextWarning: 0.65
+  NextWarning: 0.6
   SlamArt:
     Prefab: {fileID: 1087624949211861692, guid: c8785a8b1c9a9341484ba977bda69867, type: 3}
     Scale: 1

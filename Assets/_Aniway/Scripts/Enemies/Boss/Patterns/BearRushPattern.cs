@@ -4,7 +4,8 @@ using UnityEngine;
 namespace AniWay
 {
     /// <summary>빙판 돌진: 한 줄을 예고한 뒤 그대로 달려가며 길 위의 동물을 옆으로 튕겨 낸다. 달린 자리에는 얼음길이 남는다.
-    /// 빙판 위에서 시작하면 더 멀리 달린다. 벽에 부딪히면 잠깐 비틀거리고, 격앙한 뒤 부딪히지 않고 멈추면 이어서 충격파를 쓴다.
+    /// 빙판 위에서 시작하면 더 멀리 달린다. 벽에 부딪히면 잠깐 비틀거린다.
+    /// 격앙하면 부딪히지 않고 멈췄을 때 동물을 다시 겨눠 한 번 더 달린다. 두 번째에도 예고가 따로 있다.
     /// 습성 '예민한 코'(BearNoseHabit)도 이 값으로 달린다. 실제로 달리는 일은 BearRun이 한다.</summary>
     [CreateAssetMenu(menuName = "AniWay/적/북극곰 패턴/빙판 돌진", fileName = "Pattern_BearRush")]
     public sealed class BearRushPattern : BossSequencePattern
@@ -39,8 +40,11 @@ namespace AniWay
         [Min(0f)] public float CrashShakeSeconds = 0.35f;
         [Min(0f)] public float CrashShakeAmplitude = 0.2f;
 
-        [Header("격앙 — 부딪히지 않고 멈추면 이어서 쓰는 공격")]
-        public BossPatternData FollowUp;
+        [Header("격앙 — 부딪히지 않고 멈추면 다시 달린다")]
+        [Tooltip("모두 몇 번 달리나. 벽에 부딪히면 거기서 끝난다")]
+        [Min(1)] public int EnragedRuns = 2;
+        [Tooltip("다시 달리기 전의 예고(초). 멈춘 자세를 Active만큼 보인 뒤에 시작한다")]
+        [Min(EnemyAttackData.MinTelegraph)] public float NextWarning = 0.75f;
 
         [Header("그림")]
         [Tooltip("옆으로 달릴 때 몸 가운데에서 머리끝까지(m). 이 앞까지 맞고, 벽에서는 머리가 닿는 자리에 멈춘다")]
@@ -82,14 +86,30 @@ namespace AniWay
 
         internal override IEnumerator FinishSequence(BossBrain boss, BossCast cast)
         {
-            yield return BearRun.Go(boss, this, cast, Speed);
-            if (BearRun.Crashes(boss, this, cast))
+            for (int run = 1; ; run++)
             {
-                yield return BearRun.Crash(boss, this, cast);
-                boss.Stun(DazeSeconds, EnemyBrain.StunReason.WallHit);   // 하던 공격은 여기서 끝난다
+                yield return BearRun.Go(boss, this, cast, Speed);
+                if (BearRun.Crashes(boss, this, cast))
+                {
+                    yield return BearRun.Crash(boss, this, cast);
+                    boss.Stun(DazeSeconds, EnemyBrain.StunReason.WallHit);   // 하던 공격은 여기서 끝난다
+                    yield break;
+                }
+                yield return new WaitForSeconds(Active);
+                if (!boss.IsEnraged || run >= EnragedRuns || !CanUse(boss)) yield break;
+                cast = Plan(boss);
+                yield return WarnAgain(boss, cast);
             }
-            else if (boss.IsEnraged && FollowUp != null) yield return boss.FollowWith(FollowUp);
-            else yield return new WaitForSeconds(Active);
+        }
+
+        IEnumerator WarnAgain(BossBrain boss, BossCast cast)
+        {
+            boss.BeginSequenceWarning(cast.Dir);
+            BearRun.Warn(boss, this, cast);
+            boss.FillTelegraphs(NextWarning);
+            boss.PlayWindup(Motion, NextWarning);
+            yield return new WaitForSeconds(NextWarning);
+            boss.EndSequenceWarning();
         }
     }
 }

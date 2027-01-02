@@ -23,12 +23,13 @@ MonoBehaviour:
   PreferFar: 1
   HiddenRange: -1
   MaxRange: 11
+  WhilePurifying: 1
   ShotPrefab: {fileID: 515427525016267792, guid: 9782704e52ed2e99275ec74023e36715, type: 3}
   Count: 7
   SideAngle: 20
   ShotSpeed: 10
   ShotRange: 11
-  Damage: 14
+  Damage: 16
   HitsOnce: 1
   MuzzleOffset: 0.7
   LineLength: 8
@@ -41,6 +42,6 @@ MonoBehaviour:
     Prefab: {fileID: 1628776751758314161, guid: 76f71a9ba6070d1974e39cb9b8318aa7, type: 3}
     Scale: 1
     ArtWidth: 0
-  SecondCount: 5
-  SecondSideAngle: 13.3
+  SecondCount: 3
+  EnragedSecondCount: 5
   SecondWarning: 0.6

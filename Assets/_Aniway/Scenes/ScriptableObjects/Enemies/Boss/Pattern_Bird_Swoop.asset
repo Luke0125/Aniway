@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef47011eb5d5a549900ef1137c0aaaaf, type: 3}
+  m_Name: Pattern_Bird_Swoop
+  m_EditorClassIdentifier: Assembly-CSharp::AniWay.BirdSwoopPattern
+  PatternName: "\uAE5C\uC9DD \uAD6C\uC560"
+  Motion: Swoop
+  Telegraph: 0.86
+  Active: 0.2
+  ReuseSeconds: 3.5
+  Recover: 0.8
+  Weight: 5
+  PreferNear: 0
+  PreferFar: 0
+  HiddenRange: -1
+  MaxRange: 9
+  WhilePurifying: 3
+  HitDamage: 10
+  CharmSeconds: 1
+  CharmSpeed: 2.4
+  StareSeconds: 0.3
+  FollowUp: {fileID: 11400000, guid: 87c9789dcbe9edf2018b1f6abe65b55c, type: 2}
+  FollowAlways: 1
+  FollowDelay: 0.6
+  Radius: 1.25
+  FlightSeconds: 0.48
+  LandingDistance: 1.05
+  FlightHeight: 1.1
+  FlightMotion: SwoopFly
+  BurstArt:
+    Prefab: {fileID: 1570555751787896815, guid: b81d1bd317eda83584261973dd0145b7, type: 3}
+    Scale: 1
+    ArtWidth: 2.5
+  MissFollowUp: {fileID: 11400000, guid: 87c9789dcbe9edf2018b1f6abe65b55c, type: 2}
+  MissDelay: 0.15
+  MissWarning: 0.5

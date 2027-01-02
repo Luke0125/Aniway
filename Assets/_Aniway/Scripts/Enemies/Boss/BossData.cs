@@ -55,6 +55,9 @@ namespace AniWay
         public float EnragedSpeed = 1.3f;
         [Tooltip("격앙 시 패턴별 재사용 대기시간에 곱합니다. 예고와 공격 시간은 그대로입니다.")]
         [Range(0.1f, 1f)] public float EnragedReuseMultiplier = 1f;
+        [Tooltip("격앙한 뒤에 지키는 거리(m). KeepMin·KeepMax 대신 쓴다. 음수면 격앙 전과 같다")]
+        public float EnragedKeepMin = -1f;
+        public float EnragedKeepMax = -1f;
         [Tooltip("35% 전환 때 이 보스가 남긴 탄과 장판을 제거합니다.")]
         public bool TransitionClearsHazards;
         [Tooltip("격앙 중 받는 직접 피해와 상태 피해의 감소율")]
@@ -88,5 +91,8 @@ namespace AniWay
         public WaveRules SpotRules;
         [Tooltip("보스 연출(몸 색·번쩍임·흔들림·기절 표시·안내 글자)의 값")]
         public BossFxData Fx;
+
+        internal float NearestKept(bool enraged) => enraged && EnragedKeepMin >= 0f ? EnragedKeepMin : KeepMin;
+        internal float FarthestKept(bool enraged) => enraged && EnragedKeepMax >= 0f ? EnragedKeepMax : KeepMax;
     }
 }

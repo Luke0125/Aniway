@@ -29,11 +29,15 @@ namespace AniWay
         public float HiddenRange = -1f;
         [Tooltip("플레이어가 이 거리(m) 안에 있을 때만 고른다. 음수면 제한 없음")]
         public float MaxRange = -1f;
+        [Tooltip("동물이 기둥을 정화하는 동안 비중에 곱하는 값. 1보다 크면 정화를 막으러 자주 고른다")]
+        [Min(0f)] public float WhilePurifying = 1f;
 
         internal virtual float MinimumTelegraph => EnemyAttackData.MinTelegraph;
         internal float TelegraphSeconds => Mathf.Max(MinimumTelegraph, Telegraph);
         /// <summary>공격이 나간 뒤 실제로 맞기까지의 시간(초). 예고 안쪽이 예고 시간 + 이 시간 동안 차올라 맞는 순간에 한 번 꽉 찬다(가스통은 날아가는 시간)</summary>
         internal virtual float HitDelay => 0f;
+        /// <summary>준비 동작에 쓰는 시간(초). 보통은 예고 내내다. 예고 안에서 몸이 먼저 떠나는 공격(극락조의 깜짝 구애)은 그때까지만 쓴다.</summary>
+        internal virtual float WindupSeconds(float telegraphSeconds) => telegraphSeconds;
 
         void OnValidate() => Telegraph = TelegraphSeconds;
 
@@ -42,6 +46,9 @@ namespace AniWay
 
         /// <summary>조준을 고정하고 예고를 그린다. 조준은 공격까지 그대로 쓴다.</summary>
         public abstract BossCast ShowTelegraph(BossBrain boss);
+
+        /// <summary>예고하는 seconds 동안 몸이 할 일. 딱 그만큼 걸려야 한다. 없으면 null이고, 두뇌가 그 자리에서 기다린다.</summary>
+        internal virtual IEnumerator DuringTelegraph(BossBrain boss, BossCast cast, float seconds) => null;
 
         /// <summary>실제 공격. 예고가 끝난 순간 한 번 부른다.</summary>
         public abstract void Perform(BossBrain boss, BossCast cast);

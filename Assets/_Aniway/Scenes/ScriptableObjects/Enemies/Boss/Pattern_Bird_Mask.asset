@@ -23,6 +23,7 @@ MonoBehaviour:
   PreferFar: 0
   HiddenRange: -1
   MaxRange: -1
+  WhilePurifying: 1
   BelowHp: 0.65
   SmokeArt:
     Prefab: {fileID: 1731435050235520437, guid: e5c21b9cad548f45552b0816bfc2a534, type: 3}

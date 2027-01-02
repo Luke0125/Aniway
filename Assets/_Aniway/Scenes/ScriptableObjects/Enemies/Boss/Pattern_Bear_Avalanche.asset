@@ -23,11 +23,12 @@ MonoBehaviour:
   PreferFar: 0
   HiddenRange: -1
   MaxRange: -1
+  WhilePurifying: 1
   Lump: {fileID: 11400000, guid: b1be1a3882770f7b5456388ea91f6dcc, type: 2}
   Seconds: 6
   Gap: 0.4
   FallHeight: 12
-  AimEvery: 4
+  AimEvery: 5
   AroundDistance: {x: 1.8, y: 4}
   LumpArt:
     Prefab: {fileID: 1209607214771493363, guid: ca09f44520392343d92532279e1e37f8, type: 3}

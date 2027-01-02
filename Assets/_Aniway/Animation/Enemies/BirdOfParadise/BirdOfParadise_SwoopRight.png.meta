@@ -1,0 +1,508 @@
+fileFormatVersion: 2
+guid: c46f7c4e1f7bbb9dec0913106636f183
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 551209e90cd9d71588138a9df38bf659
+      internalID: 809889711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_01
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55a8b932a25ca8e922b32a14a04a26e6
+      internalID: 139712863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_02
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f08aabd3581174538ff3e51b98fe366
+      internalID: 432483165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_03
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d0b0919a3f487ae86620f4a2f9b6ce4
+      internalID: 20393768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_04
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ed8b59d9523f23197c31fbbd30755de
+      internalID: 1251908564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_05
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e5755b8fe8af7380ad940a1c138a73a
+      internalID: 89566755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_06
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14dc87f754acded1fbe35ec7baf4383f
+      internalID: 1992186793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_07
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f4ca3e6df7cde3ff421051216f744b5
+      internalID: 1294886793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_08
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d764e02fd08307483561b11ca7876c65
+      internalID: 1621474253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_09
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe50cc73e6e11210785ed52417cd6ef0
+      internalID: 1349631953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_10
+      rect:
+        serializedVersion: 2
+        x: 1750
+        y: 110
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f75ed1587c04fb6508d751e43a563115
+      internalID: 158461092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9669d30a8ac9c721ce79b867d2ba9335
+      internalID: 2119096239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_12
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 0
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c65a036b9b41e293dd944b3d4f0a42a
+      internalID: 767417279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_13
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 0
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f200b0ce2d7a427da19ff99642b52d8
+      internalID: 1743855860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_14
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 0
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c53098246c22aaed997bde702b252519
+      internalID: 1913225196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_15
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 0
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4287772526a2b62c9252c801759ed188
+      internalID: 731980326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BirdOfParadise_SwoopRight_16
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 0
+        width: 175
+        height: 110
+      alignment: 9
+      pivot: {x: 0.49714286, y: 0.29090909}
+      border: {x: 39, y: 6, z: 40, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3f44da31228a8781aebc2c1dd889578
+      internalID: 1698979425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b799239dd68364fe82014768c927ee54
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BirdOfParadise_SwoopRight_00: 809889711
+      BirdOfParadise_SwoopRight_01: 139712863
+      BirdOfParadise_SwoopRight_02: 432483165
+      BirdOfParadise_SwoopRight_03: 20393768
+      BirdOfParadise_SwoopRight_04: 1251908564
+      BirdOfParadise_SwoopRight_05: 89566755
+      BirdOfParadise_SwoopRight_06: 1992186793
+      BirdOfParadise_SwoopRight_07: 1294886793
+      BirdOfParadise_SwoopRight_08: 1621474253
+      BirdOfParadise_SwoopRight_09: 1349631953
+      BirdOfParadise_SwoopRight_10: 158461092
+      BirdOfParadise_SwoopRight_11: 2119096239
+      BirdOfParadise_SwoopRight_12: 767417279
+      BirdOfParadise_SwoopRight_13: 1743855860
+      BirdOfParadise_SwoopRight_14: 1913225196
+      BirdOfParadise_SwoopRight_15: 731980326
+      BirdOfParadise_SwoopRight_16: 1698979425
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

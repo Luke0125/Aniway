@@ -14,19 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BearRoarPattern
   PatternName: "\uD3EC\uD6A8"
   Motion: Bellow
-  Telegraph: 1
+  Telegraph: 0.85
   Active: 0.5
-  ReuseSeconds: 7
-  Recover: 1.2
+  ReuseSeconds: 8
+  Recover: 0.8
   Weight: 2
   PreferNear: 1
   PreferFar: 0
   HiddenRange: -1
   MaxRange: 5.5
+  WhilePurifying: 1
   HitDamage: 12
   Radius: 5
   PushDistance: 3.4
   PushSeconds: 0.4
+  FollowUp: {fileID: 11400000, guid: deab43c4afdafcdf4ce6b2c991ba37ad, type: 2}
+  FollowDelay: 0.45
+  FollowWarning: 0.7
   BreathArt:
     Prefab: {fileID: 1531315585704573926, guid: cef2d5016605684a8c72c247e11df89d, type: 3}
     Scale: 1

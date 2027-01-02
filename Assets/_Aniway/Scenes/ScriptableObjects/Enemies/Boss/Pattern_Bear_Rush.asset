@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BearRushPattern
   PatternName: "\uBE59\uD310 \uB3CC\uC9C4"
   Motion: Rush
-  Telegraph: 1
+  Telegraph: 0.85
   Active: 0.25
   ReuseSeconds: 4
-  Recover: 1.2
+  Recover: 0.8
   Weight: 3
   PreferNear: 0
   PreferFar: 1
   HiddenRange: -1
   MaxRange: -1
+  WhilePurifying: 2
   RunMotion: Run
   Speed: 11
   MinimumLength: 4.5
@@ -30,17 +31,18 @@ MonoBehaviour:
   PastTarget: 3
   IceLengthMultiplier: 1.5
   SkidLength: 1.6
-  HitDamage: 22
+  HitDamage: 24
   LaneWidth: 2
   PushDistance: 3
   PushSeconds: 0.35
   CrashMotion: Crash
   CrashSeconds: 0.42
   CrashRunUp: 2
-  DazeSeconds: 1.2
+  DazeSeconds: 1.6
   CrashShakeSeconds: 0.35
   CrashShakeAmplitude: 0.2
-  FollowUp: {fileID: 11400000, guid: c8fece774d20a8afa5d10ffc62724275, type: 2}
+  EnragedRuns: 2
+  NextWarning: 0.8
   HeadReach: 1.35
   FeetDepth: 0.42
   Ice: {fileID: 11400000, guid: 8b1beac72f8f11e002c50134f6e3c95d, type: 2}

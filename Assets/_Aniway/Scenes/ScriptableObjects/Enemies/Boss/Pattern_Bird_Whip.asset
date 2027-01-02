@@ -23,11 +23,12 @@ MonoBehaviour:
   PreferFar: 0
   HiddenRange: -1
   MaxRange: 3.8
+  WhilePurifying: 1
   StrokeArt:
     Prefab: {fileID: 1254270065991682764, guid: f3eac226f86cf8df8bb8d9c97f2fb6e0, type: 3}
     Scale: 1
     ArtWidth: 3.4
-  HitDamage: 18
+  HitDamage: 20
   Radius: 3.4
   HalfAngle: 32
   Angles:

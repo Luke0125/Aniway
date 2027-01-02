@@ -13,13 +13,15 @@ MonoBehaviour:
   m_Name: Boss_PolarBear
   m_EditorClassIdentifier: Assembly-CSharp::AniWay.BossData
   IntroSeconds: 1.6
-  KeepMin: 1.6
-  KeepMax: 4.5
+  KeepMin: 1.4
+  KeepMax: 3
+  EnragedKeepMin: 1.6
+  EnragedKeepMax: 3.5
   StrafeFlipMin: 1.4
   StrafeFlipMax: 2.4
   StrafeLookAhead: 0.8
-  MoveMin: 0.45
-  MoveMax: 0.8
+  MoveMin: 0.35
+  MoveMax: 0.6
   KeepSlack: 0.5
   ChaseUntilVisible: 0
   ScorpionCloseInDelay: 0
@@ -36,7 +38,7 @@ MonoBehaviour:
   PreferMultiplier: 2
   Seed: 61
   TransitionSeconds: 1
-  EnragedSpeed: 1.1
+  EnragedSpeed: 1.15
   EnragedReuseMultiplier: 1
   TransitionClearsHazards: 1
   EnragedDamageReduction: 0.5
