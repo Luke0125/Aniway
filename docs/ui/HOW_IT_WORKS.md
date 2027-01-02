@@ -410,9 +410,11 @@ StageHud (캔버스 순서 0 — 작별 20·버프 500·일시정지 600 아래)
 
 ## 11. 현장 도감 (2026-12-30)
 
-- **열기:** 게임 중에는 U 키, 타이틀 오른쪽 위와 일시정지 창에서는 물음표 단추. 창과 탭은 `FieldGuideWindow`, 쪽마다의 내용은 `FieldGuidePages` · `FieldGuideRunPage` · `FieldGuideRulesPage`, 글은 `FieldGuideEntries`에 있다. 모두 코드로 만들고 1920×1080 기준 자리를 쓴다.
+- **열기:** 게임 중에는 U 키, 타이틀 오른쪽 위와 일시정지 창에서는 물음표 단추. 창과 탭은 `FieldGuideWindow`, 쪽마다의 내용은 `FieldGuidePages` · `FieldGuideRunPage` · `FieldGuideRulesPage` · `FieldGuideBossPage`, 글은 `FieldGuideEntries`와 `FieldGuideBosses`에 있다. 모두 코드로 만들고 1920×1080 기준 자리를 쓴다.
 - **그림:** `UI/Resources/FieldGuide`. 여러 장을 세로로 이어 붙인 그림은 `_art.Illustration(이름, 순서, 개수)`가 같은 높이로 잘라 쓴다(순서는 `Catalog`의 동물 순서). 48px = 1m인 게임 그림을 3배(동물·적·엘리트)나 2배(보스·환경·전투)로 키워 놓았으므로 화면에서 더 늘이거나 줄이지 않는다. 맵이나 동물 그림이 바뀌면 이 그림도 다시 만든다.
-- **맵이 열리기 전(2027-01-01):** 보스 쪽은 다섯 칸이고, 아직 열리지 않은 맵의 보스는 검은 모습과 여는 방법만 보인다(`FieldGuideBossPage`, 그림은 `BossesLocked`). 환경 쪽은 모르는 맵의 지형을 아예 보이지 않고 남은 칸을 넓게 나눈다. 열렸는지는 `MapUnlocks`에 묻는다. 맵을 더하면 `FieldGuideEntries.Bosses`와 `Terrains`에 한 칸씩, `Bosses`·`BossesLocked`·`Terrain`·`TerrainThumbs` 그림에 한 줄씩 더한다.
+- **보스 쪽(2027-01-02):** 왼쪽에서 '공통 규칙'이나 보스를 고른다. 공통 규칙에는 보스전의 차례 네 장면과 오염 기둥, 처치와 정화, 경직 게이지가 있다. 보스마다 공격과 습성을 하나씩 실제 장면과 함께 적고, 아래에 격앙했을 때와 대응 팁을 적는다. 장면은 `BossAttacks<맵>` 그림에 `FieldGuideBosses`의 차례대로 세로로 이어 붙인 것이다. 공격을 더하거나 빼면 글과 그림의 칸 수를 함께 맞춘다. 피해나 시간처럼 바뀔 수 있는 수치는 적지 않는다.
+- **맵이 열리기 전(2027-01-01):** 아직 열리지 않은 맵의 보스는 이름이 '???'이고 검은 모습과 여는 방법만 보인다(`BossesLocked`). 환경 쪽은 모르는 맵의 지형과 오염 구역을 아예 보이지 않고 남은 칸을 넓게 나눈다. 열렸는지는 `MapUnlocks`에 묻는다.
+- **맵을 더하면:** 글은 `FieldGuideBosses.All`과 `FieldGuideEntries.Terrains`에 한 칸씩 더한다. 그림은 `BossAttacks<맵>`을 새로 만들고, `BossFaces`·`BossesLocked`·`Contamination`(맵 번호 순서)과 `Terrain`·`TerrainThumbs`(`Terrains`의 순서)에 한 줄씩 더한다. `Terrain`에는 오염 구역과 엘리트의 칸이 없다.
 - **키 이름:** 설명 글에 키를 적을 때는 `_art.KeyName("Player/EatFood")`처럼 조작 설정에서 읽는다. 타이틀에서 연 도감에는 플레이어가 없어서 `Catalog`의 Controls 칸을 쓴다.
 - **탭을 더할 때:** `FieldGuideEntries.Tabs`, `FieldGuideWindow.Page`, `TabIcons.png`(34×34를 세로로)의 순서와 개수를 같이 맞춘다.
 

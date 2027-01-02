@@ -490,3 +490,61 @@
 - 생성형 AI: Anthropic Claude Code. 효과음 21개(`Audio/Sfx/bear_*.ogg`)는 위 '새 효과음'의 CC0 묶음 열세 개에서 고른 녹음 51개를 직접 쓴 Python 코드(NumPy·SciPy)로 자르고 겹쳐 만들었다. 쓴 묶음은 75 CC0 breaking / falling / hit SFX, 100 CC0 SFX, 100 CC0 SFX #2, 100 CC0 metal and wood SFX, 50 RPG sound effects, RPG Sound Pack, 80 CC0 RPG SFX, 80 CC0 creature SFX, 80 CC0 creture SFX #2, Swishes Sound Pack, 25 CC0 mud SFX, 25 CC0 bang / firework SFX, 30 CC0 SFX loops다. 북극곰의 울음에는 합성한 층을 더했다.
 - 설산의 곡 두 파일(`bgm_snow.ogg`·`bgm_snow_fight.ogg`)은 다른 곡과 같은 방법으로 모든 소리를 합성했다. 녹음된 소리, 악기 소리 묶음, 음악을 만드는 AI는 쓰지 않았다.
 - 새 소리와 곡은 아직 아무도 들어 보고 고르지 않았다. Unity 실기 확인도 아직 하지 않았다.
+
+## 극락조의 깜짝 구애 그림 (2027-01-02)
+
+- 생성형 AI: Anthropic Claude Code. 극락조의 새 동작 시트 4장(68프레임)과 이펙트 1장(`SwoopBurst`)을 2027-01-01의 극락조와 같은 뼈대와 Python 코드(NumPy·Pillow)로 그렸다. 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- Unity 실기 확인은 아직 하지 않았다.
+
+## 도감의 보스와 환경 그림 (2027-01-02)
+
+- 생성형 AI: Anthropic Claude Code. 도감의 보스 공격 장면 26칸(`BossAttacks*`), 보스전의 차례(`BossFlow`), 보스 얼굴(`BossFaces`), 열리지 않은 보스의 검은 모습(`BossesLocked`), 환경 그림(`Terrain`·`TerrainThumbs`·`Contamination`)을 이 저장소의 게임 그림과 게임 코드로 만든 장면에서 잘라 붙였다(Python, NumPy·Pillow). 외부 그림 파일이나 그림 생성 모델은 쓰지 않았다.
+- 예전 보스 그림(`Bosses.png`)은 더 쓰지 않아 지웠다.
+- Unity 실기 확인은 아직 하지 않았다.
+
+## 보스의 예고 소리와 다시 만든 효과음 (2027-01-02)
+
+- 생성형 AI: Anthropic Claude Code. 효과음 37개를 더하고 45개를 다시 만들었다(`Audio/Sfx`). 직접 쓴 Python 코드(NumPy·SciPy)로 아래 녹음과 위 '새 효과음'의 CC0 묶음을 자르고 겹치고, 모자란 층은 합성했다. 음성·음악을 만드는 AI는 쓰지 않았다.
+    - 더한 것: 보스의 공격마다 다른 예고 소리 19가지(`researcher_*` 4, `croc_gulp`·`croc_growl`·`croc_gape`, `scorp_snap`·`scorp_rattle`·`scorp_sift`·`scorp_raise`, `bird_rustle`·`bird_wire`·`bird_flutter`·`bird_veil`, `bear_snort`·`bear_growl`·`bear_rise`·`bear_inhale`)와 깜짝 구애로 내려앉는 소리(`bird_swoop`).
+    - 실제 녹음으로 다시 만든 것: 북극곰의 포효·울음·숨·돌진·냄새 맡기, 극락조의 울음, 악어의 물기·데스롤.
+    - 작은 스피커에서도 들리게 중간 높이의 겹을 더한 것: 낮은 HP, 웨이브 시작, 보스 등장과 쓰러짐, 적 등장 등 16가지. 구애의 춤의 예고는 짧아진 예고에 맞춰 다시 쳤다.
+- 방법(실제 녹음과 합성을 세 겹으로 쌓기, 규칙마다 다른 소리, 들어 보기 전에 재기)은 개발자의 다른 게임에서 쓴 것을 가져왔다.
+- 녹음은 FSD50K에 든 것 가운데, 올린 사람이 저작권을 포기한(CC0 1.0) 것만 골랐다. 번호는 Freesound의 소리 번호다. 출처 표시 의무는 없지만 적어 둔다.
+
+| 번호 | 제목 | 올린 사람 |
+|---|---|---|
+| 53759 | rujido 3.wav | pepingrillin |
+| 66524 | Birds Kea.mp3 | Bidone |
+| 99843 | Shk3.wav | menegass |
+| 153277 | Beating wings of a pigeon | gerardcatala |
+| 157890 | Angry Growl | Matvej |
+| 164475 | Birds_flapping 3.wav | Adam_N |
+| 202066 | härg2.3.wav | harleto |
+| 223978 | Lion lament | roman_cgr |
+| 233162 | Pig - Snort 5 - 96kHz.wav | JarredGibb |
+| 233186 | Pig - Multiple Breaths 1 - 96kHz.wav | JarredGibb |
+| 240476 | wings.wav | Godowan |
+| 253945 | Foulreptiliangirth.aif | SARGENT_SOUND |
+| 262699 | Walking on Snow | mamos2 |
+| 270383 | lion_growls.wav | stratcat322 |
+| 329744 | Ice break | humanoide7000 |
+| 330963 | Bird Flap B 04.wav | Adam_N |
+| 330964 | Bird Flap B 03.wav | Adam_N |
+| 330965 | Bird Flap B 02.wav | Adam_N |
+| 336623 | shell crunch - wide 03.wav | Anthousai |
+| 341090 | Dog snarl.mp3 | strongbot |
+| 344972 | Pig in slop squealing | mrmunk |
+| 378288 | destruction of nutshell.wav | 13GPanska_Langerova_Lucie |
+| 379212 | walking in the deep snow | 13F_Panska_Petruzelova_Anna |
+| 388692 | Egg Shaker 09.wav | totalcult |
+| 390298 | 053316 birds of paradise.mp3 | pflanigan |
+| 395265 | Sword Movement Single 2 | deleted_user_6479820 |
+| 397236 | Horse Snort.wav | black_trillium |
+| 398077 | Steam.wav | SukritSen |
+| 398880 | cloves 02.wav | Anthousai |
+| 399234 | Bar chimes 01.wav | ubik83 |
+| 405632 | footsteps - ice 03.wav | Anthousai |
+| 410343 | Roar.wav | waxsocks |
+
+- FSD50K는 Freesound의 소리를 모아 분류한 자료이고, 자료 전체의 라이선스는 CC BY 4.0이다. Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font, Xavier Serra. "FSD50K: an Open Dataset of Human-Labeled Sound Events", arXiv 2020. https://zenodo.org/record/4060432
+- 만든 소리는 크기와 길이, 높이만 재 보았고 아직 아무도 들어 보지 않았다. Unity 실기 확인도 아직 하지 않았다.

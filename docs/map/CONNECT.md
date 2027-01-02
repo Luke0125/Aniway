@@ -46,7 +46,7 @@ RoomWaves의 Roster는 두 방 모두 EnemyRoster를 사용합니다. 방마다 
 3. 대신할 맵과 같은 자리에 방 네 개를 놓고, 뿌리에 `StageMapRooms`를 붙인 프리팹 `StageMap<이름>`을 만듭니다. 문의 `_linkPassage`는 끕니다. 방의 왼쪽은 앞 방의 오른쪽 벽이 막으므로, 마지막 방의 오른쪽에도 벽을 세웁니다. 없으면 다음 스테이지의 첫 방에서 맵 밖으로 나갈 수 있습니다.
 4. 그림을 준비합니다: `Contamination<이름>`·`Contamination<이름>Flow`(오염 구역), `MapCard<이름>`(작별 창의 다음 지역), `MapIcon<이름>`(열렸다는 알림). 모두 `Resources` 폴더에 둡니다.
 5. 문의 사이 그림은 `DoorMotionData`에, 문 너머의 빛 색은 `FarewellSceneData`의 Door Colors에 한 칸씩 더합니다.
-6. 이름 카드의 색(`TitleCard.MapColors`), 길 안내 화살표의 색(`StageExitGuide`), 배경 음악(`SoundData`), 도감(`FieldGuideEntries`), 번역(`Words.csv`)을 채웁니다.
+6. 이름 카드의 색(`TitleCard.MapColors`), 길 안내 화살표의 색(`StageExitGuide`), 배경 음악(`SoundData`), 도감(`FieldGuideEntries`·`FieldGuideBosses`와 그림, `docs/ui/HOW_IT_WORKS.md` 11장), 번역(`Words.csv`)을 채웁니다.
 
 ## 실험실 배경 그림
 
@@ -328,7 +328,7 @@ Unity 에디터에서 Stage01_Lab을 플레이하고 Game 창에 포커스를 �
 요구사항 명세서 v1.4의 웨이브 표와 11주차 회의록의 난이도를 적용했습니다. 전투 방의 웨이브 수와 난이도 에셋은 각 방의 RoomWaves에 연결합니다.
 
 - 악어는 진흙 투척과 감속 장판, 매복, 데스롤, 물어뜯기를 사용합니다. 데스롤의 이동 봉쇄는 교대로 해제할 수 있고, 교대할 수 없으면 시험값 2초 뒤 풀립니다.
-- 극락조는 깃털 부채, 철사 꼬리 채찍, 구애의 춤, 가면 분신을 사용하고, 스킬을 무대 위에서 쓰면 공격을 멈추고 무대를 쓸러 옵니다. 수치는 `docs/enemy/ENEMY_PATTERNS.md` 8장에 있습니다.
+- 극락조는 깃털 부채, 철사 꼬리 채찍, 깜짝 구애, 구애의 춤, 가면 분신을 사용하고, 스킬을 무대 위에서 쓰면 공격을 멈추고 무대를 쓸러 옵니다. 수치는 `docs/enemy/ENEMY_PATTERNS.md` 8장에 있습니다.
 - 전갈은 엇갈리는 집게, 부채꼴 독침, 모래 가르기, 꼬리 세 번 찍기를 사용합니다.
 - 북극곰은 빙판 돌진, 휘두르기, 포효, 충격파를 사용하고, 약해진 뒤에는 눈사태가 더해집니다. 전투 중에 음식을 먹으면 냄새를 맡고 그 자리로 돌진합니다. 수치는 `docs/enemy/ENEMY_PATTERNS.md` 9장에 있습니다.
 - 미정 수치는 시험값입니다. 악어 HP 1260, 전갈 HP 1470과 이동은 Enemy 데이터에서 조정합니다. 공격 예고·사거리·재사용 대기·효과 시간은 보스별 Pattern 에셋에서 조정합니다. 보스는 모두 같은 약해짐·격앙·기둥 정화·음식 보상 흐름을 사용합니다.
