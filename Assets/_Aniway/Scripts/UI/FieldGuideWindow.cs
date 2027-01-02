@@ -311,7 +311,7 @@ namespace AniWay
             if (icon != null) Art(plate.transform, "Icon", new Rect(10, 9, 26, 25), icon, true);
             TMP_Text label = Label(plate.transform, text, new Rect(icon != null ? 31 : 3, 0, width - (icon != null ? 37 : 6), 43), 26,
                 color, TextAlignmentOptions.Center);
-            UiLabels.WidenPlate(label, plate.rectTransform, 18f);
+            UiLabels.WidenPlate(label, plate.rectTransform, 30f);
             if (centered) plate.rectTransform.anchoredPosition += Vector2.left * (plate.rectTransform.sizeDelta.x - width) * .5f;   // 번역한 글이 길어 넓어진 만큼
         }
 
@@ -321,10 +321,10 @@ namespace AniWay
             Pill(badge, 633 + name.GetPreferredValues(name.text).x, 287, badgeWidth, color, icon);
         }
 
-        private void ChooseRow(string title, string detail, Sprite icon, Rect rect, bool selected, Action action)
+        private void ChooseRow(string title, string detail, Sprite icon, Rect rect, bool selected, Action action, Color? iconTint = null)
         {
             Button row = Press(_body, title, rect, _art.Image(selected ? "RowSelected" : "Row"), _art.Image("RowHover"), action, sliced: true);
-            Art(row.transform, "Portrait", new Rect(13, 8, 78, rect.height - 16), icon, true);
+            Art(row.transform, "Portrait", new Rect(13, 8, 78, rect.height - 16), icon, true, tint: iconTint);
             Label(row.transform, title, new Rect(109, detail == null ? 0 : rect.height * .1f, rect.width - 137, rect.height * (detail == null ? 1f : .44f)),
                 30, selected ? Gold : Cream);
             if (detail != null) Label(row.transform, detail, new Rect(109, rect.height * .52f, rect.width - 129, rect.height * .32f), 23, Soft, bold: false);

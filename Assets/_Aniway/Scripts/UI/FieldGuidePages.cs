@@ -191,7 +191,6 @@ namespace AniWay
         {
             Split();
             FieldGuideEntries.Terrain[] entries = FieldGuideEntries.Terrains;
-            int illustrationCount = entries.Length;   // 큰 그림의 첫 두 칸은 늪과 사막의 오염 구역이다. 엘리트 그림만 따로 있다
             bool eliteEntry = _terrain == FieldGuideEntries.EliteMob;
             bool contamination = _terrain == FieldGuideEntries.Contamination;
             int known = entries.Count(item => item.IsKnown);
@@ -200,7 +199,7 @@ namespace AniWay
             {
                 if (!entries[i].IsKnown) continue;
                 int row = i;
-                ChooseRow(entries[i].Name, entries[i].Region, _art.Illustration("TerrainThumbs", i, illustrationCount),
+                ChooseRow(entries[i].Name, entries[i].Region, _art.Illustration("TerrainThumbs", i, entries.Length),
                     new Rect(171, y, 351, step - 19f * step / 132f), _terrain == i, () => { _terrain = row; DrawPage(); });
                 y += step;
             }
@@ -208,28 +207,37 @@ namespace AniWay
             FieldGuideEntries.Terrain entry = entries[_terrain];
             Color color = contamination || eliteEntry ? Purple : _terrain == FieldGuideEntries.SwampPool ? Mint : entry.Map.HasValue ? RegionColor(entry.Map.Value) : Gold;
             Heading(entry.Name, entry.Region, color, contamination || eliteEntry ? 177 : 240);
-            if (contamination)
-            {
-                ContaminationView(608, 0, "2스테이지 · 늪지대", Mint, illustrationCount);
-                ContaminationView(1178, 1, "3스테이지 · 사막", Gold, illustrationCount);
-            }
+            const int own = FieldGuideEntries.SwampPool;   // 오염 구역과 엘리트는 그림이 따로 있고, 그다음 것부터 한 띠에 차례로 들어 있다
+            if (contamination) DrawContamination();
             else Banner(new Rect(608, 350, 1125, 311),
-                eliteEntry ? _art.Image("EliteExample") : _art.Illustration("Terrain", _terrain, illustrationCount));
+                eliteEntry ? _art.Image("EliteExample") : _art.Illustration("Terrain", _terrain - own, entries.Length - own));
             LineItem(new Rect(608, 676, 1125, 58), eliteEntry ? "등장 지역" : "등장 지형", entry.Location, color);
             LineItem(new Rect(608, 740, 1125, 58), eliteEntry ? "등장 조건" : "발생 조건", entry.Condition, Gold);
             LineItem(new Rect(608, 804, 1125, 58), eliteEntry ? "특징" : "효과", entry.Effect, Gold);
             LineItem(new Rect(608, 868, 1125, 58), "대응 팁", entry.Tip, Gold);
         }
 
-        private void ContaminationView(float x, int index, string name, Color color, int count)
+        // 오염 구역은 맵마다 모습이 다르다. 아직 열리지 않은 맵의 것은 보이지 않는다
+        private void DrawContamination()
         {
-            Transform card = Plate(_body, name, new Rect(x, 350, 555, 311)).transform;
-            // 구역 두 칸이 있는 그림 가운데만 늘이지 않고 보여 준다
-            var view = new Rect(3, 3, 549, 257);
-            Sprite scene = _art.Illustration("Terrain", index, count);
+            const float left = 608f, total = 1125f, gap = 15f;
+            FieldGuideBosses.Boss[] places = Array.FindAll(FieldGuideBosses.All, place => place.Map != StageMap.Lab && MapUnlocks.IsOpen(place.Map));
+            float width = (total - gap * (places.Length - 1)) / places.Length;
+            for (int i = 0; i < places.Length; i++)
+                ContaminationView(new Rect(left + i * (width + gap), 350, width, 311), places[i]);
+        }
+
+        private void ContaminationView(Rect area, FieldGuideBosses.Boss place)
+        {
+            const float twoZones = 480f, leftZone = .378f;
+            Transform card = Plate(_body, place.Region, area).transform;
+            // 그림을 늘이지 않고 구역 두 칸이 있는 가운데만 보여 준다. 칸이 좁으면 동물이 선 왼쪽 구역만, 그림의 한가운데를 넘지 않게 보여 준다
+            var view = new Rect(3, 3, area.width - 6, 257);
+            Sprite scene = _art.Illustration("Contamination", (int)place.Map - 1, StageMaps.Count - 1);
             float width = view.width / scene.rect.width, height = view.height / scene.rect.height;
-            CroppedArt(card, "Contaminated terrain", view, scene, new Rect((1f - width) * .5f, (1f - height) * .5f, width, height));
-            Label(card, name, new Rect(0, 263, 555, 45), 27, color, TextAlignmentOptions.Center);
+            float center = view.width < twoZones ? Mathf.Min(leftZone, .5f - width * .5f) : .5f;
+            CroppedArt(card, "Contaminated terrain", view, scene, new Rect(center - width * .5f, (1f - height) * .5f, width, height));
+            Label(card, place.Region, new Rect(6, 263, area.width - 12, 45), 27, RegionColor(place.Map), TextAlignmentOptions.Center);
         }
 
         private void LineItem(Rect area, string title, string value, Color color)

@@ -97,9 +97,9 @@ namespace AniWay
             internal bool IsKnown => !Map.HasValue || MapUnlocks.IsOpen(Map.Value);
         }
 
-        private const string ContaminationCondition = "플레이 시간이 쌓일수록 생성 목표가 1칸씩 늘어납니다.";
+        private const string ContaminationCondition = "시간이 지날수록 구역이 한 칸씩 늘어납니다.";
         private const string ContaminationEffect = "구역에 들어가면 이동 속도와 직접 공격 피해가 감소합니다.";
-        private const string ContaminationTip = "보스를 정화하면 생성되는 오염 구역 수를 줄일 수 있습니다.";
+        private const string ContaminationTip = "보스를 정화할 때마다 오염 구역이 줄어듭니다.";
 
         internal const int Contamination = 0, EliteMob = 1, SwampPool = 2;
 
@@ -118,30 +118,13 @@ namespace AniWay
                 "매복 예고로 장판이 깜빡이면 폭발 범위에서 벗어나세요."),
             new("모래 파도", "3스테이지 · 사막", "사막의 오염된 전갈 보스 방",
                 "보스전 중 벽 쪽에서 잠깐 예고한 뒤 방을 가로질러 이동합니다.", "움직이는 모래 능선에 닿으면 피해를 받습니다.",
-                "앞쪽 모래 알갱이로 방향을 읽고 능선의 경로를 피하세요."),
+                "붉게 표시된 길에서 벗어나거나, 대시로 통과하세요."),
             new("극락조의 무대", "2스테이지 · 숲", "숲의 오염된 극락조 보스 방",
                 "무대가 반짝일 때 그 위에서 스킬을 쓰면 극락조가 치우러 옵니다.", "치우는 동안 공격을 멈추고, 받는 피해가 늘어납니다.",
-                "분신 셋 가운데 발밑에 그림자가 있는 쪽이 진짜입니다.", StageMap.Forest),
+                "스킬을 써서 일부러 불러낸 뒤, 치우는 동안 반격하세요.", StageMap.Forest),
             new("북극곰의 빙판", "3스테이지 · 설산", "설산의 오염된 북극곰 보스 방",
                 "북극곰이 돌진하며 지나간 자리가 잠시 얼어붙습니다.", "빙판 위에서는 미끄러지고, 밀려나면 더 멀리 갑니다.",
-                "음식을 먹으면 냄새를 맡고 달려옵니다. 벽 앞에서 먹어 벽에 부딪히게 하세요.", StageMap.Snow)
-        };
-
-        internal readonly struct Boss
-        {
-            internal readonly StageMap Map;
-            internal readonly string Region, HowToOpen;   // HowToOpen: 나중에 열리는 맵의 보스만
-            internal Boss(StageMap map, string region, string howToOpen = null) { Map = map; Region = region; HowToOpen = howToOpen; }
-        }
-
-        // 보스 탭의 차례
-        internal static readonly Boss[] Bosses =
-        {
-            new(StageMap.Lab, "1스테이지 · 실험실"),
-            new(StageMap.Swamp, "2스테이지 · 늪지대"),
-            new(StageMap.Forest, "2스테이지 · 숲", "오염된 악어를 정화하면\n만날 수 있습니다."),
-            new(StageMap.Desert, "3스테이지 · 사막"),
-            new(StageMap.Snow, "3스테이지 · 설산", "오염된 전갈을 정화하면\n만날 수 있습니다.")
+                "대시는 미끄러지지 않습니다. 빙판에서는 대시로 벗어나세요.", StageMap.Snow)
         };
     }
 }
