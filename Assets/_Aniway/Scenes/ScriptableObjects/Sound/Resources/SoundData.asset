@@ -615,12 +615,13 @@ MonoBehaviour:
   BossAttacks:
   - Pattern: {fileID: 11400000, guid: bc8f88ab02bcf4af587526278c965188, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 637cd6fa82b6ea3badc6b3fa55c875e9, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 2ca89b03ceaee5a864d0e71b2256c7f9, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: f8c422a110a3ad5f44dcd86ced3f06ca, type: 3}
@@ -666,12 +667,12 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: 881795347d2984f98be969af2fcbc840, type: 2}
     Warn:
-      Clip: {fileID: 0}
+      Clip: {fileID: 8300000, guid: 3d84d6d6e78dfe00552babec94ae513b, type: 3}
       Variations: []
       Volume: 1
       PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: 833588a591b3c9a4b569e9b3604f8d91, type: 3}
@@ -717,12 +718,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: 1f219cdffceb047119e400990f033890, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 26d08d54d0d8525544cc93204f47a378, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 4b29ea30807c1347f8b77f063f4216a7, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: 418dd5f386dccf1f82cbe6bd3b306d0f, type: 3}
@@ -766,14 +768,64 @@ MonoBehaviour:
       MinGap: 0.05
       Priority: 1
       DuckMusic: 0
-  - Pattern: {fileID: 11400000, guid: d5ea8301bc723934985904fd26737c72, type: 2}
+  - Pattern: {fileID: 11400000, guid: 9b3346161af3a475183b5c4fdc31cba5, type: 2}
     Warn:
+      Clip: {fileID: 8300000, guid: b526ab2e8f3564bfd9acf901feabb1ad, type: 3}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0
+      MinGap: 0.05
+      Priority: 2
+      DuckMusic: 0
+    Strike:
       Clip: {fileID: 0}
       Variations: []
       Volume: 1
       PitchJitter: 0
       MinGap: 0.03
       Priority: 0
+      DuckMusic: 0
+    Second:
+      Clip: {fileID: 0}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0
+      MinGap: 0.03
+      Priority: 0
+      DuckMusic: 0
+    Third:
+      Clip: {fileID: 0}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0
+      MinGap: 0.03
+      Priority: 0
+      DuckMusic: 0
+    EachShot:
+      Clip: {fileID: 0}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0
+      MinGap: 0.03
+      Priority: 0
+      DuckMusic: 0
+    Landed:
+      Clip: {fileID: 0}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0
+      MinGap: 0.03
+      Priority: 0
+      DuckMusic: 0
+  - Pattern: {fileID: 11400000, guid: d5ea8301bc723934985904fd26737c72, type: 2}
+    Warn:
+      Clip: {fileID: 8300000, guid: cf0188e025490ca20a7dedef45016008, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 1cb5717797df2e6d755661ed3bf4fad6, type: 3}
+      Volume: 1
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: ac5b9d0fc4db8afd4ab8fa4204d5fa0c, type: 3}
@@ -870,12 +922,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: 7dd212b462dbde240b5f7daa82a912ca, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: ec4bb7f870327eb4f2c20a25c9ee2da2, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 6a67574dfbdafb9f7ac65e5246c49940, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: e7951d6bea6492042010d02343de2420, type: 3}
@@ -919,12 +972,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: 83c52c0ada6841e458b581a7716a2f43, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 3a380827a79d15f7adfd28246fcdacaa, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 2452c8b9ef22e6f79d3ca5db5ac740ff, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: b76a860ed07db8d58fd086363246abb0, type: 3}
@@ -1020,12 +1074,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: 234e2e44fc6a4dec8ad002bc9ac0753b, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: cfcdc3189dbe18f7c5a9b8c9f526bffd, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: fb8954ce2c669d7306f87309fd12d149, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: 65cba13ad33b9253ebefe995f7e1394a, type: 3}
@@ -1073,12 +1128,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: 0421f476c2984fdbadbe86e65fd99422, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: b08b149f06c02f6bc6c4c4e9e167958a, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: fa69464f8b0ebd7e87431d872c7267f8, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: e1dec870a07ed425423ae170cdbb482b, type: 3}
@@ -1124,12 +1180,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: 2f91cfdfabf348c08d97cb19c9f7a6a7, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: ea39c6e03189d4e2138c810210275f5f, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 26049ea81ec76366d0155aed34117f12, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: 3e22e6b6abcef346251f12fd6cdb8754, type: 3}
@@ -1173,12 +1230,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: d95af6ac29a44b9f8efb9cb592e4e0a6, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 5e8133bc036ca13e0fe5ca4a9765dc8c, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: c85d01574c1bf41104644d9a8008e208, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: d8311dcbf635d34e810912ec8d0e630d, type: 3}
@@ -1224,12 +1282,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: ed3e4ed11a90cc71c5404a61d618c3c7, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 52f12386bf251ad0e32e5009c6eca03b, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: df0c2d3c994a54e99d25b41ef6262ae2, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: b56ccf894f65805d80bd6ae87b2eec68, type: 3}
@@ -1277,12 +1336,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: 87c9789dcbe9edf2018b1f6abe65b55c, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 8fee8a0695293e98a7d2b93e9c6dc29b, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: fc5e8659fa773e038906818068f03091, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: bcc5894697f5cc610b46c59a13e3c788, type: 3}
@@ -1303,6 +1363,57 @@ MonoBehaviour:
       PitchJitter: 0.03
       MinGap: 0.05
       Priority: 1
+      DuckMusic: 0
+    Third:
+      Clip: {fileID: 0}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0
+      MinGap: 0.03
+      Priority: 0
+      DuckMusic: 0
+    EachShot:
+      Clip: {fileID: 0}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0
+      MinGap: 0.03
+      Priority: 0
+      DuckMusic: 0
+    Landed:
+      Clip: {fileID: 0}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0
+      MinGap: 0.03
+      Priority: 0
+      DuckMusic: 0
+  - Pattern: {fileID: 11400000, guid: 1878cf02c70f8ee4af64050e1082918b, type: 2}
+    Warn:
+      Clip: {fileID: 8300000, guid: cb263f7c2182e0341c820c3f0b2235f2, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 86126c1b3eb1d46d4824bd4d3fd57d72, type: 3}
+      Volume: 1
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
+      DuckMusic: 0
+    Strike:
+      Clip: {fileID: 8300000, guid: ad81b3b1cb3a35392e33dde21d4eaa46, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 63e8d9a5fc19f3e61bc108ceb3849310, type: 3}
+      Volume: 1
+      PitchJitter: 0.03
+      MinGap: 0.05
+      Priority: 1
+      DuckMusic: 0.3
+    Second:
+      Clip: {fileID: 0}
+      Variations: []
+      Volume: 1
+      PitchJitter: 0
+      MinGap: 0.03
+      Priority: 0
       DuckMusic: 0
     Third:
       Clip: {fileID: 0}
@@ -1380,12 +1491,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: d5c140ed06bcc2f9b4566a758b9f39db, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 7e5b8f6ede4cce38e3cf1cc2fb52b61b, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 3c421f0ddfc376712f3d35425b0a7848, type: 3}
       Volume: 1
       PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: 8a5d388b665b625169310262341c1938, type: 3}
@@ -1430,12 +1542,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: deab43c4afdafcdf4ce6b2c991ba37ad, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 92d08e70d523d8de9429b6a074b88531, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 5745a88a11bdd4a5bc2716f65c1cb712, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: 56ecef27479feb79f8f2b0ad093ee896, type: 3}
@@ -1447,12 +1560,13 @@ MonoBehaviour:
       Priority: 1
       DuckMusic: 0
     Second:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 56ecef27479feb79f8f2b0ad093ee896, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: a15852735f5b757af247ad1a1a3378c9, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.03
+      MinGap: 0.05
+      Priority: 1
       DuckMusic: 0
     Third:
       Clip: {fileID: 0}
@@ -1480,12 +1594,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: 37594528a63ddb97d9319a03e16bf437, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 1f9ebd186fd6e069d08f386d567699b8, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 1721a5c872772f8f025006592647f8a7, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: 840fd76bc574fb48224a0a39e1f9d1ff, type: 3}
@@ -1514,7 +1629,7 @@ MonoBehaviour:
       PitchJitter: 0.03
       MinGap: 0.05
       Priority: 1
-      DuckMusic: 0
+      DuckMusic: 0.35
     EachShot:
       Clip: {fileID: 0}
       Variations: []
@@ -1548,7 +1663,7 @@ MonoBehaviour:
       PitchJitter: 0.03
       MinGap: 0.05
       Priority: 1
-      DuckMusic: 0
+      DuckMusic: 0.35
     Second:
       Clip: {fileID: 0}
       Variations: []
@@ -1583,12 +1698,13 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: c8fece774d20a8afa5d10ffc62724275, type: 2}
     Warn:
-      Clip: {fileID: 0}
-      Variations: []
+      Clip: {fileID: 8300000, guid: 1a0e5e44ced354741b98017a137e390e, type: 3}
+      Variations:
+      - {fileID: 8300000, guid: 4c04905954cade5aed13eaa59c2cd6a6, type: 3}
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: e3d8ab4fccb1db37d0a5d53f3098bada, type: 3}
@@ -1634,12 +1750,12 @@ MonoBehaviour:
       DuckMusic: 0
   - Pattern: {fileID: 11400000, guid: ec8cfbdbdad91aaae9ab9119578be34b, type: 2}
     Warn:
-      Clip: {fileID: 0}
+      Clip: {fileID: 8300000, guid: 2964cecc1eb4a2194e59c14c61cf8f99, type: 3}
       Variations: []
       Volume: 1
-      PitchJitter: 0
-      MinGap: 0.03
-      Priority: 0
+      PitchJitter: 0.02
+      MinGap: 0.05
+      Priority: 2
       DuckMusic: 0
     Strike:
       Clip: {fileID: 8300000, guid: 33a537303b78676ff28df8d48b82db35, type: 3}
@@ -1648,7 +1764,7 @@ MonoBehaviour:
       PitchJitter: 0.03
       MinGap: 0.05
       Priority: 1
-      DuckMusic: 0
+      DuckMusic: 0.35
     Second:
       Clip: {fileID: 0}
       Variations: []

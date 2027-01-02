@@ -7,6 +7,8 @@ namespace AniWay
     /// 잡몹은 공격 그림이 나오는 알림(EnemyAttackFx.AnyStruck)과 탄의 알림을, 보스는 패턴 알림(BossBrain)을 듣는다. 어느 패턴이 무슨 소리인지는 SoundData의 BossAttacks에 있다.</summary>
     public sealed class AttackSoundCues : SoundCuePart
     {
+        const float LongestOverlap = 0.25f;   // 예고 소리의 꼬리가 공격 소리와 겹쳐도 되는 길이(초)
+
         // 보스가 쏘고 던지는 것 → 그 패턴의 소리. 탄과 던진 것은 자기를 만든 패턴을 모르므로 프리팹·데이터로 찾는다
         readonly Dictionary<EnemyProjectile, BossAttackSounds> _byShot = new Dictionary<EnemyProjectile, BossAttackSounds>();
         readonly Dictionary<LobAttackData, BossAttackSounds> _byLob = new Dictionary<LobAttackData, BossAttackSounds>();
@@ -93,8 +95,13 @@ namespace AniWay
             if (lob.Data != null && _byLob.TryGetValue(lob.Data, out BossAttackSounds sounds)) PlayAt(sounds.Landed, lob.LandPoint);
         }
 
-        void OnBossWarned(BossBrain boss, BossPatternData pattern, BossCast cast, float seconds) =>
-            PlayAt(Data.SoundsOf(pattern)?.Warn, boss.Position);
+        // 예고 소리는 공격마다 다르다: 바닥의 예고를 보지 못해도 무엇이 오는지 안다.
+        // 앞 공격에서 곧바로 이어져 예고가 아주 짧은 공격(악어의 물어뜯기 뒤 데스롤)은 예고 소리가 공격 소리를 덮으므로 내지 않는다
+        void OnBossWarned(BossBrain boss, BossPatternData pattern, BossCast cast, float seconds)
+        {
+            SoundSlot warn = Data.SoundsOf(pattern)?.Warn;
+            if (warn != null && !warn.IsEmpty && warn.Clip.length <= seconds + LongestOverlap) PlayAt(warn, boss.Position);
+        }
 
         void OnBossAttacked(BossBrain boss, BossPatternData pattern, BossCast cast) =>
             PlayAt(Data.SoundsOf(pattern)?.Strike, boss.Position);
